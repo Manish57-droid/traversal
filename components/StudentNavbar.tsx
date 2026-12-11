@@ -36,10 +36,10 @@ export default function StudentNavbar({ user }: { user: { full_name: string | nu
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <BrandMark href="/student/dashboard" />
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 2xl:max-w-[90rem]">
+        <BrandMark href="/student/dashboard" className="shrink-0" />
 
-        <nav className="hidden items-center gap-5 text-sm lg:flex xl:gap-6">
+        <nav className="hidden min-w-0 items-center gap-5 text-sm xl:flex 2xl:gap-6">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -53,12 +53,12 @@ export default function StudentNavbar({ user }: { user: { full_name: string | nu
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <ThemeToggle />
           <UserMenu name={user.full_name ?? ""} email={user.email} role={user.role} compact />
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -72,7 +72,7 @@ export default function StudentNavbar({ user }: { user: { full_name: string | nu
       </div>
 
       {menuOpen && (
-        <div className="border-t border-line/70 bg-bg px-4 py-4 lg:hidden">
+        <div className="border-t border-line/70 bg-bg px-4 py-4 xl:hidden">
           <nav className="flex flex-col gap-3 text-sm">
             {NAV_LINKS.map((link) => (
               <Link

@@ -110,5 +110,117 @@
       "answer": 1,
       "explanation": "A standard algorithm requires zero or more inputs, but it must produce at least one output to be useful."
     }
+  ],
+  "algorithm-complexity-and-asymptotic-notation": [
+    {
+      "question": "Which asymptotic notation represents a tight bound, meaning it bounds the function from both above and below?",
+      "options": [
+        "O(g(n))",
+        "Ω(g(n))",
+        "Θ(g(n))",
+        "O(1)"
+      ],
+      "answer": 2,
+      "explanation": "Θ(g(n)) is the tight bound because it satisfies both O(g(n)) (upper bound) and Ω(g(n)) (lower bound). It is read as 'exactly of order g'."
+    },
+    {
+      "question": "Which of the following correctly arranges growth rates from slowest growing to fastest growing?",
+      "options": [
+        "O(1) < O(n) < O(log n) < O(n²)",
+        "O(log n) < O(n) < O(n log n) < O(n²)",
+        "O(n log n) < O(n) < O(n²) < O(2ⁿ)",
+        "O(n²) < O(n log n) < O(n³) < O(n!)"
+      ],
+      "answer": 1,
+      "explanation": "According to standard growth hierarchies, logarithmic O(log n) grows slower than linear O(n), which in turn grows slower than linearithmic O(n log n) and quadratic O(n²)."
+    },
+    {
+      "question": "An algorithm's running time is given by the polynomial expression `3n² + 5n + 7`. What is its asymptotic time complexity in Big-O notation?",
+      "options": [
+        "O(n²)",
+        "O(3n²)",
+        "O(n³)",
+        "O(n)"
+      ],
+      "answer": 0,
+      "explanation": "In asymptotic analysis, both constant multipliers (like 3) and lower-order terms (like 5n and 7) are dropped, leaving O(n²)."
+    },
+    {
+      "question": "In a linear search over an array of `n` elements, why is the average-case time complexity O(n)?",
+      "options": [
+        "Because the target element is always at the last index",
+        "Because the number of comparisons is always fixed at n",
+        "Because halving the search space each step produces a linear rate",
+        "Because it takes about n/2 comparisons on average, and constant factors are dropped"
+      ],
+      "answer": 3,
+      "explanation": "Average-case linear search looks through about half the elements (n/2 comparisons). Dropping the constant factor 1/2 yields O(n)."
+    },
+    {
+      "question": "What is the extra space complexity of an iterative linear search algorithm on an array of `n` elements?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 0,
+      "explanation": "Iterative linear search only uses a constant number of auxiliary variables for iteration and comparisons, so it requires O(1) extra memory beyond the input."
+    },
+    {
+      "question": "What is the time complexity of the following loop?\n\n```c\nfor (int i = 1; i < n; i *= 2)\n    count++;\n```",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Since `i` doubles in each iteration (`i = 1, 2, 4, ...`), the loop executes approximately log₂(n) times, yielding O(log n) complexity."
+    },
+    {
+      "question": "Consider the following code snippet:\n\n```c\nfor (int i = 0; i < n; i++)\n    for (int j = 0; j < n; j++)\n        sum += a[i][j];\n```\nWhat is the running time complexity of this code?",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(2ⁿ)",
+        "O(n)"
+      ],
+      "answer": 1,
+      "explanation": "The outer loop runs `n` times and for each iteration, the inner loop also runs `n` times. This results in `n * n = n²` executions, which is O(n²)."
+    },
+    {
+      "question": "Which of the following problems has an exponential time complexity of O(2ⁿ)?",
+      "options": [
+        "Performing binary search on a sorted array",
+        "Traversing a linked list",
+        "Sorting an array with merge sort",
+        "Generating all subsets of a set"
+      ],
+      "answer": 3,
+      "explanation": "A set with n elements has 2ⁿ possible subsets, so generating all subsets requires O(2ⁿ) operations."
+    },
+    {
+      "question": "The mathematical definition `f(n) ≥ c · g(n)` for all `n ≥ n₀` (where `c > 0`) represents which asymptotic notation?",
+      "options": [
+        "O(g(n))",
+        "Ω(g(n))",
+        "Θ(g(n))",
+        "O(1)"
+      ],
+      "answer": 1,
+      "explanation": "Ω(g(n)) denotes the asymptotic lower bound, meaning `f(n)` is at least `c · g(n)` for sufficiently large `n`."
+    },
+    {
+      "question": "Recursive merge sort requires O(n) extra space for a temporary array and O(log n) for the recursion stack. What is its overall extra space complexity?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n log n)",
+        "O(1)"
+      ],
+      "answer": 0,
+      "explanation": "When combining complexities, lower-order terms are dropped. Since O(n) dominates O(log n), the total auxiliary space complexity is O(n)."
+    }
   ]
 }
