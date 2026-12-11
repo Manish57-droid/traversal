@@ -11,6 +11,7 @@ import {
   Network,
   Server,
   Terminal,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -30,6 +31,7 @@ export const INTERVIEW_ICONS: Record<string, LucideIcon> = {
   Boxes,
   FileCode,
   Binary,
+  Workflow,
 };
 
 export const INTERVIEW_ICON_NAMES = Object.keys(INTERVIEW_ICONS);

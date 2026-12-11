@@ -1,0 +1,562 @@
+{
+  "introduction-to-c-and-how-a-c-program-is-built": [
+    {
+      "question": "Who created the C programming language, and in what year was it introduced at Bell Labs?",
+      "options": [
+        "Bjarne Stroustrup in 1979",
+        "Dennis Ritchie in 1972",
+        "Ken Thompson in 1969",
+        "Brian Kernighan in 1985"
+      ],
+      "answer": 1,
+      "explanation": "Dennis Ritchie created C at Bell Labs in 1972 to rewrite the UNIX operating system. Bjarne Stroustrup later developed C++ in 1979."
+    },
+    {
+      "question": "Which of the following is considered a low-level feature of C that justifies calling it a middle-level language?",
+      "options": [
+        "Direct memory access through pointers",
+        "Structured control flow using loops",
+        "A portable standard input/output library",
+        "Procedural organization into functions"
+      ],
+      "answer": 0,
+      "explanation": "Pointers, manual memory management, and bit manipulation give direct access to hardware and memory, which are low-level capabilities. Features like loops, functions, and standard libraries are high-level abstractions."
+    },
+    {
+      "question": "How many keywords were included in the core specification of the ANSI C89 standard?",
+      "options": [
+        "48",
+        "64",
+        "32",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "C89 defined a small core language containing only 32 keywords. Additional functionalities like I/O and string operations are provided by the standard library rather than reserved keywords."
+    },
+    {
+      "question": "How does a compiler differ from an interpreter according to program translation concepts?",
+      "options": [
+        "An interpreter catches all syntax errors before starting execution.",
+        "A compiler produces native machine code statement by statement during execution.",
+        "An interpreter converts code into intermediate object files without linking.",
+        "A compiler translates the entire program before execution, whereas an interpreter executes statement by statement."
+      ],
+      "answer": 3,
+      "explanation": "A compiler converts the complete source code into machine code ahead of time and surfaces syntax errors upfront. An interpreter executes source statements line-by-line while the program runs."
+    },
+    {
+      "question": "What is the primary responsibility of the preprocessor in the C build pipeline?",
+      "options": [
+        "Translating assembly language into native object machine code",
+        "Validating types and checking statement syntax",
+        "Expanding `#include` directives, replacing macros, and stripping comments",
+        "Resolving external function references and producing an executable"
+      ],
+      "answer": 2,
+      "explanation": "The preprocessor operates before compilation to strip comments, expand header includes, and evaluate preprocessor macros. Syntax and type validation happen later during the compilation stage."
+    },
+    {
+      "question": "Which GCC flag instructs the build toolchain to stop immediately after the compilation stage, generating assembly code?",
+      "options": [
+        "`gcc -c`",
+        "`gcc -S`",
+        "`gcc -E`",
+        "`gcc -o`"
+      ],
+      "answer": 1,
+      "explanation": "The `-S` flag tells GCC to stop after compilation, outputting an assembly file (`.s`). In contrast, `-E` stops after preprocessing and `-c` stops after assembly."
+    },
+    {
+      "question": "While building a program, you encounter the error `undefined reference to 'calculate_sum'`. Which stage of the build process produced this error?",
+      "options": [
+        "Linking",
+        "Preprocessing",
+        "Compilation",
+        "Assembly"
+      ],
+      "answer": 0,
+      "explanation": "An 'undefined reference' error is a link-time error. It occurs when a function is declared and called, but the linker cannot locate its definition across the provided object files or libraries."
+    },
+    {
+      "question": "What is the correct sequence of intermediate file extensions produced when compiling `hello.c` through GCC's pipeline?",
+      "options": [
+        "`hello.i` -> `hello.o` -> `hello.s` -> executable",
+        "`hello.s` -> `hello.i` -> `hello.o` -> executable",
+        "`hello.i` -> `hello.s` -> `hello.o` -> executable",
+        "`hello.o` -> `hello.s` -> `hello.i` -> executable"
+      ],
+      "answer": 2,
+      "explanation": "The preprocessor creates expanded source (`.i`), the compiler produces assembly (`.s`), the assembler produces object code (`.o`), and the linker produces the final executable."
+    },
+    {
+      "question": "Why does compiled C code achieve high execution speed compared to languages with extensive runtime environments?",
+      "options": [
+        "It bypasses the operating system kernel when executing instructions.",
+        "It relies on automatic background garbage collection during idle CPU cycles.",
+        "It resolves function call addresses dynamically using a just-in-time runtime.",
+        "It omits runtime safety nets such as array bounds checking, exceptions, and garbage collection."
+      ],
+      "answer": 3,
+      "explanation": "C achieves exceptional execution speed because it produces native machine code without the overhead of runtime safety nets like bounds checking or automatic garbage collection."
+    },
+    {
+      "question": "A program builds with zero compiler warnings or errors, but terminates abnormally with a segmentation fault when dereferencing a `NULL` pointer. How is this classified?",
+      "options": [
+        "Link-time error",
+        "Run-time error",
+        "Compile-time syntax error",
+        "Logic error that completes normally"
+      ],
+      "answer": 1,
+      "explanation": "Dereferencing a `NULL` pointer causes a segmentation fault while the program is executing, making it a run-time error. It cannot be caught as a syntax error because the syntax is valid."
+    }
+  ],
+  "structure-of-a-c-program-printf-and-comments": [
+    {
+      "question": "Where does program execution always begin in a standard C program?",
+      "options": [
+        "At the first global variable declaration",
+        "At the first function defined in the source file",
+        "At the function named `main`",
+        "Inside the `#include <stdio.h>` directive"
+      ],
+      "answer": 2,
+      "explanation": "Execution in C always starts at `main`, regardless of where other functions or variables appear in the source file."
+    },
+    {
+      "question": "Which format specifier is used to print a literal `%` character using `printf`?",
+      "options": [
+        "`\\%`",
+        "`/%`",
+        "`%*`",
+        "`%%`"
+      ],
+      "answer": 3,
+      "explanation": "Because `%` begins a format specifier, two consecutive percent signs (`%%`) are used to output a single literal `%` character."
+    },
+    {
+      "question": "What is the primary difference in role between `#include <stdio.h>` and the C standard library?",
+      "options": [
+        "The header file provides declarations, while the library provides the definitions.",
+        "The header file contains compiled definitions, while the library contains declarations.",
+        "The header file executes standard functions, while the library links header names.",
+        "The header file handles memory allocation, while the library compiles directives."
+      ],
+      "answer": 0,
+      "explanation": "Header files like `stdio.h` tell the compiler what functions look like (declarations), while the actual executable code (definitions) resides in the C library linked at compile time."
+    },
+    {
+      "question": "What is the output of the following C code snippet?\n\n```c\nprintf(\"%x and %o\", 15, 8);\n```",
+      "options": [
+        "`f and 8`",
+        "`f and 10`",
+        "`15 and 8`",
+        "`0xf and 010`"
+      ],
+      "answer": 1,
+      "explanation": "`%x` outputs an integer in hexadecimal (`15` is `f`), and `%o` outputs in octal (`8` in base-8 is `10`)."
+    },
+    {
+      "question": "What will happen when attempting to compile the following program?\n\n```c\n#include <stdio.h>\n\nint main(void)\n{\n    /* outer /* inner */ still a comment? */\n    return 0;\n}\n```",
+      "options": [
+        "It compiles successfully because the inner comment is ignored.",
+        "It prints `still a comment?` to standard output.",
+        "It causes a compilation error because block comments cannot be nested.",
+        "It generates a runtime segmentation fault."
+      ],
+      "answer": 2,
+      "explanation": "In C, block comments cannot be nested. The first `*/` terminates the comment block, leaving `still a comment? */` as invalid C syntax, resulting in a compilation error."
+    },
+    {
+      "question": "What will the following statement print?\n\n```c\nprintf(\"[%5d] [%-5d] [%05d]\", 42, 42, 42);\n```",
+      "options": [
+        "`[   42] [42   ] [00042]`",
+        "`[00042] [   42] [42   ]`",
+        "`[42   ] [   42] [00042]`",
+        "`[   42] [   42] [42000]`"
+      ],
+      "answer": 0,
+      "explanation": "`%5d` right-aligns in a field of width 5, `%-5d` left-aligns in a field of width 5, and `%05d` pads the field with leading zeros."
+    },
+    {
+      "question": "In C99 and later standards, what happens if program control reaches the closing brace `}` of `main` without executing a `return` statement?",
+      "options": [
+        "A compilation error is generated.",
+        "The function implicitly returns `0` indicating success.",
+        "The function returns undefined behavior to the OS.",
+        "The program terminates abnormally."
+      ],
+      "answer": 1,
+      "explanation": "Starting in C99, if `main` reaches its terminating `}` without encountering an explicit `return`, it implicitly returns 0. Only `main` receives this special treatment."
+    },
+    {
+      "question": "Consider the following code:\n\n```c\n#include <stdio.h>\n\nint compute(int a);\n\nint main(void)\n{\n    printf(\"%d\\n\", compute(5));\n    return 0;\n}\n\nint compute(int a)\n{\n    return a + 2;\n}\n```\n\nWhy can `compute` be invoked inside `main` before its definition appears?",
+      "options": [
+        "Because `printf` resolves function symbols during runtime execution.",
+        "Because the preprocessor automatically moves definitions to the top.",
+        "Because `main` is always executed after all other files are linked.",
+        "Because the function prototype provides a prior declaration of `compute`."
+      ],
+      "answer": 3,
+      "explanation": "The line `int compute(int a);` is a function prototype (declaration) that informs the compiler about the function's return type and parameters before its actual definition is encountered."
+    },
+    {
+      "question": "What does the following code print?\n\n```c\n#include <stdio.h>\n\nint main(void)\n{\n    double val = 4.876;\n    printf(\"%.2f\\n\", val);\n    return 0;\n}\n```",
+      "options": [
+        "`4.88`",
+        "`4.87`",
+        "`4.876000`",
+        "`4.8`"
+      ],
+      "answer": 0,
+      "explanation": "The `%.2f` specifier rounds the floating-point value to two decimal places, turning `4.876` into `4.88`."
+    },
+    {
+      "question": "What is the consequence of executing the statement `printf(\"%d\\n\", 3.14);`?",
+      "options": [
+        "The compiler guarantees truncation and prints `3`.",
+        "The program automatically adjusts the format specifier to `%f` at runtime.",
+        "A mandatory syntax error halts compilation immediately.",
+        "The statement produces undefined behavior due to a specifier mismatch."
+      ],
+      "answer": 3,
+      "explanation": "Mismatching a format specifier (`%d` for an `int`) and its argument (`3.14`, a `double`) violates typing rules and causes undefined behavior; the compiler may only emit a warning."
+    }
+  ],
+  "data-types-constants-and-the-sizeof-operator": [
+    {
+      "question": "What is `sizeof` in C?",
+      "options": [
+        "A compile-time operator",
+        "A preprocessor macro",
+        "A standard library function in <stdio.h>",
+        "A runtime keyword evaluated during execution"
+      ],
+      "answer": 0,
+      "explanation": "`sizeof` is a compile-time operator, not a library function. It evaluates the byte size of a type or expression without generating runtime code execution."
+    },
+    {
+      "question": "What value is stored in `n` after executing the line `int n = 010;`?",
+      "options": [
+        "10",
+        "0",
+        "2",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "In C, an integer literal with a leading zero is interpreted as octal (base 8). Octal `010` is equivalent to decimal `8`."
+    },
+    {
+      "question": "What is the data type of the literal `3.14` in C if written without any suffix?",
+      "options": [
+        "float",
+        "double",
+        "long double",
+        "_Bool"
+      ],
+      "answer": 1,
+      "explanation": "In C, floating-point literals default to type `double`. To make a literal a `float`, an explicit `f` or `F` suffix must be appended (such as `3.14f`)."
+    },
+    {
+      "question": "What is the output of the following code on a system where `int` is 4 bytes?\n\n```c\nint x = 5;\nint s = sizeof(x++);\nprintf(\"s = %d, x = %d\\n\", s, x);\n```",
+      "options": [
+        "s = 4, x = 5",
+        "s = 4, x = 6",
+        "s = 5, x = 5",
+        "s = 5, x = 6"
+      ],
+      "answer": 0,
+      "explanation": "Because `sizeof` is a compile-time operator, it inspects only the type of its operand. The expression `x++` is never evaluated at runtime, so `x` remains 5 while `s` evaluates to 4."
+    },
+    {
+      "question": "How many bytes does the string literal `\"hello\"` occupy in memory?",
+      "options": [
+        "5 bytes",
+        "6 bytes",
+        "4 bytes",
+        "8 bytes"
+      ],
+      "answer": 1,
+      "explanation": "In C, string literals are stored as arrays of `char` terminated by a null character `('\\0')`. Thus, `\"hello\"` takes 5 characters plus 1 null terminator byte, occupying 6 bytes."
+    },
+    {
+      "question": "Which of the following guarantees does the C standard strictly make regarding integer sizes?",
+      "options": [
+        "sizeof(int) is strictly greater than sizeof(short)",
+        "sizeof(long) is always 8 bytes on all 64-bit systems",
+        "sizeof(char) == 1 <= sizeof(short) <= sizeof(int) <= sizeof(long) <= sizeof(long long)",
+        "sizeof(int) must be at least 8 bytes"
+      ],
+      "answer": 2,
+      "explanation": "The C standard specifies minimum requirements and non-decreasing size relationships: `sizeof(char) == 1 <= short <= int <= long <= long long`. It does not require `int` to be strictly larger than `short`, and `long` can be 4 bytes on some 64-bit platforms like Windows."
+    },
+    {
+      "question": "Given an array defined as `int a[10];`, which expression correctly calculates the total number of elements in `a`?",
+      "options": [
+        "sizeof(a)",
+        "sizeof(a) / sizeof(int*)",
+        "sizeof(a) / sizeof(a[0])",
+        "sizeof(a[0]) / sizeof(a)"
+      ],
+      "answer": 2,
+      "explanation": "`sizeof(a)` returns the total size of the array in bytes, while `sizeof(a[0])` gives the size of a single element in bytes. Dividing the total array size by the element size yields the element count."
+    },
+    {
+      "question": "According to the C standard, what happens during unsigned vs signed integer overflow?",
+      "options": [
+        "Both signed and unsigned overflow result in undefined behaviour.",
+        "Both signed and unsigned overflow wrap around modulo 2^n.",
+        "Signed overflow wraps around modulo 2^n, whereas unsigned overflow is undefined behaviour.",
+        "Unsigned overflow wraps around modulo 2^n, whereas signed overflow is undefined behaviour."
+      ],
+      "answer": 3,
+      "explanation": "Unsigned arithmetic is well-defined to wrap around modulo 2^n. In contrast, signed overflow (such as `INT_MAX + 1`) is undefined behaviour, meaning the compiler may assume it never happens."
+    },
+    {
+      "question": "What is printed by the following code on a system with 32-bit `unsigned int`?\n\n```c\n#include <stdio.h>\nint main(void)\n{\n    unsigned int u = 0;\n    u = u - 1;\n    printf(\"%u\\n\", u);\n    return 0;\n}\n```",
+      "options": [
+        "0",
+        "-1",
+        "4294967295",
+        "UINT_MIN"
+      ],
+      "answer": 2,
+      "explanation": "Unsigned integers wrap around upon underflow modulo 2^32. Subtracting 1 from 0 yields `UINT_MAX`, which prints as `4294967295`."
+    },
+    {
+      "question": "What type does the `sizeof` operator return, and what is the standard format specifier used to print it?",
+      "options": [
+        "int, printed with %d",
+        "unsigned int, printed with %u",
+        "long unsigned int, printed with %lu",
+        "size_t, printed with %zu"
+      ],
+      "answer": 3,
+      "explanation": "`sizeof` produces a value of type `size_t`. The standard `printf` conversion specifier for `size_t` is `%zu`."
+    }
+  ],
+  "variables-arithmetic-expressions-and-type-conversion": [
+    {
+      "question": "Which of the following is an invalid identifier in C according to the naming rules?",
+      "options": [
+        "_value",
+        "totalAmount",
+        "sum_2",
+        "2nd_count"
+      ],
+      "answer": 3,
+      "explanation": "C identifier names cannot start with a digit. They must begin with a letter or an underscore."
+    },
+    {
+      "question": "What is stored in an uninitialized local variable declared as `int count;` inside a function?",
+      "options": [
+        "An indeterminate (garbage) value",
+        "0",
+        "-1",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Local variables in C are not automatically initialized to zero; they contain indeterminate garbage data left in memory."
+    },
+    {
+      "question": "What does the following C code snippet print?\n\n```c\nint a = -11, b = 3;\nprintf(\"%d\", a / b);\n```",
+      "options": [
+        "-4",
+        "-3",
+        "3",
+        "-3.66"
+      ],
+      "answer": 1,
+      "explanation": "Integer division in C truncates toward zero. Therefore, -11 / 3 (-3.666...) truncates to -3."
+    },
+    {
+      "question": "What is the result of the expression `-14 % 5` in C?",
+      "options": [
+        "1",
+        "4",
+        "-4",
+        "-1"
+      ],
+      "answer": 2,
+      "explanation": "In C, the `%` operator yields a remainder with the same sign as the left operand. Thus, `-14 % 5` evaluates to `-4`."
+    },
+    {
+      "question": "What is the output of the following C code snippet?\n\n```c\nint a = 5, b = 2;\nprintf(\"%.1f\", (double)(a / b));\n```",
+      "options": [
+        "2.5",
+        "3.0",
+        "2",
+        "2.0"
+      ],
+      "answer": 3,
+      "explanation": "The parentheses force `a / b` to be evaluated first as integer division, producing `2`. Casting that result to `double` gives `2.0` rather than `2.5`."
+    },
+    {
+      "question": "What is the output of the following code snippet?\n\n```c\ndouble val = 9.99;\nint num = val;\nprintf(\"%d\", num);\n```",
+      "options": [
+        "9",
+        "10",
+        "9.99",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "Assigning a floating-point value to an integer variable implicitly truncates the fractional part, storing 9 in `num`."
+    },
+    {
+      "question": "According to the usual arithmetic conversions, what happens when two `short` variables are added together in an expression?",
+      "options": [
+        "They remain `short` throughout the addition.",
+        "They are converted to `unsigned int`.",
+        "They undergo integer promotion to `int`.",
+        "They are implicitly converted to `float`."
+      ],
+      "answer": 2,
+      "explanation": "In C, `char` and `short` operands in expressions always undergo integer promotion to `int` before arithmetic operations are performed."
+    },
+    {
+      "question": "What does the following C code snippet print?\n\n```c\nint i = -5;\nunsigned int u = 2;\nif (i < u)\n    printf(\"Less\");\nelse\n    printf(\"Greater\");\n```",
+      "options": [
+        "Less",
+        "Greater",
+        "0",
+        "Compilation error"
+      ],
+      "answer": 1,
+      "explanation": "When comparing a signed `int` with an `unsigned int`, the signed value is converted to `unsigned int`. `-5` converts to a very large positive number, making `i < u` evaluate to false."
+    },
+    {
+      "question": "What is the output of the following C code snippet?\n\n```c\nint arr[3] = {10, 20, 30};\nint i = 0;\narr[i++] += 5;\nprintf(\"%d, %d\", arr[0], i);\n```",
+      "options": [
+        "15, 1",
+        "10, 1",
+        "15, 2",
+        "25, 1"
+      ],
+      "answer": 0,
+      "explanation": "In compound assignment `E1 += E2`, `E1` is evaluated only once. `arr[0]` is updated to 15, and the post-increment causes `i` to be incremented exactly once to 1."
+    },
+    {
+      "question": "What happens when attempting to compile and run the following C code?\n\n```c\ndouble x = 7.5;\nint y = 2;\nint result = x % y;\n```",
+      "options": [
+        "`result` evaluates to 1.",
+        "`result` evaluates to 1.5.",
+        "A compilation error occurs because `%` requires integer operands.",
+        "A runtime division-by-zero trap occurs."
+      ],
+      "answer": 2,
+      "explanation": "In C, the remainder operator `%` is strictly restricted to integer types. Using a floating-point operand such as `double` produces a compilation error."
+    }
+  ],
+  "operators-increment-logical-precedence-and-side-effects": [
+    {
+      "question": "What is the difference between `++x` and `x++`?",
+      "options": [
+        "`++x` increments `x` after using its value, while `x++` increments before using it.",
+        "`++x` increments `x` before using its value, while `x++` uses its current value, then increments.",
+        "`++x` can only be applied to pointers, whereas `x++` applies to integer types.",
+        "`++x` creates a copy of `x`, whereas `x++` modifies `x` in-place without side effects."
+      ],
+      "answer": 1,
+      "explanation": "`++x` is pre-increment, which increases the value before returning it in the expression. `x++` is post-increment, which evaluates to the current value first, then increments `x`."
+    },
+    {
+      "question": "What does the relational expression `5 > 3` evaluate to in C?",
+      "options": [
+        "`0`",
+        "`true`",
+        "`1`",
+        "`-1`"
+      ],
+      "answer": 2,
+      "explanation": "In C, relational operators like `>` yield an `int` value of `1` for true and `0` for false."
+    },
+    {
+      "question": "What will be printed by the following code snippet?\n\n```c\n#include <stdio.h>\n\nint main(void)\n{\n    int a = 10, b;\n    b = a++;\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n```",
+      "options": [
+        "`10 10`",
+        "`10 11`",
+        "`11 11`",
+        "`11 10`"
+      ],
+      "answer": 3,
+      "explanation": "Because `a++` is a post-increment, `b` is assigned the current value of `a` (`10`), and then `a` is incremented to `11`."
+    },
+    {
+      "question": "What is the value of `x` after executing `int x = (2, 4, 8);`?",
+      "options": [
+        "`8`",
+        "`2`",
+        "`4`",
+        "`14`"
+      ],
+      "answer": 0,
+      "explanation": "The comma operator evaluates each expression from left to right and yields the result of the rightmost expression, which is `8`."
+    },
+    {
+      "question": "What is the output of the following program?\n\n```c\n#include <stdio.h>\n\nint main(void)\n{\n    int x = 0, y = 5;\n    if (x && ++y) {\n        y += 2;\n    }\n    printf(\"%d\\n\", y);\n    return 0;\n}\n```",
+      "options": [
+        "`5`",
+        "`6`",
+        "`7`",
+        "`8`"
+      ],
+      "answer": 0,
+      "explanation": "Logical AND (`&&`) performs short-circuit evaluation. Since `x` is `0` (false), the right-hand operand `++y` is never evaluated, leaving `y` unchanged at `5`."
+    },
+    {
+      "question": "Why is the check `if (p != NULL && *p == 10)` safe when pointer `p` is `NULL`?",
+      "options": [
+        "The equality operator `==` has higher precedence than `&&`.",
+        "Dereferencing `NULL` returns `0` by default in C.",
+        "The `&&` operator short-circuits, so `*p` is not evaluated if `p != NULL` is false.",
+        "The compiler optimizes `*p == 10` away when `p` is initialized to `NULL`."
+      ],
+      "answer": 2,
+      "explanation": "Because of short-circuit evaluation, when the left operand `p != NULL` evaluates to false, evaluation stops immediately, preventing the undefined behavior of dereferencing a null pointer."
+    },
+    {
+      "question": "How is the expression `x & 1 == 0` parsed by the compiler, and what is its effect?",
+      "options": [
+        "`(x & 1) == 0`, checking if the least significant bit of `x` is 0.",
+        "`x & (1 == 0)`, which always evaluates to `0` because `==` has higher precedence than `&`.",
+        "`((x & 1) == 0)`, but causes a compile-time syntax error.",
+        "`(x & (1 == 0))`, which evaluates to `1` whenever `x` is non-zero."
+      ],
+      "answer": 1,
+      "explanation": "Equality operators (`==`) have higher precedence (Level 7) than bitwise AND (`&`, Level 8). Thus, it parses as `x & (1 == 0)`, which evaluates to `x & 0`, always resulting in `0`."
+    },
+    {
+      "question": "How does C interpret the expression `*p++`?",
+      "options": [
+        "`*(p++)`: it dereferences `p` and increments the pointer `p`.",
+        "`(*p)++`: it dereferences `p` and increments the value pointed to by `p`.",
+        "`*(++p)`: it increments pointer `p` first, then dereferences the new address.",
+        "`++(*p)`: it increments the dereferenced value before using it."
+      ],
+      "answer": 0,
+      "explanation": "Postfix `++` has higher precedence (Level 1) than the unary dereference operator `*` (Level 2). Therefore, `*p++` parses as `*(p++)`, advancing the pointer rather than incrementing the pointed-to value."
+    },
+    {
+      "question": "What is the expected outcome of running the code: `int i = 5; i = i++ + ++i;`?",
+      "options": [
+        "`i` is guaranteed to be `12`.",
+        "`i` is guaranteed to be `13`.",
+        "Undefined behaviour occurs because `i` is modified multiple times without an intervening sequence point.",
+        "A compilation error occurs because `++` cannot be used twice in one statement."
+      ],
+      "answer": 2,
+      "explanation": "In C, modifying a variable more than once in an expression without an intervening sequence point invokes undefined behaviour. There is no single correct numerical answer."
+    },
+    {
+      "question": "What is the output of the following program?\n\n```c\n#include <stdio.h>\n\nint main(void)\n{\n    int a = 1, b = 0, c = 0;\n    if (a || ++b)\n        c = (b == 0) ? ++a : ++b;\n    printf(\"%d %d %d\\n\", a, b, c);\n    return 0;\n}\n```",
+      "options": [
+        "`1 0 2`",
+        "`2 0 2`",
+        "`1 1 1`",
+        "`2 1 2`"
+      ],
+      "answer": 1,
+      "explanation": "Due to `||` short-circuiting, `++b` is skipped in the `if` condition because `a` is non-zero (`b` remains `0`). In the ternary expression, `b == 0` is true, so `++a` is evaluated (`a` becomes `2`), and `c` receives `2`."
+    }
+  ]
+}

@@ -26,6 +26,7 @@ import osSource from "./os.md";
 import generativeAiSource from "./generative-ai.md";
 import dbmsSource from "./dbms.md";
 import sqlSource from "./sql.md";
+import dataStructuresSource from "./data-structures.md";
 import { GUIDE_INFO, type GuideDifficulty, type GuideInfo } from "./shared";
 
 export type { GuideDifficulty, GuideTopicSummary, GuideInfo } from "./shared";
@@ -44,6 +45,7 @@ const SOURCES: Record<string, { source: string; file: string }> = {
   "generative-ai": { source: generativeAiSource, file: "generative-ai.md" },
   dbms: { source: dbmsSource, file: "dbms.md" },
   sql: { source: sqlSource, file: "sql.md" },
+  "data-structures": { source: dataStructuresSource, file: "data-structures.md" },
 };
 
 export interface GuideTopic {

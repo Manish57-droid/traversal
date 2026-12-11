@@ -1,0 +1,562 @@
+{
+  "structure-of-a-cpp-program-and-how-it-is-compiled": [
+    {
+      "question": "What occurs during the preprocessing phase when the compiler encounters `#include <iostream>`?",
+      "options": [
+        "The preprocessor textually pastes the contents of the `iostream` header into the file.",
+        "The preprocessor compiles the standard I/O library into an object file.",
+        "The preprocessor resolves external references to input and output functions.",
+        "The preprocessor checks that all syntax in `<iostream>` conforms to C++ standards."
+      ],
+      "answer": 0,
+      "explanation": "`#include` is a preprocessor directive that literally copies and pastes the header file's contents into the translation unit before actual compilation begins."
+    },
+    {
+      "question": "An interviewer asks: \"Is `cout` a built-in keyword in C++?\" How should you respond?",
+      "options": [
+        "Yes, it is a reserved language keyword for console output.",
+        "Yes, but only when enabled via the `using namespace std;` directive.",
+        "No, it is a preprocessor macro expanded into system write calls.",
+        "No, it is an object of class `ostream` declared in the `<iostream>` header."
+      ],
+      "answer": 3,
+      "explanation": "`cout` is not a keyword. It is a standard library stream object of class `ostream` living inside the `std` namespace."
+    },
+    {
+      "question": "What happens if execution reaches the end of `main()` without an explicit `return` statement?",
+      "options": [
+        "The program fails to compile because functions returning `int` must have an explicit return.",
+        "The compiler automatically returns 0, indicating success to the operating system.",
+        "A runtime error occurs and the program terminates with a non-zero exit code.",
+        "The program returns an undefined garbage value left on the call stack."
+      ],
+      "answer": 1,
+      "explanation": "`main()` is treated specially in C++: if no return statement is provided, the compiler automatically returns 0 to the operating system upon reaching the closing brace."
+    },
+    {
+      "question": "In C++ stream I/O, what are the formal names of the operators used with `cout` and `cin`?",
+      "options": [
+        "`<<` is the insertion operator; `>>` is the extraction operator.",
+        "`<<` is the extraction operator; `>>` is the insertion operator.",
+        "Both are strictly known as stream pipeline operators.",
+        "`<<` is the stream push operator; `>>` is the stream pull operator."
+      ],
+      "answer": 0,
+      "explanation": "`cout <<` uses the insertion (output) operator to insert data into a stream, whereas `cin >>` uses the extraction (input) operator to extract data from a stream."
+    },
+    {
+      "question": "Which stage of building a C++ program translates preprocessed code into machine-code object files (`.o` / `.obj`)?",
+      "options": [
+        "Preprocessing",
+        "Linking",
+        "Compilation",
+        "Execution"
+      ],
+      "answer": 2,
+      "explanation": "Compilation translates the preprocessed translation unit into machine code object files, leaving calls to external functions as unresolved references."
+    },
+    {
+      "question": "Consider the following code snippet:\n\n```cpp\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << square(5);\n    return 0;\n}\n\nint square(int x) {\n    return x * x;\n}\n```\n\nWhy does this code fail to compile?",
+      "options": [
+        "The function `square` must return `double` instead of `int`.",
+        "Functions called inside `cout` must be defined directly inside `main()`.",
+        "The `using namespace std;` directive prevents calls to user-defined functions.",
+        "C++ requires a declaration or prototype before a function is called."
+      ],
+      "answer": 3,
+      "explanation": "In C++, function prototypes are mandatory for any function called before its definition so that the compiler can verify argument and return types."
+    },
+    {
+      "question": "What is the output of the following valid C++ program?\n\n```cpp\n#include <iostream>\nusing namespace std;\n\nint square(int x);\n\nint main() {\n    int n = 3;\n    cout << square(n);\n    return 0;\n}\n\nint square(int x) {\n    return x * x;\n}\n```",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "square(3)"
+      ],
+      "answer": 2,
+      "explanation": "`main` passes `n` (which is 3) to `square()`, which returns `3 * 3 = 9`, and `cout` prints `9` to standard output."
+    },
+    {
+      "question": "What is the primary difference between a declaration and a definition in C++?",
+      "options": [
+        "A declaration introduces a name and type; a definition provides the body or allocates storage.",
+        "A declaration allocates storage; a definition only specifies the interface without allocating storage.",
+        "A declaration can only appear once in an entire project, whereas definitions can be repeated.",
+        "Declarations are handled during the linking phase, while definitions are handled during preprocessing."
+      ],
+      "answer": 0,
+      "explanation": "A declaration simply informs the compiler of an entity's name and type signature. A definition provides the actual implementation or reserves storage and must satisfy the One Definition Rule."
+    },
+    {
+      "question": "What is the primary architectural advantage of separate compilation in C++ projects?",
+      "options": [
+        "It completely removes the linking step from the build process.",
+        "It ensures that header files are preprocessed only once across all translation units.",
+        "It allows the compiler to generate executable binaries directly without `.o` files.",
+        "Modifying one `.cpp` file requires recompiling only that file before re-linking."
+      ],
+      "answer": 3,
+      "explanation": "Separate compilation means each source file produces an independent object file, so changing one file only requires recompiling that specific file and then re-linking the project."
+    },
+    {
+      "question": "A programmer declares `int compute(int x);` and calls `compute(10)` inside `main()`, but forgets to provide a definition for `compute` anywhere in the project. What happens?",
+      "options": [
+        "A compile-time error occurs in `main.cpp` due to a missing function body.",
+        "An \"undefined reference\" error occurs during the linking phase.",
+        "The preprocessor halts compilation with a macro expansion error.",
+        "The executable builds successfully, but throws a runtime exception upon calling `compute()`."
+      ],
+      "answer": 1,
+      "explanation": "Because the prototype exists, the compiler successfully produces an object file. However, the linker cannot find the machine code definition to resolve the reference, producing an \"undefined reference\" linker error."
+    }
+  ],
+  "key-differences-between-c-and-cpp": [
+    {
+      "question": "Which of the following language features is supported in C++ but completely absent in C?",
+      "options": [
+        "Pointers",
+        "Operator overloading",
+        "File I/O operations",
+        "Type aliasing with `typedef`"
+      ],
+      "answer": 1,
+      "explanation": "C++ introduces operator overloading, function overloading, classes, templates, and references, none of which exist in standard C."
+    },
+    {
+      "question": "What is a primary functional difference between dynamic memory allocation with `new` in C++ versus `malloc()` in C?",
+      "options": [
+        "`malloc()` allocates memory from the stack rather than the heap.",
+        "`new` automatically deallocates memory when a pointer goes out of scope.",
+        "`new` invokes object constructors, whereas `malloc()` only allocates raw bytes.",
+        "`new` requires passing the byte size explicitly, whereas `malloc()` infers type size."
+      ],
+      "answer": 2,
+      "explanation": "In C++, `new` and `delete` invoke constructors and destructors respectively. In contrast, C's `malloc()` and `free()` operate strictly on uninitialized raw memory blocks."
+    },
+    {
+      "question": "What does the declaration `int compute();` signify in C++ compared to C?",
+      "options": [
+        "In C++ it takes zero arguments, while in C it takes an unspecified number of arguments.",
+        "In C++ it accepts variable arguments, while in C it takes strictly no arguments.",
+        "In both C and C++, it requires the `void` keyword to represent taking no arguments.",
+        "In C++ it causes a compilation error, while in C it specifies zero arguments."
+      ],
+      "answer": 0,
+      "explanation": "In C++, an empty parameter list `int compute();` is synonymous with `int compute(void);` (no arguments). In C, it indicates that the function accepts an unspecified number of arguments."
+    },
+    {
+      "question": "Given the definition `struct Book { int id; };`, which variable declaration is valid in C++ without a `typedef`, but causes a compilation error in C?",
+      "options": [
+        "`struct Book b1;`",
+        "`struct Book *b2;`",
+        "`Book b3;`",
+        "`struct Book b4 = {0};`"
+      ],
+      "answer": 2,
+      "explanation": "In C++, a struct declaration automatically promotes the tag name into a type name, allowing `Book b3;`. In C, you must write `struct Book b3;` unless you define a `typedef`."
+    },
+    {
+      "question": "Assuming standard 32-bit `int` and 8-bit `char` targets, what does `sizeof('a')` evaluate to in C++ versus C?",
+      "options": [
+        "`1` in C++, `4` in C",
+        "`4` in C++, `1` in C",
+        "`1` in both C++ and C",
+        "`4` in both C++ and C"
+      ],
+      "answer": 0,
+      "explanation": "In C, character literals like `'a'` are typed as `int`, making `sizeof('a')` equal to 4. In C++, character literals are typed as `char`, so `sizeof('a')` equals 1."
+    },
+    {
+      "question": "Why does the statement `int *p = malloc(sizeof(int) * 10);` compile cleanly in C but fail to compile in C++?",
+      "options": [
+        "`malloc()` is not included in the standard libraries available to C++.",
+        "C++ completely forbids assigning heap-allocated addresses to raw pointer types.",
+        "In C++, `sizeof` cannot take a type name directly as an argument.",
+        "C++ prohibits implicit conversion from `void*` to other pointer types."
+      ],
+      "answer": 3,
+      "explanation": "C allows implicit conversion from `void*` to any typed pointer. C++ requires an explicit type cast (e.g., `(int*)` or `static_cast<int*>`), making the implicit conversion a compile-time error."
+    },
+    {
+      "question": "Why are C function prototypes wrapped in `extern \"C\" { ... }` when called from C++?",
+      "options": [
+        "To instruct the operating system to execute the C code in a distinct process",
+        "To disable C++ name mangling so the linker resolves C symbol names correctly",
+        "To convert all C raw pointers into C++ references automatically",
+        "To allow the foreign C function to access C++ `private` class members"
+      ],
+      "answer": 1,
+      "explanation": "C++ compilers mangle function names to support overloading. Wrapping C declarations in `extern \"C\"` disables name mangling so the linker can match the unmangled symbols produced by the C compiler."
+    },
+    {
+      "question": "How does the linkage of a global variable declared as `const int max_users = 100;` at file scope differ between C and C++ by default?",
+      "options": [
+        "It has internal linkage in C, but external linkage in C++.",
+        "It has external linkage in both C and C++.",
+        "It has internal linkage in both C and C++.",
+        "It has external linkage in C, but internal linkage in C++."
+      ],
+      "answer": 3,
+      "explanation": "In C, global `const` variables have external linkage by default. In C++, global `const` variables have internal linkage (file scope) by default."
+    },
+    {
+      "question": "Which of the following is valid and accepted by a standard C++ compiler?",
+      "options": [
+        "Calling a custom function before providing any declaration or prototype for it.",
+        "Omitting the `return` statement in `int main() { }`.",
+        "Omitting the `return` statement in a non-void helper function like `int sum() { }`.",
+        "Omitting the return type in a definition, such as `add(int a, int b) { return a + b; }`."
+      ],
+      "answer": 1,
+      "explanation": "In C++, `main()` is special: reaching the end of `main()` without an explicit return statement automatically returns 0. C++ enforces prototypes, forbids 'default to int', and requires explicit return values in non-void functions."
+    },
+    {
+      "question": "Which foundational design principle of C++ ensures that abstractions do not incur a runtime penalty compared to hand-written low-level code?",
+      "options": [
+        "Zero-overhead abstraction",
+        "Dynamic dispatch guarantee",
+        "Garbage-collected efficiency",
+        "Unified ABI compliance"
+      ],
+      "answer": 0,
+      "explanation": "C++ is designed around the zero-overhead abstraction principle: you do not pay for features you do not use, and what you do use compiles to code as efficient as hand-crafted low-level C."
+    }
+  ],
+  "basic-data-types-modifiers-and-type-conversion": [
+    {
+      "question": "Which of the following is an additional basic data type introduced in C++ that is not among the five basic types inherited from C?",
+      "options": [
+        "`short`",
+        "`bool`",
+        "`double`",
+        "`unsigned`"
+      ],
+      "answer": 1,
+      "explanation": "C++ inherits `char`, `int`, `float`, `double`, and `void` from C, and introduces `bool` (and `wchar_t`) as a basic data type. `short` and `unsigned` are type modifiers, not basic types."
+    },
+    {
+      "question": "Why is it best practice to use the `sizeof` operator instead of assuming hard-coded byte sizes for types like `int` in C++?",
+      "options": [
+        "The C++ standard fixes only minimum sizes, so exact sizes can vary across platforms.",
+        "`sizeof` automatically optimizes variable allocation at runtime.",
+        "The size of an `int` changes dynamically during program execution.",
+        "Data types do not have predetermined memory layouts until cast explicitly."
+      ],
+      "answer": 0,
+      "explanation": "The C++ standard defines only the minimum size (e.g., `int` must be at least 16 bits), meaning actual sizes can differ between architectures and compilers."
+    },
+    {
+      "question": "What is the output of the following code snippet?\n\n```cpp\nint x = 9, y = 2;\ncout << x / y << \" \" << x / 2.0;\n```",
+      "options": [
+        "`4.5 4.5`",
+        "`4 4`",
+        "`4 4.5`",
+        "`4.5 4`"
+      ],
+      "answer": 2,
+      "explanation": "`x / y` performs integer division between two `int` variables, truncating the result to `4`. In `x / 2.0`, the operand `x` is promoted to `double`, resulting in floating-point division yielding `4.5`."
+    },
+    {
+      "question": "What is the standard-defined behavior of integer overflow on `unsigned` types versus arithmetic overflow on `signed` types?",
+      "options": [
+        "Signed overflow wraps modulo 2ⁿ, whereas unsigned overflow causes a compile-time error.",
+        "Both signed and unsigned integer overflows wrap modulo 2ⁿ by standard definition.",
+        "Both signed and unsigned integer overflows are undefined behavior in C++.",
+        "Unsigned overflow wraps modulo 2ⁿ, whereas signed overflow is undefined behavior."
+      ],
+      "answer": 3,
+      "explanation": "According to the C++ standard, unsigned integer overflow is well-defined to wrap modulo 2ⁿ, whereas signed arithmetic overflow is undefined behavior (even though it typically wraps on two's-complement hardware)."
+    },
+    {
+      "question": "What is the output of the following code?\n\n```cpp\nint a = 5;\nint b = 2;\ncout << (double)a / b;\n```",
+      "options": [
+        "`2.5`",
+        "`2`",
+        "`2.0`",
+        "`3`"
+      ],
+      "answer": 0,
+      "explanation": "The C-style cast `(double)a` converts `a` to `5.0`. Then `b` is promoted to `double` in the division expression `5.0 / 2`, resulting in `2.5`."
+    },
+    {
+      "question": "What happens when an expression contains both an `int` operand and a `double` operand, such as `a + 2.5`?",
+      "options": [
+        "The `double` is truncated and converted to `int`.",
+        "The `int` is promoted to `double` before the addition.",
+        "A compilation error occurs due to incompatible types.",
+        "The expression evaluates to `int` unless explicitly cast."
+      ],
+      "answer": 1,
+      "explanation": "During implicit type conversion (promotion), the smaller or narrower operand is converted to the larger type, so `int` is promoted to `double`."
+    },
+    {
+      "question": "What is the output of the following code on a system where `int` is a 32-bit type?\n\n```cpp\nint neg = -5;\nunsigned int pos = 2;\nif (neg < pos)\n    cout << \"True\";\nelse\n    cout << \"False\";\n```",
+      "options": [
+        "`True`",
+        "`False`",
+        "`-5`",
+        "Compilation error"
+      ],
+      "answer": 1,
+      "explanation": "When comparing signed `int` and `unsigned int`, the signed value is converted to `unsigned int`. `-5` wraps around to a very large positive number (e.g., `4294967291`), making `neg < pos` evaluate to false."
+    },
+    {
+      "question": "What occurs when assigning a floating-point value to an integer variable, such as `int x = 5.85;`?",
+      "options": [
+        "The value is rounded to the nearest integer (`6`).",
+        "The compiler throws a mandatory compile-time error.",
+        "The fractional part is discarded, and `x` becomes `5`.",
+        "The variable `x` dynamically changes its type to `double`."
+      ],
+      "answer": 2,
+      "explanation": "Converting a floating-point type to an integer in assignment drops the fractional part (truncation toward zero), storing `5` in `x`."
+    },
+    {
+      "question": "Why is `static_cast<double>(x)` preferred over the C-style cast `(double)x` in modern C++?",
+      "options": [
+        "`static_cast` executes at runtime whereas C-style casts execute at compile time.",
+        "`static_cast` is more explicit, easily searchable in code, and more restricted.",
+        "`static_cast` avoids promoting types in arithmetic expressions.",
+        "`static_cast` changes the underlying type of the variable permanently."
+      ],
+      "answer": 1,
+      "explanation": "`static_cast` provides more compile-time safety and clarity, is more restricted than blunt C-style casts, and can be easily located in a codebase using text search."
+    },
+    {
+      "question": "A developer writes a loop to iterate backward from the size of a container: `for (int i = 0; i < v.size(); i++)`. Why does comparing `int i` with `v.size()` pose a potential trap?",
+      "options": [
+        "`v.size()` returns a `signed int`, which may overflow if `i` is negative.",
+        "`v.size()` returns an unsigned type; if `i` is negative, it converts to a huge unsigned value.",
+        "`int` and `size_t` cannot be compared and cause a compilation error.",
+        "`v.size()` converts automatically to `double`, leading to precision loss."
+      ],
+      "answer": 1,
+      "explanation": "Because `v.size()` is an unsigned integer type, any signed integer compared with it is implicitly converted to an unsigned type. If the signed integer is negative, it wraps to a huge positive value, breaking loop logic."
+    }
+  ],
+  "storage-classes-auto-extern-static-and-register": [
+    {
+      "question": "What are the default initial values of an uninitialized local `static int` and an uninitialized ordinary local `int`?",
+      "options": [
+        "`0` and an indeterminate (garbage) value",
+        "Both are initialized to `0`",
+        "Both contain indeterminate (garbage) values",
+        "An indeterminate (garbage) value and `0`"
+      ],
+      "answer": 0,
+      "explanation": "`static` variables are zero-initialized by default because they reside in permanent static storage, whereas ordinary local variables reside on the stack and hold indeterminate garbage values until initialized."
+    },
+    {
+      "question": "What is the primary purpose of the `extern` keyword when applied to a variable?",
+      "options": [
+        "It restricts the variable's visibility exclusively to the current file.",
+        "It forces the compiler to store the variable inside a CPU register.",
+        "It declares the variable without allocating storage, indicating it is defined elsewhere.",
+        "It automatically zeroes out the variable's memory before execution begins."
+      ],
+      "answer": 2,
+      "explanation": "`extern` tells the compiler that the variable exists and specifies its type without allocating memory. The linker resolves this declaration to the single file where the variable is actually defined."
+    },
+    {
+      "question": "How does the effect of the `static` keyword on a local variable compare to its effect on a global variable?",
+      "options": [
+        "On a local variable it changes visibility to file scope; on a global variable it restricts visibility to function scope.",
+        "On both local and global variables, it solely changes their lifetime to the program's execution time.",
+        "On both local and global variables, it solely changes their linkage to internal linkage.",
+        "On a local variable it extends lifetime to the entire program; on a global variable it restricts linkage to file scope."
+      ],
+      "answer": 3,
+      "explanation": "`static` on a local variable changes its lifetime so it persists across function calls while keeping function scope. On a global variable, which already has program lifetime, `static` changes linkage to make it private to that file."
+    },
+    {
+      "question": "What is the output of the following C++ code?\n\n```cpp\n#include <iostream>\n\nint update() {\n    static int val = 10;\n    val += 2;\n    return val;\n}\n\nint main() {\n    int a = update();\n    int b = update();\n    std::cout << a << \" \" << b;\n    return 0;\n}\n```",
+      "options": [
+        "12 12",
+        "12 14",
+        "10 12",
+        "14 14"
+      ],
+      "answer": 1,
+      "explanation": "`val` is initialized to 10 only once when `update()` is first called. The first invocation updates `val` to 12, and the second updates it from 12 to 14."
+    },
+    {
+      "question": "Which operation is disallowed on a variable declared with the `register` storage class?",
+      "options": [
+        "Taking its address using the address-of operator (`&`)",
+        "Assigning its value to another variable",
+        "Passing its value as an argument to a function",
+        "Incrementing or decrementing its value"
+      ],
+      "answer": 0,
+      "explanation": "Because `register` requests that a variable be stored directly in a CPU register rather than in addressable RAM, you cannot take its memory address using `&`."
+    },
+    {
+      "question": "A project contains two source files:\n\n```cpp\n// file1.cpp\nstatic int threshold = 50;\n\n// file2.cpp\nextern int threshold;\nvoid check() {\n    if (threshold > 0) {}\n}\n```\n\nWhat will happen when building this project?",
+      "options": [
+        "The code compiles and runs successfully, with `file2.cpp` reading `50`.",
+        "The compiler issues a syntax error in `file1.cpp` because `static` cannot be applied to globals.",
+        "The compiler issues a syntax error in `file2.cpp` because `extern` cannot be used with integers.",
+        "A linker error occurs because `threshold` has file scope in `file1.cpp` and cannot be resolved by `extern`."
+      ],
+      "answer": 3,
+      "explanation": "Declaring a global variable `static` limits its visibility strictly to `file1.cpp`. The linker will not make it available to other translation units, causing an unresolved symbol error for `extern int threshold` in `file2.cpp`."
+    },
+    {
+      "question": "What is the output of the following C++ code?\n\n```cpp\n#include <iostream>\n\nint calc(int x) {\n    static int total = 0;\n    int temp = 0;\n    total += x;\n    temp += x;\n    return total + temp;\n}\n\nint main() {\n    int r1 = calc(2);\n    int r2 = calc(3);\n    std::cout << r1 << \" \" << r2;\n    return 0;\n}\n```",
+      "options": [
+        "4 6",
+        "4 8",
+        "2 5",
+        "4 10"
+      ],
+      "answer": 1,
+      "explanation": "In the first call (`x = 2`), `total` becomes 2 and `temp` becomes 2, returning 4. In the second call (`x = 3`), `total` retains 2 and becomes 5, while `temp` resets to 0 and becomes 3, returning 5 + 3 = 8."
+    },
+    {
+      "question": "Consider a project with two files:\n\n```cpp\n// file1.cpp\nint maxLimit = 100;\n\n// file2.cpp\nint maxLimit = 200;\n```\n\nWhat issue occurs when linking these two translation units together?",
+      "options": [
+        "The program runs, with `file2.cpp` silently overwriting `maxLimit` to `200`.",
+        "A compiler error occurs because global variable names must be unique across all files prior to linking.",
+        "A linker error occurs because `maxLimit` is defined in multiple translation units.",
+        "A runtime error occurs because memory cannot be allocated twice for the same identifier."
+      ],
+      "answer": 2,
+      "explanation": "A global variable must have exactly one definition across the whole program. Because both files define `maxLimit` without `extern`, the linker reports a duplicate symbol error."
+    },
+    {
+      "question": "In modern C++, which construct is recommended to achieve the same file-scope encapsulation as declaring global variables `static`?",
+      "options": [
+        "A `register` namespace",
+        "An `extern` block",
+        "An unnamed (anonymous) namespace",
+        "A `mutable` declaration"
+      ],
+      "answer": 2,
+      "explanation": "In modern C++, wrapping global variables and functions in an unnamed namespace restricts their visibility to that translation unit, performing the same role as file-scope `static`."
+    },
+    {
+      "question": "What is the output of the following C++ code?\n\n```cpp\n#include <iostream>\n\nint getInitial() {\n    return 10;\n}\n\nint process() {\n    static int val = getInitial();\n    val += 5;\n    return val;\n}\n\nint main() {\n    int a = process();\n    int b = process();\n    int c = process();\n    std::cout << a << \" \" << b << \" \" << c;\n    return 0;\n}\n```",
+      "options": [
+        "15 20 25",
+        "15 15 15",
+        "10 15 20",
+        "20 25 30"
+      ],
+      "answer": 0,
+      "explanation": "The static local `val` is initialized only once by calling `getInitial()`, setting it to 10. Each call to `process()` then increments `val` by 5 and returns it, yielding 15, 20, and 25."
+    }
+  ],
+  "const-and-volatile-qualifiers-const-with-pointers": [
+    {
+      "question": "Which of the following statements is true regarding a `const` variable in C++?",
+      "options": [
+        "It can be left uninitialized if assigned a value before its first read.",
+        "It behaves exactly like a `#define` macro and does not obey scope rules.",
+        "It can be modified during runtime if accessed by an interrupt handler.",
+        "It must be initialized at the time of its declaration."
+      ],
+      "answer": 3,
+      "explanation": "Because a `const` variable cannot be modified after creation, C++ requires it to be initialized when declared. Unlike `#define` macros, `const` variables have a type, adhere to scope rules, and are visible in debuggers."
+    },
+    {
+      "question": "Using the 'read right-to-left' rule, what does the declaration `int * const ptr` mean?",
+      "options": [
+        "`ptr` is a pointer to a constant integer.",
+        "`ptr` is a constant pointer to a constant integer.",
+        "`ptr` is a constant pointer to an integer.",
+        "`ptr` is an integer that points to a constant."
+      ],
+      "answer": 2,
+      "explanation": "Reading right to left from the identifier: `ptr` is a `const` (constant) `*` (pointer) to `int` (an integer). The pointer itself cannot change where it points, but the underlying integer value can be modified."
+    },
+    {
+      "question": "Which of the following declarations is completely equivalent in meaning to `const int *p;`?",
+      "options": [
+        "`int const *p;`",
+        "`int * const p;`",
+        "`const int * const p;`",
+        "`int const * const p;`"
+      ],
+      "answer": 0,
+      "explanation": "Placing `const` before the type (`const int *p`) or after the type but before the asterisk (`int const *p`) both declare `p` as a pointer to a constant integer."
+    },
+    {
+      "question": "Consider the following code snippet:\n\n```cpp\nint x = 10, y = 20;\nconst int *p = &x;\n```\n\nWhich of the following statements will result in a compile-time error?",
+      "options": [
+        "`p = &y;`",
+        "`*p = 30;`",
+        "`int val = *p;`",
+        "`cout << *p;`"
+      ],
+      "answer": 1,
+      "explanation": "`p` is a pointer to `const int`, meaning the value cannot be modified through `p`. Reassigning `p` to point to `&y` is valid, but attempting to write through `*p` causes a compilation error."
+    },
+    {
+      "question": "What will be printed by the following code?\n\n```cpp\nint x = 5, y = 10;\nconst int *p1 = &x;\nint * const p2 = &y;\n*p2 = 12;\np1 = &y;\ncout << x << \" \" << *p1 << \" \" << *p2;\n```",
+      "options": [
+        "`5 12 12`",
+        "`5 10 12`",
+        "`12 12 12`",
+        "Compilation error: `p1` cannot be reassigned to `&y`"
+      ],
+      "answer": 0,
+      "explanation": "`x` remains 5. `*p2 = 12` changes `y` to 12. `p1 = &y` changes `p1` to point to `y` (which is allowed because `p1` itself is not `const`), so `*p1` reads 12 and `*p2` reads 12."
+    },
+    {
+      "question": "In the function `void printUpper(const char *str)`, why is the operation `str++` allowed while `*str = 'x'` causes an error?",
+      "options": [
+        "`const char *` specifies that the pointer itself is constant, but characters are mutable.",
+        "Passing parameters by value overrides the `const` qualifier on pointer dereferencing.",
+        "The compiler creates a mutable copy of the underlying string buffer automatically.",
+        "The pointer itself is not constant and can be moved, but the pointed-to characters are read-only."
+      ],
+      "answer": 3,
+      "explanation": "In `const char *str`, the `const` applies to the `char` data, protecting it from modification. The pointer variable `str` itself is passed by value and is not constant, so it can be incremented to point to subsequent characters."
+    },
+    {
+      "question": "Consider the following code:\n\n```cpp\nint val1 = 100;\nint val2 = 200;\nint * const ptr = &val1;\n```\n\nWhich statement will cause a compile-time error if executed next?",
+      "options": [
+        "`*ptr = 150;`",
+        "`ptr = &val2;`",
+        "`int temp = *ptr;`",
+        "`*ptr = val2;`"
+      ],
+      "answer": 1,
+      "explanation": "`ptr` is a constant pointer to an `int` (`int * const`). The address stored in `ptr` cannot be changed after initialization, so assigning `ptr = &val2;` is illegal."
+    },
+    {
+      "question": "What is the primary effect of the `volatile` qualifier when applied to a variable in C++?",
+      "options": [
+        "It ensures operations on the variable are atomic and thread-safe.",
+        "It restricts the variable so its value cannot be modified after initialization.",
+        "It instructs the compiler to re-read the variable from memory rather than caching it in a register.",
+        "It places the variable in high-speed hardware cache memory."
+      ],
+      "answer": 2,
+      "explanation": "`volatile` tells the compiler that the value might change unexpectedly outside the compiler's view (such as by hardware or an interrupt). This prevents optimization passes from caching the value in a CPU register instead of reading from memory."
+    },
+    {
+      "question": "What does the declaration `const volatile int *port;` indicate?",
+      "options": [
+        "`port` is a constant pointer that cannot point to another memory address.",
+        "The program can write to `*port`, but external hardware cannot modify it.",
+        "The value at `*port` is immutable and guaranteed never to change.",
+        "The program may not modify `*port`, but external hardware may change it without compiler caching."
+      ],
+      "answer": 3,
+      "explanation": "`const` prevents the C++ program from modifying `*port` (it is read-only from the program's perspective), while `volatile` alerts the compiler that external events (like hardware) can change it, preventing read-caching optimizations."
+    },
+    {
+      "question": "What is the output of the following C++ program?\n\n```cpp\n#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int a = 30, b = 40;\n    const int *p1 = &a;\n    int * const p2 = &b;\n    p1 = &b;\n    *p2 = 50;\n    cout << a << \" \" << *p1 << \" \" << *p2 << \"\\n\";\n    return 0;\n}\n```",
+      "options": [
+        "`30 40 50`",
+        "`30 50 50`",
+        "`50 50 50`",
+        "`30 40 40`"
+      ],
+      "answer": 1,
+      "explanation": "`a` stays 30 throughout. `p1` is reassigned to point to `b`. Then `*p2 = 50` updates `b` to 50. Since both `p1` and `p2` point to `b`, `*p1` and `*p2` both evaluate to 50."
+    }
+  ]
+}

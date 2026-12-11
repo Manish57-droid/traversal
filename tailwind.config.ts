@@ -47,6 +47,16 @@ const config: Config = {
         sans: ["var(--font-body)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
+      keyframes: {
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-8px)" },
+        },
+      },
+      animation: {
+        float: "float 6s ease-in-out infinite",
+        "float-slow": "float 8s ease-in-out infinite 1s",
+      },
       backgroundImage: {
         "grid-fade":
           "radial-gradient(circle at 50% 0%, rgb(var(--accent) / 0.14), transparent 60%)",

@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, Clock, List, X } from "lucide-react";
 import { getInterviewIcon } from "@/lib/interviewIcons";
 import { DIFFICULTY_BADGE_STYLE, DIFFICULTY_LABELS } from "@/lib/difficulty";
-import { lastTopicKey, type GuideTopicSummary } from "@/lib/interview-guides/shared";
+import { lastTopicKey, type GuideTopicSummary, type PracticeQuestion } from "@/lib/interview-guides/shared";
 import GuideArticle from "./GuideArticle";
+import TopicPractice from "./TopicPractice";
 
 // Page numbers to show around the current page, with "…" gaps:
 // 1 … 4 5 [6] 7 8 … 28
@@ -61,12 +62,14 @@ export default function GuideReader({
   currentIndex,
   body,
   readMinutes,
+  practice,
 }: {
   guide: { slug: string; name: string; icon: string };
   topics: GuideTopicSummary[];
   currentIndex: number;
   body: string;
   readMinutes: number;
+  practice: PracticeQuestion[];
 }) {
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -160,6 +163,8 @@ export default function GuideReader({
           <div className="card px-5 py-6 sm:px-8 sm:py-8">
             <GuideArticle content={body} />
           </div>
+
+          <TopicPractice questions={practice} topicSlug={topic.slug} />
 
           {/* Previous / next */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -1,54 +1,5 @@
 import Link from "next/link";
-import { CheckCircle2, CircleDot, Circle } from "lucide-react";
-
-const DRIVE_ROUNDS = [
-  { label: "Aptitude", status: "done" as const },
-  { label: "Technical MCQ", status: "current" as const },
-  { label: "Coding", status: "upcoming" as const },
-  { label: "Results", status: "upcoming" as const },
-];
-
-function DrivePreviewCard() {
-  return (
-    <div className="card mx-auto w-full max-w-sm p-5">
-      <div className="flex items-center justify-between">
-        <p className="text-xs uppercase tracking-wide text-fg-subtle">Simulated drive</p>
-        <span className="rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-xs text-accent">
-          Round 2 of 4
-        </span>
-      </div>
-      <p className="mt-2 font-display text-lg text-fg">Full Stack SDE — Batch of 2026</p>
-
-      <div className="mt-5 space-y-3">
-        {DRIVE_ROUNDS.map((round) => (
-          <div key={round.label} className="flex items-center gap-3">
-            {round.status === "done" && <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />}
-            {round.status === "current" && <CircleDot className="h-4 w-4 shrink-0 text-accent" />}
-            {round.status === "upcoming" && <Circle className="h-4 w-4 shrink-0 text-fg-subtle" />}
-            <span
-              className={`text-sm ${
-                round.status === "upcoming" ? "text-fg-subtle" : "text-fg"
-              } ${round.status === "current" ? "font-medium" : ""}`}
-            >
-              {round.label}
-            </span>
-            {round.status === "current" && (
-              <span className="ml-auto text-xs text-accent">In progress</span>
-            )}
-            {round.status === "done" && (
-              <span className="ml-auto text-xs text-success">Cleared</span>
-            )}
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-surface-2">
-        <div className="h-full w-[42%] rounded-full bg-accent" />
-      </div>
-      <p className="mt-2 text-xs text-fg-subtle">Timed rounds, pass/fail gating — just like the real thing.</p>
-    </div>
-  );
-}
+import StudyIllustration from "./StudyIllustration";
 
 export default function Hero({ userId }: { userId?: string }) {
   return (
@@ -76,7 +27,7 @@ export default function Hero({ userId }: { userId?: string }) {
           </div>
         </div>
 
-        <DrivePreviewCard />
+        <StudyIllustration />
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ const FEATURES: { icon: LucideIcon; title: string; description: string }[] = [
     icon: Binary,
     title: "DSA Practice & Tracking",
     description:
-      "LeetCode, CodeChef, Codeforces, GfG, HackerRank — assigned by your teacher, tracked automatically the moment you check it off.",
+      "LeetCode, CodeChef, GfG, HackerRank — assigned by your teacher, tracked automatically the moment you check it off.",
   },
   {
     icon: Calculator,

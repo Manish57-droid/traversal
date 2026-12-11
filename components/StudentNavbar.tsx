@@ -12,6 +12,7 @@ import type { UserRole } from "@/types";
 const NAV_LINKS = [
   { href: "/student/dashboard", label: "Dashboard" },
   { href: "/student/dsa", label: "DSA" },
+  { href: "/student/code-practice", label: "Code Practice" },
   // Top-level so new students find it without knowing it sits under
   // Study Material; it's the largest content area (subject guides).
   { href: "/student/interview-prep", label: "Interview Prep" },

@@ -70,6 +70,28 @@ which is auto-approved as `admin` the moment it signs up.
 Copy `.env.example` to `.env.local` and fill in the three Supabase values
 from step 1.5 above.
 
+### Code Practice compiler
+
+`/student/code-practice` is a free-form online compiler (C, C++, Python,
+Java, JavaScript): students write any program, give it stdin and see the
+output. The browser sends the code straight to the free public
+[Wandbox](https://wandbox.org) API (`lib/codeRunner.ts`), so code never runs
+on our servers and there is nothing to install or configure. Calling it from
+the browser (not through an API route) matters: Wandbox rate-limits per IP,
+so each student gets their own allowance instead of a whole class sharing
+the server's. The newest stable compiler per language is picked from
+Wandbox's list automatically. Nothing is stored; drafts are kept in the
+student's browser (localStorage).
+
+Optional: set `NEXT_PUBLIC_WANDBOX_URL` to point at a self-hosted Wandbox.
+
+### Interview Prep practice questions
+
+The 10 MCQs after each guide topic live in
+`lib/interview-guides/practice/<guide>.json`. To (re)generate them from the
+theory with Gemini: `node scripts/generate-practice.mjs [guide ...] [--force]`.
+It is resumable, so on the free tier just re-run it until every topic is done.
+
 ## 3. Run locally
 
 ```bash

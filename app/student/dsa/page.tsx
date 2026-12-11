@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import useSWR from "swr";
 import { Search, ChevronLeft, ChevronRight } from "lucide-react";
 import QuestionRow from "@/components/QuestionRow";
-import { DIFFICULTY_LABELS, FILTERABLE_DIFFICULTIES } from "@/lib/difficulty";
+import ProgressBar from "@/components/ProgressBar";
+import { DIFFICULTY_BADGE_STYLE, DIFFICULTY_LABELS, FILTERABLE_DIFFICULTIES } from "@/lib/difficulty";
 import type { Question, QuestionDifficulty, QuestionStatus } from "@/types";
 
 interface ProgressJoinRow {
@@ -76,6 +77,16 @@ export default function StudentDsaPage() {
     return true;
   });
 
+  // Whole-bank totals for the header (independent of filters).
+  const totals = useMemo(() => {
+    const byLevel = FILTERABLE_DIFFICULTIES.map((d) => {
+      const inLevel = rows.filter((r) => r.questions.difficulty === d);
+      return { level: d, total: inLevel.length, done: inLevel.filter((r) => r.status === "completed").length };
+    });
+    const done = rows.filter((r) => r.status === "completed").length;
+    return { total: rows.length, done, pct: rows.length ? (done / rows.length) * 100 : 0, byLevel };
+  }, [rows]);
+
   const filtersActive = Boolean(difficultyFilter || companyFilter || topicFilter || statusFilter || search.trim());
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -89,6 +100,35 @@ export default function StudentDsaPage() {
         <p className="mt-1 text-sm text-fg-muted">
           Every DSA question in the bank — solve it on the real platform, then come back and check it off.
         </p>
+      </div>
+
+      <div className="card p-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs uppercase tracking-wide text-fg-subtle">Overall progress</p>
+            <p className="mt-1 font-display text-3xl text-fg">
+              {loading ? "—" : totals.done}
+              <span className="text-lg text-fg-muted"> / {loading ? "—" : totals.total} solved</span>
+            </p>
+          </div>
+          <p className="font-display text-2xl text-accent">{loading ? "" : `${Math.round(totals.pct)}%`}</p>
+        </div>
+        <div className="mt-3">
+          <ProgressBar value={totals.pct} />
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-3">
+          {totals.byLevel.map((l) => (
+            <div key={l.level} className="rounded-lg border border-line/70 px-3 py-2">
+              <p className={`text-xs ${DIFFICULTY_BADGE_STYLE[l.level].split(" ").filter((c) => c.startsWith("text-")).join(" ")}`}>
+                {DIFFICULTY_LABELS[l.level]}
+              </p>
+              <p className="mt-0.5 text-sm text-fg">
+                {l.done}
+                <span className="text-fg-muted"> / {l.total}</span>
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="flex flex-wrap items-end gap-3">

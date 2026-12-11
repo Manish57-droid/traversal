@@ -1,0 +1,114 @@
+{
+  "introduction-to-data-structures": [
+    {
+      "question": "Which of the following defines a linear data structure?",
+      "options": [
+        "Elements can be connected arbitrarily to multiple neighbors in a network.",
+        "Elements form a sequence where each has at most one predecessor and one successor.",
+        "Elements are arranged hierarchically in parent-child relationships.",
+        "Elements have fixed memory allocation determined entirely at compile time."
+      ],
+      "answer": 1,
+      "explanation": "In a linear data structure, elements form a sequential order where each element has at most one predecessor and one successor. Hierarchical structures are trees, network structures are graphs, and compile-time allocation defines static structures."
+    },
+    {
+      "question": "According to the classification of data structures, which of the following is a primitive data structure?",
+      "options": [
+        "Array",
+        "Stack",
+        "Linked list",
+        "Pointer"
+      ],
+      "answer": 3,
+      "explanation": "Pointers, along with int, char, float, and double, are classified as primitive data structures. Arrays, stacks, and linked lists are non-primitive linear data structures."
+    },
+    {
+      "question": "Visiting each element of a data structure exactly once, such as to print all records, is known as which operation?",
+      "options": [
+        "Searching",
+        "Traversing",
+        "Merging",
+        "Sorting"
+      ],
+      "answer": 1,
+      "explanation": "Traversing is the operation of visiting every element in a data structure exactly once. Searching locates a specific value, while sorting rearranges elements in order."
+    },
+    {
+      "question": "What is the primary difference between an Abstract Data Type (ADT) and a concrete data structure?",
+      "options": [
+        "An ADT defines the interface and operations, while a data structure provides the concrete implementation.",
+        "An ADT is allocated in physical memory, while a data structure is purely a conceptual model.",
+        "An ADT must always be linear, whereas a concrete data structure can be non-linear.",
+        "An ADT dictates the exact memory layout, while a data structure specifies the user operations."
+      ],
+      "answer": 0,
+      "explanation": "An ADT specifies what operations a type supports without dictating how they are stored or implemented. The data structure is the actual implementation of that interface in memory."
+    },
+    {
+      "question": "A data structure whose size is fixed at compile time is classified as:",
+      "options": [
+        "Dynamic",
+        "Non-linear",
+        "Static",
+        "Abstract"
+      ],
+      "answer": 2,
+      "explanation": "Static data structures have their size fixed at compile time (like fixed-size arrays). Dynamic data structures can expand or shrink at run time using dynamic memory allocation."
+    },
+    {
+      "question": "In the context of algorithm characteristics, what does the requirement of **definiteness** mean?",
+      "options": [
+        "The algorithm must terminate after a finite number of steps.",
+        "Every step must be basic enough to be carried out effectively.",
+        "The algorithm must be language-independent and portable.",
+        "Every step of the algorithm must be clear, precise, and unambiguous."
+      ],
+      "answer": 3,
+      "explanation": "Definiteness means that every step in the algorithm must be unambiguous and clearly defined. Termination after a finite number of steps is finiteness, and feasibility is effectiveness."
+    },
+    {
+      "question": "Which of the following pairs consists exclusively of **non-linear** data structures?",
+      "options": [
+        "Tree and Queue",
+        "Stack and Linked list",
+        "Tree and Graph",
+        "Array and Graph"
+      ],
+      "answer": 2,
+      "explanation": "Trees and graphs are non-linear data structures because elements can connect to multiple elements in hierarchical or network patterns. Arrays, stacks, queues, and linked lists are linear."
+    },
+    {
+      "question": "Combining two sorted collections into a single sorted collection is the definition of which operation?",
+      "options": [
+        "Merging",
+        "Traversing",
+        "Insertion",
+        "Sorting"
+      ],
+      "answer": 0,
+      "explanation": "Merging specifically refers to combining two already sorted collections into one sorted collection. Sorting refers to arranging unordered elements into order."
+    },
+    {
+      "question": "A programmer specifies a stack supporting `push`, `pop`, `peek`, and `isEmpty`. Which statement correctly describes this specification?",
+      "options": [
+        "The stack is an ADT and must strictly be implemented using a static array.",
+        "The stack is a non-linear data structure because elements are accessed through special pointers.",
+        "The stack is an ADT and can be implemented using either an array or a linked list.",
+        "The stack is a primitive data structure because it can store primitive types."
+      ],
+      "answer": 2,
+      "explanation": "A stack defined by its interface (`push`, `pop`, etc.) is an ADT. The underlying storage can be implemented using either a contiguous array or a dynamic linked list without affecting the interface."
+    },
+    {
+      "question": "According to the characteristics of a well-defined algorithm, what are the constraints on its inputs and outputs?",
+      "options": [
+        "It must have at least one input and at least one output.",
+        "It can have zero or more inputs, but must have at least one output.",
+        "It must have exactly one input and zero or more outputs.",
+        "It can have zero or more inputs and zero or more outputs."
+      ],
+      "answer": 1,
+      "explanation": "A standard algorithm requires zero or more inputs, but it must produce at least one output to be useful."
+    }
+  ]
+}

@@ -10,6 +10,15 @@ export interface GuideTopicSummary {
   difficulty: GuideDifficulty;
 }
 
+/** A practice MCQ shown after a topic's theory. Markdown in the text fields. */
+export interface PracticeQuestion {
+  question: string;
+  options: string[];
+  /** Index into options. */
+  answer: number;
+  explanation: string;
+}
+
 export interface GuideInfo {
   // Same slug as the subject's interview_categories row (if it has
   // one): that's how a guide and a teacher-authored category are shown
@@ -86,6 +95,12 @@ export const GUIDE_INFO: GuideInfo[] = [
     name: "SQL",
     description: "SQL from CREATE TABLE to joins, subqueries and window functions, plus views, transactions and PL/SQL — every query shown with its real output.",
     icon: "FileCode",
+  },
+  {
+    slug: "data-structures",
+    name: "Data Structures",
+    description: "Arrays, stacks, queues, linked lists, trees (BST, AVL, B+), graphs, sorting, searching and hashing — the classic data structures course in C, with traced examples and every program run.",
+    icon: "Workflow",
   },
 ];
 

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getGuide } from "@/lib/interview-guides";
 import GuideReader from "@/components/interview-prep/GuideReader";
+import { getTopicPractice } from "@/lib/interview-guides/practice";
 
 // One guide topic per page. Content is static (lib/interview-guides),
 // so only the current topic's body is sent to the client, plus the
@@ -20,6 +21,7 @@ export default function GuideTopicPage({ params }: { params: { guide: string; to
       currentIndex={currentIndex}
       body={topic.body}
       readMinutes={topic.readMinutes}
+      practice={getTopicPractice(guide.slug, topic.slug)}
     />
   );
 }

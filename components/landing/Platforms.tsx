@@ -1,10 +1,9 @@
-import { SiCodechef, SiCodeforces, SiGeeksforgeeks, SiHackerrank, SiLeetcode } from "react-icons/si";
+import { SiCodechef, SiGeeksforgeeks, SiHackerrank, SiLeetcode } from "react-icons/si";
 import type { IconType } from "react-icons";
 
 const PLATFORMS: { name: string; icon: IconType; color: string; note: string }[] = [
   { name: "LeetCode", icon: SiLeetcode, color: "#FFA116", note: "The default for interview-style problems" },
   { name: "CodeChef", icon: SiCodechef, color: "#5B4638", note: "Rated contests and long-format challenges" },
-  { name: "Codeforces", icon: SiCodeforces, color: "#1F8ACB", note: "Competitive programming rounds and rating" },
   { name: "GeeksforGeeks", icon: SiGeeksforgeeks, color: "#2F8D46", note: "Concept-first practice by topic" },
   { name: "HackerRank", icon: SiHackerrank, color: "#00EA64", note: "Structured tracks and certification tests" },
 ];
@@ -23,7 +22,7 @@ export default function Platforms() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PLATFORMS.map((p) => (
             <div key={p.name} className="card p-4 text-center">
               <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-surface-2">
@@ -36,7 +35,7 @@ export default function Platforms() {
         </div>
 
         <p className="mt-8 text-center text-sm text-fg-subtle">
-          LeetCode, CodeChef, Codeforces, GfG, HackerRank — assigned by your teacher, or hunted
+          LeetCode, CodeChef, GfG, HackerRank — assigned by your teacher, or hunted
           down on your own.
         </p>
       </div>
