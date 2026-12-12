@@ -1,1 +1,2578 @@
-{}
+{
+  "introduction-to-python-features-interpreter-repl-and-your-first-program": [
+    {
+      "question": "How does CPython run a .py file?",
+      "options": [
+        "Compiles source to bytecode, which the Python Virtual Machine interprets",
+        "Interprets each character",
+        "Converts it to Java",
+        "Compiles directly to machine code"
+      ],
+      "answer": 0,
+      "explanation": "Bytecode is cached in __pycache__ as .pyc files."
+    },
+    {
+      "question": "Python is:",
+      "options": [
+        "Dynamically and strongly typed",
+        "Statically and strongly typed",
+        "Statically and weakly typed",
+        "Untyped"
+      ],
+      "answer": 0,
+      "explanation": "Types are checked at run time, and \"1\" + 1 raises TypeError rather than converting."
+    },
+    {
+      "question": "What defines a code block in Python?",
+      "options": [
+        "Indentation",
+        "begin/end keywords",
+        "Semicolons",
+        "Braces {}"
+      ],
+      "answer": 0,
+      "explanation": "Consistent indentation marks blocks."
+    },
+    {
+      "question": "What is the reference implementation of Python?",
+      "options": [
+        "IronPython",
+        "Jython",
+        "CPython",
+        "PyPy"
+      ],
+      "answer": 2,
+      "explanation": "CPython is written in C."
+    },
+    {
+      "question": "In the REPL, typing an expression like `'hi'` displays:",
+      "options": [
+        "Nothing",
+        "An error",
+        "hi",
+        "'hi' (its repr)"
+      ],
+      "answer": 3,
+      "explanation": "The REPL shows repr(); print() shows str()."
+    },
+    {
+      "question": "Which statement prints Hello in Python 3?",
+      "options": [
+        "print(\"Hello\")",
+        "printf(\"Hello\")",
+        "print 'Hello'",
+        "echo \"Hello\""
+      ],
+      "answer": 0,
+      "explanation": "print is a function in Python 3."
+    },
+    {
+      "question": "What is PyPI?",
+      "options": [
+        "A Python IDE",
+        "The standard library",
+        "A Python compiler",
+        "The Python Package Index of third-party packages"
+      ],
+      "answer": 3,
+      "explanation": "pip installs packages from PyPI."
+    },
+    {
+      "question": "Which is a known weakness of CPython?",
+      "options": [
+        "The GIL limits CPU-bound multithreading, and it is slower than compiled languages",
+        "No classes",
+        "No garbage collection",
+        "No standard library"
+      ],
+      "answer": 0,
+      "explanation": "Use multiprocessing or C extensions for CPU-heavy work."
+    },
+    {
+      "question": "What is the result of `7 / 2` in Python 3?",
+      "options": [
+        "4",
+        "3.0",
+        "3",
+        "3.5"
+      ],
+      "answer": 3,
+      "explanation": "/ is true division; Python 2 gave 3 for ints."
+    },
+    {
+      "question": "What file extension do Python scripts use?",
+      "options": [
+        ".pyx only",
+        ".pt",
+        ".py",
+        ".pyt"
+      ],
+      "answer": 2,
+      "explanation": "Scripts are run with `python file.py`."
+    }
+  ],
+  "syntax-errors-runtime-errors-tracebacks-and-comments": [
+    {
+      "question": "When is a SyntaxError detected?",
+      "options": [
+        "Only when that line runs",
+        "Never",
+        "After the program runs",
+        "Before execution starts, when the code is parsed"
+      ],
+      "answer": 3,
+      "explanation": "The file cannot be compiled to bytecode."
+    },
+    {
+      "question": "Which is a runtime error (exception)?",
+      "options": [
+        "Unmatched parenthesis",
+        "ZeroDivisionError from 1/0",
+        "Invalid indentation",
+        "Missing colon after if"
+      ],
+      "answer": 1,
+      "explanation": "Exceptions happen while the program runs."
+    },
+    {
+      "question": "How should a traceback be read?",
+      "options": [
+        "It cannot be read",
+        "Top line only",
+        "Middle first",
+        "From the bottom: the last line names the exception and message"
+      ],
+      "answer": 3,
+      "explanation": "The bottom shows the error type and the failing line."
+    },
+    {
+      "question": "Which character starts a comment?",
+      "options": [
+        "//",
+        "--",
+        "#",
+        "/*"
+      ],
+      "answer": 2,
+      "explanation": "Everything after # on the line is ignored."
+    },
+    {
+      "question": "What is a docstring?",
+      "options": [
+        "A comment starting with #",
+        "A print statement",
+        "A string literal that is the first statement of a module, function or class",
+        "An error message"
+      ],
+      "answer": 2,
+      "explanation": "It is available as __doc__."
+    },
+    {
+      "question": "What does PEP 8 recommend before an inline comment?",
+      "options": [
+        "At least two spaces",
+        "No space",
+        "A semicolon",
+        "A tab"
+      ],
+      "answer": 0,
+      "explanation": "`x = 1  # comment`."
+    },
+    {
+      "question": "Does Python have a dedicated block-comment syntax like /* */?",
+      "options": [
+        "Only inside classes",
+        "Yes",
+        "No",
+        "Only in Python 2"
+      ],
+      "answer": 2,
+      "explanation": "Use several # lines."
+    },
+    {
+      "question": "What error does `print(undefined_name)` raise?",
+      "options": [
+        "TypeError",
+        "NameError",
+        "SyntaxError",
+        "ValueError"
+      ],
+      "answer": 1,
+      "explanation": "The name is not defined."
+    },
+    {
+      "question": "What error does `int(\"abc\")` raise?",
+      "options": [
+        "NameError",
+        "SyntaxError",
+        "TypeError",
+        "ValueError"
+      ],
+      "answer": 3,
+      "explanation": "Right type (str), but an invalid value."
+    },
+    {
+      "question": "What error does `\"a\" + 1` raise?",
+      "options": [
+        "TypeError",
+        "NameError",
+        "IndexError",
+        "ValueError"
+      ],
+      "answer": 0,
+      "explanation": "str and int cannot be concatenated."
+    }
+  ],
+  "variables-names-dynamic-typing-and-object-references": [
+    {
+      "question": "What does `x = 5` do in Python?",
+      "options": [
+        "Creates a box named x holding 5",
+        "Compares x and 5",
+        "Declares x as an int forever",
+        "Binds the name x to the int object 5"
+      ],
+      "answer": 3,
+      "explanation": "Variables are names referring to objects."
+    },
+    {
+      "question": "Which is a valid variable name?",
+      "options": [
+        "my-var",
+        "_count",
+        "class",
+        "2nd"
+      ],
+      "answer": 1,
+      "explanation": "Names cannot start with a digit, contain hyphens or be keywords."
+    },
+    {
+      "question": "Which naming style does PEP 8 recommend for variables and functions?",
+      "options": [
+        "PascalCase",
+        "UPPERCASE",
+        "snake_case",
+        "camelCase"
+      ],
+      "answer": 2,
+      "explanation": "Classes use PascalCase; constants UPPER_CASE."
+    },
+    {
+      "question": "After `a = [1, 2]; b = a; b.append(3)`, what is a?",
+      "options": [
+        "[1, 2, 3]",
+        "[1, 2]",
+        "[3]",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "a and b refer to the same list."
+    },
+    {
+      "question": "What is the difference between `==` and `is`?",
+      "options": [
+        "None",
+        "== compares values; is compares identity (same object)",
+        "is compares values",
+        "== compares types"
+      ],
+      "answer": 1,
+      "explanation": "Use `is` for None checks."
+    },
+    {
+      "question": "What does `type(3.0)` return?",
+      "options": [
+        "<class 'double'>",
+        "<class 'float'>",
+        "<class 'int'>",
+        "float"
+      ],
+      "answer": 1,
+      "explanation": "3.0 is a float."
+    },
+    {
+      "question": "Can the same name refer to an int and later to a string?",
+      "options": [
+        "No",
+        "Only with a cast",
+        "Only in functions",
+        "Yes, names have no fixed type"
+      ],
+      "answer": 3,
+      "explanation": "That is dynamic typing."
+    },
+    {
+      "question": "Which check is preferred for type testing that respects subclasses?",
+      "options": [
+        "isinstance(x, int)",
+        "x.type == int",
+        "type(x) == int",
+        "typeof(x)"
+      ],
+      "answer": 0,
+      "explanation": "isinstance handles inheritance."
+    },
+    {
+      "question": "Are variable names case-sensitive?",
+      "options": [
+        "Only for constants",
+        "No",
+        "Only in classes",
+        "Yes: count and Count are different"
+      ],
+      "answer": 3,
+      "explanation": "Python is case-sensitive."
+    },
+    {
+      "question": "How do you check whether x is None?",
+      "options": [
+        "x is None",
+        "None(x)",
+        "x == None only",
+        "x.isNone()"
+      ],
+      "answer": 0,
+      "explanation": "There is only one None object."
+    }
+  ],
+  "strings-literals-escapes-indexing-slicing-and-immutability": [
+    {
+      "question": "What is `\"python\"[-1]`?",
+      "options": [
+        "'p'",
+        "'n'",
+        "'o'",
+        "IndexError"
+      ],
+      "answer": 1,
+      "explanation": "Negative indices count from the end."
+    },
+    {
+      "question": "What is `\"python\"[1:4]`?",
+      "options": [
+        "'yth'",
+        "'ython'",
+        "'ytho'",
+        "'pyt'"
+      ],
+      "answer": 0,
+      "explanation": "The stop index 4 is excluded."
+    },
+    {
+      "question": "What does `s[::-1]` do?",
+      "options": [
+        "Removes the last char",
+        "Copies only the first char",
+        "Reverses the string",
+        "Raises an error"
+      ],
+      "answer": 2,
+      "explanation": "A step of -1 walks backwards."
+    },
+    {
+      "question": "What happens with `s = \"cat\"; s[0] = \"b\"`?",
+      "options": [
+        "s becomes 'bcat'",
+        "Nothing",
+        "s becomes 'bat'",
+        "TypeError: strings are immutable"
+      ],
+      "answer": 3,
+      "explanation": "Build a new string instead: 'b' + s[1:]."
+    },
+    {
+      "question": "What does `\"abc\"[5]` do?",
+      "options": [
+        "Raises IndexError",
+        "Returns None",
+        "Returns 'c'",
+        "Returns ''"
+      ],
+      "answer": 0,
+      "explanation": "Indexing out of range raises an error."
+    },
+    {
+      "question": "What does `\"abc\"[1:10]` return?",
+      "options": [
+        "'bc'",
+        "''",
+        "None",
+        "IndexError"
+      ],
+      "answer": 0,
+      "explanation": "Slices never raise; they clip to the string's bounds."
+    },
+    {
+      "question": "What is a raw string `r\"C:\\new\"`?",
+      "options": [
+        "A string with a newline",
+        "An error",
+        "A bytes object",
+        "A string where backslashes are kept literally"
+      ],
+      "answer": 3,
+      "explanation": "Raw strings ignore escape sequences."
+    },
+    {
+      "question": "Which creates a multiline string?",
+      "options": [
+        "Triple quotes \"\"\"...\"\"\"",
+        "Backticks",
+        "'line1 line2'",
+        "Parentheses only"
+      ],
+      "answer": 0,
+      "explanation": "Triple-quoted strings can span lines."
+    },
+    {
+      "question": "What is `len(\"hi\\n\")`?",
+      "options": [
+        "5",
+        "4",
+        "2",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "\\n is a single character."
+    },
+    {
+      "question": "What is `\"ab\" * 3`?",
+      "options": [
+        "TypeError",
+        "'ab3'",
+        "'aaabbb'",
+        "'ababab'"
+      ],
+      "answer": 3,
+      "explanation": "Multiplying a string repeats it."
+    }
+  ],
+  "string-methods-formatting-with-f-strings-and-user-input": [
+    {
+      "question": "What does `name.upper()` do to name?",
+      "options": [
+        "Returns a new uppercase string; name is unchanged",
+        "Returns None",
+        "Raises an error",
+        "Changes it in place"
+      ],
+      "answer": 0,
+      "explanation": "Strings are immutable, so assign the result."
+    },
+    {
+      "question": "What does `\"hello\".find(\"z\")` return?",
+      "options": [
+        "None",
+        "ValueError",
+        "-1",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "find returns -1; index raises ValueError."
+    },
+    {
+      "question": "What does `\"a,b,c\".split(\",\")` return?",
+      "options": [
+        "['a', 'b', 'c']",
+        "('a', 'b', 'c')",
+        "'abc'",
+        "['a,b,c']"
+      ],
+      "answer": 0,
+      "explanation": "split returns a list."
+    },
+    {
+      "question": "What does `\"-\".join([\"a\", \"b\", \"c\"])` return?",
+      "options": [
+        "['a-b-c']",
+        "'a-b-c'",
+        "'-a-b-c-'",
+        "'abc'"
+      ],
+      "answer": 1,
+      "explanation": "join places the separator between items."
+    },
+    {
+      "question": "What type does `input()` return?",
+      "options": [
+        "int",
+        "float",
+        "Depends on what is typed",
+        "str always"
+      ],
+      "answer": 3,
+      "explanation": "Convert with int() or float() as needed."
+    },
+    {
+      "question": "What does `f\"{3.14159:.2f}\"` produce?",
+      "options": [
+        "'3.14'",
+        "'3.1'",
+        "'3.14159'",
+        "'3'"
+      ],
+      "answer": 0,
+      "explanation": ".2f formats with two decimals."
+    },
+    {
+      "question": "What does `f\"{1234567:,}\"` produce?",
+      "options": [
+        "'1,234,567'",
+        "'1.234.567'",
+        "'1234567'",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "The comma option adds thousands separators."
+    },
+    {
+      "question": "How do you combine \"Age: \" with the int 30?",
+      "options": [
+        "concat(\"Age: \", 30)",
+        "\"Age: \" + 30",
+        "\"Age: \" . 30",
+        "\"Age: \" + str(30) or f\"Age: {30}\""
+      ],
+      "answer": 3,
+      "explanation": "str + int is a TypeError."
+    },
+    {
+      "question": "What does `\"  hi  \".strip()` return?",
+      "options": [
+        "'hi'",
+        "'  hi'",
+        "'  hi  '",
+        "'hi  '"
+      ],
+      "answer": 0,
+      "explanation": "strip removes leading and trailing whitespace."
+    },
+    {
+      "question": "What does `\"banana\".count(\"a\")` return?",
+      "options": [
+        "2",
+        "3",
+        "6",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "There are three a's."
+    }
+  ],
+  "numbers-int-float-complex-operators-and-precedence": [
+    {
+      "question": "What is `7 // 2`?",
+      "options": [
+        "3.0",
+        "3",
+        "4",
+        "3.5"
+      ],
+      "answer": 1,
+      "explanation": "Floor division of ints gives an int."
+    },
+    {
+      "question": "What is `-7 // 2`?",
+      "options": [
+        "-3.5",
+        "-3",
+        "3",
+        "-4"
+      ],
+      "answer": 3,
+      "explanation": "// floors toward negative infinity."
+    },
+    {
+      "question": "What is `-7 % 3`?",
+      "options": [
+        "-1",
+        "-2",
+        "2",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "In Python the result takes the sign of the divisor."
+    },
+    {
+      "question": "Why is `0.1 + 0.2 == 0.3` False?",
+      "options": [
+        "A Python bug",
+        "Binary floating point cannot represent these decimals exactly",
+        "Integer overflow",
+        "Operator precedence"
+      ],
+      "answer": 1,
+      "explanation": "Use math.isclose or Decimal."
+    },
+    {
+      "question": "What is `2 ** 3 ** 2`?",
+      "options": [
+        "18",
+        "36",
+        "64",
+        "512"
+      ],
+      "answer": 3,
+      "explanation": "** is right-associative: 2 ** 9 = 512."
+    },
+    {
+      "question": "What is `-2 ** 2`?",
+      "options": [
+        "4",
+        "0",
+        "Error",
+        "-4"
+      ],
+      "answer": 3,
+      "explanation": "** binds tighter than unary minus: -(2 ** 2)."
+    },
+    {
+      "question": "What is `round(2.5)`?",
+      "options": [
+        "2",
+        "2.5",
+        "3",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "Python uses banker's rounding (round half to even)."
+    },
+    {
+      "question": "How large can a Python int be?",
+      "options": [
+        "32 bits",
+        "Unlimited, bounded only by memory",
+        "128 bits",
+        "64 bits"
+      ],
+      "answer": 1,
+      "explanation": "Python ints have arbitrary precision."
+    },
+    {
+      "question": "How is the complex number 3 + 4i written?",
+      "options": [
+        "complex(3i4)",
+        "3 + 4j",
+        "3 + 4i",
+        "3 + 4k"
+      ],
+      "answer": 1,
+      "explanation": "Python uses j for the imaginary unit."
+    },
+    {
+      "question": "What does `1 < 2 < 3` evaluate to?",
+      "options": [
+        "Error",
+        "1",
+        "False",
+        "True"
+      ],
+      "answer": 3,
+      "explanation": "Comparisons chain: 1 < 2 and 2 < 3."
+    }
+  ],
+  "conditional-logic-booleans-comparisons-if-elif-else-and-match": [
+    {
+      "question": "Which of these is truthy?",
+      "options": [
+        "0",
+        "\"\"",
+        "[]",
+        "\"0\""
+      ],
+      "answer": 3,
+      "explanation": "A non-empty string is truthy, even \"0\"."
+    },
+    {
+      "question": "What is the precedence order of logical operators (highest first)?",
+      "options": [
+        "or, and, not",
+        "not, and, or",
+        "not, or, and",
+        "and, or, not"
+      ],
+      "answer": 1,
+      "explanation": "not binds tightest, or loosest."
+    },
+    {
+      "question": "What does `0 or \"default\"` return?",
+      "options": [
+        "False",
+        "True",
+        "\"default\"",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "or returns the first truthy operand (or the last operand)."
+    },
+    {
+      "question": "What does `3 and 5` return?",
+      "options": [
+        "5",
+        "True",
+        "3",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "and returns the first falsy operand, otherwise the last."
+    },
+    {
+      "question": "Which keyword handles additional conditions after if?",
+      "options": [
+        "else if",
+        "elseif",
+        "ef",
+        "elif"
+      ],
+      "answer": 3,
+      "explanation": "Python uses elif."
+    },
+    {
+      "question": "What is Python's conditional expression syntax?",
+      "options": [
+        "a if cond else b",
+        "cond ? a : b",
+        "if cond then a else b",
+        "cond && a || b"
+      ],
+      "answer": 0,
+      "explanation": "e.g. `status = \"adult\" if age >= 18 else \"minor\"`."
+    },
+    {
+      "question": "What does `\"apple\" < \"banana\"` return?",
+      "options": [
+        "False",
+        "None",
+        "Error",
+        "True"
+      ],
+      "answer": 3,
+      "explanation": "Strings compare by code point, character by character."
+    },
+    {
+      "question": "Which Python version introduced the `match` statement?",
+      "options": [
+        "3.8",
+        "3.10",
+        "3.6",
+        "2.7"
+      ],
+      "answer": 1,
+      "explanation": "Structural pattern matching arrived in 3.10."
+    },
+    {
+      "question": "In a match statement, what does `case _:` mean?",
+      "options": [
+        "Match underscores only",
+        "A wildcard that matches anything (the default case)",
+        "An error",
+        "Match None"
+      ],
+      "answer": 1,
+      "explanation": "It plays the role of default."
+    },
+    {
+      "question": "Does `and` evaluate its right operand if the left one is False?",
+      "options": [
+        "Only in if statements",
+        "Yes, always",
+        "Only for numbers",
+        "No, it short-circuits"
+      ],
+      "answer": 3,
+      "explanation": "The result is already known."
+    }
+  ],
+  "loops-while-for-range-break-continue-and-else": [
+    {
+      "question": "What does `list(range(2, 10, 3))` give?",
+      "options": [
+        "[2, 5, 8, 11]",
+        "[3, 6, 9]",
+        "[2, 3, 4]",
+        "[2, 5, 8]"
+      ],
+      "answer": 3,
+      "explanation": "Start 2, step 3, stop before 10."
+    },
+    {
+      "question": "Does `range(5)` include 5?",
+      "options": [
+        "It starts at 1",
+        "Yes",
+        "No, it gives 0 to 4",
+        "Only when printed"
+      ],
+      "answer": 2,
+      "explanation": "The stop value is excluded."
+    },
+    {
+      "question": "When does a loop's `else` block run?",
+      "options": [
+        "Always",
+        "Only when the loop finishes without hitting break",
+        "Only if the loop never runs",
+        "Only on break"
+      ],
+      "answer": 1,
+      "explanation": "Useful for search loops."
+    },
+    {
+      "question": "What does `enumerate([\"a\", \"b\"])` produce?",
+      "options": [
+        "['a', 'b']",
+        "Indices only",
+        "Pairs (0, 'a'), (1, 'b')",
+        "{0: 'a'}"
+      ],
+      "answer": 2,
+      "explanation": "It yields index and item together."
+    },
+    {
+      "question": "What does `zip([1, 2], [\"a\", \"b\"])` produce?",
+      "options": [
+        "[1, 2, 'a', 'b']",
+        "{1: 'a'}",
+        "Error",
+        "Pairs (1, 'a'), (2, 'b')"
+      ],
+      "answer": 3,
+      "explanation": "zip pairs items from several iterables."
+    },
+    {
+      "question": "What does `continue` do?",
+      "options": [
+        "Skips to the next iteration",
+        "Ends the program",
+        "Restarts the loop",
+        "Exits the loop"
+      ],
+      "answer": 0,
+      "explanation": "The rest of the current iteration is skipped."
+    },
+    {
+      "question": "Is `range` a list in Python 3?",
+      "options": [
+        "Yes",
+        "It is a generator function",
+        "It is a tuple",
+        "No, it is a lazy sequence object"
+      ],
+      "answer": 3,
+      "explanation": "It computes values on demand."
+    },
+    {
+      "question": "What does this print?\n```python\nfor i in range(3):\n    pass\nelse:\n    print(\"done\")\n```",
+      "options": [
+        "0 1 2",
+        "Nothing",
+        "done",
+        "Error"
+      ],
+      "answer": 2,
+      "explanation": "No break happened, so the else runs."
+    },
+    {
+      "question": "Which loop is best for iterating over the items of a list?",
+      "options": [
+        "do-while",
+        "for item in my_list",
+        "while with an index",
+        "goto"
+      ],
+      "answer": 1,
+      "explanation": "for works with any iterable."
+    },
+    {
+      "question": "What does `break` do in nested loops?",
+      "options": [
+        "Exits only the innermost loop",
+        "Skips one iteration",
+        "Exits the function",
+        "Exits all loops"
+      ],
+      "answer": 0,
+      "explanation": "Use a flag or a function return to exit outer loops."
+    }
+  ],
+  "functions-def-return-parameters-default-values-and-docstrings": [
+    {
+      "question": "What does a function return if it has no return statement?",
+      "options": [
+        "0",
+        "None",
+        "An error",
+        "Nothing at all"
+      ],
+      "answer": 1,
+      "explanation": "Every function returns something; the default is None."
+    },
+    {
+      "question": "What is the problem with `def add(item, items=[]):`?",
+      "options": [
+        "Defaults are not allowed",
+        "It is slower",
+        "Syntax error",
+        "The default list is created once and shared between calls"
+      ],
+      "answer": 3,
+      "explanation": "Use items=None and create a new list inside."
+    },
+    {
+      "question": "What does `*args` collect?",
+      "options": [
+        "Only the first argument",
+        "Keyword arguments as a dict",
+        "Extra positional arguments as a tuple",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explanation": "**kwargs collects keyword arguments into a dict."
+    },
+    {
+      "question": "What does `return a, b` return?",
+      "options": [
+        "A list",
+        "Only a",
+        "A tuple (a, b)",
+        "An error"
+      ],
+      "answer": 2,
+      "explanation": "Multiple return values are packed into a tuple."
+    },
+    {
+      "question": "How are arguments passed in Python?",
+      "options": [
+        "By object reference: mutations are visible outside, rebinding is not",
+        "By name",
+        "By value always",
+        "By copy-restore"
+      ],
+      "answer": 0,
+      "explanation": "Rebinding the parameter does not affect the caller."
+    },
+    {
+      "question": "Given `def f(a, b=2): return a + b`, what is `f(1)`?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "b uses its default of 2."
+    },
+    {
+      "question": "Given the same f, what is `f(b=5, a=1)`?",
+      "options": [
+        "5",
+        "7",
+        "6",
+        "Error"
+      ],
+      "answer": 2,
+      "explanation": "Keyword arguments can be given in any order."
+    },
+    {
+      "question": "What does `print(*[1, 2, 3])` do?",
+      "options": [
+        "Prints [1, 2, 3]",
+        "Prints 1 2 3",
+        "Prints 6",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "* unpacks the list into separate arguments."
+    },
+    {
+      "question": "Where is a function's docstring placed?",
+      "options": [
+        "After return",
+        "Before def",
+        "In a comment",
+        "As the first statement in the body"
+      ],
+      "answer": 3,
+      "explanation": "Accessible via help() and __doc__."
+    },
+    {
+      "question": "Which keyword defines a function?",
+      "options": [
+        "lambda only",
+        "def",
+        "function",
+        "fun"
+      ],
+      "answer": 1,
+      "explanation": "def name(params):"
+    }
+  ],
+  "scope-the-legb-rule-global-nonlocal-and-closures": [
+    {
+      "question": "What does LEGB stand for?",
+      "options": [
+        "Local, Enclosing, Global, Built-in",
+        "Local, External, Global, Base",
+        "List, Expression, Generator, Block",
+        "Loop, Else, Global, Break"
+      ],
+      "answer": 0,
+      "explanation": "This is the order of name lookup."
+    },
+    {
+      "question": "Why does this raise UnboundLocalError?\n```python\nx = 1\ndef f():\n    print(x)\n    x = 2\n```",
+      "options": [
+        "The assignment makes x local to f, so it is read before being assigned",
+        "x is undefined globally",
+        "It does not",
+        "print is wrong"
+      ],
+      "answer": 0,
+      "explanation": "Any assignment in a function makes the name local throughout."
+    },
+    {
+      "question": "Which keyword lets a function assign to a module-level variable?",
+      "options": [
+        "static",
+        "extern",
+        "global",
+        "nonlocal"
+      ],
+      "answer": 2,
+      "explanation": "global x."
+    },
+    {
+      "question": "Which keyword lets a nested function assign to a variable of the enclosing function?",
+      "options": [
+        "nonlocal",
+        "parent",
+        "outer",
+        "global"
+      ],
+      "answer": 0,
+      "explanation": "nonlocal x."
+    },
+    {
+      "question": "What is a closure?",
+      "options": [
+        "An inner function that remembers variables from its enclosing scope",
+        "A class",
+        "A loop",
+        "A closed file"
+      ],
+      "answer": 0,
+      "explanation": "It keeps access even after the outer function returns."
+    },
+    {
+      "question": "What does this print?\n```python\nfs = [lambda: i for i in range(3)]\nprint([f() for f in fs])\n```",
+      "options": [
+        "Error",
+        "[0, 0, 0]",
+        "[0, 1, 2]",
+        "[2, 2, 2]"
+      ],
+      "answer": 3,
+      "explanation": "Closures bind late: all lambdas see the final i."
+    },
+    {
+      "question": "How do you capture the current loop value in each lambda?",
+      "options": [
+        "It is impossible",
+        "Use global",
+        "Use a default argument: `lambda i=i: i`",
+        "Use nonlocal"
+      ],
+      "answer": 2,
+      "explanation": "Defaults are evaluated when the lambda is created."
+    },
+    {
+      "question": "Where are names like `len` and `print` found in LEGB?",
+      "options": [
+        "Enclosing",
+        "Built-in",
+        "Local",
+        "Global"
+      ],
+      "answer": 1,
+      "explanation": "They live in the builtins module."
+    },
+    {
+      "question": "Can a function read a global variable without declaring it global?",
+      "options": [
+        "Only constants",
+        "No",
+        "Only in classes",
+        "Yes, reading is fine; only assignment needs global"
+      ],
+      "answer": 3,
+      "explanation": "Assignment is what creates a local."
+    },
+    {
+      "question": "What is the scope of a variable assigned inside a function?",
+      "options": [
+        "Module-wide",
+        "Local to that function",
+        "Built-in",
+        "Global"
+      ],
+      "answer": 1,
+      "explanation": "Unless declared global or nonlocal."
+    }
+  ],
+  "lists-and-tuples-sequences-methods-unpacking-and-sorting": [
+    {
+      "question": "What does `(5)` create?",
+      "options": [
+        "A list",
+        "A tuple",
+        "Error",
+        "The int 5"
+      ],
+      "answer": 3,
+      "explanation": "A one-element tuple needs a trailing comma: (5,)."
+    },
+    {
+      "question": "What does `lst.append([4, 5])` do to `[1, 2, 3]`?",
+      "options": [
+        "[1, 2, 3, [4, 5]]",
+        "[1, 2, 3, 4, 5]",
+        "Error",
+        "[4, 5]"
+      ],
+      "answer": 0,
+      "explanation": "append adds one item; extend adds each element."
+    },
+    {
+      "question": "What does `lst.sort()` return?",
+      "options": [
+        "The sorted list",
+        "True",
+        "None (it sorts in place)",
+        "A copy"
+      ],
+      "answer": 2,
+      "explanation": "Use sorted(lst) to get a new list."
+    },
+    {
+      "question": "Which is true about Python's sort?",
+      "options": [
+        "Random order for ties",
+        "Unstable",
+        "Stable: equal elements keep their order",
+        "Only sorts numbers"
+      ],
+      "answer": 2,
+      "explanation": "Timsort is stable."
+    },
+    {
+      "question": "How do you sort words by length?",
+      "options": [
+        "sorted(len(words))",
+        "sorted(words, key=len)",
+        "sorted(words, len)",
+        "words.sort(len=True)"
+      ],
+      "answer": 1,
+      "explanation": "key gives the value to sort by."
+    },
+    {
+      "question": "What is `first, *rest = [1, 2, 3, 4]`?",
+      "options": [
+        "Error",
+        "first=1, rest=(2, 3, 4)",
+        "first=1, rest=[2, 3, 4]",
+        "first=[1], rest=4"
+      ],
+      "answer": 2,
+      "explanation": "Starred unpacking collects the remainder into a list."
+    },
+    {
+      "question": "Can a tuple be modified after creation?",
+      "options": [
+        "No, tuples are immutable",
+        "Yes",
+        "Only its first element",
+        "Only with append"
+      ],
+      "answer": 0,
+      "explanation": "Tuples cannot be changed in place."
+    },
+    {
+      "question": "What does `lst.pop()` do?",
+      "options": [
+        "Returns None",
+        "Removes the first item",
+        "Removes and returns the last item",
+        "Clears the list"
+      ],
+      "answer": 2,
+      "explanation": "pop(i) removes the item at index i."
+    },
+    {
+      "question": "What does `lst.remove(x)` do?",
+      "options": [
+        "Removes all x",
+        "Removes the first occurrence of value x",
+        "Removes the item at index x",
+        "Returns x"
+      ],
+      "answer": 1,
+      "explanation": "It raises ValueError if x is absent."
+    },
+    {
+      "question": "Why might you choose a tuple over a list?",
+      "options": [
+        "Tuples are mutable",
+        "Lists cannot hold numbers",
+        "Tuples support more methods",
+        "Fixed records, hashability (usable as dict keys) and slightly less memory"
+      ],
+      "answer": 3,
+      "explanation": "Immutability makes tuples safe as keys."
+    }
+  ],
+  "copying-mutability-and-nested-lists-shallow-vs-deep-copy": [
+    {
+      "question": "Which type is mutable?",
+      "options": [
+        "str",
+        "frozenset",
+        "list",
+        "tuple"
+      ],
+      "answer": 2,
+      "explanation": "Lists, dicts and sets are mutable."
+    },
+    {
+      "question": "After `b = a` (a is a list), what is b?",
+      "options": [
+        "Another name for the same list",
+        "A copy",
+        "An empty list",
+        "A tuple"
+      ],
+      "answer": 0,
+      "explanation": "Assignment never copies."
+    },
+    {
+      "question": "What does `a[:]` or `a.copy()` produce?",
+      "options": [
+        "The same object",
+        "A deep copy",
+        "A tuple",
+        "A shallow copy of the outer list"
+      ],
+      "answer": 3,
+      "explanation": "Inner objects are still shared."
+    },
+    {
+      "question": "What does `copy.deepcopy(a)` do?",
+      "options": [
+        "Returns a",
+        "Deletes a",
+        "Copies only the top level",
+        "Recursively copies all nested objects"
+      ],
+      "answer": 3,
+      "explanation": "Nested lists become independent."
+    },
+    {
+      "question": "What does this print?\n```python\ngrid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)\n```",
+      "options": [
+        "Error",
+        "[[1, 0], [1, 0]]",
+        "[[1, 1], [1, 1]]",
+        "[[1, 0], [0, 0]]"
+      ],
+      "answer": 1,
+      "explanation": "Both rows are the same list object."
+    },
+    {
+      "question": "How do you correctly build a 3×3 grid of zeros?",
+      "options": [
+        "[[0, 0, 0]] * 3",
+        "[[0] * 3 for _ in range(3)]",
+        "[0] * 9",
+        "[[0] * 3] * 3"
+      ],
+      "answer": 1,
+      "explanation": "A comprehension creates a new row each time."
+    },
+    {
+      "question": "After `a = [[1], [2]]; b = a.copy(); b[0].append(9)`, what is a?",
+      "options": [
+        "[[9], [2]]",
+        "Error",
+        "[[1, 9], [2]]",
+        "[[1], [2]]"
+      ],
+      "answer": 2,
+      "explanation": "Shallow copies share the inner lists."
+    },
+    {
+      "question": "Which type is immutable?",
+      "options": [
+        "list",
+        "tuple",
+        "set",
+        "dict"
+      ],
+      "answer": 1,
+      "explanation": "Tuples cannot be changed."
+    },
+    {
+      "question": "How do you iterate over rows and unpack each row of `[[1, 2], [3, 4]]`?",
+      "options": [
+        "for a in b in rows:",
+        "for (rows):",
+        "for a, b in rows:",
+        "for rows in a, b:"
+      ],
+      "answer": 2,
+      "explanation": "Each inner list unpacks into a and b."
+    },
+    {
+      "question": "Can a tuple containing a list be changed?",
+      "options": [
+        "The tuple itself cannot, but the list inside it can be mutated",
+        "Only if empty",
+        "Yes, freely",
+        "No, never"
+      ],
+      "answer": 0,
+      "explanation": "Immutability is shallow."
+    }
+  ],
+  "dictionaries-and-sets-hashing-methods-and-when-to-use-each": [
+    {
+      "question": "What does `{}` create?",
+      "options": [
+        "An empty dict",
+        "An empty list",
+        "Error",
+        "An empty set"
+      ],
+      "answer": 0,
+      "explanation": "Use set() for an empty set."
+    },
+    {
+      "question": "What does `d.get(\"x\", 0)` return when \"x\" is missing?",
+      "options": [
+        "0",
+        "None",
+        "KeyError",
+        "\"x\""
+      ],
+      "answer": 0,
+      "explanation": "get returns the default instead of raising."
+    },
+    {
+      "question": "Which can be a dictionary key?",
+      "options": [
+        "A tuple of ints",
+        "A dict",
+        "A set",
+        "A list"
+      ],
+      "answer": 0,
+      "explanation": "Keys must be hashable (immutable)."
+    },
+    {
+      "question": "Since Python 3.7, dictionaries preserve:",
+      "options": [
+        "Reverse order",
+        "Sorted key order",
+        "Insertion order",
+        "No order"
+      ],
+      "answer": 2,
+      "explanation": "Iteration follows insertion order."
+    },
+    {
+      "question": "What is the average time complexity of `key in d`?",
+      "options": [
+        "O(log n)",
+        "O(n²)",
+        "O(n)",
+        "O(1)"
+      ],
+      "answer": 3,
+      "explanation": "Dicts are hash tables."
+    },
+    {
+      "question": "What is `{1, 2, 3} & {2, 3, 4}`?",
+      "options": [
+        "{2, 3}",
+        "{1}",
+        "{1, 2, 3, 4}",
+        "{1, 4}"
+      ],
+      "answer": 0,
+      "explanation": "& is intersection."
+    },
+    {
+      "question": "What is `{1, 2, 3} ^ {2, 3, 4}`?",
+      "options": [
+        "{1, 2, 3, 4}",
+        "{}",
+        "{2, 3}",
+        "{1, 4}"
+      ],
+      "answer": 3,
+      "explanation": "^ is symmetric difference."
+    },
+    {
+      "question": "What does `collections.Counter(\"banana\")` give for 'a'?",
+      "options": [
+        "3",
+        "6",
+        "2",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Counter counts occurrences."
+    },
+    {
+      "question": "What is `defaultdict(list)` useful for?",
+      "options": [
+        "Counting only",
+        "Deleting keys",
+        "Sorting",
+        "Grouping: missing keys start as an empty list"
+      ],
+      "answer": 3,
+      "explanation": "d[k].append(v) works without checking for k."
+    },
+    {
+      "question": "What does `len(set([1, 1, 2, 2, 3]))` return?",
+      "options": [
+        "1",
+        "5",
+        "3",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "Sets keep unique items."
+    }
+  ],
+  "comprehensions-generators-and-iterators": [
+    {
+      "question": "What is `[x * x for x in range(4)]`?",
+      "options": [
+        "[0, 2, 4, 6]",
+        "(0, 1, 4, 9)",
+        "[1, 4, 9, 16]",
+        "[0, 1, 4, 9]"
+      ],
+      "answer": 3,
+      "explanation": "range(4) gives 0 to 3."
+    },
+    {
+      "question": "Where does an if-else conditional expression go in a list comprehension?",
+      "options": [
+        "It is not allowed",
+        "Before the for: `[a if c else b for x in xs]`",
+        "At the end only",
+        "After the for"
+      ],
+      "answer": 1,
+      "explanation": "A filtering if goes after the for; a conditional expression goes before it."
+    },
+    {
+      "question": "What is `[x for x in range(10) if x % 3 == 0]`?",
+      "options": [
+        "[1, 4, 7]",
+        "[3, 6, 9]",
+        "[0, 3, 6]",
+        "[0, 3, 6, 9]"
+      ],
+      "answer": 3,
+      "explanation": "0 is divisible by 3."
+    },
+    {
+      "question": "What does a generator function use instead of return to produce values?",
+      "options": [
+        "give",
+        "emit",
+        "yield",
+        "send"
+      ],
+      "answer": 2,
+      "explanation": "yield pauses the function and keeps its state."
+    },
+    {
+      "question": "What happens when you iterate over a generator a second time?",
+      "options": [
+        "It restarts",
+        "Error always",
+        "Nothing more is produced: generators are single-use",
+        "It reverses"
+      ],
+      "answer": 2,
+      "explanation": "Create a new generator to iterate again."
+    },
+    {
+      "question": "What is the main benefit of generators?",
+      "options": [
+        "Lazy evaluation saves memory on large sequences",
+        "They are faster to write",
+        "They are thread-safe",
+        "They sort data"
+      ],
+      "answer": 0,
+      "explanation": "Values are produced one at a time."
+    },
+    {
+      "question": "What does `next()` raise when an iterator is exhausted?",
+      "options": [
+        "EOFError",
+        "IndexError",
+        "StopIteration",
+        "ValueError"
+      ],
+      "answer": 2,
+      "explanation": "for loops catch it automatically."
+    },
+    {
+      "question": "What is `(x * x for x in range(3))`?",
+      "options": [
+        "A list",
+        "A generator expression",
+        "A tuple",
+        "A set"
+      ],
+      "answer": 1,
+      "explanation": "Parentheses make a generator, not a tuple."
+    },
+    {
+      "question": "What does `any([0, \"\", 5])` return?",
+      "options": [
+        "5",
+        "Error",
+        "False",
+        "True"
+      ],
+      "answer": 3,
+      "explanation": "5 is truthy."
+    },
+    {
+      "question": "What is `{x: x * 2 for x in range(3)}`?",
+      "options": [
+        "{0: 0, 1: 2, 2: 4}",
+        "[0, 2, 4]",
+        "Error",
+        "{0, 2, 4}"
+      ],
+      "answer": 0,
+      "explanation": "A dict comprehension."
+    }
+  ],
+  "lambdas-map-filter-reduce-and-decorators": [
+    {
+      "question": "What can the body of a lambda contain?",
+      "options": [
+        "Multiple statements",
+        "Loops and assignments",
+        "A class",
+        "A single expression"
+      ],
+      "answer": 3,
+      "explanation": "lambda args: expression."
+    },
+    {
+      "question": "What does `list(map(lambda x: x + 1, [1, 2]))` return?",
+      "options": [
+        "[2, 3]",
+        "[1, 2, 1]",
+        "3",
+        "[1, 2]"
+      ],
+      "answer": 0,
+      "explanation": "map applies the function to each item."
+    },
+    {
+      "question": "What does `list(filter(lambda x: x > 1, [0, 1, 2, 3]))` return?",
+      "options": [
+        "[True, True]",
+        "[1, 2, 3]",
+        "[2, 3]",
+        "[0, 1]"
+      ],
+      "answer": 2,
+      "explanation": "filter keeps items where the function is truthy."
+    },
+    {
+      "question": "Where is `reduce` found in Python 3?",
+      "options": [
+        "functools",
+        "Built-ins",
+        "itertools",
+        "operator"
+      ],
+      "answer": 0,
+      "explanation": "from functools import reduce."
+    },
+    {
+      "question": "What does `@decorator` above `def f` mean?",
+      "options": [
+        "f is deleted",
+        "f = decorator(f)",
+        "f is private",
+        "f becomes a class"
+      ],
+      "answer": 1,
+      "explanation": "Decorators wrap functions."
+    },
+    {
+      "question": "Why use `functools.wraps` inside a decorator?",
+      "options": [
+        "To cache results",
+        "To keep the wrapped function's name and docstring",
+        "For speed",
+        "Required syntax"
+      ],
+      "answer": 1,
+      "explanation": "Otherwise f.__name__ becomes the wrapper's name."
+    },
+    {
+      "question": "What does `@lru_cache` do?",
+      "options": [
+        "Logs calls",
+        "Runs it in a thread",
+        "Makes it a property",
+        "Memoizes results of a function for repeated arguments"
+      ],
+      "answer": 3,
+      "explanation": "Great for recursive functions like Fibonacci."
+    },
+    {
+      "question": "In Python 3, what do map() and filter() return?",
+      "options": [
+        "Lazy iterators",
+        "Tuples",
+        "Lists",
+        "Sets"
+      ],
+      "answer": 0,
+      "explanation": "Wrap them in list() to see all values."
+    },
+    {
+      "question": "What makes Python functions \"first-class\"?",
+      "options": [
+        "They run first",
+        "They are fast",
+        "They are classes",
+        "They can be passed as arguments, returned and stored in variables"
+      ],
+      "answer": 3,
+      "explanation": "This enables decorators and callbacks."
+    },
+    {
+      "question": "What does `sorted(pairs, key=lambda p: p[1])` sort by?",
+      "options": [
+        "The second element of each pair",
+        "Nothing",
+        "The first element",
+        "Length"
+      ],
+      "answer": 0,
+      "explanation": "The lambda returns p[1]."
+    }
+  ],
+  "exceptions-try-except-else-finally-raise-and-custom-exceptions": [
+    {
+      "question": "When does an `else` block after try/except run?",
+      "options": [
+        "Always",
+        "Only if no exception occurred in try",
+        "Only on an exception",
+        "Never"
+      ],
+      "answer": 1,
+      "explanation": "Code that should run only on success goes there."
+    },
+    {
+      "question": "When does `finally` run?",
+      "options": [
+        "Always, whether or not an exception occurred",
+        "Only if there is no return",
+        "Only on an exception",
+        "Only on success"
+      ],
+      "answer": 0,
+      "explanation": "Used for cleanup."
+    },
+    {
+      "question": "Why is a bare `except:` discouraged?",
+      "options": [
+        "It is slow",
+        "Syntax error",
+        "It catches everything, including KeyboardInterrupt, hiding bugs",
+        "It never catches anything"
+      ],
+      "answer": 2,
+      "explanation": "Catch specific exceptions."
+    },
+    {
+      "question": "How should multiple except clauses be ordered?",
+      "options": [
+        "Alphabetically",
+        "It does not matter",
+        "General first",
+        "Specific first, then more general"
+      ],
+      "answer": 3,
+      "explanation": "The first matching clause wins."
+    },
+    {
+      "question": "How do you define a custom exception?",
+      "options": [
+        "class MyError(Exception): pass",
+        "raise MyError",
+        "exception MyError",
+        "def MyError()"
+      ],
+      "answer": 0,
+      "explanation": "Subclass Exception."
+    },
+    {
+      "question": "What does `raise ValueError(\"bad\") from e` do?",
+      "options": [
+        "Chains the new exception to the original cause e",
+        "Raises e",
+        "Syntax error",
+        "Ignores e"
+      ],
+      "answer": 0,
+      "explanation": "The traceback shows both."
+    },
+    {
+      "question": "What does EAFP mean?",
+      "options": [
+        "Every Action Fails Precisely",
+        "Error At First Point",
+        "Exceptions Are For Programmers",
+        "Easier to Ask Forgiveness than Permission: try it and handle exceptions"
+      ],
+      "answer": 3,
+      "explanation": "It is the idiomatic Python style, versus LBYL."
+    },
+    {
+      "question": "Does Python have checked exceptions like Java?",
+      "options": [
+        "No",
+        "Only for IOError",
+        "Yes",
+        "Only in classes"
+      ],
+      "answer": 0,
+      "explanation": "No function must declare what it raises."
+    },
+    {
+      "question": "Which exception does `[1, 2][5]` raise?",
+      "options": [
+        "TypeError",
+        "KeyError",
+        "ValueError",
+        "IndexError"
+      ],
+      "answer": 3,
+      "explanation": "The list index is out of range."
+    },
+    {
+      "question": "Which exception does `{\"a\": 1}[\"b\"]` raise?",
+      "options": [
+        "NameError",
+        "IndexError",
+        "AttributeError",
+        "KeyError"
+      ],
+      "answer": 3,
+      "explanation": "The key is missing."
+    }
+  ],
+  "classes-and-objects-init-self-attributes-and-methods": [
+    {
+      "question": "What is `__init__`?",
+      "options": [
+        "The initializer called after an object is created",
+        "A module",
+        "A static method",
+        "A destructor"
+      ],
+      "answer": 0,
+      "explanation": "It sets instance attributes on self."
+    },
+    {
+      "question": "What does `self` refer to?",
+      "options": [
+        "The class",
+        "The module",
+        "The instance the method was called on",
+        "The parent class"
+      ],
+      "answer": 2,
+      "explanation": "It is passed automatically as the first argument."
+    },
+    {
+      "question": "What is a class attribute?",
+      "options": [
+        "An attribute defined in the class body, shared by all instances",
+        "A private attribute",
+        "An attribute defined on self in __init__",
+        "A method"
+      ],
+      "answer": 0,
+      "explanation": "Instance attributes are per object."
+    },
+    {
+      "question": "What does `@property` allow?",
+      "options": [
+        "Static methods",
+        "Accessing a method like an attribute, with optional validation in a setter",
+        "Private variables",
+        "Inheritance"
+      ],
+      "answer": 1,
+      "explanation": "obj.area instead of obj.area()."
+    },
+    {
+      "question": "What does a `@classmethod` receive as its first argument?",
+      "options": [
+        "self",
+        "Nothing",
+        "The module",
+        "cls (the class)"
+      ],
+      "answer": 3,
+      "explanation": "Often used as an alternative constructor."
+    },
+    {
+      "question": "What does a `@staticmethod` receive automatically?",
+      "options": [
+        "cls",
+        "Nothing",
+        "self",
+        "Both self and cls"
+      ],
+      "answer": 1,
+      "explanation": "It is a plain function inside the class namespace."
+    },
+    {
+      "question": "What does a single leading underscore, as in `_balance`, mean?",
+      "options": [
+        "Internal by convention; still accessible",
+        "A syntax error",
+        "Truly private",
+        "A class attribute"
+      ],
+      "answer": 0,
+      "explanation": "Python relies on convention."
+    },
+    {
+      "question": "What does a double leading underscore (`__secret`) trigger?",
+      "options": [
+        "Deletion",
+        "Nothing",
+        "A compile error",
+        "Name mangling to _ClassName__secret"
+      ],
+      "answer": 3,
+      "explanation": "It avoids accidental clashes in subclasses."
+    },
+    {
+      "question": "How is an object of class Dog created?",
+      "options": [
+        "Dog()",
+        "new Dog()",
+        "create Dog",
+        "Dog.new()"
+      ],
+      "answer": 0,
+      "explanation": "Calling the class creates an instance."
+    },
+    {
+      "question": "Which method gives a readable string for print(obj)?",
+      "options": [
+        "__len__",
+        "__str__",
+        "__del__",
+        "__init__"
+      ],
+      "answer": 1,
+      "explanation": "__repr__ is for developers."
+    }
+  ],
+  "inheritance-super-polymorphism-and-the-mro": [
+    {
+      "question": "How is inheritance declared?",
+      "options": [
+        "inherit Parent",
+        "class Child(Parent):",
+        "class Child : Parent",
+        "class Child extends Parent:"
+      ],
+      "answer": 1,
+      "explanation": "The parent goes in parentheses."
+    },
+    {
+      "question": "What does `super().__init__(name)` do?",
+      "options": [
+        "Deletes the parent",
+        "Creates a new parent",
+        "Calls itself",
+        "Calls the parent class's initializer"
+      ],
+      "answer": 3,
+      "explanation": "super() follows the MRO."
+    },
+    {
+      "question": "What is duck typing?",
+      "options": [
+        "A type of inheritance",
+        "A testing tool",
+        "Any object with the needed methods can be used, whatever its class",
+        "Static typing"
+      ],
+      "answer": 2,
+      "explanation": "If it quacks like a duck..."
+    },
+    {
+      "question": "Does Python support method overloading by signature (two defs with different parameters)?",
+      "options": [
+        "Yes",
+        "No, the later def replaces the earlier one",
+        "Only in classes",
+        "Only with decorators"
+      ],
+      "answer": 1,
+      "explanation": "Use default or variable arguments instead."
+    },
+    {
+      "question": "What algorithm determines the method resolution order (MRO)?",
+      "options": [
+        "Random",
+        "BFS",
+        "DFS",
+        "C3 linearization"
+      ],
+      "answer": 3,
+      "explanation": "Inspect it with ClassName.__mro__."
+    },
+    {
+      "question": "How do you prevent instantiating a class with missing abstract methods?",
+      "options": [
+        "Use private methods",
+        "It is impossible",
+        "Use @staticmethod",
+        "Inherit from abc.ABC and mark methods with @abstractmethod"
+      ],
+      "answer": 3,
+      "explanation": "Instantiating it raises TypeError."
+    },
+    {
+      "question": "What does `isinstance(dog, Animal)` return if Dog inherits Animal?",
+      "options": [
+        "True",
+        "Error",
+        "False",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "isinstance respects inheritance."
+    },
+    {
+      "question": "Does Python support multiple inheritance?",
+      "options": [
+        "No",
+        "Only for abstract classes",
+        "Only in Python 2",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "class C(A, B):"
+    },
+    {
+      "question": "What principle says \"favour composition over inheritance\"?",
+      "options": [
+        "Never use classes",
+        "Prefer building objects from parts (has-a) when an is-a relationship is not natural",
+        "Always inherit",
+        "Use multiple inheritance"
+      ],
+      "answer": 1,
+      "explanation": "Composition is more flexible."
+    },
+    {
+      "question": "Overriding a method means:",
+      "options": [
+        "Defining a method with the same name in the subclass",
+        "Making it static",
+        "Calling super()",
+        "Deleting the parent method"
+      ],
+      "answer": 0,
+      "explanation": "The subclass version runs for subclass instances."
+    }
+  ],
+  "magic-dunder-methods-dataclasses-and-operator-overloading": [
+    {
+      "question": "Which method is called by `len(obj)`?",
+      "options": [
+        "__size__",
+        "__len__",
+        "__length__",
+        "__count__"
+      ],
+      "answer": 1,
+      "explanation": "Dunder methods connect classes to built-ins."
+    },
+    {
+      "question": "Which method implements `a + b`?",
+      "options": [
+        "__sum__",
+        "__add__",
+        "__concat__",
+        "__plus__"
+      ],
+      "answer": 1,
+      "explanation": "__radd__ handles the reflected case."
+    },
+    {
+      "question": "What is the difference between __repr__ and __str__?",
+      "options": [
+        "__repr__ is for print only",
+        "None",
+        "__repr__ is an unambiguous developer view; __str__ is a readable user view",
+        "__str__ is for debugging"
+      ],
+      "answer": 2,
+      "explanation": "Containers show the repr of their elements."
+    },
+    {
+      "question": "If you define __eq__, what should you also define for hashable objects?",
+      "options": [
+        "__hash__, using the same fields",
+        "__lt__",
+        "__str__",
+        "__init__"
+      ],
+      "answer": 0,
+      "explanation": "Defining __eq__ alone sets __hash__ to None."
+    },
+    {
+      "question": "What does `@dataclass` generate automatically?",
+      "options": [
+        "Nothing",
+        "Only __init__",
+        "A database table",
+        "__init__, __repr__ and __eq__"
+      ],
+      "answer": 3,
+      "explanation": "It removes boilerplate."
+    },
+    {
+      "question": "What does `@dataclass(frozen=True)` give?",
+      "options": [
+        "Immutable, hashable instances",
+        "Faster code",
+        "A singleton",
+        "Private fields"
+      ],
+      "answer": 0,
+      "explanation": "Assigning to a field raises an error."
+    },
+    {
+      "question": "Which method makes `x in obj` work?",
+      "options": [
+        "__in__",
+        "__find__",
+        "__has__",
+        "__contains__"
+      ],
+      "answer": 3,
+      "explanation": "Without it, Python falls back to iteration."
+    },
+    {
+      "question": "Which methods make an object usable with `with`?",
+      "options": [
+        "__enter__ and __exit__",
+        "__start__ and __stop__",
+        "__open__ and __close__",
+        "__init__ and __del__"
+      ],
+      "answer": 0,
+      "explanation": "This is the context-manager protocol."
+    },
+    {
+      "question": "What does `__slots__` do?",
+      "options": [
+        "Adds methods",
+        "Restricts attributes to a fixed set, saving memory per instance",
+        "Makes the class abstract",
+        "Creates properties"
+      ],
+      "answer": 1,
+      "explanation": "No per-instance __dict__ is created."
+    },
+    {
+      "question": "Which method makes an object callable like a function?",
+      "options": [
+        "__func__",
+        "__run__",
+        "__invoke__",
+        "__call__"
+      ],
+      "answer": 3,
+      "explanation": "obj() calls obj.__call__()."
+    }
+  ],
+  "modules-packages-imports-and-pip": [
+    {
+      "question": "What is a module in Python?",
+      "options": [
+        "A .py file",
+        "A class",
+        "A function",
+        "A folder"
+      ],
+      "answer": 0,
+      "explanation": "Import it by its file name."
+    },
+    {
+      "question": "What does `if __name__ == \"__main__\":` do?",
+      "options": [
+        "Always runs",
+        "Defines main",
+        "Runs the block only when the file is executed directly, not when imported",
+        "Imports main"
+      ],
+      "answer": 2,
+      "explanation": "It separates script code from importable code."
+    },
+    {
+      "question": "Why is `from module import *` discouraged?",
+      "options": [
+        "It is slow",
+        "It pollutes the namespace and hides where names come from",
+        "It imports nothing",
+        "It is a syntax error"
+      ],
+      "answer": 1,
+      "explanation": "Import explicit names instead."
+    },
+    {
+      "question": "What makes a directory a regular package?",
+      "options": [
+        "A main.py file",
+        "Nothing",
+        "An __init__.py file",
+        "A setup.cfg file"
+      ],
+      "answer": 2,
+      "explanation": "Namespace packages without it also exist."
+    },
+    {
+      "question": "What does `import numpy as np` do?",
+      "options": [
+        "Renames the module file",
+        "Installs numpy",
+        "Imports only np",
+        "Imports numpy under the alias np"
+      ],
+      "answer": 3,
+      "explanation": "as creates an alias."
+    },
+    {
+      "question": "What is pip?",
+      "options": [
+        "Python's package installer",
+        "A compiler",
+        "A test framework",
+        "A Python IDE"
+      ],
+      "answer": 0,
+      "explanation": "pip install requests."
+    },
+    {
+      "question": "Why use virtual environments?",
+      "options": [
+        "Speed",
+        "They are required by Python",
+        "To hide code",
+        "To isolate each project's dependencies and versions"
+      ],
+      "answer": 3,
+      "explanation": "python -m venv .venv."
+    },
+    {
+      "question": "What does `pip freeze > requirements.txt` do?",
+      "options": [
+        "Upgrades pip",
+        "Deletes packages",
+        "Records installed package versions for reproducing the environment",
+        "Freezes Python"
+      ],
+      "answer": 2,
+      "explanation": "pip install -r requirements.txt restores them."
+    },
+    {
+      "question": "What does a relative import `from . import utils` mean?",
+      "options": [
+        "Import a built-in",
+        "Import from the root",
+        "Import from the current package",
+        "Syntax error"
+      ],
+      "answer": 2,
+      "explanation": "The dot is the current package."
+    },
+    {
+      "question": "How many times is a module's top-level code executed when imported several times in one program?",
+      "options": [
+        "Once; later imports reuse the cached module",
+        "Never",
+        "Twice",
+        "Every import"
+      ],
+      "answer": 0,
+      "explanation": "Modules are cached in sys.modules."
+    }
+  ],
+  "file-handling-open-with-paths-and-csv": [
+    {
+      "question": "Why use `with open(...) as f:`?",
+      "options": [
+        "It is faster",
+        "The file is closed automatically, even if an error occurs",
+        "Required syntax",
+        "It opens in binary mode"
+      ],
+      "answer": 1,
+      "explanation": "It is a context manager."
+    },
+    {
+      "question": "What does mode \"w\" do to an existing file?",
+      "options": [
+        "Opens read-only",
+        "Raises an error",
+        "Appends",
+        "Truncates (erases) it"
+      ],
+      "answer": 3,
+      "explanation": "Use \"a\" to append."
+    },
+    {
+      "question": "Which mode reads binary data?",
+      "options": [
+        "\"rt\"",
+        "\"r\"",
+        "\"rb\"",
+        "\"br+\" only"
+      ],
+      "answer": 2,
+      "explanation": "b means binary."
+    },
+    {
+      "question": "What is the memory-efficient way to process a huge text file line by line?",
+      "options": [
+        "f.readlines()",
+        "f.read()",
+        "for line in f:",
+        "list(f)"
+      ],
+      "answer": 2,
+      "explanation": "Iterating the file reads one line at a time."
+    },
+    {
+      "question": "With pathlib, how do you join paths?",
+      "options": [
+        "Path(\"dir\") / \"file.txt\"",
+        "join(dir, file) only",
+        "path + \"/\" + name",
+        "Path.add()"
+      ],
+      "answer": 0,
+      "explanation": "The / operator joins Path objects."
+    },
+    {
+      "question": "What type are values read with csv.DictReader?",
+      "options": [
+        "Tuples",
+        "Strings",
+        "Automatically converted numbers",
+        "Bytes"
+      ],
+      "answer": 1,
+      "explanation": "Convert them yourself."
+    },
+    {
+      "question": "Why pass `newline=\"\"` when opening a CSV file for writing?",
+      "options": [
+        "To compress",
+        "It is required for reading",
+        "To prevent extra blank lines on Windows",
+        "Speed"
+      ],
+      "answer": 2,
+      "explanation": "The csv module handles line endings itself."
+    },
+    {
+      "question": "Which module converts between Python objects and JSON text?",
+      "options": [
+        "csv",
+        "json",
+        "os",
+        "pickle"
+      ],
+      "answer": 1,
+      "explanation": "json.dump / json.load."
+    },
+    {
+      "question": "Why specify `encoding=\"utf-8\"` when opening text files?",
+      "options": [
+        "Speed",
+        "Required for binary files",
+        "No reason",
+        "The default encoding depends on the platform; being explicit avoids decoding errors"
+      ],
+      "answer": 3,
+      "explanation": "Windows may default to a legacy code page."
+    },
+    {
+      "question": "What does `f.read()` return in text mode?",
+      "options": [
+        "None",
+        "The whole content as one string",
+        "A list of lines",
+        "Bytes"
+      ],
+      "answer": 1,
+      "explanation": "readlines returns a list."
+    }
+  ],
+  "python-internals-memory-management-the-gil-and-concurrency": [
+    {
+      "question": "What is CPython's main memory-management mechanism?",
+      "options": [
+        "Manual free",
+        "Only mark-and-sweep",
+        "Reference counting, plus a cyclic garbage collector",
+        "No management"
+      ],
+      "answer": 2,
+      "explanation": "Objects are freed when their count reaches zero."
+    },
+    {
+      "question": "What does the gc module's collector handle that reference counting cannot?",
+      "options": [
+        "Reference cycles",
+        "Large objects",
+        "Integers",
+        "Strings"
+      ],
+      "answer": 0,
+      "explanation": "Two objects referring to each other never reach a count of zero."
+    },
+    {
+      "question": "What is the GIL?",
+      "options": [
+        "A package manager",
+        "A garbage collector",
+        "A lock allowing only one thread to execute Python bytecode at a time",
+        "A graphics library"
+      ],
+      "answer": 2,
+      "explanation": "Global Interpreter Lock."
+    },
+    {
+      "question": "For CPU-bound parallel work in CPython, you should use:",
+      "options": [
+        "multiprocessing",
+        "More threads",
+        "asyncio",
+        "threading"
+      ],
+      "answer": 0,
+      "explanation": "Separate processes each have their own GIL."
+    },
+    {
+      "question": "For many I/O-bound tasks such as network requests, which approaches help?",
+      "options": [
+        "threading or asyncio",
+        "Only multiprocessing",
+        "Recursion",
+        "Nothing helps"
+      ],
+      "answer": 0,
+      "explanation": "The GIL is released while waiting on I/O."
+    },
+    {
+      "question": "What does `del x` do?",
+      "options": [
+        "Nothing",
+        "Deletes the file x",
+        "Destroys the object immediately always",
+        "Removes the name x; the object is freed when no references remain"
+      ],
+      "answer": 3,
+      "explanation": "Other names may still refer to the object."
+    },
+    {
+      "question": "What keywords does asyncio code use?",
+      "options": [
+        "fork/exec",
+        "thread/join",
+        "async/await",
+        "yield/send only"
+      ],
+      "answer": 2,
+      "explanation": "Coroutines run in a single-threaded event loop."
+    },
+    {
+      "question": "Do threads in Python still need locks for shared data?",
+      "options": [
+        "Only with asyncio",
+        "Only on Windows",
+        "No, the GIL prevents all races",
+        "Yes, compound operations like x += 1 are not atomic"
+      ],
+      "answer": 3,
+      "explanation": "The GIL does not make your code thread-safe."
+    },
+    {
+      "question": "Which function returns an object's reference count?",
+      "options": [
+        "id",
+        "sys.getrefcount",
+        "len",
+        "gc.count"
+      ],
+      "answer": 1,
+      "explanation": "It reports one extra for its own argument."
+    },
+    {
+      "question": "What does `id(obj)` return in CPython?",
+      "options": [
+        "The size",
+        "A unique identity (the memory address in CPython)",
+        "The hash",
+        "The type"
+      ],
+      "answer": 1,
+      "explanation": "`is` compares ids."
+    }
+  ],
+  "the-standard-library-and-ecosystem-what-python-is-used-for": [
+    {
+      "question": "What does seeding the random module (`random.seed(42)`) give?",
+      "options": [
+        "Faster numbers",
+        "Truly random numbers",
+        "Cryptographic security",
+        "Reproducible sequences of pseudo-random numbers"
+      ],
+      "answer": 3,
+      "explanation": "Use the secrets module for security."
+    },
+    {
+      "question": "Which placeholder style does sqlite3 use to avoid SQL injection?",
+      "options": [
+        "? placeholders with a parameters tuple",
+        "String formatting",
+        "% only",
+        "f-strings"
+      ],
+      "answer": 0,
+      "explanation": "cursor.execute(\"... WHERE id = ?\", (id,))."
+    },
+    {
+      "question": "Which `re` function returns all non-overlapping matches as a list?",
+      "options": [
+        "re.search",
+        "re.sub",
+        "re.findall",
+        "re.match"
+      ],
+      "answer": 2,
+      "explanation": "search finds the first match; sub replaces."
+    },
+    {
+      "question": "What does `re.sub(r\"\\d\", \"#\", \"a1b2\")` return?",
+      "options": [
+        "'##'",
+        "'a1b2'",
+        "'a#b#'",
+        "'ab'"
+      ],
+      "answer": 2,
+      "explanation": "Each digit is replaced."
+    },
+    {
+      "question": "Which library is commonly used for HTTP requests?",
+      "options": [
+        "NumPy",
+        "pandas",
+        "requests",
+        "Matplotlib"
+      ],
+      "answer": 2,
+      "explanation": "requests.get(url)."
+    },
+    {
+      "question": "Which library is standard for numerical arrays?",
+      "options": [
+        "Beautiful Soup",
+        "pypdf",
+        "NumPy",
+        "Flask"
+      ],
+      "answer": 2,
+      "explanation": "Fast N-dimensional arrays."
+    },
+    {
+      "question": "Which library is used for tabular data analysis with DataFrames?",
+      "options": [
+        "requests",
+        "pandas",
+        "re",
+        "tkinter"
+      ],
+      "answer": 1,
+      "explanation": "pandas builds on NumPy."
+    },
+    {
+      "question": "Which are Python web frameworks?",
+      "options": [
+        "pytest and unittest",
+        "NumPy and pandas",
+        "Django and Flask",
+        "Matplotlib and Seaborn"
+      ],
+      "answer": 2,
+      "explanation": "Django is full-stack; Flask is a micro-framework."
+    },
+    {
+      "question": "Which library parses HTML for web scraping?",
+      "options": [
+        "sqlite3",
+        "NumPy",
+        "Beautiful Soup",
+        "random"
+      ],
+      "answer": 2,
+      "explanation": "Often combined with requests."
+    },
+    {
+      "question": "Which module handles dates and times?",
+      "options": [
+        "time only",
+        "dateutil (built-in)",
+        "calendar only",
+        "datetime"
+      ],
+      "answer": 3,
+      "explanation": "datetime provides date, time, datetime and timedelta."
+    }
+  ]
+}

@@ -1,1 +1,5714 @@
-{}
+{
+  "what-is-an-operating-system-definition-goals-and-views": [
+    {
+      "question": "What is an operating system?",
+      "options": [
+        "An intermediary between users and hardware that manages resources",
+        "An application",
+        "A text editor",
+        "A compiler"
+      ],
+      "answer": 0,
+      "explanation": "It provides abstractions over hardware."
+    },
+    {
+      "question": "What are the two classic views of an OS?",
+      "options": [
+        "Extended machine and resource manager",
+        "Kernel and shell",
+        "Client and server",
+        "Batch and interactive"
+      ],
+      "answer": 0,
+      "explanation": "It hides complexity and allocates resources."
+    },
+    {
+      "question": "Which is a goal of an OS?",
+      "options": [
+        "Convenience, efficiency and ability to evolve",
+        "Avoid hardware",
+        "Only speed",
+        "Maximize bugs"
+      ],
+      "answer": 0,
+      "explanation": "Classic goals."
+    },
+    {
+      "question": "What is dual-mode operation?",
+      "options": [
+        "Two users",
+        "Two CPUs",
+        "User mode and kernel mode, enforced by a hardware mode bit",
+        "Two OSes"
+      ],
+      "answer": 2,
+      "explanation": "Protects the OS."
+    },
+    {
+      "question": "What happens if a user program executes a privileged instruction?",
+      "options": [
+        "Shutdown",
+        "Nothing",
+        "It runs",
+        "A trap to the OS"
+      ],
+      "answer": 3,
+      "explanation": "Only kernel mode allows it."
+    },
+    {
+      "question": "Why does the OS use a timer?",
+      "options": [
+        "To regain control from a running program, preventing infinite loops from hogging the CPU",
+        "Networking",
+        "Show the clock",
+        "Speed"
+      ],
+      "answer": 0,
+      "explanation": "Periodic interrupts."
+    },
+    {
+      "question": "Which is NOT a main function of an OS?",
+      "options": [
+        "Compiling C programs",
+        "File management",
+        "Process management",
+        "Memory management"
+      ],
+      "answer": 0,
+      "explanation": "Compilers are applications."
+    },
+    {
+      "question": "What is the kernel?",
+      "options": [
+        "The core part of the OS running in kernel mode",
+        "A driver only",
+        "A shell",
+        "The GUI"
+      ],
+      "answer": 0,
+      "explanation": "Always resident."
+    },
+    {
+      "question": "What does memory protection ensure?",
+      "options": [
+        "More RAM",
+        "Caching",
+        "Faster memory",
+        "A process cannot access memory outside its allowed range"
+      ],
+      "answer": 3,
+      "explanation": "Base/limit or paging."
+    },
+    {
+      "question": "Which is an example of the OS as an extended machine?",
+      "options": [
+        "Accounting",
+        "Scheduling CPUs",
+        "Offering files instead of raw disk blocks",
+        "Allocating memory"
+      ],
+      "answer": 2,
+      "explanation": "A cleaner abstraction."
+    }
+  ],
+  "computer-system-organization-interrupts-storage-hierarchy-and-caching": [
+    {
+      "question": "What loads the kernel at power-on?",
+      "options": [
+        "The scheduler",
+        "A user",
+        "The shell",
+        "The bootstrap program in firmware"
+      ],
+      "answer": 3,
+      "explanation": "Stored in ROM/EEPROM."
+    },
+    {
+      "question": "What is the interrupt vector?",
+      "options": [
+        "A CPU register only",
+        "A table of addresses of interrupt service routines",
+        "A queue",
+        "A data type"
+      ],
+      "answer": 1,
+      "explanation": "Indexed by interrupt number."
+    },
+    {
+      "question": "What is a trap?",
+      "options": [
+        "A cache miss",
+        "A hardware interrupt",
+        "A deadlock",
+        "A software-generated interrupt from an error or system call"
+      ],
+      "answer": 3,
+      "explanation": "Synchronous."
+    },
+    {
+      "question": "Which storage is fastest?",
+      "options": [
+        "Cache",
+        "RAM",
+        "Registers",
+        "SSD"
+      ],
+      "answer": 2,
+      "explanation": "Registers, cache, RAM, disk, tape."
+    },
+    {
+      "question": "Which storage is volatile?",
+      "options": [
+        "SSD",
+        "RAM",
+        "Hard disk",
+        "Tape"
+      ],
+      "answer": 1,
+      "explanation": "Contents are lost on power-off."
+    },
+    {
+      "question": "Why does caching work?",
+      "options": [
+        "Locality of reference",
+        "Random access",
+        "Slow CPUs",
+        "Large memory"
+      ],
+      "answer": 0,
+      "explanation": "Temporal and spatial locality."
+    },
+    {
+      "question": "What is cache coherence?",
+      "options": [
+        "Clearing caches",
+        "Fast caches",
+        "Keeping multiple copies of data consistent",
+        "Bigger caches"
+      ],
+      "answer": 2,
+      "explanation": "Important in multiprocessors."
+    },
+    {
+      "question": "What does DMA do?",
+      "options": [
+        "Encrypts",
+        "Transfers blocks between I/O and memory without the CPU, with one interrupt per block",
+        "Speeds up the CPU",
+        "Manages processes"
+      ],
+      "answer": 1,
+      "explanation": "Direct Memory Access."
+    },
+    {
+      "question": "Modern OSes are described as…",
+      "options": [
+        "Batch-driven",
+        "Timer-free",
+        "Polling-driven",
+        "Interrupt-driven"
+      ],
+      "answer": 3,
+      "explanation": "They react to events."
+    },
+    {
+      "question": "What happens when an interrupt arrives?",
+      "options": [
+        "State is saved, the ISR runs, then the interrupted work resumes",
+        "The program terminates",
+        "Nothing",
+        "The CPU halts"
+      ],
+      "answer": 0,
+      "explanation": "Transparent to the program."
+    }
+  ],
+  "evolution-of-operating-systems-serial-batch-multiprogramming-and-time-sharing": [
+    {
+      "question": "What did batch systems do?",
+      "options": [
+        "Interactive use",
+        "Time sharing",
+        "Real-time",
+        "Grouped similar jobs and ran them without user interaction"
+      ],
+      "answer": 3,
+      "explanation": "The CPU idled during I/O."
+    },
+    {
+      "question": "What does spooling do?",
+      "options": [
+        "Uses disk as a buffer so I/O overlaps with computation",
+        "Schedules threads",
+        "Allocates memory",
+        "Compiles"
+      ],
+      "answer": 0,
+      "explanation": "Simultaneous Peripheral Operation On-Line."
+    },
+    {
+      "question": "What is the main goal of multiprogramming?",
+      "options": [
+        "Security",
+        "Networking",
+        "Maximize CPU utilization by switching when a job waits for I/O",
+        "Interactive response"
+      ],
+      "answer": 2,
+      "explanation": "Several jobs in memory."
+    },
+    {
+      "question": "What does time sharing add over multiprogramming?",
+      "options": [
+        "Frequent switching on a time quantum for interactive response",
+        "Nothing",
+        "Batch jobs",
+        "Spooling"
+      ],
+      "answer": 0,
+      "explanation": "Many users at once."
+    },
+    {
+      "question": "What was the problem with serial processing?",
+      "options": [
+        "Too fast",
+        "Scheduling and setup time wasted the expensive machine",
+        "Too many users",
+        "Networking"
+      ],
+      "answer": 1,
+      "explanation": "Manual sign-up sheets."
+    },
+    {
+      "question": "What is a printer spooler an example of?",
+      "options": [
+        "Swapping",
+        "Spooling",
+        "Paging",
+        "Thrashing"
+      ],
+      "answer": 1,
+      "explanation": "Jobs queue on disk."
+    },
+    {
+      "question": "In multiprogramming, when does the CPU switch jobs?",
+      "options": [
+        "Every quantum",
+        "Never",
+        "Randomly",
+        "When the current job waits (e.g. for I/O)"
+      ],
+      "answer": 3,
+      "explanation": "Non-interactive."
+    },
+    {
+      "question": "Which system type introduced interactive terminals?",
+      "options": [
+        "Time sharing",
+        "Serial",
+        "Batch",
+        "Plug-board"
+      ],
+      "answer": 0,
+      "explanation": "e.g. CTSS, Multics."
+    },
+    {
+      "question": "What did the earliest computers use instead of an OS?",
+      "options": [
+        "Batch OS",
+        "Linux",
+        "GUI",
+        "Wired plug-boards"
+      ],
+      "answer": 3,
+      "explanation": "Programmed by hand."
+    },
+    {
+      "question": "Which is true of multiprogramming vs time sharing?",
+      "options": [
+        "Time sharing is multiprogramming with time slicing for responsiveness",
+        "Unrelated",
+        "Same",
+        "Multiprogramming is newer"
+      ],
+      "answer": 0,
+      "explanation": "An extension."
+    }
+  ],
+  "types-of-operating-systems-and-computer-systems": [
+    {
+      "question": "What defines a real-time OS?",
+      "options": [
+        "Speed",
+        "Correctness depends on meeting deadlines",
+        "Many users",
+        "GUI"
+      ],
+      "answer": 1,
+      "explanation": "Hard vs soft real-time."
+    },
+    {
+      "question": "Which is a hard real-time system?",
+      "options": [
+        "An airbag controller",
+        "Email",
+        "Web browser",
+        "Video streaming"
+      ],
+      "answer": 0,
+      "explanation": "A missed deadline is a failure."
+    },
+    {
+      "question": "What is SMP?",
+      "options": [
+        "Single processor",
+        "Master/slave",
+        "Symmetric multiprocessing: all CPUs are peers",
+        "Cluster"
+      ],
+      "answer": 2,
+      "explanation": "Asymmetric uses a master CPU."
+    },
+    {
+      "question": "What is a clustered system?",
+      "options": [
+        "A single board",
+        "Embedded",
+        "One CPU",
+        "Separate computers linked on a LAN for high availability"
+      ],
+      "answer": 3,
+      "explanation": "Loosely coupled."
+    },
+    {
+      "question": "Tightly coupled systems share…",
+      "options": [
+        "Memory and clock",
+        "Only network",
+        "Only disk",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Multiprocessors."
+    },
+    {
+      "question": "What is a distributed system?",
+      "options": [
+        "Multiple independent computers appearing as one system over a network",
+        "Batch",
+        "Embedded",
+        "A single machine"
+      ],
+      "answer": 0,
+      "explanation": "Resource sharing and reliability."
+    },
+    {
+      "question": "What is multiprocessing?",
+      "options": [
+        "Multiple threads",
+        "Time sharing",
+        "Multiple jobs in memory",
+        "Multiple CPUs executing simultaneously"
+      ],
+      "answer": 3,
+      "explanation": "Not the same as multiprogramming."
+    },
+    {
+      "question": "Where are embedded OSes found?",
+      "options": [
+        "Devices like routers, cars and appliances",
+        "Servers only",
+        "Desktops",
+        "Mainframes"
+      ],
+      "answer": 0,
+      "explanation": "Specialized, resource-limited."
+    },
+    {
+      "question": "What is graceful degradation?",
+      "options": [
+        "Overclocking",
+        "Crashing",
+        "Rebooting",
+        "Continuing to work at reduced capacity when parts fail"
+      ],
+      "answer": 3,
+      "explanation": "A benefit of multiprocessors."
+    },
+    {
+      "question": "Which is a soft real-time example?",
+      "options": [
+        "Anti-lock brakes",
+        "Pacemaker",
+        "Missile control",
+        "Multimedia playback"
+      ],
+      "answer": 3,
+      "explanation": "Occasional misses are tolerable."
+    }
+  ],
+  "operating-system-structures-monolithic-layered-microkernel-and-more": [
+    {
+      "question": "What is a monolithic kernel?",
+      "options": [
+        "All OS services run in one large kernel address space",
+        "VM-based",
+        "Layered only",
+        "Minimal kernel"
+      ],
+      "answer": 0,
+      "explanation": "Fast but a bug can crash everything."
+    },
+    {
+      "question": "What is a microkernel?",
+      "options": [
+        "The biggest kernel",
+        "No kernel",
+        "Minimal kernel; services run in user space and communicate by messages",
+        "Monolithic"
+      ],
+      "answer": 2,
+      "explanation": "More robust, message overhead."
+    },
+    {
+      "question": "What is the main advantage of a microkernel?",
+      "options": [
+        "Reliability and extensibility",
+        "Smaller programs",
+        "Speed",
+        "No IPC"
+      ],
+      "answer": 0,
+      "explanation": "A failed server doesn't crash the kernel."
+    },
+    {
+      "question": "In a layered OS, what can each layer use?",
+      "options": [
+        "Any layer",
+        "Only lower layers",
+        "Only higher layers",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Easier debugging."
+    },
+    {
+      "question": "Which OS had 6 layers in Dijkstra's design?",
+      "options": [
+        "UNIX",
+        "MS-DOS",
+        "Mach",
+        "THE"
+      ],
+      "answer": 3,
+      "explanation": "THE multiprogramming system."
+    },
+    {
+      "question": "How does Linux add drivers without rebuilding?",
+      "options": [
+        "Loadable kernel modules",
+        "Layers",
+        "Microkernel",
+        "VMs"
+      ],
+      "answer": 0,
+      "explanation": "Monolithic plus modules."
+    },
+    {
+      "question": "What does a virtual machine provide?",
+      "options": [
+        "An exact copy of the hardware for each guest",
+        "No isolation",
+        "A partition of resources",
+        "A file system"
+      ],
+      "answer": 0,
+      "explanation": "Hypervisor."
+    },
+    {
+      "question": "What does an exokernel do?",
+      "options": [
+        "Nothing",
+        "Copies hardware",
+        "Runs everything in the kernel",
+        "Allocates partitions of real resources to user-level library OSes"
+      ],
+      "answer": 3,
+      "explanation": "Minimal abstraction."
+    },
+    {
+      "question": "Which is a microkernel example?",
+      "options": [
+        "Mach / QNX / MINIX 3",
+        "Linux",
+        "Windows 95",
+        "MS-DOS"
+      ],
+      "answer": 0,
+      "explanation": "macOS uses a hybrid built on Mach."
+    },
+    {
+      "question": "What is a hybrid kernel?",
+      "options": [
+        "Pure microkernel",
+        "Combines monolithic speed with some microkernel modularity (e.g. Windows NT, XNU)",
+        "A VM",
+        "No kernel"
+      ],
+      "answer": 1,
+      "explanation": "Common in modern systems."
+    }
+  ],
+  "os-services-system-calls-and-the-user-kernel-boundary": [
+    {
+      "question": "What is a system call?",
+      "options": [
+        "A shell command",
+        "A controlled request for an OS service via a trap into the kernel",
+        "An interrupt from hardware",
+        "A library function"
+      ],
+      "answer": 1,
+      "explanation": "Crosses the user/kernel boundary."
+    },
+    {
+      "question": "How do programs usually invoke system calls?",
+      "options": [
+        "Through the GUI",
+        "Directly in assembly always",
+        "They can't",
+        "Through APIs like POSIX or Win32"
+      ],
+      "answer": 3,
+      "explanation": "e.g. libc wrappers."
+    },
+    {
+      "question": "fork() belongs to which category?",
+      "options": [
+        "File",
+        "Information",
+        "Process control",
+        "Device"
+      ],
+      "answer": 2,
+      "explanation": "Also exit and wait."
+    },
+    {
+      "question": "open() and read() belong to which category?",
+      "options": [
+        "Process",
+        "File management",
+        "Communication",
+        "Protection"
+      ],
+      "answer": 1,
+      "explanation": "File manipulation."
+    },
+    {
+      "question": "How do interrupts and traps differ?",
+      "options": [
+        "Interrupts are software only",
+        "Traps are hardware",
+        "Same",
+        "Interrupts are asynchronous (hardware); traps are synchronous (caused by an instruction)"
+      ],
+      "answer": 3,
+      "explanation": "Timing relative to execution."
+    },
+    {
+      "question": "How can system-call parameters be passed?",
+      "options": [
+        "Only by register",
+        "They can't be",
+        "Only by files",
+        "Registers, a memory block, or the stack"
+      ],
+      "answer": 3,
+      "explanation": "Linux x86-64 uses registers."
+    },
+    {
+      "question": "Is printf() a system call?",
+      "options": [
+        "No, it is a library function that eventually calls write()",
+        "Only in C++",
+        "Yes",
+        "Only on Windows"
+      ],
+      "answer": 0,
+      "explanation": "Buffering happens in user space."
+    },
+    {
+      "question": "Which is a communication system call?",
+      "options": [
+        "pipe() / socket()",
+        "getpid()",
+        "exit()",
+        "chmod()"
+      ],
+      "answer": 0,
+      "explanation": "IPC."
+    },
+    {
+      "question": "Why use system calls instead of direct hardware access?",
+      "options": [
+        "Simplicity only",
+        "Protection and controlled access to shared resources",
+        "Speed",
+        "No reason"
+      ],
+      "answer": 1,
+      "explanation": "The kernel validates requests."
+    },
+    {
+      "question": "What is the shell?",
+      "options": [
+        "The kernel",
+        "A file system",
+        "A driver",
+        "A command interpreter (a system program)"
+      ],
+      "answer": 3,
+      "explanation": "e.g. bash."
+    }
+  ],
+  "processes-program-vs-process-memory-layout-and-the-pcb": [
+    {
+      "question": "What is a process?",
+      "options": [
+        "A program on disk",
+        "A program in execution",
+        "A thread only",
+        "A file"
+      ],
+      "answer": 1,
+      "explanation": "An active entity."
+    },
+    {
+      "question": "Can one program create multiple processes?",
+      "options": [
+        "Only with threads",
+        "Yes",
+        "Only on Linux",
+        "No"
+      ],
+      "answer": 1,
+      "explanation": "e.g. several browser windows."
+    },
+    {
+      "question": "In which direction does the stack grow in a typical layout?",
+      "options": [
+        "It doesn't grow",
+        "Up",
+        "Down (toward lower addresses)",
+        "Sideways"
+      ],
+      "answer": 2,
+      "explanation": "The heap grows up."
+    },
+    {
+      "question": "Where are uninitialized global variables stored?",
+      "options": [
+        "BSS",
+        "Text",
+        "Stack",
+        "Heap"
+      ],
+      "answer": 0,
+      "explanation": "Initialized globals go in data."
+    },
+    {
+      "question": "Where does malloc allocate memory?",
+      "options": [
+        "Stack",
+        "Text",
+        "BSS",
+        "Heap"
+      ],
+      "answer": 3,
+      "explanation": "Dynamic memory."
+    },
+    {
+      "question": "What does the PCB store?",
+      "options": [
+        "State, PID, PC, registers, scheduling, memory and I/O info",
+        "Only code",
+        "User passwords",
+        "Files only"
+      ],
+      "answer": 0,
+      "explanation": "Process Control Block."
+    },
+    {
+      "question": "What is a daemon?",
+      "options": [
+        "A virus",
+        "A kernel thread only",
+        "A zombie",
+        "A long-running background service process"
+      ],
+      "answer": 3,
+      "explanation": "e.g. sshd."
+    },
+    {
+      "question": "What does the text segment contain?",
+      "options": [
+        "Executable code",
+        "Stack frames",
+        "Variables",
+        "Heap data"
+      ],
+      "answer": 0,
+      "explanation": "Usually read-only."
+    },
+    {
+      "question": "Why is the PCB important for context switching?",
+      "options": [
+        "It isn't",
+        "The CPU state is saved to and restored from it",
+        "It stores files",
+        "It schedules"
+      ],
+      "answer": 1,
+      "explanation": "Process context."
+    },
+    {
+      "question": "Where are local variables and function call frames stored?",
+      "options": [
+        "Data",
+        "Heap",
+        "BSS",
+        "Stack"
+      ],
+      "answer": 3,
+      "explanation": "LIFO."
+    }
+  ],
+  "process-states-transitions-and-context-switching": [
+    {
+      "question": "Which transition does NOT exist in the five-state model?",
+      "options": [
+        "Running → Waiting",
+        "Waiting → Ready",
+        "Ready → Waiting",
+        "Ready → Running"
+      ],
+      "answer": 2,
+      "explanation": "Only a running process can block."
+    },
+    {
+      "question": "What causes Running → Ready?",
+      "options": [
+        "Event completion",
+        "I/O request",
+        "Preemption (e.g. a timer interrupt)",
+        "Exit"
+      ],
+      "answer": 2,
+      "explanation": "Involuntary."
+    },
+    {
+      "question": "What causes Running → Waiting?",
+      "options": [
+        "Timer",
+        "The process requests I/O or waits for an event",
+        "Admission",
+        "The scheduler"
+      ],
+      "answer": 1,
+      "explanation": "Voluntary."
+    },
+    {
+      "question": "What causes Waiting → Ready?",
+      "options": [
+        "Timer",
+        "Exit",
+        "The awaited event or I/O completes",
+        "Dispatch"
+      ],
+      "answer": 2,
+      "explanation": "Back in the ready queue."
+    },
+    {
+      "question": "What is a context switch?",
+      "options": [
+        "Changing users",
+        "Swapping disks",
+        "Recompiling",
+        "Saving the current process state and loading another's"
+      ],
+      "answer": 3,
+      "explanation": "Pure overhead."
+    },
+    {
+      "question": "How many processes can be Running on a single CPU at once?",
+      "options": [
+        "One",
+        "Unlimited",
+        "Two",
+        "Many"
+      ],
+      "answer": 0,
+      "explanation": "Others are ready or waiting."
+    },
+    {
+      "question": "What is a suspended state?",
+      "options": [
+        "Running",
+        "New",
+        "Terminated",
+        "A process swapped out of main memory"
+      ],
+      "answer": 3,
+      "explanation": "Seven-state model."
+    },
+    {
+      "question": "Which queue holds processes waiting for the CPU?",
+      "options": [
+        "Job queue only",
+        "Device queue",
+        "Ready queue",
+        "Wait queue"
+      ],
+      "answer": 2,
+      "explanation": "Device queues hold I/O waiters."
+    },
+    {
+      "question": "Why should context switches be minimized?",
+      "options": [
+        "They use disk",
+        "No useful work is done during them",
+        "They are illegal",
+        "They crash"
+      ],
+      "answer": 1,
+      "explanation": "Overhead."
+    },
+    {
+      "question": "Which state follows New?",
+      "options": [
+        "Ready",
+        "Terminated",
+        "Waiting",
+        "Running"
+      ],
+      "answer": 0,
+      "explanation": "Admitted by the long-term scheduler."
+    }
+  ],
+  "process-creation-and-termination-fork-exec-wait-zombies-and-orphans": [
+    {
+      "question": "What does fork() return in the child?",
+      "options": [
+        "The child PID",
+        "0",
+        "The parent PID",
+        "-1"
+      ],
+      "answer": 1,
+      "explanation": "The parent receives the child's PID."
+    },
+    {
+      "question": "How many processes exist after 3 consecutive fork() calls (including the original)?",
+      "options": [
+        "8",
+        "4",
+        "3",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "2³."
+    },
+    {
+      "question": "How many times does `printf(\"hi\")` print after `fork(); fork();`?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Four processes."
+    },
+    {
+      "question": "What does exec() do?",
+      "options": [
+        "Waits for a child",
+        "Creates a new process",
+        "Replaces the current process image with a new program",
+        "Kills a process"
+      ],
+      "answer": 2,
+      "explanation": "The PID stays the same."
+    },
+    {
+      "question": "What is a zombie process?",
+      "options": [
+        "A terminated child whose exit status hasn't been collected with wait()",
+        "An orphan",
+        "A running process",
+        "A daemon"
+      ],
+      "answer": 0,
+      "explanation": "Its PCB entry remains."
+    },
+    {
+      "question": "What is an orphan process?",
+      "options": [
+        "A kernel thread",
+        "A running child whose parent has terminated",
+        "A dead child",
+        "A zombie"
+      ],
+      "answer": 1,
+      "explanation": "Adopted by init/systemd."
+    },
+    {
+      "question": "What does wait() do?",
+      "options": [
+        "Forks",
+        "Kills the child",
+        "Blocks the parent until a child terminates and collects its status",
+        "Sleeps for a time"
+      ],
+      "answer": 2,
+      "explanation": "Prevents zombies."
+    },
+    {
+      "question": "What does fork() return on failure?",
+      "options": [
+        "0",
+        "-1",
+        "NULL",
+        "The PID"
+      ],
+      "answer": 1,
+      "explanation": "e.g. process limit reached."
+    },
+    {
+      "question": "Which process adopts orphans in Linux?",
+      "options": [
+        "The shell",
+        "The kernel thread 0",
+        "None",
+        "init (PID 1) / systemd"
+      ],
+      "answer": 3,
+      "explanation": "It reaps them."
+    },
+    {
+      "question": "What does a child created by fork() get?",
+      "options": [
+        "A new program",
+        "A copy of the parent's address space (copy-on-write)",
+        "Nothing",
+        "Shared stack"
+      ],
+      "answer": 1,
+      "explanation": "Copy-on-write pages."
+    }
+  ],
+  "threads-benefits-user-vs-kernel-threads-and-multithreading-models": [
+    {
+      "question": "What do threads of the same process share?",
+      "options": [
+        "Stack",
+        "Registers",
+        "Code, data, heap and open files",
+        "Program counter"
+      ],
+      "answer": 2,
+      "explanation": "Each thread has its own stack, PC and registers."
+    },
+    {
+      "question": "Which is a benefit of multithreading?",
+      "options": [
+        "Responsiveness, resource sharing, economy and scalability",
+        "More memory",
+        "Slower",
+        "No synchronization needed"
+      ],
+      "answer": 0,
+      "explanation": "Classic benefits."
+    },
+    {
+      "question": "What is the drawback of user-level threads?",
+      "options": [
+        "Not portable",
+        "Kernel overhead",
+        "A blocking system call blocks the whole process",
+        "Slow creation"
+      ],
+      "answer": 2,
+      "explanation": "The kernel sees one thread."
+    },
+    {
+      "question": "Which threading model do Linux and Windows use?",
+      "options": [
+        "One-to-one",
+        "One-to-many",
+        "Many-to-many",
+        "Many-to-one"
+      ],
+      "answer": 0,
+      "explanation": "Each user thread maps to a kernel thread."
+    },
+    {
+      "question": "Can many-to-one threads run in parallel on multiple CPUs?",
+      "options": [
+        "No",
+        "Sometimes",
+        "Only with SMP",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "One kernel thread."
+    },
+    {
+      "question": "Which model multiplexes many user threads onto fewer or equal kernel threads?",
+      "options": [
+        "None",
+        "Many-to-one",
+        "One-to-one",
+        "Many-to-many"
+      ],
+      "answer": 3,
+      "explanation": "Flexible."
+    },
+    {
+      "question": "Is thread creation cheaper than process creation?",
+      "options": [
+        "Depends only on the CPU",
+        "No",
+        "Yes, because resources are shared",
+        "The same"
+      ],
+      "answer": 2,
+      "explanation": "Economy."
+    },
+    {
+      "question": "What is Pthreads?",
+      "options": [
+        "A language",
+        "A kernel",
+        "A library",
+        "A POSIX standard API specification for threads"
+      ],
+      "answer": 3,
+      "explanation": "Implementations vary."
+    },
+    {
+      "question": "Who schedules kernel-level threads?",
+      "options": [
+        "The compiler",
+        "A user library",
+        "The shell",
+        "The OS kernel"
+      ],
+      "answer": 3,
+      "explanation": "They can run in parallel."
+    },
+    {
+      "question": "What does each thread need of its own?",
+      "options": [
+        "Open files",
+        "Stack",
+        "Code segment",
+        "Heap"
+      ],
+      "answer": 1,
+      "explanation": "Plus registers and PC."
+    }
+  ],
+  "threading-issues-fork-exec-cancellation-signals-thread-pools-and-thread-libraries": [
+    {
+      "question": "What happens when a thread calls exec()?",
+      "options": [
+        "Nothing",
+        "Only that thread is replaced",
+        "A new thread is added",
+        "The whole process (all threads) is replaced"
+      ],
+      "answer": 3,
+      "explanation": "A new program image."
+    },
+    {
+      "question": "What is asynchronous cancellation?",
+      "options": [
+        "Terminating the target thread immediately",
+        "Safe",
+        "At safe points",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "Can leave resources inconsistent."
+    },
+    {
+      "question": "What is deferred cancellation?",
+      "options": [
+        "Immediate",
+        "Random",
+        "The target thread checks periodically and stops at safe points",
+        "Never stops"
+      ],
+      "answer": 2,
+      "explanation": "Safer."
+    },
+    {
+      "question": "Where is a synchronous signal like SIGSEGV delivered?",
+      "options": [
+        "The main thread always",
+        "Any thread",
+        "The thread that caused it",
+        "All threads"
+      ],
+      "answer": 2,
+      "explanation": "It is tied to that thread's action."
+    },
+    {
+      "question": "Why use thread pools?",
+      "options": [
+        "No reason",
+        "Avoid creation cost and bound the number of threads",
+        "More threads",
+        "Simpler code always"
+      ],
+      "answer": 1,
+      "explanation": "Reuse workers."
+    },
+    {
+      "question": "What is thread-specific data?",
+      "options": [
+        "Global data",
+        "Heap data",
+        "Shared data",
+        "Data with a separate copy per thread"
+      ],
+      "answer": 3,
+      "explanation": "e.g. errno."
+    },
+    {
+      "question": "What do scheduler activations do?",
+      "options": [
+        "Communicate between the kernel and the thread library (upcalls)",
+        "Kill threads",
+        "Create processes",
+        "Schedule disks"
+      ],
+      "answer": 0,
+      "explanation": "Many-to-many support."
+    },
+    {
+      "question": "Which is a thread library?",
+      "options": [
+        "SQL",
+        "libc math",
+        "Pthreads, Win32 threads, Java threads",
+        "OpenGL"
+      ],
+      "answer": 2,
+      "explanation": "Three main libraries."
+    },
+    {
+      "question": "How does fork() behave in some UNIX systems with threads?",
+      "options": [
+        "Fails",
+        "There may be two versions: duplicate all threads or only the calling thread",
+        "Always copies all threads",
+        "Kills threads"
+      ],
+      "answer": 1,
+      "explanation": "If exec follows, copying one is enough."
+    },
+    {
+      "question": "Can threads block specific signals?",
+      "options": [
+        "No",
+        "Only on Windows",
+        "Only the main thread",
+        "Yes, using signal masks"
+      ],
+      "answer": 3,
+      "explanation": "pthread_sigmask."
+    }
+  ],
+  "concurrency-and-inter-process-communication-ipc": [
+    {
+      "question": "What are the two IPC models?",
+      "options": [
+        "Pipes and files",
+        "Signals and traps",
+        "TCP and UDP",
+        "Shared memory and message passing"
+      ],
+      "answer": 3,
+      "explanation": "Classic models."
+    },
+    {
+      "question": "Which IPC model is generally faster?",
+      "options": [
+        "Shared memory",
+        "Message passing",
+        "Same",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "No kernel copy per message, but needs synchronization."
+    },
+    {
+      "question": "Which IPC model works naturally across machines?",
+      "options": [
+        "Semaphores",
+        "Shared memory",
+        "Mutexes",
+        "Message passing"
+      ],
+      "answer": 3,
+      "explanation": "e.g. sockets."
+    },
+    {
+      "question": "Which is a unidirectional IPC mechanism?",
+      "options": [
+        "RPC",
+        "Shared memory",
+        "Socket",
+        "Ordinary (anonymous) pipe"
+      ],
+      "answer": 3,
+      "explanation": "Named pipes can be used by unrelated processes."
+    },
+    {
+      "question": "What is a race condition?",
+      "options": [
+        "A crash",
+        "The outcome depends on the timing or interleaving of operations",
+        "A deadlock",
+        "A fast process"
+      ],
+      "answer": 1,
+      "explanation": "Synchronization prevents it."
+    },
+    {
+      "question": "Which is a problem of concurrency?",
+      "options": [
+        "Slow disks",
+        "Deadlock and starvation",
+        "Compilation errors",
+        "Too much memory"
+      ],
+      "answer": 1,
+      "explanation": "Plus race conditions."
+    },
+    {
+      "question": "What does a signal do?",
+      "options": [
+        "Shares memory",
+        "Schedules",
+        "Notifies a process that an event occurred",
+        "Transfers files"
+      ],
+      "answer": 2,
+      "explanation": "e.g. SIGINT on Ctrl+C."
+    },
+    {
+      "question": "What is direct communication in message passing?",
+      "options": [
+        "Broadcast",
+        "Shared memory",
+        "Processes name each other explicitly",
+        "Using mailboxes"
+      ],
+      "answer": 2,
+      "explanation": "Indirect uses mailboxes/ports."
+    },
+    {
+      "question": "What does blocking send mean?",
+      "options": [
+        "Broadcast",
+        "Drop the message",
+        "Send and continue",
+        "The sender waits until the message is received"
+      ],
+      "answer": 3,
+      "explanation": "Synchronous."
+    },
+    {
+      "question": "Which IPC lets unrelated processes communicate via a filesystem name?",
+      "options": [
+        "Named pipe (FIFO)",
+        "Stack",
+        "Register",
+        "Anonymous pipe"
+      ],
+      "answer": 0,
+      "explanation": "mkfifo."
+    }
+  ],
+  "race-conditions-and-the-critical-section-problem": [
+    {
+      "question": "Why is `count++` not atomic?",
+      "options": [
+        "It uses the stack",
+        "Compiler bug",
+        "It compiles to load, add and store, which can interleave",
+        "It is"
+      ],
+      "answer": 2,
+      "explanation": "Classic race."
+    },
+    {
+      "question": "What is a critical section?",
+      "options": [
+        "Kernel code",
+        "Error handling",
+        "Code that accesses shared data",
+        "A loop"
+      ],
+      "answer": 2,
+      "explanation": "Must be mutually exclusive."
+    },
+    {
+      "question": "Which is NOT a requirement for a critical-section solution?",
+      "options": [
+        "Mutual exclusion",
+        "Progress",
+        "Highest priority first",
+        "Bounded waiting"
+      ],
+      "answer": 2,
+      "explanation": "And no assumptions about speed."
+    },
+    {
+      "question": "What does progress require?",
+      "options": [
+        "Priority",
+        "If no one is in the CS, a waiting process must be able to enter without indefinite postponement",
+        "Alternation",
+        "Fastest process wins"
+      ],
+      "answer": 1,
+      "explanation": "No unnecessary blocking."
+    },
+    {
+      "question": "What does bounded waiting prevent?",
+      "options": [
+        "Race conditions",
+        "Deadlock",
+        "Starvation",
+        "Context switches"
+      ],
+      "answer": 2,
+      "explanation": "A limit on how many times others go first."
+    },
+    {
+      "question": "What is the entry section?",
+      "options": [
+        "Remainder code",
+        "Code that releases the lock",
+        "Code requesting permission to enter the CS",
+        "The CS itself"
+      ],
+      "answer": 2,
+      "explanation": "Exit section releases."
+    },
+    {
+      "question": "Two threads each increment a shared counter 1000 times without locks. The final value is…",
+      "options": [
+        "Always 1000",
+        "Possibly less than 2000",
+        "More than 2000",
+        "Always 2000"
+      ],
+      "answer": 1,
+      "explanation": "Lost updates."
+    },
+    {
+      "question": "Which solution category uses hardware instructions?",
+      "options": [
+        "TSL / compare-and-swap",
+        "Lock variable",
+        "Peterson's",
+        "Strict alternation"
+      ],
+      "answer": 0,
+      "explanation": "Atomic instructions."
+    },
+    {
+      "question": "Can a correct solution assume relative process speeds?",
+      "options": [
+        "Only on single CPUs",
+        "Only for two processes",
+        "No",
+        "Yes"
+      ],
+      "answer": 2,
+      "explanation": "Must work for any timing."
+    },
+    {
+      "question": "Which construct blocks instead of busy-waiting?",
+      "options": [
+        "TSL loop",
+        "Semaphore with a waiting queue",
+        "Strict alternation",
+        "Spinlock"
+      ],
+      "answer": 1,
+      "explanation": "Saves CPU."
+    }
+  ],
+  "mutual-exclusion-with-busy-waiting-peterson-s-algorithm-and-tsl": [
+    {
+      "question": "Why is disabling interrupts unsuitable for user programs?",
+      "options": [
+        "It works only on a single CPU and gives users too much power",
+        "Not possible",
+        "Uses memory",
+        "Too slow"
+      ],
+      "answer": 0,
+      "explanation": "Kernel-only technique."
+    },
+    {
+      "question": "Why does a simple lock variable fail?",
+      "options": [
+        "Testing and setting it are not atomic, so two processes can both enter",
+        "Uses memory",
+        "Too slow",
+        "Deadlock"
+      ],
+      "answer": 0,
+      "explanation": "Race on the lock itself."
+    },
+    {
+      "question": "Which requirement does strict alternation violate?",
+      "options": [
+        "Progress",
+        "Atomicity",
+        "None",
+        "Mutual exclusion"
+      ],
+      "answer": 0,
+      "explanation": "A process may wait for a non-interested one."
+    },
+    {
+      "question": "What variables does Peterson's algorithm use?",
+      "options": [
+        "A monitor",
+        "One lock",
+        "interested[2] and turn",
+        "A semaphore"
+      ],
+      "answer": 2,
+      "explanation": "For two processes."
+    },
+    {
+      "question": "How many processes does basic Peterson's algorithm support?",
+      "options": [
+        "Three",
+        "One",
+        "Any",
+        "Two"
+      ],
+      "answer": 3,
+      "explanation": "Generalizations exist."
+    },
+    {
+      "question": "What does Test-and-Set do?",
+      "options": [
+        "Atomically reads the old value and sets the lock",
+        "Sleeps",
+        "Two separate steps",
+        "Disables interrupts"
+      ],
+      "answer": 0,
+      "explanation": "Hardware support."
+    },
+    {
+      "question": "What is a spinlock?",
+      "options": [
+        "A semaphore",
+        "A monitor",
+        "A sleeping lock",
+        "A lock acquired by busy-waiting in a loop"
+      ],
+      "answer": 3,
+      "explanation": "Good for very short critical sections on SMP."
+    },
+    {
+      "question": "What is the cost of busy waiting?",
+      "options": [
+        "Wasted CPU cycles while waiting",
+        "Deadlock always",
+        "Memory leaks",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Blocking is better for long waits."
+    },
+    {
+      "question": "Is Peterson's algorithm reliable on modern CPUs without memory barriers?",
+      "options": [
+        "Only on ARM",
+        "Only on x86",
+        "Yes",
+        "No, instruction reordering can break it"
+      ],
+      "answer": 3,
+      "explanation": "Needs fences."
+    },
+    {
+      "question": "Which atomic instruction compares a value and swaps if equal?",
+      "options": [
+        "JMP",
+        "TSL",
+        "Compare-and-swap (CAS)",
+        "XOR"
+      ],
+      "answer": 2,
+      "explanation": "Basis of lock-free algorithms."
+    }
+  ],
+  "semaphores-mutexes-and-monitors": [
+    {
+      "question": "Who introduced semaphores?",
+      "options": [
+        "Knuth",
+        "Tanenbaum",
+        "Hoare",
+        "Dijkstra"
+      ],
+      "answer": 3,
+      "explanation": "In 1965."
+    },
+    {
+      "question": "What does wait (P) do?",
+      "options": [
+        "Resets",
+        "Decrements; blocks if the value becomes negative or is zero",
+        "Nothing",
+        "Increments"
+      ],
+      "answer": 1,
+      "explanation": "Proberen."
+    },
+    {
+      "question": "What does signal (V) do?",
+      "options": [
+        "Deletes",
+        "Decrements",
+        "Blocks",
+        "Increments and wakes a waiting process if any"
+      ],
+      "answer": 3,
+      "explanation": "Verhogen."
+    },
+    {
+      "question": "What initial value does a counting semaphore for N identical resources get?",
+      "options": [
+        "0",
+        "N",
+        "1",
+        "-1"
+      ],
+      "answer": 1,
+      "explanation": "One per resource."
+    },
+    {
+      "question": "How does a mutex differ from a binary semaphore?",
+      "options": [
+        "None",
+        "A semaphore has ownership",
+        "A mutex has ownership: only the locker should unlock it",
+        "A mutex counts"
+      ],
+      "answer": 2,
+      "explanation": "Ownership semantics."
+    },
+    {
+      "question": "What is a monitor?",
+      "options": [
+        "A language construct ensuring mutual exclusion with condition variables",
+        "A screen",
+        "A scheduler",
+        "A semaphore"
+      ],
+      "answer": 0,
+      "explanation": "Hoare, Brinch Hansen."
+    },
+    {
+      "question": "What does a condition variable's wait() do inside a monitor?",
+      "options": [
+        "Locks twice",
+        "Busy-waits",
+        "Releases the monitor and suspends until signaled",
+        "Exits"
+      ],
+      "answer": 2,
+      "explanation": "Re-acquires on wakeup."
+    },
+    {
+      "question": "What is a common problem with semaphores?",
+      "options": [
+        "Too slow",
+        "Misordered wait/signal calls cause deadlock or broken mutual exclusion",
+        "Too safe",
+        "No problems"
+      ],
+      "answer": 1,
+      "explanation": "Hard to get right."
+    },
+    {
+      "question": "What initial value does a binary semaphore for mutual exclusion get?",
+      "options": [
+        "N",
+        "-1",
+        "0",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "One process at a time."
+    },
+    {
+      "question": "If a semaphore's value is −3, how many processes are waiting?",
+      "options": [
+        "3",
+        "−3",
+        "1",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "In the negative-count implementation."
+    }
+  ],
+  "classic-synchronization-problems-producer-consumer-readers-writers-dining-philosophers": [
+    {
+      "question": "What are the initial semaphores in bounded-buffer producer–consumer?",
+      "options": [
+        "mutex = 0, empty = 0, full = N",
+        "All 1",
+        "All 0",
+        "mutex = 1, empty = N, full = 0"
+      ],
+      "answer": 3,
+      "explanation": "N empty slots."
+    },
+    {
+      "question": "Why must the producer wait on `empty` before `mutex`?",
+      "options": [
+        "Otherwise it may hold the mutex while blocked, causing deadlock",
+        "Speed",
+        "No reason",
+        "Style"
+      ],
+      "answer": 0,
+      "explanation": "Order matters."
+    },
+    {
+      "question": "What does the readers–writers problem allow?",
+      "options": [
+        "Many writers",
+        "No concurrency",
+        "Many readers at once or one writer exclusively",
+        "One reader only"
+      ],
+      "answer": 2,
+      "explanation": "Reads don't conflict."
+    },
+    {
+      "question": "What is the risk with readers' preference?",
+      "options": [
+        "Writers can starve",
+        "Readers starve",
+        "Deadlock",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Readers keep arriving."
+    },
+    {
+      "question": "What causes deadlock in dining philosophers?",
+      "options": [
+        "One philosopher",
+        "Everyone picking up their left chopstick at the same time",
+        "Too much food",
+        "Odd number"
+      ],
+      "answer": 1,
+      "explanation": "Circular wait."
+    },
+    {
+      "question": "Which is a dining philosophers fix?",
+      "options": [
+        "Remove chopsticks",
+        "Allow at most 4 of 5 to sit, or make one pick up right first",
+        "More philosophers",
+        "Faster eating"
+      ],
+      "answer": 1,
+      "explanation": "Break the circular wait."
+    },
+    {
+      "question": "What does the sleeping barber problem model?",
+      "options": [
+        "Deadlock",
+        "Paging",
+        "File systems",
+        "A server with a limited waiting room and sleeping when idle"
+      ],
+      "answer": 3,
+      "explanation": "Client–server queuing."
+    },
+    {
+      "question": "In producer–consumer, what does `full` count?",
+      "options": [
+        "Filled slots",
+        "Producers",
+        "Empty slots",
+        "Consumers"
+      ],
+      "answer": 0,
+      "explanation": "The consumer waits on it."
+    },
+    {
+      "question": "What must correct solutions avoid?",
+      "options": [
+        "Semaphores",
+        "Context switches",
+        "Shared memory",
+        "Both deadlock and starvation"
+      ],
+      "answer": 3,
+      "explanation": "Liveness."
+    },
+    {
+      "question": "In readers–writers, who waits on `wrt` (rw_mutex)?",
+      "options": [
+        "Writers, and the first reader to enter / last to leave signals it",
+        "The OS",
+        "Every reader",
+        "No one"
+      ],
+      "answer": 0,
+      "explanation": "readcount tracks readers."
+    }
+  ],
+  "synchronization-in-real-kernels-priority-inversion-adaptive-mutexes-and-atomic-transactions": [
+    {
+      "question": "What is priority inversion?",
+      "options": [
+        "Low priority runs first by design",
+        "A high-priority task waits on a lock held by a low-priority task that is preempted by a medium-priority one",
+        "Deadlock",
+        "Starvation of low tasks"
+      ],
+      "answer": 1,
+      "explanation": "Mars Pathfinder bug."
+    },
+    {
+      "question": "What fixes priority inversion?",
+      "options": [
+        "Priority inheritance",
+        "Round robin",
+        "Disabling locks",
+        "More priorities"
+      ],
+      "answer": 0,
+      "explanation": "The lock holder temporarily gets the high priority."
+    },
+    {
+      "question": "What does an adaptive mutex do?",
+      "options": [
+        "Always sleeps",
+        "Always spins",
+        "Spins if the holder is running on another CPU, otherwise sleeps",
+        "Never locks"
+      ],
+      "answer": 2,
+      "explanation": "Used in Solaris."
+    },
+    {
+      "question": "Why do kernels use spinlocks on SMP?",
+      "options": [
+        "They save memory",
+        "Required",
+        "They are simple",
+        "For short critical sections, spinning is cheaper than sleeping"
+      ],
+      "answer": 3,
+      "explanation": "Avoids context-switch cost."
+    },
+    {
+      "question": "What does a transaction guarantee?",
+      "options": [
+        "All-or-nothing execution (atomicity)",
+        "Encryption",
+        "Ordering only",
+        "Speed"
+      ],
+      "answer": 0,
+      "explanation": "Commit or abort."
+    },
+    {
+      "question": "What does write-ahead logging enable?",
+      "options": [
+        "Recovery via undo/redo after crashes",
+        "Encryption",
+        "Compression",
+        "Faster writes"
+      ],
+      "answer": 0,
+      "explanation": "Log before data."
+    },
+    {
+      "question": "What do checkpoints do?",
+      "options": [
+        "Encrypt logs",
+        "Schedule",
+        "Lock data",
+        "Reduce how much log must be replayed on recovery"
+      ],
+      "answer": 3,
+      "explanation": "Periodic flush."
+    },
+    {
+      "question": "What does two-phase locking ensure?",
+      "options": [
+        "Serializability",
+        "No starvation",
+        "No deadlock",
+        "Speed"
+      ],
+      "answer": 0,
+      "explanation": "Growing then shrinking phase."
+    },
+    {
+      "question": "What does timestamp ordering do?",
+      "options": [
+        "Nothing",
+        "Locks",
+        "Random",
+        "Orders conflicting operations by transaction timestamps"
+      ],
+      "answer": 3,
+      "explanation": "A lock-free alternative."
+    },
+    {
+      "question": "On a uniprocessor, how does the kernel often protect short critical sections?",
+      "options": [
+        "Semaphores only",
+        "Spinlocks",
+        "Nothing",
+        "Disabling interrupts / preemption"
+      ],
+      "answer": 3,
+      "explanation": "Spinning is pointless with one CPU."
+    }
+  ],
+  "cpu-scheduling-concepts-schedulers-dispatcher-and-criteria": [
+    {
+      "question": "What does the long-term scheduler control?",
+      "options": [
+        "The degree of multiprogramming",
+        "Dispatch",
+        "Swapping",
+        "CPU selection"
+      ],
+      "answer": 0,
+      "explanation": "Admits jobs into memory."
+    },
+    {
+      "question": "Which scheduler picks the next ready process to run?",
+      "options": [
+        "Long-term",
+        "Medium-term",
+        "Short-term (CPU scheduler)",
+        "Disk"
+      ],
+      "answer": 2,
+      "explanation": "Runs very frequently."
+    },
+    {
+      "question": "What does the medium-term scheduler do?",
+      "options": [
+        "Swaps processes out and in",
+        "Dispatches",
+        "Admits jobs",
+        "Handles I/O"
+      ],
+      "answer": 0,
+      "explanation": "Reduces memory pressure."
+    },
+    {
+      "question": "What is dispatch latency?",
+      "options": [
+        "Turnaround time",
+        "Time for the dispatcher to stop one process and start another",
+        "Burst time",
+        "Wait time"
+      ],
+      "answer": 1,
+      "explanation": "Context switch delay."
+    },
+    {
+      "question": "What is the formula for turnaround time?",
+      "options": [
+        "CT − BT",
+        "WT + AT",
+        "BT − AT",
+        "CT − AT"
+      ],
+      "answer": 3,
+      "explanation": "Completion minus arrival."
+    },
+    {
+      "question": "What is the formula for waiting time?",
+      "options": [
+        "CT − AT",
+        "BT − AT",
+        "TAT − BT",
+        "RT − AT"
+      ],
+      "answer": 2,
+      "explanation": "Time spent in the ready queue."
+    },
+    {
+      "question": "What is response time?",
+      "options": [
+        "Time from arrival until first run",
+        "Burst time",
+        "Total time",
+        "Waiting time"
+      ],
+      "answer": 0,
+      "explanation": "Important for interactive systems."
+    },
+    {
+      "question": "When does non-preemptive scheduling switch processes?",
+      "options": [
+        "On arrival",
+        "Every quantum",
+        "Randomly",
+        "Only when the process blocks or terminates"
+      ],
+      "answer": 3,
+      "explanation": "No forced interruption."
+    },
+    {
+      "question": "Which criterion should be maximized?",
+      "options": [
+        "CPU utilization and throughput",
+        "Waiting time",
+        "Turnaround",
+        "Response time"
+      ],
+      "answer": 0,
+      "explanation": "Minimize the time-based ones."
+    },
+    {
+      "question": "What is the CPU–I/O burst cycle?",
+      "options": [
+        "Interrupt handling",
+        "Processes alternate between CPU bursts and I/O waits",
+        "Caching",
+        "Overclocking"
+      ],
+      "answer": 1,
+      "explanation": "Basis of scheduling."
+    }
+  ],
+  "scheduling-algorithms-i-fcfs-sjf-and-srtf": [
+    {
+      "question": "What is the convoy effect?",
+      "options": [
+        "Deadlock",
+        "Short processes wait behind a long one (FCFS)",
+        "Starvation in RR",
+        "Fast processes first"
+      ],
+      "answer": 1,
+      "explanation": "Poor average waiting time."
+    },
+    {
+      "question": "Which algorithm gives the optimal average waiting time (non-preemptive)?",
+      "options": [
+        "RR",
+        "FCFS",
+        "Priority",
+        "SJF"
+      ],
+      "answer": 3,
+      "explanation": "Shortest bursts first."
+    },
+    {
+      "question": "What is the main practical problem with SJF?",
+      "options": [
+        "Too simple",
+        "Convoy effect",
+        "The next burst length is unknown and must be predicted",
+        "Too much overhead"
+      ],
+      "answer": 2,
+      "explanation": "Exponential averaging."
+    },
+    {
+      "question": "What is SRTF?",
+      "options": [
+        "FCFS variant",
+        "Preemptive SJF: preempt when a shorter job arrives",
+        "Round robin",
+        "Priority with aging"
+      ],
+      "answer": 1,
+      "explanation": "Shortest Remaining Time First."
+    },
+    {
+      "question": "Which risk does SJF have?",
+      "options": [
+        "None",
+        "Too many context switches",
+        "Convoy effect",
+        "Starvation of long jobs"
+      ],
+      "answer": 3,
+      "explanation": "Short jobs keep arriving."
+    },
+    {
+      "question": "FCFS with bursts 24, 3, 3 arriving together: average waiting time?",
+      "options": [
+        "3",
+        "10",
+        "0",
+        "17"
+      ],
+      "answer": 3,
+      "explanation": "(0 + 24 + 27)/3 = 17."
+    },
+    {
+      "question": "SJF with bursts 24, 3, 3: average waiting time?",
+      "options": [
+        "3",
+        "6",
+        "17",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "(0 + 3 + 6)/3 = 3."
+    },
+    {
+      "question": "Is FCFS preemptive?",
+      "options": [
+        "Yes",
+        "Sometimes",
+        "Only with priorities",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Runs to completion or block."
+    },
+    {
+      "question": "What does exponential averaging predict?",
+      "options": [
+        "Waiting time",
+        "The next CPU burst: τₙ₊₁ = αtₙ + (1 − α)τₙ",
+        "Arrival time",
+        "Priority"
+      ],
+      "answer": 1,
+      "explanation": "Weights recent history."
+    },
+    {
+      "question": "What should you always draw to solve scheduling problems?",
+      "options": [
+        "A flowchart",
+        "A RAG",
+        "A tree",
+        "A Gantt chart"
+      ],
+      "answer": 3,
+      "explanation": "Then compute CT, TAT and WT."
+    }
+  ],
+  "scheduling-algorithms-ii-round-robin-and-priority-scheduling": [
+    {
+      "question": "What does Round Robin use?",
+      "options": [
+        "Priorities",
+        "A fixed time quantum with a circular ready queue",
+        "Deadlines",
+        "Shortest jobs"
+      ],
+      "answer": 1,
+      "explanation": "Preempt at quantum end."
+    },
+    {
+      "question": "What happens if the RR quantum is very large?",
+      "options": [
+        "Starvation",
+        "It behaves like FCFS",
+        "Deadlock",
+        "Lots of overhead"
+      ],
+      "answer": 1,
+      "explanation": "Processes finish within the quantum."
+    },
+    {
+      "question": "What happens if the RR quantum is very small?",
+      "options": [
+        "Better throughput",
+        "FCFS",
+        "Excessive context-switch overhead",
+        "Starvation"
+      ],
+      "answer": 2,
+      "explanation": "Rule of thumb: 80% of bursts shorter than the quantum."
+    },
+    {
+      "question": "Does RR suffer from starvation?",
+      "options": [
+        "No, every process gets a turn",
+        "Yes",
+        "Only long jobs",
+        "Only with priorities"
+      ],
+      "answer": 0,
+      "explanation": "Fair."
+    },
+    {
+      "question": "What is RR's main strength?",
+      "options": [
+        "Optimal waiting time",
+        "No overhead",
+        "Simple priorities",
+        "Good response time for interactive systems"
+      ],
+      "answer": 3,
+      "explanation": "Time sharing."
+    },
+    {
+      "question": "How does aging fix starvation in priority scheduling?",
+      "options": [
+        "Gradually raises the priority of long-waiting processes",
+        "Lowers priorities",
+        "Kills old processes",
+        "Uses FCFS"
+      ],
+      "answer": 0,
+      "explanation": "Eventually they run."
+    },
+    {
+      "question": "SJF is a special case of priority scheduling where priority is…",
+      "options": [
+        "Arrival time",
+        "Memory size",
+        "Process ID",
+        "The predicted next CPU burst"
+      ],
+      "answer": 3,
+      "explanation": "Shorter is higher priority."
+    },
+    {
+      "question": "Can priority scheduling be preemptive?",
+      "options": [
+        "Yes",
+        "Only in RR",
+        "No",
+        "Only in batch"
+      ],
+      "answer": 0,
+      "explanation": "A higher-priority arrival preempts."
+    },
+    {
+      "question": "With quantum 4, how many quanta does a 10 ms burst need?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "4 + 4 + 2."
+    },
+    {
+      "question": "What is the main drawback of priority scheduling?",
+      "options": [
+        "Convoy effect",
+        "Too fair",
+        "No preemption",
+        "Indefinite blocking (starvation) of low-priority processes"
+      ],
+      "answer": 3,
+      "explanation": "Fixed by aging."
+    }
+  ],
+  "multilevel-queue-multilevel-feedback-queue-and-multiprocessor-scheduling": [
+    {
+      "question": "In a multilevel queue, can processes move between queues?",
+      "options": [
+        "No, they are assigned permanently",
+        "Only up",
+        "Only down",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "Unlike MLFQ."
+    },
+    {
+      "question": "What happens in MLFQ when a process uses its full quantum?",
+      "options": [
+        "No change",
+        "Promoted",
+        "Demoted to a lower-priority queue",
+        "Terminated"
+      ],
+      "answer": 2,
+      "explanation": "CPU-bound jobs sink."
+    },
+    {
+      "question": "How does MLFQ prevent starvation?",
+      "options": [
+        "It can't",
+        "Aging: promote long-waiting processes",
+        "FCFS",
+        "Killing jobs"
+      ],
+      "answer": 1,
+      "explanation": "Priority boost."
+    },
+    {
+      "question": "Why is MLFQ called the most general scheduler?",
+      "options": [
+        "It is simple",
+        "It has no parameters",
+        "It can be configured to approximate many algorithms",
+        "It is the fastest"
+      ],
+      "answer": 2,
+      "explanation": "But complex to tune."
+    },
+    {
+      "question": "Who schedules user-level threads?",
+      "options": [
+        "The kernel",
+        "The hardware",
+        "The disk",
+        "The thread library within the process"
+      ],
+      "answer": 3,
+      "explanation": "Process-contention scope."
+    },
+    {
+      "question": "What is processor affinity?",
+      "options": [
+        "Preferring to keep a process on the same CPU to reuse its cache",
+        "Hyper-threading",
+        "Load balancing",
+        "CPU speed"
+      ],
+      "answer": 0,
+      "explanation": "Soft vs hard affinity."
+    },
+    {
+      "question": "What is push migration?",
+      "options": [
+        "A process requests to move",
+        "Swapping",
+        "Interrupts",
+        "A task periodically moves processes from busy to idle CPUs"
+      ],
+      "answer": 3,
+      "explanation": "Pull: idle CPUs take work."
+    },
+    {
+      "question": "Which processes usually go in the highest-priority queue?",
+      "options": [
+        "CPU-bound jobs",
+        "Batch jobs",
+        "Interactive or system processes",
+        "Background jobs"
+      ],
+      "answer": 2,
+      "explanation": "Short response time."
+    },
+    {
+      "question": "How are queues scheduled in a multilevel queue?",
+      "options": [
+        "FCFS only",
+        "Fixed priority between queues or time slicing among them",
+        "Randomly",
+        "Not at all"
+      ],
+      "answer": 1,
+      "explanation": "Inter-queue policy."
+    },
+    {
+      "question": "Where does a new process start in MLFQ?",
+      "options": [
+        "Highest-priority queue",
+        "Middle",
+        "Random",
+        "Lowest queue"
+      ],
+      "answer": 0,
+      "explanation": "Assumed interactive until proven otherwise."
+    }
+  ],
+  "evaluating-scheduling-algorithms-deterministic-modeling-queueing-and-simulation": [
+    {
+      "question": "What does deterministic modeling do?",
+      "options": [
+        "Uses random data",
+        "Computes exact performance for a specific fixed workload",
+        "Implementation",
+        "Simulation"
+      ],
+      "answer": 1,
+      "explanation": "Simple but workload-specific."
+    },
+    {
+      "question": "What is Little's formula?",
+      "options": [
+        "W = n × λ",
+        "λ = n + W",
+        "n = λ + W",
+        "n = λ × W"
+      ],
+      "answer": 3,
+      "explanation": "Holds for any scheduling algorithm in steady state."
+    },
+    {
+      "question": "In Little's formula, what does λ mean?",
+      "options": [
+        "Queue length",
+        "Waiting time",
+        "Average arrival rate",
+        "Burst time"
+      ],
+      "answer": 2,
+      "explanation": "Processes per second."
+    },
+    {
+      "question": "If 7 processes arrive per second and the queue averages 14, what is the average wait W?",
+      "options": [
+        "7 s",
+        "98 s",
+        "2 s",
+        "0.5 s"
+      ],
+      "answer": 2,
+      "explanation": "W = n/λ = 14/7."
+    },
+    {
+      "question": "What is trace-driven simulation?",
+      "options": [
+        "Using recorded real system event sequences as input",
+        "Implementation",
+        "Random inputs",
+        "Formulas"
+      ],
+      "answer": 0,
+      "explanation": "More realistic."
+    },
+    {
+      "question": "What is the main drawback of simulation?",
+      "options": [
+        "No results",
+        "Cost in time, computation and storage",
+        "Inaccuracy",
+        "Too simple"
+      ],
+      "answer": 1,
+      "explanation": "Detailed models are expensive."
+    },
+    {
+      "question": "Which evaluation method is the only fully accurate one?",
+      "options": [
+        "Simulation",
+        "Queueing models",
+        "Implementing it in a real system",
+        "Deterministic modeling"
+      ],
+      "answer": 2,
+      "explanation": "But costly and workloads change."
+    },
+    {
+      "question": "What do queueing models use?",
+      "options": [
+        "Exact jobs",
+        "Probability distributions of arrivals and bursts",
+        "Gantt charts",
+        "Traces"
+      ],
+      "answer": 1,
+      "explanation": "Mathematical analysis."
+    },
+    {
+      "question": "In the book's example, which algorithm had the lowest average wait?",
+      "options": [
+        "FCFS (28)",
+        "RR (23)",
+        "All equal",
+        "SJF (13)"
+      ],
+      "answer": 3,
+      "explanation": "SJF is optimal."
+    },
+    {
+      "question": "Why can implementation results drift over time?",
+      "options": [
+        "No drift",
+        "Users and programs adapt their behaviour to the scheduler",
+        "Hardware wears",
+        "Bugs"
+      ],
+      "answer": 1,
+      "explanation": "Feedback effects."
+    }
+  ],
+  "real-time-cpu-scheduling-rate-monotonic-and-earliest-deadline-first": [
+    {
+      "question": "What is the CPU utilization of a periodic task with t = 20 and p = 50?",
+      "options": [
+        "2.5",
+        "0.2",
+        "0.4",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "t/p."
+    },
+    {
+      "question": "How does rate-monotonic assign priority?",
+      "options": [
+        "Shorter period gets higher priority (static)",
+        "Earliest deadline",
+        "FCFS",
+        "Random"
+      ],
+      "answer": 0,
+      "explanation": "Fixed priorities."
+    },
+    {
+      "question": "What is the RM utilization bound as N → ∞?",
+      "options": [
+        "83%",
+        "50%",
+        "About 69% (ln 2)",
+        "100%"
+      ],
+      "answer": 2,
+      "explanation": "N(2^(1/N) − 1)."
+    },
+    {
+      "question": "How does EDF assign priority?",
+      "options": [
+        "Dynamically, by the earliest absolute deadline",
+        "Random",
+        "By period",
+        "Static"
+      ],
+      "answer": 0,
+      "explanation": "Priorities change over time."
+    },
+    {
+      "question": "What is the theoretical maximum utilization for EDF?",
+      "options": [
+        "100%",
+        "50%",
+        "83%",
+        "69%"
+      ],
+      "answer": 0,
+      "explanation": "Ignoring overheads."
+    },
+    {
+      "question": "What is the RM bound for two tasks?",
+      "options": [
+        "50%",
+        "69%",
+        "100%",
+        "About 83%"
+      ],
+      "answer": 3,
+      "explanation": "2(√2 − 1)."
+    },
+    {
+      "question": "What is a hard real-time requirement?",
+      "options": [
+        "No deadlines",
+        "Best effort",
+        "Missing a deadline is a system failure",
+        "Priority only"
+      ],
+      "answer": 2,
+      "explanation": "Soft real-time only prioritizes."
+    },
+    {
+      "question": "Which latencies must an RTOS minimize?",
+      "options": [
+        "Memory size",
+        "Network latency",
+        "Disk latency",
+        "Interrupt latency and dispatch latency"
+      ],
+      "answer": 3,
+      "explanation": "Event latency."
+    },
+    {
+      "question": "What is proportional-share scheduling?",
+      "options": [
+        "EDF",
+        "Priority",
+        "FCFS",
+        "Allocating T shares among tasks, each getting N/T of CPU time"
+      ],
+      "answer": 3,
+      "explanation": "Admission control is required."
+    },
+    {
+      "question": "Among static-priority schemes, RM is…",
+      "options": [
+        "Unusable",
+        "Optimal",
+        "Random",
+        "The worst"
+      ],
+      "answer": 1,
+      "explanation": "If RM can't schedule it, no static scheme can."
+    }
+  ],
+  "deadlocks-conditions-and-resource-allocation-graphs": [
+    {
+      "question": "Which is NOT a necessary deadlock condition?",
+      "options": [
+        "Preemption",
+        "Mutual exclusion",
+        "Circular wait",
+        "Hold and wait"
+      ],
+      "answer": 0,
+      "explanation": "The condition is NO preemption."
+    },
+    {
+      "question": "Must all four Coffman conditions hold for deadlock?",
+      "options": [
+        "Yes, simultaneously",
+        "No, any one",
+        "Only two",
+        "Only circular wait"
+      ],
+      "answer": 0,
+      "explanation": "Break one to prevent deadlock."
+    },
+    {
+      "question": "In a RAG, what does an edge P → R mean?",
+      "options": [
+        "R assigned to P",
+        "Nothing",
+        "P requests R",
+        "P releases R"
+      ],
+      "answer": 2,
+      "explanation": "A request edge."
+    },
+    {
+      "question": "In a RAG, what does an edge R → P mean?",
+      "options": [
+        "Release",
+        "P requests R",
+        "R is assigned to P",
+        "Deadlock"
+      ],
+      "answer": 2,
+      "explanation": "An assignment edge."
+    },
+    {
+      "question": "With single-instance resources, a cycle in the RAG means…",
+      "options": [
+        "Starvation",
+        "Deadlock",
+        "Possible deadlock",
+        "No deadlock"
+      ],
+      "answer": 1,
+      "explanation": "Cycle ⇔ deadlock."
+    },
+    {
+      "question": "With multiple-instance resources, a cycle means…",
+      "options": [
+        "No deadlock",
+        "Starvation",
+        "Definite deadlock",
+        "Deadlock is possible but not certain"
+      ],
+      "answer": 3,
+      "explanation": "Need further analysis."
+    },
+    {
+      "question": "How does deadlock differ from starvation?",
+      "options": [
+        "Deadlock: processes wait forever on each other; starvation: a process waits indefinitely while others progress",
+        "Same",
+        "No difference",
+        "Starvation is circular"
+      ],
+      "answer": 0,
+      "explanation": "Distinct problems."
+    },
+    {
+      "question": "What is a preemptable resource?",
+      "options": [
+        "Lock",
+        "Printer",
+        "Memory or CPU, which can be taken away safely",
+        "Tape drive"
+      ],
+      "answer": 2,
+      "explanation": "Non-preemptable: printer, mutex."
+    },
+    {
+      "question": "What does hold and wait mean?",
+      "options": [
+        "Waits without holding",
+        "A process holds at least one resource while waiting for others",
+        "Releases all",
+        "Holds nothing"
+      ],
+      "answer": 1,
+      "explanation": "One of the four conditions."
+    },
+    {
+      "question": "In a RAG, what does a rectangle with dots represent?",
+      "options": [
+        "A process",
+        "A cycle",
+        "An edge",
+        "A resource type with instances"
+      ],
+      "answer": 3,
+      "explanation": "Circles are processes."
+    }
+  ],
+  "deadlock-handling-prevention-avoidance-banker-s-algorithm-detection-and-recovery": [
+    {
+      "question": "What is the ostrich algorithm?",
+      "options": [
+        "Detection",
+        "Avoidance",
+        "Prevention",
+        "Ignoring deadlocks because they are rare"
+      ],
+      "answer": 3,
+      "explanation": "Used by most desktop OSes."
+    },
+    {
+      "question": "Which prevention technique is the most practical?",
+      "options": [
+        "Resource ordering (prevents circular wait)",
+        "Breaking mutual exclusion",
+        "Requesting everything at once",
+        "Preempting everything"
+      ],
+      "answer": 0,
+      "explanation": "Number the resources."
+    },
+    {
+      "question": "How is Need computed in the Banker's algorithm?",
+      "options": [
+        "Available − Max",
+        "Max + Allocation",
+        "Allocation − Max",
+        "Max − Allocation"
+      ],
+      "answer": 3,
+      "explanation": "Remaining claim."
+    },
+    {
+      "question": "What does a safe state guarantee?",
+      "options": [
+        "Speed",
+        "Starvation",
+        "Deadlock",
+        "No deadlock: some safe sequence exists"
+      ],
+      "answer": 3,
+      "explanation": "Unsafe means deadlock is possible, not certain."
+    },
+    {
+      "question": "What does Banker's algorithm require in advance?",
+      "options": [
+        "Priority",
+        "Each process's maximum resource needs",
+        "Execution time",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "A limitation in practice."
+    },
+    {
+      "question": "How is deadlock detected for single-instance resources?",
+      "options": [
+        "Counting",
+        "A cycle in the wait-for graph",
+        "Timeouts only",
+        "Banker's"
+      ],
+      "answer": 1,
+      "explanation": "A collapsed RAG."
+    },
+    {
+      "question": "Which is a recovery method?",
+      "options": [
+        "Add RAM",
+        "Reboot the disk",
+        "Terminate processes or preempt resources (with rollback)",
+        "Ignore"
+      ],
+      "answer": 2,
+      "explanation": "Choose a victim."
+    },
+    {
+      "question": "Which prevention breaks hold and wait?",
+      "options": [
+        "Spooling",
+        "Preemption",
+        "Request all resources at once before starting",
+        "Ordering"
+      ],
+      "answer": 2,
+      "explanation": "Poor utilization."
+    },
+    {
+      "question": "Available = 3; P1 needs 2, P2 needs 4. Which can safely run first?",
+      "options": [
+        "Both",
+        "Neither",
+        "P2",
+        "P1"
+      ],
+      "answer": 3,
+      "explanation": "Need ≤ Available."
+    },
+    {
+      "question": "What is the downside of avoidance?",
+      "options": [
+        "Overhead and conservative resource allocation",
+        "No safety",
+        "Causes deadlock",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Runs the safety check on every request."
+    }
+  ],
+  "memory-management-basics-address-binding-logical-vs-physical-addresses-and-swapping": [
+    {
+      "question": "Which binding time requires hardware (MMU) support?",
+      "options": [
+        "Link time",
+        "Execution time",
+        "Load time",
+        "Compile time"
+      ],
+      "answer": 1,
+      "explanation": "Processes can move during execution."
+    },
+    {
+      "question": "What generates logical addresses?",
+      "options": [
+        "RAM",
+        "MMU",
+        "The CPU",
+        "Disk"
+      ],
+      "answer": 2,
+      "explanation": "Also called virtual addresses."
+    },
+    {
+      "question": "What does the MMU do?",
+      "options": [
+        "Allocates disk",
+        "Translates logical addresses to physical at run time",
+        "Caches files",
+        "Schedules"
+      ],
+      "answer": 1,
+      "explanation": "Memory Management Unit."
+    },
+    {
+      "question": "With base/limit registers, physical address = ?",
+      "options": [
+        "logical − base",
+        "base + logical",
+        "base × logical",
+        "limit + logical"
+      ],
+      "answer": 1,
+      "explanation": "Trap if logical ≥ limit."
+    },
+    {
+      "question": "What happens if logical address ≥ limit?",
+      "options": [
+        "Reads 0",
+        "Wraps",
+        "Trap (addressing error)",
+        "Allocates more"
+      ],
+      "answer": 2,
+      "explanation": "Protection."
+    },
+    {
+      "question": "What is swapping?",
+      "options": [
+        "Caching",
+        "Swapping CPUs",
+        "Moving whole processes between memory and disk",
+        "Paging only"
+      ],
+      "answer": 2,
+      "explanation": "Backing store."
+    },
+    {
+      "question": "Compile-time binding produces…",
+      "options": [
+        "Virtual code",
+        "Absolute code",
+        "Bytecode",
+        "Relocatable code"
+      ],
+      "answer": 1,
+      "explanation": "The load location must be known."
+    },
+    {
+      "question": "What does load-time binding produce?",
+      "options": [
+        "Relocatable code",
+        "Scripts",
+        "Absolute code",
+        "No code"
+      ],
+      "answer": 0,
+      "explanation": "Final addresses fixed at load."
+    },
+    {
+      "question": "What is the major cost of swapping?",
+      "options": [
+        "Memory",
+        "Cache",
+        "Transfer time to and from disk",
+        "CPU"
+      ],
+      "answer": 2,
+      "explanation": "Proportional to memory size."
+    },
+    {
+      "question": "Where are logical and physical addresses equal?",
+      "options": [
+        "Never",
+        "Compile-time and load-time binding",
+        "Always",
+        "Execution-time binding"
+      ],
+      "answer": 1,
+      "explanation": "They differ with execution-time binding."
+    }
+  ],
+  "contiguous-memory-allocation-partitions-fit-algorithms-and-fragmentation": [
+    {
+      "question": "Fixed partitioning mainly causes…",
+      "options": [
+        "Internal fragmentation",
+        "No fragmentation",
+        "Thrashing",
+        "External fragmentation"
+      ],
+      "answer": 0,
+      "explanation": "Unused space inside a partition."
+    },
+    {
+      "question": "Variable partitioning mainly causes…",
+      "options": [
+        "External fragmentation",
+        "No fragmentation",
+        "Internal fragmentation",
+        "Belady's anomaly"
+      ],
+      "answer": 0,
+      "explanation": "Scattered free holes."
+    },
+    {
+      "question": "Which algorithm picks the smallest hole that is big enough?",
+      "options": [
+        "Best fit",
+        "Worst fit",
+        "Next fit",
+        "First fit"
+      ],
+      "answer": 0,
+      "explanation": "Leaves the smallest leftover."
+    },
+    {
+      "question": "Which algorithm picks the largest hole?",
+      "options": [
+        "Next fit",
+        "Best fit",
+        "Worst fit",
+        "First fit"
+      ],
+      "answer": 2,
+      "explanation": "Generally performs worst."
+    },
+    {
+      "question": "What does next fit do?",
+      "options": [
+        "Picks the largest",
+        "Picks the smallest",
+        "Restarts from the beginning",
+        "Continues searching from where the last allocation ended"
+      ],
+      "answer": 3,
+      "explanation": "A variant of first fit."
+    },
+    {
+      "question": "What cures external fragmentation?",
+      "options": [
+        "Compaction or paging",
+        "More processes",
+        "Larger partitions",
+        "Best fit"
+      ],
+      "answer": 0,
+      "explanation": "Compaction needs dynamic relocation."
+    },
+    {
+      "question": "Holes of 100K, 500K, 200K, 300K, 600K. With first fit, where does a 212K request go?",
+      "options": [
+        "300K",
+        "600K",
+        "100K",
+        "500K"
+      ],
+      "answer": 3,
+      "explanation": "The first hole that is large enough."
+    },
+    {
+      "question": "With best fit, where does the same 212K request go?",
+      "options": [
+        "300K",
+        "600K",
+        "200K",
+        "500K"
+      ],
+      "answer": 0,
+      "explanation": "The smallest hole ≥ 212K."
+    },
+    {
+      "question": "What is the 50-percent rule?",
+      "options": [
+        "Half the processes swap",
+        "Nothing",
+        "Half of memory is free",
+        "For N allocated blocks, about 0.5N blocks are lost to fragmentation (first fit)"
+      ],
+      "answer": 3,
+      "explanation": "One-third of memory may be unusable."
+    },
+    {
+      "question": "Which fit algorithms are usually better?",
+      "options": [
+        "All equal",
+        "Worst fit",
+        "First fit and best fit",
+        "Next fit only"
+      ],
+      "answer": 2,
+      "explanation": "First fit is usually fastest."
+    }
+  ],
+  "paging-pages-frames-page-tables-and-address-translation": [
+    {
+      "question": "What is the relationship between page size and frame size?",
+      "options": [
+        "Frames are larger",
+        "Unrelated",
+        "Pages are larger",
+        "They are equal"
+      ],
+      "answer": 3,
+      "explanation": "A page fits exactly in a frame."
+    },
+    {
+      "question": "What does the page table map?",
+      "options": [
+        "Addresses to files",
+        "Page numbers to frame numbers",
+        "Processes to CPUs",
+        "Frames to disks"
+      ],
+      "answer": 1,
+      "explanation": "Per process."
+    },
+    {
+      "question": "Does paging have external fragmentation?",
+      "options": [
+        "Always",
+        "Yes",
+        "Only with small pages",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Only internal fragmentation in the last page."
+    },
+    {
+      "question": "With 4 KB pages, how many offset bits are needed?",
+      "options": [
+        "10",
+        "16",
+        "12",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "2¹² = 4096."
+    },
+    {
+      "question": "What is the physical address formula?",
+      "options": [
+        "page + offset",
+        "page × frame",
+        "frame × page size + offset",
+        "offset − frame"
+      ],
+      "answer": 2,
+      "explanation": "Concatenate frame and offset bits."
+    },
+    {
+      "question": "What does the TLB cache?",
+      "options": [
+        "Recent page-to-frame translations",
+        "Data",
+        "Files",
+        "Instructions"
+      ],
+      "answer": 0,
+      "explanation": "Translation Lookaside Buffer."
+    },
+    {
+      "question": "How many memory accesses does a TLB miss require (single-level table)?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "Page table, then data."
+    },
+    {
+      "question": "What is the effective access time with hit ratio h?",
+      "options": [
+        "TLB + mem",
+        "h(TLB + mem) + (1 − h)(TLB + 2 × mem)",
+        "h × mem",
+        "2 × mem"
+      ],
+      "answer": 1,
+      "explanation": "Weighted average."
+    },
+    {
+      "question": "What does the valid/invalid bit in a PTE show?",
+      "options": [
+        "Read-only",
+        "Cached",
+        "Dirty page",
+        "Whether the page is legal or in memory"
+      ],
+      "answer": 3,
+      "explanation": "Invalid leads to a trap."
+    },
+    {
+      "question": "What is the trade-off of larger pages?",
+      "options": [
+        "Smaller page tables but more internal fragmentation",
+        "More tables",
+        "Less I/O efficiency",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Page size trade-off."
+    }
+  ],
+  "multilevel-hashed-and-inverted-page-tables": [
+    {
+      "question": "How large is a flat page table for a 32-bit space with 4 KB pages and 4-byte entries?",
+      "options": [
+        "4 KB",
+        "1 MB",
+        "4 GB",
+        "4 MB"
+      ],
+      "answer": 3,
+      "explanation": "2²⁰ entries × 4 bytes."
+    },
+    {
+      "question": "Why use multilevel paging?",
+      "options": [
+        "Unused regions need no inner tables, saving memory",
+        "Simpler",
+        "No TLB needed",
+        "Faster lookups"
+      ],
+      "answer": 0,
+      "explanation": "Page the page table."
+    },
+    {
+      "question": "In two-level paging, what does p1 index?",
+      "options": [
+        "The frame",
+        "The offset",
+        "The outer page table",
+        "Inner table"
+      ],
+      "answer": 2,
+      "explanation": "p2 indexes the inner table."
+    },
+    {
+      "question": "What is a drawback of multilevel tables?",
+      "options": [
+        "More memory accesses per translation on a TLB miss",
+        "More memory",
+        "Fragmentation",
+        "No protection"
+      ],
+      "answer": 0,
+      "explanation": "The TLB hides it."
+    },
+    {
+      "question": "When are hashed page tables commonly used?",
+      "options": [
+        "16-bit systems",
+        "Address spaces larger than 32 bits",
+        "Only embedded",
+        "Never"
+      ],
+      "answer": 1,
+      "explanation": "Hash of the virtual page number."
+    },
+    {
+      "question": "What is an inverted page table?",
+      "options": [
+        "No entries",
+        "One entry per physical frame, system-wide",
+        "One per process",
+        "Per page"
+      ],
+      "answer": 1,
+      "explanation": "Its size is proportional to physical memory."
+    },
+    {
+      "question": "What is the downside of inverted tables?",
+      "options": [
+        "Too big",
+        "No sharing problems",
+        "No protection",
+        "Searching is slow and needs hashing"
+      ],
+      "answer": 3,
+      "explanation": "Shared memory is also harder."
+    },
+    {
+      "question": "What does an inverted-table entry contain?",
+      "options": [
+        "Process ID and virtual page number",
+        "File name",
+        "Only the frame",
+        "Offset"
+      ],
+      "answer": 0,
+      "explanation": "Identifies the owner."
+    },
+    {
+      "question": "How many levels does x86-64 typically use?",
+      "options": [
+        "2",
+        "1",
+        "10",
+        "4 (or 5)"
+      ],
+      "answer": 3,
+      "explanation": "PML4 and beyond."
+    },
+    {
+      "question": "Which page table size scales with physical memory rather than virtual?",
+      "options": [
+        "Inverted",
+        "Hashed",
+        "Multilevel",
+        "Flat"
+      ],
+      "answer": 0,
+      "explanation": "One per frame."
+    }
+  ],
+  "segmentation-and-segmentation-with-paging": [
+    {
+      "question": "What is a segment?",
+      "options": [
+        "A fixed-size block",
+        "A variable-size logical unit like code, stack or data",
+        "A frame",
+        "A page"
+      ],
+      "answer": 1,
+      "explanation": "Matches the programmer's view."
+    },
+    {
+      "question": "What is the segmentation address format?",
+      "options": [
+        "⟨segment number, offset⟩",
+        "⟨base, limit⟩",
+        "⟨frame, offset⟩",
+        "⟨page, offset⟩"
+      ],
+      "answer": 0,
+      "explanation": "⟨s, d⟩."
+    },
+    {
+      "question": "What happens if offset d ≥ limit[s]?",
+      "options": [
+        "Wraps",
+        "Allocates",
+        "Trap (addressing error)",
+        "Ignored"
+      ],
+      "answer": 2,
+      "explanation": "Protection check."
+    },
+    {
+      "question": "What is the physical address in segmentation?",
+      "options": [
+        "s × d",
+        "base × limit",
+        "limit + d",
+        "base[s] + d"
+      ],
+      "answer": 3,
+      "explanation": "After the limit check."
+    },
+    {
+      "question": "What fragmentation does segmentation suffer from?",
+      "options": [
+        "External",
+        "None",
+        "Both equally",
+        "Internal"
+      ],
+      "answer": 0,
+      "explanation": "Variable-sized segments."
+    },
+    {
+      "question": "What is an advantage of segmentation?",
+      "options": [
+        "Natural protection and sharing by logical unit",
+        "Fixed sizes",
+        "Simpler hardware",
+        "No fragmentation"
+      ],
+      "answer": 0,
+      "explanation": "e.g. a read-only code segment."
+    },
+    {
+      "question": "What is segmented paging?",
+      "options": [
+        "No paging",
+        "Swapping",
+        "Pages into segments",
+        "Each segment is divided into pages"
+      ],
+      "answer": 3,
+      "explanation": "Removes external fragmentation."
+    },
+    {
+      "question": "Which architecture historically used segmentation with paging?",
+      "options": [
+        "Intel x86 (IA-32)",
+        "MIPS",
+        "ARM",
+        "RISC-V"
+      ],
+      "answer": 0,
+      "explanation": "Mostly flat in 64-bit mode."
+    },
+    {
+      "question": "How do paging and segmentation differ in what users see?",
+      "options": [
+        "Neither is visible",
+        "Same",
+        "Segmentation is invisible",
+        "Paging is invisible to programmers; segmentation is visible"
+      ],
+      "answer": 3,
+      "explanation": "Logical vs physical division."
+    },
+    {
+      "question": "What does the segment table store?",
+      "options": [
+        "Pages",
+        "Frames only",
+        "Files",
+        "Base and limit per segment"
+      ],
+      "answer": 3,
+      "explanation": "Plus protection bits."
+    }
+  ],
+  "virtual-memory-and-demand-paging": [
+    {
+      "question": "What does virtual memory allow?",
+      "options": [
+        "Programs larger than physical memory, with only part of them loaded",
+        "No paging",
+        "No disk",
+        "Faster CPUs"
+      ],
+      "answer": 0,
+      "explanation": "Separates logical memory from physical memory."
+    },
+    {
+      "question": "What is demand paging?",
+      "options": [
+        "Loading everything at start",
+        "Swapping processes",
+        "Loading a page only when it is first referenced",
+        "Prefetching all"
+      ],
+      "answer": 2,
+      "explanation": "A lazy swapper (pager)."
+    },
+    {
+      "question": "What triggers a page fault?",
+      "options": [
+        "Accessing a page marked invalid (not in memory)",
+        "Disk errors",
+        "A TLB hit",
+        "Interrupts"
+      ],
+      "answer": 0,
+      "explanation": "Trap to the OS."
+    },
+    {
+      "question": "After a page fault is handled, what happens to the instruction?",
+      "options": [
+        "It is skipped",
+        "It is restarted",
+        "The process is killed",
+        "It ends"
+      ],
+      "answer": 1,
+      "explanation": "Re-executed transparently."
+    },
+    {
+      "question": "What is the EAT formula with demand paging?",
+      "options": [
+        "ma + p",
+        "p × ma",
+        "ma / p",
+        "(1 − p) × ma + p × page-fault time"
+      ],
+      "answer": 3,
+      "explanation": "p must be extremely small."
+    },
+    {
+      "question": "What is copy-on-write?",
+      "options": [
+        "Sharing pages until one process writes, then copying that page",
+        "Disabling writes",
+        "Copying all pages at fork",
+        "Writing to disk"
+      ],
+      "answer": 0,
+      "explanation": "Makes fork() fast."
+    },
+    {
+      "question": "What is pure demand paging?",
+      "options": [
+        "Starting with no pages in memory",
+        "No paging",
+        "Preloading",
+        "Segmentation"
+      ],
+      "answer": 0,
+      "explanation": "Every first access faults."
+    },
+    {
+      "question": "Why does demand paging work well?",
+      "options": [
+        "Big caches",
+        "Large disks",
+        "Fast CPUs",
+        "Locality of reference"
+      ],
+      "answer": 3,
+      "explanation": "Processes use a small working set."
+    },
+    {
+      "question": "What is the dirty (modify) bit for?",
+      "options": [
+        "Showing whether a page must be written back before eviction",
+        "Security",
+        "Validity",
+        "Caching"
+      ],
+      "answer": 0,
+      "explanation": "Clean pages are simply discarded."
+    },
+    {
+      "question": "Which frame allocation gives frames in proportion to process size?",
+      "options": [
+        "Random",
+        "Proportional allocation",
+        "Global",
+        "Equal"
+      ],
+      "answer": 1,
+      "explanation": "Equal gives the same number to each."
+    }
+  ],
+  "page-replacement-algorithms-fifo-optimal-lru-and-approximations": [
+    {
+      "question": "Which algorithm suffers from Belady's anomaly?",
+      "options": [
+        "LFU stack",
+        "FIFO",
+        "Optimal",
+        "LRU"
+      ],
+      "answer": 1,
+      "explanation": "More frames can cause more faults."
+    },
+    {
+      "question": "What does the optimal algorithm evict?",
+      "options": [
+        "The least recently used",
+        "The oldest page",
+        "A random page",
+        "The page used furthest in the future"
+      ],
+      "answer": 3,
+      "explanation": "Not implementable; used as a benchmark."
+    },
+    {
+      "question": "What does LRU evict?",
+      "options": [
+        "The newest page",
+        "A random page",
+        "The page unused for the longest time",
+        "The most used"
+      ],
+      "answer": 2,
+      "explanation": "Approximates optimal."
+    },
+    {
+      "question": "Reference string 1,2,3,4,1,2,5,1,2,3,4,5 with FIFO and 3 frames: how many faults?",
+      "options": [
+        "10",
+        "9",
+        "8",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "Classic Belady example."
+    },
+    {
+      "question": "The same string with FIFO and 4 frames gives…",
+      "options": [
+        "6",
+        "9",
+        "8",
+        "10"
+      ],
+      "answer": 3,
+      "explanation": "More frames, more faults."
+    },
+    {
+      "question": "Why don't stack algorithms like LRU show Belady's anomaly?",
+      "options": [
+        "They are random",
+        "Luck",
+        "They use disk",
+        "The pages in n frames are always a subset of those in n + 1 frames"
+      ],
+      "answer": 3,
+      "explanation": "Inclusion property."
+    },
+    {
+      "question": "What is the clock (second-chance) algorithm?",
+      "options": [
+        "FIFO that skips (and clears) pages whose reference bit is set",
+        "Optimal",
+        "FIFO without reference bits",
+        "Random"
+      ],
+      "answer": 0,
+      "explanation": "An LRU approximation."
+    },
+    {
+      "question": "Why is exact LRU rarely implemented?",
+      "options": [
+        "Inaccurate",
+        "Patent",
+        "Belady",
+        "Too expensive: needs timestamps or a stack update on every access"
+      ],
+      "answer": 3,
+      "explanation": "Use approximations."
+    },
+    {
+      "question": "NRU classifies pages by…",
+      "options": [
+        "Size",
+        "Reference and modify bits",
+        "Age",
+        "Owner"
+      ],
+      "answer": 1,
+      "explanation": "Four classes."
+    },
+    {
+      "question": "String 7,0,1,2,0,3,0,4 with 3 frames and optimal: how many faults?",
+      "options": [
+        "5",
+        "4",
+        "7",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "7,0,1 fault; 2 replaces 7; 3 replaces 1; 4 replaces 2."
+    }
+  ],
+  "thrashing-working-sets-and-caching": [
+    {
+      "question": "What is thrashing?",
+      "options": [
+        "Fast paging",
+        "Spending more time paging than executing",
+        "A deadlock",
+        "A disk crash"
+      ],
+      "answer": 1,
+      "explanation": "CPU utilization collapses."
+    },
+    {
+      "question": "What happens if the OS raises multiprogramming during thrashing?",
+      "options": [
+        "No effect",
+        "It gets worse",
+        "It fixes itself",
+        "It improves"
+      ],
+      "answer": 1,
+      "explanation": "More competition for frames."
+    },
+    {
+      "question": "What is the working set?",
+      "options": [
+        "Disk blocks",
+        "All pages",
+        "Pages referenced in the last Δ references",
+        "Free frames"
+      ],
+      "answer": 2,
+      "explanation": "Denning's model."
+    },
+    {
+      "question": "What should the OS do if total working-set size > available frames?",
+      "options": [
+        "Suspend (swap out) a process",
+        "Add processes",
+        "Ignore",
+        "Increase Δ"
+      ],
+      "answer": 0,
+      "explanation": "Prevent thrashing."
+    },
+    {
+      "question": "What does page-fault frequency control do?",
+      "options": [
+        "Fixes Δ",
+        "Kills processes",
+        "Increases page size",
+        "Adjusts a process's frames to keep its fault rate within bounds"
+      ],
+      "answer": 3,
+      "explanation": "Direct feedback."
+    },
+    {
+      "question": "What does a Δ that is too small do?",
+      "options": [
+        "Misses the entire locality",
+        "Covers the whole program",
+        "Has no effect",
+        "Causes Belady"
+      ],
+      "answer": 0,
+      "explanation": "Too large covers several localities."
+    },
+    {
+      "question": "What is the main cause of thrashing?",
+      "options": [
+        "Fast disks",
+        "Small programs",
+        "Large pages",
+        "Processes lacking frames for their active pages"
+      ],
+      "answer": 3,
+      "explanation": "Insufficient frames."
+    },
+    {
+      "question": "How is cache performance measured?",
+      "options": [
+        "Hit ratio and effective access time",
+        "Color",
+        "Size",
+        "Price"
+      ],
+      "answer": 0,
+      "explanation": "Higher hit ratio is better."
+    },
+    {
+      "question": "Which locality says recently used data will likely be used again?",
+      "options": [
+        "Spatial",
+        "Temporal",
+        "Sequential",
+        "Random"
+      ],
+      "answer": 1,
+      "explanation": "Spatial: nearby data."
+    },
+    {
+      "question": "Local replacement compared with global replacement…",
+      "options": [
+        "Is always slower",
+        "Causes more thrashing across processes",
+        "Is the same",
+        "Limits one process's thrashing from stealing others' frames"
+      ],
+      "answer": 3,
+      "explanation": "Isolation."
+    }
+  ],
+  "memory-mapped-files-kernel-memory-allocation-buddy-and-slab-and-other-vm-considerations": [
+    {
+      "question": "What does memory-mapping a file do?",
+      "options": [
+        "Maps file blocks into the address space so file I/O becomes memory access",
+        "Deletes it",
+        "Compresses it",
+        "Copies it to the stack"
+      ],
+      "answer": 0,
+      "explanation": "mmap()."
+    },
+    {
+      "question": "Can memory-mapped files provide shared memory?",
+      "options": [
+        "Only on Windows",
+        "No",
+        "Yes, multiple processes can map the same file",
+        "Only read-only"
+      ],
+      "answer": 2,
+      "explanation": "A common IPC method."
+    },
+    {
+      "question": "What fragmentation does the buddy system suffer from?",
+      "options": [
+        "External only",
+        "Internal (requests rounded up to powers of 2)",
+        "Both equally",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "33 KB becomes 64 KB."
+    },
+    {
+      "question": "What is the main advantage of the buddy system?",
+      "options": [
+        "No fragmentation",
+        "Fixed sizes",
+        "Fast coalescing of free buddies",
+        "Simple tables"
+      ],
+      "answer": 2,
+      "explanation": "Merge adjacent buddies."
+    },
+    {
+      "question": "What does the slab allocator do?",
+      "options": [
+        "Uses powers of 2",
+        "Pages files",
+        "Swaps",
+        "Keeps per-object-type caches of preallocated objects"
+      ],
+      "answer": 3,
+      "explanation": "No fragmentation, fast allocation."
+    },
+    {
+      "question": "What is TLB reach?",
+      "options": [
+        "Number of TLB entries × page size",
+        "Miss penalty",
+        "Hit ratio",
+        "TLB size in bytes"
+      ],
+      "answer": 0,
+      "explanation": "Huge pages increase it."
+    },
+    {
+      "question": "What is prepaging?",
+      "options": [
+        "Demand paging",
+        "Swapping",
+        "Disabling paging",
+        "Loading pages before they are referenced"
+      ],
+      "answer": 3,
+      "explanation": "Helps if the guesses are right."
+    },
+    {
+      "question": "Why does loop order affect page faults for a 2-D array?",
+      "options": [
+        "Compiler bug",
+        "It doesn't",
+        "Row-major access touches pages sequentially; column-major can touch a new page every access",
+        "Cache size"
+      ],
+      "answer": 2,
+      "explanation": "e.g. 128 vs 16,384 faults."
+    },
+    {
+      "question": "What does a lock bit on a page do?",
+      "options": [
+        "Marks it dirty",
+        "Pins it in memory, e.g. during I/O",
+        "Encrypts it",
+        "Marks it invalid"
+      ],
+      "answer": 1,
+      "explanation": "Prevents eviction."
+    },
+    {
+      "question": "Why does the kernel need physically contiguous memory?",
+      "options": [
+        "Some hardware devices bypass the MMU and need contiguous buffers",
+        "Security",
+        "Speed only",
+        "It doesn't"
+      ],
+      "answer": 0,
+      "explanation": "Hence buddy allocation."
+    }
+  ],
+  "i-o-management-devices-controllers-dma-and-the-i-o-software-layers": [
+    {
+      "question": "Which is a block device?",
+      "options": [
+        "Keyboard",
+        "Disk",
+        "Printer",
+        "Mouse"
+      ],
+      "answer": 1,
+      "explanation": "Addressable blocks with seek."
+    },
+    {
+      "question": "Which is a character device?",
+      "options": [
+        "Hard disk",
+        "USB drive",
+        "SSD",
+        "Keyboard"
+      ],
+      "answer": 3,
+      "explanation": "A stream of bytes."
+    },
+    {
+      "question": "What is a device controller?",
+      "options": [
+        "A driver",
+        "Software",
+        "Hardware electronics with registers that operate the device",
+        "A file"
+      ],
+      "answer": 2,
+      "explanation": "The driver talks to it."
+    },
+    {
+      "question": "What is a device driver?",
+      "options": [
+        "A user program",
+        "Hardware",
+        "Device-specific OS code controlling a controller",
+        "A file system"
+      ],
+      "answer": 2,
+      "explanation": "Usually in the kernel."
+    },
+    {
+      "question": "What is the order of I/O methods by CPU efficiency?",
+      "options": [
+        "Polling < interrupts < DMA",
+        "All equal",
+        "DMA, interrupts, polling",
+        "Interrupts < polling"
+      ],
+      "answer": 0,
+      "explanation": "DMA frees the CPU during block transfers."
+    },
+    {
+      "question": "What is a goal of I/O software?",
+      "options": [
+        "No buffering",
+        "Device independence and uniform naming",
+        "Device dependence",
+        "More interrupts"
+      ],
+      "answer": 1,
+      "explanation": "Also error handling and buffering."
+    },
+    {
+      "question": "Which layer is closest to hardware?",
+      "options": [
+        "Applications",
+        "Device-independent software",
+        "Interrupt handlers",
+        "User-level software"
+      ],
+      "answer": 2,
+      "explanation": "Then drivers."
+    },
+    {
+      "question": "What is buffering?",
+      "options": [
+        "Deleting data",
+        "Temporarily storing data in memory to cope with speed mismatches",
+        "Paging",
+        "Encryption"
+      ],
+      "answer": 1,
+      "explanation": "Also adapts transfer sizes."
+    },
+    {
+      "question": "What is spooling used for?",
+      "options": [
+        "Sharing disks",
+        "Networking",
+        "Memory",
+        "Dedicated devices like printers: queue jobs on disk"
+      ],
+      "answer": 3,
+      "explanation": "Avoids device contention."
+    },
+    {
+      "question": "What is memory-mapped I/O?",
+      "options": [
+        "Paging",
+        "Device registers mapped into the memory address space",
+        "Disk files in RAM",
+        "DMA"
+      ],
+      "answer": 1,
+      "explanation": "Accessed with normal load/store."
+    }
+  ],
+  "application-i-o-interface-blocking-non-blocking-and-asynchronous-i-o-the-kernel-i-o-subsystem": [
+    {
+      "question": "What does blocking I/O do?",
+      "options": [
+        "Returns immediately",
+        "Notifies later",
+        "Suspends the process until the I/O completes",
+        "Never returns"
+      ],
+      "answer": 2,
+      "explanation": "Simplest model."
+    },
+    {
+      "question": "What does non-blocking I/O do?",
+      "options": [
+        "Returns immediately with whatever is available",
+        "Waits",
+        "Fails always",
+        "Notifies later"
+      ],
+      "answer": 0,
+      "explanation": "e.g. select/poll loops."
+    },
+    {
+      "question": "What does asynchronous I/O do?",
+      "options": [
+        "Copies twice",
+        "Polls",
+        "Returns at once and notifies on completion",
+        "Blocks"
+      ],
+      "answer": 2,
+      "explanation": "Signals or callbacks."
+    },
+    {
+      "question": "When is polling better than interrupts?",
+      "options": [
+        "Very fast devices where waiting is brief",
+        "Always",
+        "Never",
+        "Slow devices"
+      ],
+      "answer": 0,
+      "explanation": "Interrupt overhead may exceed the wait."
+    },
+    {
+      "question": "What is ioctl used for?",
+      "options": [
+        "Device-specific operations not covered by standard calls",
+        "Networking only",
+        "Memory",
+        "Reading files"
+      ],
+      "answer": 0,
+      "explanation": "Escape hatch."
+    },
+    {
+      "question": "What is double buffering?",
+      "options": [
+        "RAID",
+        "Mirroring",
+        "Two copies of a file",
+        "Using two buffers so one is filled while the other is processed"
+      ],
+      "answer": 3,
+      "explanation": "Decouples producer and consumer."
+    },
+    {
+      "question": "What are copy semantics?",
+      "options": [
+        "Caching",
+        "Sharing buffers",
+        "The data written is the version at the time of the call, even if the app changes the buffer later",
+        "Compression"
+      ],
+      "answer": 2,
+      "explanation": "The kernel copies the buffer."
+    },
+    {
+      "question": "Which kernel I/O service reorders requests for efficiency?",
+      "options": [
+        "Protection",
+        "Spooling",
+        "Buffering",
+        "I/O scheduling"
+      ],
+      "answer": 3,
+      "explanation": "e.g. disk scheduling."
+    },
+    {
+      "question": "How are network devices typically accessed?",
+      "options": [
+        "ioctl only",
+        "Block interface",
+        "Memory-mapped only",
+        "Socket interface"
+      ],
+      "answer": 3,
+      "explanation": "A separate class."
+    },
+    {
+      "question": "Why are I/O instructions privileged?",
+      "options": [
+        "No reason",
+        "So users cannot bypass protection and access devices directly",
+        "Simplicity",
+        "Speed"
+      ],
+      "answer": 1,
+      "explanation": "Requests go through system calls."
+    }
+  ],
+  "disk-structure-and-disk-scheduling-fcfs-sstf-scan-c-scan-look": [
+    {
+      "question": "What is disk access time?",
+      "options": [
+        "Transfer only",
+        "Seek only",
+        "Latency only",
+        "Seek + rotational latency + transfer time"
+      ],
+      "answer": 3,
+      "explanation": "Seek usually dominates."
+    },
+    {
+      "question": "Which algorithm may starve requests?",
+      "options": [
+        "SSTF",
+        "FCFS",
+        "C-SCAN",
+        "SCAN"
+      ],
+      "answer": 0,
+      "explanation": "Far requests may wait forever."
+    },
+    {
+      "question": "What does SCAN do?",
+      "options": [
+        "Random order",
+        "FCFS",
+        "Moves the head to one end serving requests, then reverses",
+        "Nearest first"
+      ],
+      "answer": 2,
+      "explanation": "The elevator algorithm."
+    },
+    {
+      "question": "What does C-SCAN do?",
+      "options": [
+        "Nearest first",
+        "Two-way service",
+        "Serves in one direction, then jumps back to the start",
+        "Random"
+      ],
+      "answer": 2,
+      "explanation": "More uniform wait times."
+    },
+    {
+      "question": "How does LOOK differ from SCAN?",
+      "options": [
+        "It serves nearest first",
+        "It reverses at the last request instead of the disk end",
+        "Same",
+        "It is random"
+      ],
+      "answer": 1,
+      "explanation": "Avoids useless travel."
+    },
+    {
+      "question": "Queue 98,183,37,122,14,124,65,67 with head at 53: total FCFS movement?",
+      "options": [
+        "208",
+        "300",
+        "236",
+        "640"
+      ],
+      "answer": 3,
+      "explanation": "The textbook result."
+    },
+    {
+      "question": "The same queue with SSTF gives…",
+      "options": [
+        "236",
+        "640",
+        "180",
+        "208"
+      ],
+      "answer": 0,
+      "explanation": "Nearest first."
+    },
+    {
+      "question": "Do SSDs need seek optimization?",
+      "options": [
+        "Only for reads",
+        "Yes",
+        "No, there are no moving heads",
+        "Only for writes"
+      ],
+      "answer": 2,
+      "explanation": "Usually FCFS/noop scheduling."
+    },
+    {
+      "question": "What is rotational latency?",
+      "options": [
+        "Transfer time",
+        "Waiting for the sector to rotate under the head",
+        "Arm movement",
+        "Controller delay"
+      ],
+      "answer": 1,
+      "explanation": "Average is half a rotation."
+    },
+    {
+      "question": "Which is fair but often slow?",
+      "options": [
+        "SSTF",
+        "LOOK",
+        "SCAN",
+        "FCFS"
+      ],
+      "answer": 3,
+      "explanation": "Serves in arrival order."
+    }
+  ],
+  "mass-storage-disk-management-swap-space-raid-and-stable-storage": [
+    {
+      "question": "What does RAID 0 provide?",
+      "options": [
+        "Mirroring",
+        "Double parity",
+        "Parity",
+        "Striping (speed, no redundancy)"
+      ],
+      "answer": 3,
+      "explanation": "One failure loses everything."
+    },
+    {
+      "question": "What does RAID 1 provide?",
+      "options": [
+        "Mirroring",
+        "Striping",
+        "Parity",
+        "No redundancy"
+      ],
+      "answer": 0,
+      "explanation": "Full copy."
+    },
+    {
+      "question": "What does RAID 5 use?",
+      "options": [
+        "Dedicated parity disk",
+        "Mirroring",
+        "No parity",
+        "Block striping with distributed parity"
+      ],
+      "answer": 3,
+      "explanation": "Survives one disk failure."
+    },
+    {
+      "question": "How many disk failures does RAID 6 tolerate?",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "Dual parity."
+    },
+    {
+      "question": "How is parity computed in RAID?",
+      "options": [
+        "Sum",
+        "XOR",
+        "OR",
+        "AND"
+      ],
+      "answer": 1,
+      "explanation": "Rebuild by XORing the remaining blocks."
+    },
+    {
+      "question": "What is RAID 1+0?",
+      "options": [
+        "Single disk",
+        "Mirror pairs, then stripe across them",
+        "Parity",
+        "Stripe then mirror"
+      ],
+      "answer": 1,
+      "explanation": "Fast and reliable."
+    },
+    {
+      "question": "What does low-level formatting do?",
+      "options": [
+        "Partitions",
+        "Installs the OS",
+        "Divides the disk into sectors with headers and ECC",
+        "Creates files"
+      ],
+      "answer": 2,
+      "explanation": "Physical formatting."
+    },
+    {
+      "question": "Where can swap space live?",
+      "options": [
+        "In the BIOS",
+        "In cache",
+        "In a swap file or a dedicated raw partition",
+        "Only in RAM"
+      ],
+      "answer": 2,
+      "explanation": "Raw partitions are faster."
+    },
+    {
+      "question": "How are bad sectors handled?",
+      "options": [
+        "Crash",
+        "Format the disk",
+        "Ignored",
+        "Sector sparing or slipping to replace them"
+      ],
+      "answer": 3,
+      "explanation": "Spare sectors."
+    },
+    {
+      "question": "What is stable storage?",
+      "options": [
+        "Storage that never loses data, approximated by replication across independent devices",
+        "Tape only",
+        "Cache",
+        "RAM"
+      ],
+      "answer": 0,
+      "explanation": "Used for write-ahead logs."
+    }
+  ],
+  "files-attributes-operations-types-and-access-methods": [
+    {
+      "question": "Which is NOT a typical file attribute?",
+      "options": [
+        "CPU register",
+        "Protection",
+        "Size",
+        "Name"
+      ],
+      "answer": 0,
+      "explanation": "Also type, location and timestamps."
+    },
+    {
+      "question": "What does open() return in UNIX?",
+      "options": [
+        "The file contents",
+        "The size",
+        "A file descriptor",
+        "The inode only"
+      ],
+      "answer": 2,
+      "explanation": "An index into the open-file table."
+    },
+    {
+      "question": "Which access method reads records in order?",
+      "options": [
+        "Direct",
+        "Sequential",
+        "Hashed",
+        "Indexed"
+      ],
+      "answer": 1,
+      "explanation": "Like a tape."
+    },
+    {
+      "question": "Which access method jumps to any block?",
+      "options": [
+        "Stream",
+        "Direct (relative)",
+        "Linear",
+        "Sequential"
+      ],
+      "answer": 1,
+      "explanation": "Like a disk."
+    },
+    {
+      "question": "How do UNIX and Windows structure files?",
+      "options": [
+        "Trees",
+        "Records",
+        "Unstructured byte sequences",
+        "Tables"
+      ],
+      "answer": 2,
+      "explanation": "Applications impose structure."
+    },
+    {
+      "question": "Which is a UNIX file type?",
+      "options": [
+        "Image",
+        "Executable record",
+        "Block special file",
+        "Spreadsheet"
+      ],
+      "answer": 2,
+      "explanation": "Also regular, directory and character special."
+    },
+    {
+      "question": "Why cache attributes at open()?",
+      "options": [
+        "Encryption",
+        "To avoid repeated directory lookups on each access",
+        "Compression",
+        "Security"
+      ],
+      "answer": 1,
+      "explanation": "Open-file table."
+    },
+    {
+      "question": "What is indexed access?",
+      "options": [
+        "An index points to blocks or records for fast lookup",
+        "No access",
+        "Sequential only",
+        "Random hashing"
+      ],
+      "answer": 0,
+      "explanation": "e.g. ISAM."
+    },
+    {
+      "question": "What does a file extension indicate on Windows?",
+      "options": [
+        "Owner",
+        "Location",
+        "The file type, by convention",
+        "Size"
+      ],
+      "answer": 2,
+      "explanation": "UNIX often uses magic numbers."
+    },
+    {
+      "question": "What does seek() do?",
+      "options": [
+        "Opens",
+        "Repositions the file pointer",
+        "Closes",
+        "Deletes"
+      ],
+      "answer": 1,
+      "explanation": "lseek()."
+    }
+  ],
+  "directories-path-names-and-links": [
+    {
+      "question": "What is the problem with a single-level directory?",
+      "options": [
+        "No files",
+        "Name clashes between users",
+        "Too complex",
+        "Too slow"
+      ],
+      "answer": 1,
+      "explanation": "All files share one namespace."
+    },
+    {
+      "question": "Which structure allows sharing via links?",
+      "options": [
+        "Two-level",
+        "Acyclic graph",
+        "Single-level",
+        "Tree only"
+      ],
+      "answer": 1,
+      "explanation": "Files can have several names."
+    },
+    {
+      "question": "Where does an absolute path start?",
+      "options": [
+        "Current directory",
+        "Parent",
+        "The root directory",
+        "Home directory"
+      ],
+      "answer": 2,
+      "explanation": "e.g. /home/user/a.txt."
+    },
+    {
+      "question": "What is a hard link?",
+      "options": [
+        "Another directory entry pointing to the same inode",
+        "A shortcut file",
+        "A file containing a path",
+        "A copy"
+      ],
+      "answer": 0,
+      "explanation": "Same file system only."
+    },
+    {
+      "question": "Can a soft (symbolic) link cross file systems?",
+      "options": [
+        "Only on Windows",
+        "Yes",
+        "No",
+        "Only for directories"
+      ],
+      "answer": 1,
+      "explanation": "It stores a path."
+    },
+    {
+      "question": "What happens to a soft link when the target is deleted?",
+      "options": [
+        "It dangles (broken)",
+        "Deleted",
+        "Updated",
+        "Points to a copy"
+      ],
+      "answer": 0,
+      "explanation": "Hard links keep the data alive."
+    },
+    {
+      "question": "When is file data freed with hard links?",
+      "options": [
+        "On reboot",
+        "When any link is deleted",
+        "When the link count reaches 0",
+        "Never"
+      ],
+      "answer": 2,
+      "explanation": "Inode link count."
+    },
+    {
+      "question": "Why are hard links to directories usually disallowed?",
+      "options": [
+        "Size",
+        "Speed",
+        "They could create cycles in the directory graph",
+        "No reason"
+      ],
+      "answer": 2,
+      "explanation": "Keeps it acyclic."
+    },
+    {
+      "question": "What does `..` refer to?",
+      "options": [
+        "Parent directory",
+        "Current directory",
+        "Root",
+        "Home"
+      ],
+      "answer": 0,
+      "explanation": "`.` is the current directory."
+    },
+    {
+      "question": "What does a two-level directory give?",
+      "options": [
+        "Tree",
+        "A separate directory per user",
+        "Links",
+        "Sharing"
+      ],
+      "answer": 1,
+      "explanation": "Poor sharing between users."
+    }
+  ],
+  "file-system-implementation-layout-allocation-methods-and-inodes": [
+    {
+      "question": "What is the main drawback of contiguous allocation?",
+      "options": [
+        "Many pointers",
+        "Slow access",
+        "External fragmentation and difficulty growing files",
+        "No random access"
+      ],
+      "answer": 2,
+      "explanation": "Fast sequential and direct access otherwise."
+    },
+    {
+      "question": "What is the main drawback of linked allocation?",
+      "options": [
+        "Only efficient sequential access; random access is slow",
+        "Fragmentation",
+        "Fixed size",
+        "Wasted bits"
+      ],
+      "answer": 0,
+      "explanation": "Must follow pointers."
+    },
+    {
+      "question": "What is the FAT?",
+      "options": [
+        "A table of next-block pointers kept in memory",
+        "An inode",
+        "A file",
+        "A directory"
+      ],
+      "answer": 0,
+      "explanation": "Speeds up linked allocation."
+    },
+    {
+      "question": "What does an inode contain?",
+      "options": [
+        "The file name",
+        "The directory",
+        "Attributes and block pointers (direct and indirect)",
+        "Contents only"
+      ],
+      "answer": 2,
+      "explanation": "Names live in directories."
+    },
+    {
+      "question": "Why do inodes use indirect blocks?",
+      "options": [
+        "To support large files while keeping inodes small",
+        "Compression",
+        "Security",
+        "Speed"
+      ],
+      "answer": 0,
+      "explanation": "Single, double and triple indirect."
+    },
+    {
+      "question": "What is the superblock?",
+      "options": [
+        "The MBR",
+        "A user file",
+        "File-system metadata: size, block counts, free lists",
+        "The boot code"
+      ],
+      "answer": 2,
+      "explanation": "Critical structure."
+    },
+    {
+      "question": "Which is a free-space management method?",
+      "options": [
+        "Inodes",
+        "Bitmap or linked free list",
+        "Directories",
+        "FAT only"
+      ],
+      "answer": 1,
+      "explanation": "Bitmaps are compact."
+    },
+    {
+      "question": "Where is the MBR located?",
+      "options": [
+        "Superblock",
+        "Sector 0",
+        "Last sector",
+        "Inode 2"
+      ],
+      "answer": 1,
+      "explanation": "Holds the partition table."
+    },
+    {
+      "question": "Why use a hash table for directories?",
+      "options": [
+        "Security",
+        "Ordering",
+        "Smaller",
+        "Faster file-name lookup than a linear list"
+      ],
+      "answer": 3,
+      "explanation": "Collisions must be handled."
+    },
+    {
+      "question": "With 12 direct pointers and 4 KB blocks, how much data is directly addressable?",
+      "options": [
+        "4 KB",
+        "12 KB",
+        "1 MB",
+        "48 KB"
+      ],
+      "answer": 3,
+      "explanation": "12 × 4 KB."
+    }
+  ],
+  "file-system-reliability-and-performance-backups-consistency-and-caching": [
+    {
+      "question": "What is an incremental backup?",
+      "options": [
+        "Only files changed since the last backup",
+        "Only the OS",
+        "Everything",
+        "Only directories"
+      ],
+      "answer": 0,
+      "explanation": "Faster, but restores need the chain."
+    },
+    {
+      "question": "How do you restore from full + incremental backups?",
+      "options": [
+        "Newest incremental only",
+        "Incrementals only",
+        "Restore the full backup, then incrementals in order",
+        "Random order"
+      ],
+      "answer": 2,
+      "explanation": "Rebuild state step by step."
+    },
+    {
+      "question": "What does fsck do?",
+      "options": [
+        "Formats",
+        "Encrypts",
+        "Defragments",
+        "Checks and repairs file-system consistency"
+      ],
+      "answer": 3,
+      "explanation": "chkdsk on Windows."
+    },
+    {
+      "question": "What does fsck compare for blocks?",
+      "options": [
+        "Dates",
+        "Sizes",
+        "Names",
+        "In-use counts vs free-list counts per block"
+      ],
+      "answer": 3,
+      "explanation": "Each block should appear once in one list."
+    },
+    {
+      "question": "How does journaling help?",
+      "options": [
+        "Speeds up reads",
+        "Compression",
+        "Encryption",
+        "Fast crash recovery by replaying a log instead of a full scan"
+      ],
+      "answer": 3,
+      "explanation": "e.g. ext3/ext4, NTFS."
+    },
+    {
+      "question": "What is a physical dump?",
+      "options": [
+        "Changed files",
+        "Directories only",
+        "Copies every disk block",
+        "Logs"
+      ],
+      "answer": 2,
+      "explanation": "Simple but large."
+    },
+    {
+      "question": "What does a buffer cache do?",
+      "options": [
+        "Prefetches network data",
+        "Stores passwords",
+        "Compresses files",
+        "Keeps recently used disk blocks in memory"
+      ],
+      "answer": 3,
+      "explanation": "Reduces disk I/O."
+    },
+    {
+      "question": "What is read-ahead?",
+      "options": [
+        "Skipping blocks",
+        "Fetching the next blocks before they are requested",
+        "Reading backwards",
+        "Caching writes"
+      ],
+      "answer": 1,
+      "explanation": "Good for sequential access."
+    },
+    {
+      "question": "Why store backups off-site?",
+      "options": [
+        "To survive disasters like fire or theft at the main site",
+        "Speed",
+        "Legal only",
+        "Compression"
+      ],
+      "answer": 0,
+      "explanation": "Geographic redundancy."
+    },
+    {
+      "question": "Why place related blocks close together?",
+      "options": [
+        "No reason",
+        "To reduce disk seek time",
+        "Security",
+        "Smaller files"
+      ],
+      "answer": 1,
+      "explanation": "e.g. cylinder groups."
+    }
+  ],
+  "file-system-mounting-sharing-nfs-and-log-structured-recovery": [
+    {
+      "question": "What is mounting?",
+      "options": [
+        "Copying",
+        "Attaching a file system to a directory (mount point)",
+        "Deleting",
+        "Formatting"
+      ],
+      "answer": 1,
+      "explanation": "Recorded in the mount table."
+    },
+    {
+      "question": "What do UNIX consistency semantics mean?",
+      "options": [
+        "Immutable files",
+        "Changes visible on close",
+        "Writes are immediately visible to other processes with the file open",
+        "No sharing"
+      ],
+      "answer": 2,
+      "explanation": "Session semantics wait for close."
+    },
+    {
+      "question": "What are session semantics?",
+      "options": [
+        "No caching",
+        "Changes become visible to others only after the file is closed",
+        "Immediate visibility",
+        "Read-only"
+      ],
+      "answer": 1,
+      "explanation": "Used by AFS."
+    },
+    {
+      "question": "Is the NFS protocol stateful or stateless (classic v2/v3)?",
+      "options": [
+        "Both",
+        "Stateful",
+        "Stateless",
+        "Neither"
+      ],
+      "answer": 2,
+      "explanation": "The server keeps no client state."
+    },
+    {
+      "question": "What makes remote files look local?",
+      "options": [
+        "RAID",
+        "VFS with vnodes",
+        "DNS",
+        "FAT"
+      ],
+      "answer": 1,
+      "explanation": "Virtual File System layer."
+    },
+    {
+      "question": "Which protocol does NFS use for operations?",
+      "options": [
+        "HTTP",
+        "SMTP",
+        "RPC",
+        "FTP"
+      ],
+      "answer": 2,
+      "explanation": "Remote procedure calls."
+    },
+    {
+      "question": "Why must stateless NFS requests be idempotent?",
+      "options": [
+        "Security",
+        "Speed",
+        "So retries after a crash or timeout are safe",
+        "Encryption"
+      ],
+      "answer": 2,
+      "explanation": "Repeating gives the same result."
+    },
+    {
+      "question": "What does a journaling file system log first?",
+      "options": [
+        "Metadata changes as transactions",
+        "Passwords",
+        "User data always",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Then applies them."
+    },
+    {
+      "question": "What are immutable shared files?",
+      "options": [
+        "Editable",
+        "Temporary files",
+        "Files that cannot be changed once shared",
+        "Deleted files"
+      ],
+      "answer": 2,
+      "explanation": "Simple consistency."
+    },
+    {
+      "question": "What does NFS's mount protocol do?",
+      "options": [
+        "Read files",
+        "Encrypts",
+        "Establishes access to a remote directory",
+        "Locks files"
+      ],
+      "answer": 2,
+      "explanation": "Separate from the file-access protocol."
+    }
+  ],
+  "computer-security-goals-threats-intruders-and-malware": [
+    {
+      "question": "What does the CIA triad stand for?",
+      "options": [
+        "Confidentiality, Integrity, Availability",
+        "Cipher, Identity, Auth",
+        "Code, Intrusion, Attack",
+        "Control, Integrity, Access"
+      ],
+      "answer": 0,
+      "explanation": "Core security goals."
+    },
+    {
+      "question": "Denial of service threatens…",
+      "options": [
+        "Integrity",
+        "Confidentiality",
+        "Availability",
+        "Authentication"
+      ],
+      "answer": 2,
+      "explanation": "Service is made unusable."
+    },
+    {
+      "question": "How does a virus differ from a worm?",
+      "options": [
+        "A virus needs a host program; a worm spreads by itself",
+        "A virus spreads by network only",
+        "A worm needs a host",
+        "Same"
+      ],
+      "answer": 0,
+      "explanation": "Classic distinction."
+    },
+    {
+      "question": "What is a Trojan horse?",
+      "options": [
+        "Malicious code disguised as a useful program",
+        "A firewall",
+        "A backup",
+        "A self-replicating worm"
+      ],
+      "answer": 0,
+      "explanation": "Users run it willingly."
+    },
+    {
+      "question": "What is a logic bomb?",
+      "options": [
+        "A worm",
+        "A hardware bug",
+        "A virus scanner",
+        "Code that triggers malicious action when a condition is met"
+      ],
+      "answer": 3,
+      "explanation": "e.g. on a date or a firing."
+    },
+    {
+      "question": "What is a trap door?",
+      "options": [
+        "A secret entry point bypassing normal authentication",
+        "A firewall",
+        "A RAID level",
+        "A cache"
+      ],
+      "answer": 0,
+      "explanation": "Backdoor."
+    },
+    {
+      "question": "What does a buffer overflow attack exploit?",
+      "options": [
+        "Weak passwords",
+        "Writing past a buffer to overwrite memory such as the return address",
+        "DNS",
+        "Disk space"
+      ],
+      "answer": 1,
+      "explanation": "Classic C vulnerability."
+    },
+    {
+      "question": "What is login spoofing?",
+      "options": [
+        "A real login",
+        "A fake login screen capturing credentials",
+        "Logging out",
+        "Encryption"
+      ],
+      "answer": 1,
+      "explanation": "An inside attack."
+    },
+    {
+      "question": "What do passive intruders do?",
+      "options": [
+        "Modify data",
+        "Delete files",
+        "Crash systems",
+        "Only read data they shouldn't"
+      ],
+      "answer": 3,
+      "explanation": "Active intruders modify."
+    },
+    {
+      "question": "Tampering threatens…",
+      "options": [
+        "Integrity",
+        "Speed",
+        "Availability",
+        "Confidentiality"
+      ],
+      "answer": 0,
+      "explanation": "Unauthorized modification."
+    }
+  ],
+  "protection-design-principles-cryptography-authentication-and-access-control": [
+    {
+      "question": "What is the principle of least privilege?",
+      "options": [
+        "No passwords",
+        "Give everyone admin",
+        "Grant only the rights needed to do the job",
+        "Open design"
+      ],
+      "answer": 2,
+      "explanation": "Saltzer and Schroeder."
+    },
+    {
+      "question": "What does complete mediation mean?",
+      "options": [
+        "Never check",
+        "Cache all checks",
+        "Check every access for authority",
+        "Check once"
+      ],
+      "answer": 2,
+      "explanation": "No bypass."
+    },
+    {
+      "question": "What does open design mean?",
+      "options": [
+        "No design",
+        "Public passwords",
+        "Open source required",
+        "Security shouldn't depend on keeping the design secret"
+      ],
+      "answer": 3,
+      "explanation": "Kerckhoffs' principle."
+    },
+    {
+      "question": "Why store passwords salted and hashed?",
+      "options": [
+        "Required by law",
+        "Speed",
+        "To resist precomputed (rainbow table) attacks and avoid storing plaintext",
+        "Compression"
+      ],
+      "answer": 2,
+      "explanation": "A unique salt per user."
+    },
+    {
+      "question": "Which are authentication factors?",
+      "options": [
+        "Email",
+        "Something you know, have or are",
+        "Name only",
+        "IP only"
+      ],
+      "answer": 1,
+      "explanation": "Multi-factor combines them."
+    },
+    {
+      "question": "What is an ACL?",
+      "options": [
+        "A per-subject list",
+        "A key",
+        "A firewall",
+        "A per-object list of who can do what"
+      ],
+      "answer": 3,
+      "explanation": "Capabilities are per subject."
+    },
+    {
+      "question": "What is RBAC?",
+      "options": [
+        "Random access",
+        "Rule-based only",
+        "Role-Based Access Control: permissions assigned to roles",
+        "Mandatory only"
+      ],
+      "answer": 2,
+      "explanation": "Users get roles."
+    },
+    {
+      "question": "How does MAC differ from DAC?",
+      "options": [
+        "MAC is owner-based",
+        "DAC is stricter",
+        "MAC: system-enforced labels; DAC: owners decide access",
+        "Same"
+      ],
+      "answer": 2,
+      "explanation": "Mandatory vs discretionary."
+    },
+    {
+      "question": "In practice, how are symmetric and public-key crypto used together?",
+      "options": [
+        "Only symmetric",
+        "Never",
+        "Only public key",
+        "Public key exchanges a symmetric session key; symmetric encrypts the bulk data"
+      ],
+      "answer": 3,
+      "explanation": "As in TLS."
+    },
+    {
+      "question": "What are hardware protection rings?",
+      "options": [
+        "Network rings",
+        "Privilege levels, with ring 0 the most privileged (kernel)",
+        "Disk tracks",
+        "Memory chips"
+      ],
+      "answer": 1,
+      "explanation": "User code runs in ring 3 on x86."
+    }
+  ],
+  "protection-domains-access-matrix-implementation-and-revocation": [
+    {
+      "question": "What is a protection domain?",
+      "options": [
+        "A file",
+        "A network",
+        "A set of ⟨object, rights⟩ pairs",
+        "A user"
+      ],
+      "answer": 2,
+      "explanation": "A process runs in a domain."
+    },
+    {
+      "question": "What do the rows and columns of the access matrix represent?",
+      "options": [
+        "Processes and CPUs",
+        "Domains and objects",
+        "Users and files",
+        "Files and rights"
+      ],
+      "answer": 1,
+      "explanation": "Cells hold rights."
+    },
+    {
+      "question": "How does UNIX switch domains?",
+      "options": [
+        "The setuid bit runs a program with the owner's user ID",
+        "ACL only",
+        "Capabilities",
+        "Rings"
+      ],
+      "answer": 0,
+      "explanation": "e.g. passwd."
+    },
+    {
+      "question": "What is a capability list?",
+      "options": [
+        "A per-object list",
+        "A firewall rule",
+        "A per-domain list of objects and allowed operations",
+        "An inode"
+      ],
+      "answer": 2,
+      "explanation": "Like tickets."
+    },
+    {
+      "question": "Revocation is easier with…",
+      "options": [
+        "ACLs",
+        "Capabilities",
+        "Neither",
+        "Both equally"
+      ],
+      "answer": 0,
+      "explanation": "Just edit the object's list."
+    },
+    {
+      "question": "What does the copy right (*) allow?",
+      "options": [
+        "Deleting",
+        "Owning",
+        "Nothing",
+        "Copying an access right to other domains"
+      ],
+      "answer": 3,
+      "explanation": "Rights propagation."
+    },
+    {
+      "question": "What does the owner right allow?",
+      "options": [
+        "Adding or removing rights in that object's column",
+        "Nothing",
+        "Switching domains",
+        "Copying only"
+      ],
+      "answer": 0,
+      "explanation": "Column control."
+    },
+    {
+      "question": "What is the lock–key scheme?",
+      "options": [
+        "Encryption",
+        "Objects have locks; domains have keys; access if a key matches",
+        "Passwords",
+        "ACL"
+      ],
+      "answer": 1,
+      "explanation": "Combines ACLs and capabilities."
+    },
+    {
+      "question": "What is the principle of need-to-know?",
+      "options": [
+        "Know everything",
+        "No access",
+        "A process accesses only the objects it currently needs",
+        "Open access"
+      ],
+      "answer": 2,
+      "explanation": "Least privilege applied to objects."
+    },
+    {
+      "question": "Which system used protection rings?",
+      "options": [
+        "CP/M",
+        "MS-DOS",
+        "MULTICS",
+        "Linux 0.1"
+      ],
+      "answer": 2,
+      "explanation": "Concentric rings."
+    }
+  ],
+  "network-threats-firewalls-and-security-classifications": [
+    {
+      "question": "What did the Morris worm exploit?",
+      "options": [
+        "Wi-Fi",
+        "SQL injection",
+        "Phishing",
+        "rsh, a finger buffer overflow and sendmail debug mode"
+      ],
+      "answer": 3,
+      "explanation": "1988."
+    },
+    {
+      "question": "What is port scanning?",
+      "options": [
+        "Fixing ports",
+        "Routing",
+        "Encryption",
+        "Probing a host to find open ports and services"
+      ],
+      "answer": 3,
+      "explanation": "Reconnaissance."
+    },
+    {
+      "question": "What is a DDoS attack?",
+      "options": [
+        "A denial of service from many distributed machines",
+        "Malware scanning",
+        "A single attacker",
+        "Data theft"
+      ],
+      "answer": 0,
+      "explanation": "Often botnets."
+    },
+    {
+      "question": "How do signature-based and anomaly-based IDS differ?",
+      "options": [
+        "Signature matches known attacks; anomaly detects deviations from normal",
+        "Signature detects unknown attacks",
+        "Anomaly uses signatures",
+        "Same"
+      ],
+      "answer": 0,
+      "explanation": "Anomaly IDS can catch zero-days but has false positives."
+    },
+    {
+      "question": "What is a DMZ?",
+      "options": [
+        "A VPN",
+        "A firewall rule",
+        "A semi-trusted network segment for public-facing servers",
+        "A virus"
+      ],
+      "answer": 2,
+      "explanation": "Between the internal and external networks."
+    },
+    {
+      "question": "What can't a firewall stop?",
+      "options": [
+        "Attacks tunnelled through allowed protocols",
+        "Filtering",
+        "Unauthorized ports",
+        "Port blocking"
+      ],
+      "answer": 0,
+      "explanation": "Also spoofing and inside attacks."
+    },
+    {
+      "question": "What is the highest Orange Book division?",
+      "options": [
+        "D",
+        "C",
+        "B",
+        "A (verified design)"
+      ],
+      "answer": 3,
+      "explanation": "D is minimal."
+    },
+    {
+      "question": "What does Orange Book class B add?",
+      "options": [
+        "Nothing",
+        "Mandatory access control with sensitivity labels",
+        "Minimal security",
+        "Discretionary only"
+      ],
+      "answer": 1,
+      "explanation": "C is discretionary + audit."
+    },
+    {
+      "question": "What is vulnerability assessment?",
+      "options": [
+        "Scanning your own systems for weaknesses",
+        "Firewall setup",
+        "Encryption",
+        "Attacking others"
+      ],
+      "answer": 0,
+      "explanation": "Proactive defence."
+    },
+    {
+      "question": "What is auditing in security?",
+      "options": [
+        "Backups",
+        "Logging security-relevant events for later analysis",
+        "Encryption",
+        "Accounting"
+      ],
+      "answer": 1,
+      "explanation": "Detection and forensics."
+    }
+  ],
+  "distributed-systems-event-ordering-mutual-exclusion-election-and-agreement": [
+    {
+      "question": "How does a receiver update its Lamport clock when it gets a message with timestamp t?",
+      "options": [
+        "LC = 0",
+        "LC = max(LC, t) + 1",
+        "LC = LC + t",
+        "LC = t"
+      ],
+      "answer": 1,
+      "explanation": "Preserves happened-before."
+    },
+    {
+      "question": "How many messages does centralized mutual exclusion use per entry?",
+      "options": [
+        "2(n − 1)",
+        "n",
+        "1",
+        "3 (request, reply, release)"
+      ],
+      "answer": 3,
+      "explanation": "The coordinator is a single point of failure."
+    },
+    {
+      "question": "How many messages does Ricart–Agrawala need?",
+      "options": [
+        "3",
+        "n",
+        "1",
+        "2(n − 1)"
+      ],
+      "answer": 3,
+      "explanation": "Request to all, reply from all."
+    },
+    {
+      "question": "What are the phases of two-phase commit?",
+      "options": [
+        "Read and write",
+        "Lock and unlock",
+        "Begin and end",
+        "Prepare (vote), then commit/abort"
+      ],
+      "answer": 3,
+      "explanation": "A coordinator collects votes."
+    },
+    {
+      "question": "What is 2PC's weakness?",
+      "options": [
+        "It can block if the coordinator fails",
+        "No atomicity",
+        "Too many phases",
+        "Too fast"
+      ],
+      "answer": 0,
+      "explanation": "3PC addresses this."
+    },
+    {
+      "question": "In the bully algorithm, who becomes coordinator?",
+      "options": [
+        "First to respond",
+        "Random",
+        "Lowest ID",
+        "The highest-ID live process"
+      ],
+      "answer": 3,
+      "explanation": "Bigger IDs bully smaller ones."
+    },
+    {
+      "question": "How many processes does Byzantine agreement need to tolerate m traitors?",
+      "options": [
+        "n ≥ 3m + 1",
+        "2m + 1",
+        "m + 1",
+        "2m"
+      ],
+      "answer": 0,
+      "explanation": "Classic result."
+    },
+    {
+      "question": "Why are logical clocks needed?",
+      "options": [
+        "No reason",
+        "There is no shared global clock in distributed systems",
+        "Security",
+        "Speed"
+      ],
+      "answer": 1,
+      "explanation": "Order events consistently."
+    },
+    {
+      "question": "How are Lamport timestamp ties broken?",
+      "options": [
+        "They can't be",
+        "By message size",
+        "Randomly",
+        "By process ID"
+      ],
+      "answer": 3,
+      "explanation": "Gives a total order."
+    },
+    {
+      "question": "How does token-ring mutual exclusion work?",
+      "options": [
+        "A token circulates; only the holder may enter the CS",
+        "Broadcasts",
+        "A coordinator decides",
+        "Timestamps"
+      ],
+      "answer": 0,
+      "explanation": "The token can be lost."
+    }
+  ],
+  "distributed-file-systems-naming-remote-access-and-stateful-vs-stateless-service": [
+    {
+      "question": "What is location transparency?",
+      "options": [
+        "Names change on migration",
+        "Encryption",
+        "The file name doesn't reveal its physical location",
+        "No names"
+      ],
+      "answer": 2,
+      "explanation": "Location independence is stronger."
+    },
+    {
+      "question": "What is location independence?",
+      "options": [
+        "Local only",
+        "A file's name stays the same even if it moves",
+        "Names show location",
+        "No migration"
+      ],
+      "answer": 1,
+      "explanation": "Stronger than transparency."
+    },
+    {
+      "question": "Which DFS provides a single global namespace?",
+      "options": [
+        "NFS",
+        "FAT",
+        "AFS",
+        "NTFS"
+      ],
+      "answer": 2,
+      "explanation": "Andrew File System."
+    },
+    {
+      "question": "How does write-through caching work?",
+      "options": [
+        "Writes only on close",
+        "Writes later",
+        "No writes",
+        "Writes go to the server immediately"
+      ],
+      "answer": 3,
+      "explanation": "Reliable but slower."
+    },
+    {
+      "question": "What is the advantage of write-back caching?",
+      "options": [
+        "Reliability",
+        "Consistency",
+        "Performance: fewer server writes",
+        "Simplicity"
+      ],
+      "answer": 2,
+      "explanation": "Risk of losing data on a crash."
+    },
+    {
+      "question": "What is the advantage of stateful servers?",
+      "options": [
+        "No state",
+        "Easy recovery",
+        "Better performance (e.g. read-ahead, fewer checks)",
+        "Simple"
+      ],
+      "answer": 2,
+      "explanation": "But hard to recover after a crash."
+    },
+    {
+      "question": "What is the advantage of stateless servers?",
+      "options": [
+        "Simple crash recovery: clients just retry",
+        "Caching",
+        "Locking",
+        "Speed"
+      ],
+      "answer": 0,
+      "explanation": "NFS v2/v3."
+    },
+    {
+      "question": "What is client-initiated cache validation?",
+      "options": [
+        "No checks",
+        "Encryption",
+        "The server pushes",
+        "The client checks with the server whether its cached data is still valid"
+      ],
+      "answer": 3,
+      "explanation": "The alternative is server callbacks."
+    },
+    {
+      "question": "Why replicate files?",
+      "options": [
+        "Less storage",
+        "Security only",
+        "Availability and performance",
+        "Confusion"
+      ],
+      "answer": 2,
+      "explanation": "Replicas must stay consistent."
+    },
+    {
+      "question": "What is remote service (vs caching)?",
+      "options": [
+        "Prefetching",
+        "No server",
+        "Every access goes to the server",
+        "Local copies"
+      ],
+      "answer": 2,
+      "explanation": "Simple consistency, more traffic."
+    }
+  ],
+  "case-studies-how-linux-and-windows-xp-implement-these-ideas": [
+    {
+      "question": "What type of kernel does Linux use?",
+      "options": [
+        "Microkernel",
+        "Monolithic with loadable modules",
+        "Layered",
+        "Exokernel"
+      ],
+      "answer": 1,
+      "explanation": "Modules add drivers at run time."
+    },
+    {
+      "question": "Which call creates tasks with selectable sharing in Linux?",
+      "options": [
+        "clone()",
+        "fork only",
+        "CreateProcess()",
+        "spawn()"
+      ],
+      "answer": 0,
+      "explanation": "Threads and processes are both tasks."
+    },
+    {
+      "question": "Which scheduler did Linux adopt in 2.6.23?",
+      "options": [
+        "O(1)",
+        "MLFQ only",
+        "CFS (Completely Fair Scheduler)",
+        "FCFS"
+      ],
+      "answer": 2,
+      "explanation": "Uses a red-black tree."
+    },
+    {
+      "question": "Which allocators does Linux use for kernel memory?",
+      "options": [
+        "Paging only",
+        "Segmentation",
+        "Buddy system and slab",
+        "FAT"
+      ],
+      "answer": 2,
+      "explanation": "Physical pages plus object caches."
+    },
+    {
+      "question": "What is the Windows HAL?",
+      "options": [
+        "A file system",
+        "A shell",
+        "A scheduler",
+        "Hardware Abstraction Layer hiding platform differences"
+      ],
+      "answer": 3,
+      "explanation": "Portability."
+    },
+    {
+      "question": "How many priority levels does Windows XP have?",
+      "options": [
+        "8",
+        "32",
+        "64",
+        "140"
+      ],
+      "answer": 1,
+      "explanation": "0–31, with dynamic boosts."
+    },
+    {
+      "question": "Which file system uses the MFT?",
+      "options": [
+        "ext3",
+        "HFS",
+        "FAT32",
+        "NTFS"
+      ],
+      "answer": 3,
+      "explanation": "Master File Table."
+    },
+    {
+      "question": "How does Windows represent resources?",
+      "options": [
+        "As objects accessed by handles",
+        "As pages",
+        "As inodes",
+        "As files"
+      ],
+      "answer": 0,
+      "explanation": "Object manager."
+    },
+    {
+      "question": "Which Linux file system added journaling to ext2?",
+      "options": [
+        "UFS",
+        "NTFS",
+        "ext3",
+        "FAT"
+      ],
+      "answer": 2,
+      "explanation": "ext4 followed."
+    },
+    {
+      "question": "What do Linux and Windows both use?",
+      "options": [
+        "Single-user only",
+        "Preemptive kernels, demand paging with copy-on-write, journaling file systems",
+        "No virtual memory",
+        "Cooperative multitasking"
+      ],
+      "answer": 1,
+      "explanation": "Shared ideas."
+    }
+  ],
+  "booting-and-installing-an-operating-system": [
+    {
+      "question": "What runs first at power-on?",
+      "options": [
+        "Firmware (BIOS/UEFI) with POST",
+        "The kernel",
+        "init",
+        "The shell"
+      ],
+      "answer": 0,
+      "explanation": "Then the boot loader."
+    },
+    {
+      "question": "What is POST?",
+      "options": [
+        "Power-On Self-Test of hardware",
+        "OS service",
+        "Post office",
+        "Boot loader"
+      ],
+      "answer": 0,
+      "explanation": "Checks memory and devices."
+    },
+    {
+      "question": "Where is the MBR?",
+      "options": [
+        "In RAM",
+        "In the BIOS",
+        "The last sector",
+        "Sector 0 of the disk"
+      ],
+      "answer": 3,
+      "explanation": "Boot code plus partition table."
+    },
+    {
+      "question": "Which partition scheme does UEFI use?",
+      "options": [
+        "FAT",
+        "NTFS",
+        "MBR only",
+        "GPT"
+      ],
+      "answer": 3,
+      "explanation": "Supports large disks and many partitions."
+    },
+    {
+      "question": "What is the first user-space process on Linux?",
+      "options": [
+        "init / systemd (PID 1)",
+        "kthreadd",
+        "login",
+        "bash"
+      ],
+      "answer": 0,
+      "explanation": "Starts services."
+    },
+    {
+      "question": "What does Secure Boot do?",
+      "options": [
+        "Speeds up boot",
+        "Only allows signed boot loaders and kernels to run",
+        "Skips POST",
+        "Encrypts the disk"
+      ],
+      "answer": 1,
+      "explanation": "Protects against bootkits."
+    },
+    {
+      "question": "What is GRUB?",
+      "options": [
+        "A BIOS",
+        "A boot loader",
+        "A kernel",
+        "A file system"
+      ],
+      "answer": 1,
+      "explanation": "Loads the kernel."
+    },
+    {
+      "question": "How does an upgrade differ from a clean install?",
+      "options": [
+        "An upgrade wipes everything",
+        "A clean install keeps data",
+        "Same",
+        "An upgrade keeps data and apps; a clean install wipes the partition"
+      ],
+      "answer": 3,
+      "explanation": "Trade-offs."
+    },
+    {
+      "question": "What must you change in firmware to boot installation media?",
+      "options": [
+        "Clock",
+        "Fan speed",
+        "RAM speed",
+        "Boot order"
+      ],
+      "answer": 3,
+      "explanation": "USB/DVD first."
+    },
+    {
+      "question": "What is OOBE in Windows setup?",
+      "options": [
+        "Out-Of-Box Experience: initial user setup screens",
+        "A partition",
+        "A virus",
+        "Boot loader"
+      ],
+      "answer": 0,
+      "explanation": "Region, account, privacy settings."
+    }
+  ]
+}

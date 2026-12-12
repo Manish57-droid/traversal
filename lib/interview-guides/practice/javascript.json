@@ -1,1 +1,2354 @@
-{}
+{
+  "introduction-to-javascript-engines-runtimes-and-ecmascript": [
+    {
+      "question": "What is ECMAScript?",
+      "options": [
+        "The standard specification that JavaScript implements",
+        "A browser",
+        "A JavaScript framework",
+        "A JavaScript library"
+      ],
+      "answer": 0,
+      "explanation": "TC39 evolves it yearly."
+    },
+    {
+      "question": "Which release in 2015 modernized JavaScript with let/const, classes, arrow functions and modules?",
+      "options": [
+        "ES5",
+        "ES6 (ES2015)",
+        "ES3",
+        "ES2020"
+      ],
+      "answer": 1,
+      "explanation": "ES6 was the big update."
+    },
+    {
+      "question": "What is V8?",
+      "options": [
+        "A JavaScript engine used by Chrome and Node.js",
+        "A framework",
+        "A bundler",
+        "A runtime"
+      ],
+      "answer": 0,
+      "explanation": "Engines execute the language itself."
+    },
+    {
+      "question": "What does a runtime like Node.js add on top of an engine?",
+      "options": [
+        "Static types",
+        "Nothing",
+        "APIs such as file system, networking and timers",
+        "A new language"
+      ],
+      "answer": 2,
+      "explanation": "Browsers add DOM and fetch APIs instead."
+    },
+    {
+      "question": "JavaScript is:",
+      "options": [
+        "Compiled to machine code by the programmer",
+        "Multithreaded by default",
+        "Statically and strongly typed",
+        "Dynamically and weakly typed"
+      ],
+      "answer": 3,
+      "explanation": "Types are checked at run time, with implicit coercion."
+    },
+    {
+      "question": "What does the `defer` attribute on a script tag do?",
+      "options": [
+        "Downloads in parallel and runs after HTML parsing, in order",
+        "Runs in a worker",
+        "Runs immediately",
+        "Never runs"
+      ],
+      "answer": 0,
+      "explanation": "async runs as soon as it loads, in any order."
+    },
+    {
+      "question": "How many call stacks does JavaScript's main thread have?",
+      "options": [
+        "One per function",
+        "Unlimited",
+        "One",
+        "Two"
+      ],
+      "answer": 2,
+      "explanation": "Concurrency comes from the event loop."
+    },
+    {
+      "question": "Which engine does Firefox use?",
+      "options": [
+        "SpiderMonkey",
+        "Chakra",
+        "JavaScriptCore",
+        "V8"
+      ],
+      "answer": 0,
+      "explanation": "Safari uses JavaScriptCore."
+    },
+    {
+      "question": "What inheritance model does JavaScript use?",
+      "options": [
+        "None",
+        "Multiple inheritance of classes",
+        "Class-based only",
+        "Prototype-based"
+      ],
+      "answer": 3,
+      "explanation": "Classes are syntax over prototypes."
+    },
+    {
+      "question": "Where should a script that needs the DOM be placed if it has no defer attribute?",
+      "options": [
+        "Inside CSS",
+        "In the head",
+        "At the end of the body",
+        "Before the doctype"
+      ],
+      "answer": 2,
+      "explanation": "The elements it uses must already be parsed."
+    }
+  ],
+  "variables-var-let-const-scope-and-hoisting": [
+    {
+      "question": "What is the scope of `var`?",
+      "options": [
+        "Global only",
+        "Module only",
+        "Block",
+        "Function"
+      ],
+      "answer": 3,
+      "explanation": "let and const are block-scoped."
+    },
+    {
+      "question": "What happens when a `let` variable is accessed before its declaration?",
+      "options": [
+        "null",
+        "ReferenceError (temporal dead zone)",
+        "0",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanation": "let and const are hoisted but uninitialized."
+    },
+    {
+      "question": "What does accessing a `var` before its declaration give?",
+      "options": [
+        "SyntaxError",
+        "ReferenceError",
+        "null",
+        "undefined"
+      ],
+      "answer": 3,
+      "explanation": "var is hoisted and initialized to undefined."
+    },
+    {
+      "question": "What does `const arr = [1]; arr.push(2);` do?",
+      "options": [
+        "TypeError",
+        "SyntaxError",
+        "Works: const prevents rebinding, not mutation",
+        "Creates a new array"
+      ],
+      "answer": 2,
+      "explanation": "The binding is constant; the object is not frozen."
+    },
+    {
+      "question": "What does this print?\n```js\nfor (var i = 0; i < 3; i++) setTimeout(() => console.log(i));\n```",
+      "options": [
+        "0 1 2",
+        "undefined x3",
+        "3 3 3",
+        "Error"
+      ],
+      "answer": 2,
+      "explanation": "All callbacks share one var i, which is 3 when they run."
+    },
+    {
+      "question": "How do you make the loop above print 0 1 2?",
+      "options": [
+        "Use let i, which creates a new binding per iteration",
+        "Use const i",
+        "Remove setTimeout's delay",
+        "Use a string"
+      ],
+      "answer": 0,
+      "explanation": "let is block-scoped per iteration."
+    },
+    {
+      "question": "Are function declarations hoisted?",
+      "options": [
+        "Only in strict mode",
+        "No",
+        "Yes, fully: they can be called before they appear",
+        "Only their name"
+      ],
+      "answer": 2,
+      "explanation": "Function expressions are not hoisted this way."
+    },
+    {
+      "question": "Is `Object.freeze` deep or shallow?",
+      "options": [
+        "Neither",
+        "Shallow",
+        "Deep",
+        "It does nothing"
+      ],
+      "answer": 1,
+      "explanation": "Nested objects can still be changed."
+    },
+    {
+      "question": "What is the recommended default for declaring variables?",
+      "options": [
+        "let always",
+        "No keyword",
+        "var",
+        "const, then let when reassignment is needed"
+      ],
+      "answer": 3,
+      "explanation": "Avoid var in modern code."
+    },
+    {
+      "question": "Can a `let` variable be redeclared in the same scope?",
+      "options": [
+        "No, SyntaxError",
+        "Only in functions",
+        "Only in loops",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "var allows redeclaration."
+    }
+  ],
+  "data-types-typeof-and-primitive-vs-reference-values": [
+    {
+      "question": "What is `typeof null`?",
+      "options": [
+        "\"null\"",
+        "\"undefined\"",
+        "\"number\"",
+        "\"object\""
+      ],
+      "answer": 3,
+      "explanation": "A long-standing quirk of the language."
+    },
+    {
+      "question": "How many primitive types does JavaScript have?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "answer": 0,
+      "explanation": "number, bigint, string, boolean, undefined, null, symbol."
+    },
+    {
+      "question": "What is `typeof []`?",
+      "options": [
+        "\"list\"",
+        "\"undefined\"",
+        "\"object\"",
+        "\"array\""
+      ],
+      "answer": 2,
+      "explanation": "Use Array.isArray to detect arrays."
+    },
+    {
+      "question": "What is `0.1 + 0.2 === 0.3`?",
+      "options": [
+        "false",
+        "true",
+        "TypeError",
+        "NaN"
+      ],
+      "answer": 0,
+      "explanation": "Numbers are IEEE 754 doubles."
+    },
+    {
+      "question": "Which type should be used for integers beyond 2⁵³ − 1?",
+      "options": [
+        "number",
+        "BigInt",
+        "string",
+        "float"
+      ],
+      "answer": 1,
+      "explanation": "Write them with an n suffix, e.g. 10n."
+    },
+    {
+      "question": "What is the difference between undefined and null?",
+      "options": [
+        "null is a number",
+        "undefined means not assigned; null is an intentional empty value",
+        "None",
+        "undefined is an object"
+      ],
+      "answer": 1,
+      "explanation": "Both are falsy primitives."
+    },
+    {
+      "question": "What does this print?\n```js\nconst a = { x: 1 }; const b = a; b.x = 2; console.log(a.x);\n```",
+      "options": [
+        "1",
+        "undefined",
+        "Error",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Objects are shared by reference."
+    },
+    {
+      "question": "What is `{} === {}`?",
+      "options": [
+        "false",
+        "TypeError",
+        "true",
+        "undefined"
+      ],
+      "answer": 0,
+      "explanation": "They are two different objects."
+    },
+    {
+      "question": "What is `typeof function(){}`?",
+      "options": [
+        "\"method\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"function\""
+      ],
+      "answer": 3,
+      "explanation": "Functions are objects but typeof reports \"function\"."
+    },
+    {
+      "question": "Which correctly checks for NaN?",
+      "options": [
+        "Number.isNaN(x)",
+        "typeof x === \"NaN\"",
+        "x === NaN",
+        "x == NaN"
+      ],
+      "answer": 0,
+      "explanation": "NaN is not equal to itself."
+    }
+  ],
+  "type-coercion-vs-and-truthy-falsy-values": [
+    {
+      "question": "What is `\"5\" + 2`?",
+      "options": [
+        "7",
+        "\"52\"",
+        "NaN",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "+ concatenates if either operand is a string."
+    },
+    {
+      "question": "What is `\"5\" - 2`?",
+      "options": [
+        "3",
+        "\"3\"",
+        "NaN",
+        "\"52\""
+      ],
+      "answer": 0,
+      "explanation": "- converts operands to numbers."
+    },
+    {
+      "question": "What is `null == undefined`?",
+      "options": [
+        "false",
+        "TypeError",
+        "true",
+        "NaN"
+      ],
+      "answer": 2,
+      "explanation": "They are loosely equal to each other only."
+    },
+    {
+      "question": "What is `null === undefined`?",
+      "options": [
+        "TypeError",
+        "null",
+        "true",
+        "false"
+      ],
+      "answer": 3,
+      "explanation": "Different types."
+    },
+    {
+      "question": "Which value is truthy?",
+      "options": [
+        "\"\"",
+        "[]",
+        "NaN",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "Empty arrays and objects are truthy."
+    },
+    {
+      "question": "What is `0 || \"default\"`?",
+      "options": [
+        "\"default\"",
+        "true",
+        "false",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "|| returns the first truthy operand."
+    },
+    {
+      "question": "What is `0 ?? \"default\"`?",
+      "options": [
+        "\"default\"",
+        "true",
+        "null",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "?? only replaces null or undefined."
+    },
+    {
+      "question": "Why prefer `===`?",
+      "options": [
+        "It does not coerce types, avoiding surprising results",
+        "== does not exist",
+        "It is faster always",
+        "It works on objects only"
+      ],
+      "answer": 0,
+      "explanation": "Strict equality checks type and value."
+    },
+    {
+      "question": "What is `NaN === NaN`?",
+      "options": [
+        "Error",
+        "true",
+        "undefined",
+        "false"
+      ],
+      "answer": 3,
+      "explanation": "NaN is the only value not equal to itself."
+    },
+    {
+      "question": "What is `Number(\"\")`?",
+      "options": [
+        "undefined",
+        "NaN",
+        "Error",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "An empty string converts to 0."
+    }
+  ],
+  "functions-declarations-expressions-arrow-functions-and-parameters": [
+    {
+      "question": "Which kind of function can be called before it appears in the code?",
+      "options": [
+        "A function declaration",
+        "None",
+        "An arrow function",
+        "A function expression"
+      ],
+      "answer": 0,
+      "explanation": "Declarations are hoisted fully."
+    },
+    {
+      "question": "Where do arrow functions get `this`?",
+      "options": [
+        "From the caller",
+        "From the global object always",
+        "From the surrounding (lexical) scope",
+        "They have their own"
+      ],
+      "answer": 2,
+      "explanation": "That is why they suit callbacks."
+    },
+    {
+      "question": "Can an arrow function be used with `new`?",
+      "options": [
+        "No",
+        "Only with classes",
+        "Yes",
+        "Only in strict mode"
+      ],
+      "answer": 0,
+      "explanation": "Arrow functions are not constructors."
+    },
+    {
+      "question": "Do arrow functions have their own `arguments` object?",
+      "options": [
+        "Yes",
+        "No",
+        "Only when named",
+        "Only in Node"
+      ],
+      "answer": 1,
+      "explanation": "Use rest parameters instead."
+    },
+    {
+      "question": "When does a default parameter value apply?",
+      "options": [
+        "When the argument is null or undefined",
+        "When the argument is falsy",
+        "Always",
+        "Only when the argument is undefined"
+      ],
+      "answer": 3,
+      "explanation": "Passing null does not trigger the default."
+    },
+    {
+      "question": "What does `function f(...args)` collect?",
+      "options": [
+        "All remaining arguments into an array",
+        "An object",
+        "The first argument",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Rest parameters."
+    },
+    {
+      "question": "What does `Math.max(...[1, 5, 3])` return?",
+      "options": [
+        "5",
+        "NaN",
+        "[1, 5, 3]",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "Spread expands the array into arguments."
+    },
+    {
+      "question": "What is an IIFE?",
+      "options": [
+        "An interface",
+        "An imported function",
+        "An infinite loop",
+        "An Immediately Invoked Function Expression: `(function(){ ... })()`"
+      ],
+      "answer": 3,
+      "explanation": "It creates a private scope."
+    },
+    {
+      "question": "What is a higher-order function?",
+      "options": [
+        "A function that takes or returns another function",
+        "A function with many lines",
+        "A class method",
+        "A recursive function"
+      ],
+      "answer": 0,
+      "explanation": "map, filter and reduce are examples."
+    },
+    {
+      "question": "What does `const f = x => x * 2; f(4)` return?",
+      "options": [
+        "undefined",
+        "8",
+        "Error",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Concise arrow body returns the expression."
+    }
+  ],
+  "scope-closures-and-the-module-pattern": [
+    {
+      "question": "What is lexical scope?",
+      "options": [
+        "Block scope only",
+        "Scope determined by where the code is written",
+        "Global scope only",
+        "Scope determined at run time by the caller"
+      ],
+      "answer": 1,
+      "explanation": "Functions see variables from where they were defined."
+    },
+    {
+      "question": "What is a closure?",
+      "options": [
+        "A class",
+        "A closed loop",
+        "An object literal",
+        "A function together with the variables it captured from its outer scope"
+      ],
+      "answer": 3,
+      "explanation": "Captured variables outlive the outer call."
+    },
+    {
+      "question": "What does this print?\n```js\nfunction counter(){ let c = 0; return () => ++c; }\nconst f = counter(); f(); console.log(f());\n```",
+      "options": [
+        "1",
+        "undefined",
+        "2",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "c persists between calls."
+    },
+    {
+      "question": "What is a common use of closures?",
+      "options": [
+        "Speeding up loops",
+        "Private state, factories and memoization",
+        "DOM parsing",
+        "Type checking"
+      ],
+      "answer": 1,
+      "explanation": "They emulate private variables."
+    },
+    {
+      "question": "What does debounce do?",
+      "options": [
+        "Cancels all calls",
+        "Runs immediately every time",
+        "Runs a function at most once per interval",
+        "Waits until calls stop for a delay, then runs once"
+      ],
+      "answer": 3,
+      "explanation": "Useful for search-as-you-type."
+    },
+    {
+      "question": "What does throttle do?",
+      "options": [
+        "Runs at most once per interval",
+        "Delays forever",
+        "Runs twice",
+        "Waits for quiet"
+      ],
+      "answer": 0,
+      "explanation": "Useful for scroll handlers."
+    },
+    {
+      "question": "What is the module pattern?",
+      "options": [
+        "Using an IIFE closure to expose a public API while hiding private variables",
+        "Inheritance",
+        "ES imports",
+        "A bundler feature"
+      ],
+      "answer": 0,
+      "explanation": "It predates ES modules."
+    },
+    {
+      "question": "Can two closures from separate calls of the same outer function share the captured variables?",
+      "options": [
+        "Yes, always",
+        "Only for var",
+        "Only in strict mode",
+        "No, each call creates new variables"
+      ],
+      "answer": 3,
+      "explanation": "Each invocation has its own scope."
+    },
+    {
+      "question": "What risk can closures create?",
+      "options": [
+        "Faster code",
+        "Memory kept alive longer than needed, if large objects are captured",
+        "Syntax errors",
+        "Type errors"
+      ],
+      "answer": 1,
+      "explanation": "Captured objects cannot be collected while the closure lives."
+    },
+    {
+      "question": "How is a variable resolved when it is not found locally?",
+      "options": [
+        "Error immediately",
+        "It is undefined",
+        "It is created",
+        "It is looked up through outer scopes along the scope chain"
+      ],
+      "answer": 3,
+      "explanation": "Up to the global scope; then a ReferenceError."
+    }
+  ],
+  "the-this-keyword-call-apply-bind": [
+    {
+      "question": "In `obj.method()`, what is `this` inside method (a regular function)?",
+      "options": [
+        "window always",
+        "obj",
+        "method",
+        "undefined"
+      ],
+      "answer": 1,
+      "explanation": "Implicit binding uses the object before the dot."
+    },
+    {
+      "question": "What happens to `this` with `const m = obj.method; m();`?",
+      "options": [
+        "Error at assignment",
+        "Lost: undefined in strict mode or the global object otherwise",
+        "null",
+        "Still obj"
+      ],
+      "answer": 1,
+      "explanation": "The detached call has no receiver."
+    },
+    {
+      "question": "What is the difference between call and apply?",
+      "options": [
+        "call is asynchronous",
+        "None",
+        "call takes arguments individually; apply takes an array",
+        "apply returns a new function"
+      ],
+      "answer": 2,
+      "explanation": "Both invoke immediately."
+    },
+    {
+      "question": "What does bind return?",
+      "options": [
+        "A new function with this permanently bound",
+        "The result of the call",
+        "undefined",
+        "The original function"
+      ],
+      "answer": 0,
+      "explanation": "It does not call the function immediately."
+    },
+    {
+      "question": "What is the precedence of this-binding rules (highest first)?",
+      "options": [
+        "default > implicit > explicit > new",
+        "implicit > new > default",
+        "explicit > default > new",
+        "new > explicit > implicit > default"
+      ],
+      "answer": 3,
+      "explanation": "new binding wins."
+    },
+    {
+      "question": "Where do arrow functions get `this`?",
+      "options": [
+        "From the enclosing scope; call, apply and bind cannot change it",
+        "From call or apply",
+        "From new",
+        "From the global object always"
+      ],
+      "answer": 0,
+      "explanation": "They have no this of their own."
+    },
+    {
+      "question": "Inside a constructor called with `new`, `this` refers to:",
+      "options": [
+        "The function",
+        "undefined",
+        "window",
+        "The newly created object"
+      ],
+      "answer": 3,
+      "explanation": "new creates and binds the object."
+    },
+    {
+      "question": "How do you fix a lost `this` when passing a class method as a callback?",
+      "options": [
+        "Bind it in the constructor or use an arrow class field",
+        "Use apply later",
+        "Use var",
+        "It cannot be fixed"
+      ],
+      "answer": 0,
+      "explanation": "e.g. this.handle = this.handle.bind(this)."
+    },
+    {
+      "question": "What is `this` at the top level of an ES module?",
+      "options": [
+        "window",
+        "undefined",
+        "module",
+        "exports"
+      ],
+      "answer": 1,
+      "explanation": "Modules run in strict mode."
+    },
+    {
+      "question": "Can a bound function be re-bound to a different `this` with another bind?",
+      "options": [
+        "Only with apply",
+        "Yes",
+        "Only with call",
+        "No, the first binding sticks"
+      ],
+      "answer": 3,
+      "explanation": "bind is permanent."
+    }
+  ],
+  "objects-literals-properties-destructuring-spread-and-copying": [
+    {
+      "question": "When must bracket notation `obj[key]` be used?",
+      "options": [
+        "When the property name is in a variable or is not a valid identifier",
+        "Always",
+        "Only for numbers",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "obj.key uses the literal name \"key\"."
+    },
+    {
+      "question": "What does `user?.address?.city` return if address is undefined?",
+      "options": [
+        "\"\"",
+        "TypeError",
+        "undefined",
+        "null"
+      ],
+      "answer": 2,
+      "explanation": "Optional chaining stops safely."
+    },
+    {
+      "question": "What is `const { a: x = 5 } = {}`?",
+      "options": [
+        "x is undefined",
+        "x is 5",
+        "a is 5",
+        "SyntaxError"
+      ],
+      "answer": 1,
+      "explanation": "Rename a to x with a default of 5."
+    },
+    {
+      "question": "What does `{ ...a, ...b }` do when both have key k?",
+      "options": [
+        "Keeps a's value",
+        "Creates an array",
+        "b's value wins (later spreads override)",
+        "Error"
+      ],
+      "answer": 2,
+      "explanation": "Later properties overwrite earlier ones."
+    },
+    {
+      "question": "Is `{ ...obj }` a deep copy?",
+      "options": [
+        "Yes",
+        "Only for arrays",
+        "Only in strict mode",
+        "No, it is shallow"
+      ],
+      "answer": 3,
+      "explanation": "Nested objects are shared."
+    },
+    {
+      "question": "Which built-in makes a deep copy of most values?",
+      "options": [
+        "structuredClone",
+        "Object.clone",
+        "JSON.copy",
+        "Object.assign"
+      ],
+      "answer": 0,
+      "explanation": "It also handles cycles, Dates and Maps."
+    },
+    {
+      "question": "What is `\"x\" in obj` for an inherited property x?",
+      "options": [
+        "false",
+        "undefined",
+        "Error",
+        "true"
+      ],
+      "answer": 3,
+      "explanation": "in checks the prototype chain; Object.hasOwn checks own properties."
+    },
+    {
+      "question": "What does `Object.keys(obj)` return?",
+      "options": [
+        "Prototype keys",
+        "Values",
+        "An array of own enumerable property names",
+        "Entries"
+      ],
+      "answer": 2,
+      "explanation": "Object.entries returns [key, value] pairs."
+    },
+    {
+      "question": "What is a computed property key?",
+      "options": [
+        "A getter",
+        "A key written as `[expr]: value` in an object literal",
+        "A key computed at compile time",
+        "A symbol only"
+      ],
+      "answer": 1,
+      "explanation": "e.g. { [name]: 1 }."
+    },
+    {
+      "question": "What does `const { a, ...rest } = { a: 1, b: 2, c: 3 }` put in rest?",
+      "options": [
+        "{ b: 2, c: 3 }",
+        "undefined",
+        "{ a: 1 }",
+        "[2, 3]"
+      ],
+      "answer": 0,
+      "explanation": "Object rest collects remaining properties."
+    }
+  ],
+  "prototypes-and-prototypal-inheritance": [
+    {
+      "question": "Where does property lookup go when a property is not on the object itself?",
+      "options": [
+        "It stops",
+        "Up the prototype chain",
+        "To the constructor",
+        "To the global object"
+      ],
+      "answer": 1,
+      "explanation": "The chain ends at Object.prototype, then null."
+    },
+    {
+      "question": "What does `Object.create(proto)` do?",
+      "options": [
+        "Freezes proto",
+        "Creates a class",
+        "Copies proto",
+        "Creates a new object whose prototype is proto"
+      ],
+      "answer": 3,
+      "explanation": "It sets up prototype links directly."
+    },
+    {
+      "question": "Why put methods on `Fn.prototype` instead of inside the constructor?",
+      "options": [
+        "Privacy",
+        "Speed of creation and memory: one shared copy for all instances",
+        "Required",
+        "They cannot go inside"
+      ],
+      "answer": 1,
+      "explanation": "Each instance would otherwise get its own copy."
+    },
+    {
+      "question": "What are the steps of `new Fn()`?",
+      "options": [
+        "Copy Fn",
+        "Call Fn only",
+        "Create an object, link its prototype to Fn.prototype, call Fn with this = object, return it",
+        "Create a class"
+      ],
+      "answer": 2,
+      "explanation": "Unless Fn returns another object."
+    },
+    {
+      "question": "What is the difference between `__proto__` and `prototype`?",
+      "options": [
+        "__proto__ is an object's link to its prototype; prototype is a property of functions used by new",
+        "prototype exists on all objects",
+        "None",
+        "__proto__ only on functions"
+      ],
+      "answer": 0,
+      "explanation": "Use Object.getPrototypeOf instead of __proto__."
+    },
+    {
+      "question": "What is at the end of every ordinary prototype chain?",
+      "options": [
+        "window",
+        "Function.prototype",
+        "Object.prototype, then null",
+        "undefined"
+      ],
+      "answer": 2,
+      "explanation": "Object.getPrototypeOf(Object.prototype) is null."
+    },
+    {
+      "question": "What does `instanceof` check?",
+      "options": [
+        "typeof",
+        "Property equality",
+        "Whether Fn.prototype appears in the object's prototype chain",
+        "The type string"
+      ],
+      "answer": 2,
+      "explanation": "obj instanceof Fn."
+    },
+    {
+      "question": "What happens when you assign a property that exists only on the prototype?",
+      "options": [
+        "The prototype is changed",
+        "A new own property is created on the object (shadowing)",
+        "Nothing",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "Writes go to the object itself."
+    },
+    {
+      "question": "Are JavaScript classes a new inheritance model?",
+      "options": [
+        "Yes",
+        "Only in Node",
+        "Only with TypeScript",
+        "No, they are syntax over prototypes"
+      ],
+      "answer": 3,
+      "explanation": "Class methods live on the prototype."
+    },
+    {
+      "question": "What does `Object.create(null)` produce?",
+      "options": [
+        "An error",
+        "An object with no prototype (no inherited methods)",
+        "A normal object",
+        "null"
+      ],
+      "answer": 1,
+      "explanation": "Useful for pure dictionaries."
+    }
+  ],
+  "classes-constructors-inheritance-getters-static-and-private-fields": [
+    {
+      "question": "How are private fields declared in a class?",
+      "options": [
+        "private x",
+        "_x",
+        "#x",
+        "$x"
+      ],
+      "answer": 2,
+      "explanation": "#fields are enforced by the language."
+    },
+    {
+      "question": "In a subclass constructor, what must happen before using `this`?",
+      "options": [
+        "super() must be called",
+        "Nothing",
+        "this must be declared",
+        "return must be called"
+      ],
+      "answer": 0,
+      "explanation": "Otherwise a ReferenceError occurs."
+    },
+    {
+      "question": "Where are class methods stored?",
+      "options": [
+        "In closures",
+        "In a global table",
+        "On the class's prototype",
+        "On each instance"
+      ],
+      "answer": 2,
+      "explanation": "Fields, by contrast, are per instance."
+    },
+    {
+      "question": "How is a static method called?",
+      "options": [
+        "ClassName.method()",
+        "super.method() only",
+        "this.method() in instances",
+        "instance.method()"
+      ],
+      "answer": 0,
+      "explanation": "Static members belong to the class."
+    },
+    {
+      "question": "What does `get area() { ... }` define?",
+      "options": [
+        "A getter accessed like a property: obj.area",
+        "A static field",
+        "A private method",
+        "A method called with ()"
+      ],
+      "answer": 0,
+      "explanation": "Setters use set."
+    },
+    {
+      "question": "Why use an arrow function class field like `handle = () => {...}`?",
+      "options": [
+        "It is private",
+        "It is static",
+        "Speed",
+        "this stays bound to the instance when passed as a callback"
+      ],
+      "answer": 3,
+      "explanation": "It avoids the lost-this problem."
+    },
+    {
+      "question": "Are classes hoisted like function declarations?",
+      "options": [
+        "Only in Node",
+        "Yes",
+        "No, they are in the temporal dead zone until declared",
+        "Only static members"
+      ],
+      "answer": 2,
+      "explanation": "Using a class before its declaration throws."
+    },
+    {
+      "question": "How does a subclass call a parent method `speak`?",
+      "options": [
+        "base.speak()",
+        "this.parent.speak()",
+        "parent.speak()",
+        "super.speak()"
+      ],
+      "answer": 3,
+      "explanation": "super refers to the parent prototype."
+    },
+    {
+      "question": "Is the body of a class in strict mode?",
+      "options": [
+        "Only with 'use strict'",
+        "No",
+        "Only private fields",
+        "Yes, automatically"
+      ],
+      "answer": 3,
+      "explanation": "Class bodies are always strict."
+    },
+    {
+      "question": "Which keyword sets up inheritance?",
+      "options": [
+        "super",
+        "extends",
+        "implements",
+        "inherits"
+      ],
+      "answer": 1,
+      "explanation": "class Dog extends Animal."
+    }
+  ],
+  "arrays-essential-methods-mutating-vs-non-mutating-and-reduce": [
+    {
+      "question": "Which method mutates the array?",
+      "options": [
+        "splice",
+        "map",
+        "concat",
+        "slice"
+      ],
+      "answer": 0,
+      "explanation": "splice inserts or removes in place."
+    },
+    {
+      "question": "What does `[10, 1, 3].sort()` return?",
+      "options": [
+        "[1, 10, 3]",
+        "[1, 3, 10]",
+        "[10, 3, 1]",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "The default sort compares strings."
+    },
+    {
+      "question": "How do you sort numbers ascending?",
+      "options": [
+        "arr.sort()",
+        "arr.order()",
+        "arr.sort((a, b) => a - b)",
+        "arr.sort(true)"
+      ],
+      "answer": 2,
+      "explanation": "Return negative, zero or positive."
+    },
+    {
+      "question": "What does `[1, 2, 3].reduce((a, b) => a + b, 0)` return?",
+      "options": [
+        "0",
+        "[1, 2, 3]",
+        "6",
+        "123"
+      ],
+      "answer": 2,
+      "explanation": "reduce folds the array into one value."
+    },
+    {
+      "question": "What does `[].reduce((a, b) => a + b)` do (no initial value)?",
+      "options": [
+        "Returns []",
+        "Throws TypeError",
+        "Returns 0",
+        "Returns undefined"
+      ],
+      "answer": 1,
+      "explanation": "There is no first element to start from."
+    },
+    {
+      "question": "What does `find` return when nothing matches?",
+      "options": [
+        "null",
+        "false",
+        "-1",
+        "undefined"
+      ],
+      "answer": 3,
+      "explanation": "findIndex returns -1."
+    },
+    {
+      "question": "How do you remove duplicates from an array?",
+      "options": [
+        "[...new Set(arr)]",
+        "arr.unique()",
+        "arr.filter(x)",
+        "arr.distinct()"
+      ],
+      "answer": 0,
+      "explanation": "A Set keeps unique values."
+    },
+    {
+      "question": "What does `map` return?",
+      "options": [
+        "A number",
+        "undefined",
+        "A new array of transformed values",
+        "The original array"
+      ],
+      "answer": 2,
+      "explanation": "It never mutates the original."
+    },
+    {
+      "question": "What does `[1, 2, 3, 4].filter(x => x % 2)` return?",
+      "options": [
+        "[true, false]",
+        "[1, 3]",
+        "[2, 4]",
+        "[1, 2, 3, 4]"
+      ],
+      "answer": 1,
+      "explanation": "Odd numbers give truthy remainders."
+    },
+    {
+      "question": "Which method returns a new sorted copy without mutating (ES2023)?",
+      "options": [
+        "sort",
+        "orderBy",
+        "sorted",
+        "toSorted"
+      ],
+      "answer": 3,
+      "explanation": "toReversed and toSpliced also exist."
+    }
+  ],
+  "strings-template-literals-map-set-and-json": [
+    {
+      "question": "How do you interpolate a variable in a template literal?",
+      "options": [
+        "`Hello ${name}`",
+        "'Hello ' + {name}",
+        "`Hello #{name}`",
+        "\"Hello {name}\""
+      ],
+      "answer": 0,
+      "explanation": "Backtick strings support ${expression}."
+    },
+    {
+      "question": "Which can be a key in a Map but not (as itself) in a plain object?",
+      "options": [
+        "An object or function",
+        "A symbol",
+        "A string",
+        "A number"
+      ],
+      "answer": 0,
+      "explanation": "Object keys are converted to strings; Map keeps any value."
+    },
+    {
+      "question": "How do you get the number of entries in a Map?",
+      "options": [
+        "map.size",
+        "map.count()",
+        "Object.keys(map).length",
+        "map.length"
+      ],
+      "answer": 0,
+      "explanation": "size is a property."
+    },
+    {
+      "question": "What does `JSON.stringify({ a: undefined, b: 1 })` return?",
+      "options": [
+        "Error",
+        "'{\"a\":undefined,\"b\":1}'",
+        "'{\"b\":1}'",
+        "'{\"a\":null,\"b\":1}'"
+      ],
+      "answer": 2,
+      "explanation": "undefined properties are dropped."
+    },
+    {
+      "question": "What does JSON.stringify do with a Date?",
+      "options": [
+        "Keeps a Date object",
+        "Throws",
+        "Drops it",
+        "Converts it to an ISO string"
+      ],
+      "answer": 3,
+      "explanation": "JSON.parse gives back a string, not a Date."
+    },
+    {
+      "question": "Is `{'a': 1}` (single quotes) valid JSON?",
+      "options": [
+        "No, JSON requires double quotes",
+        "Only for numbers",
+        "Yes",
+        "Only in Node"
+      ],
+      "answer": 0,
+      "explanation": "JSON syntax is strict."
+    },
+    {
+      "question": "What is special about WeakMap keys?",
+      "options": [
+        "They are sorted",
+        "They are copied",
+        "They must be strings",
+        "They are held weakly, so they do not prevent garbage collection"
+      ],
+      "answer": 3,
+      "explanation": "Keys must be objects."
+    },
+    {
+      "question": "Are strings mutable in JavaScript?",
+      "options": [
+        "No, string methods return new strings",
+        "Only in arrays",
+        "Only with let",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "Strings are immutable primitives."
+    },
+    {
+      "question": "What does `\"abc\".at(-1)` return?",
+      "options": [
+        "undefined",
+        "Error",
+        "\"a\"",
+        "\"c\""
+      ],
+      "answer": 3,
+      "explanation": "at() supports negative indices."
+    },
+    {
+      "question": "In what order does a Map iterate its entries?",
+      "options": [
+        "Reverse insertion",
+        "Sorted by key",
+        "Insertion order",
+        "Random"
+      ],
+      "answer": 2,
+      "explanation": "Maps remember insertion order."
+    }
+  ],
+  "the-event-loop-call-stack-task-queue-and-microtasks": [
+    {
+      "question": "What is the output order?\n```js\nconsole.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);\n```",
+      "options": [
+        "1 4 2 3",
+        "1 3 4 2",
+        "1 2 3 4",
+        "1 4 3 2"
+      ],
+      "answer": 3,
+      "explanation": "Synchronous code first, then microtasks (promise), then macrotasks (timeout)."
+    },
+    {
+      "question": "Which of these is a microtask?",
+      "options": [
+        "A click event",
+        "Promise .then callback",
+        "setInterval callback",
+        "setTimeout callback"
+      ],
+      "answer": 1,
+      "explanation": "Promise reactions and queueMicrotask are microtasks."
+    },
+    {
+      "question": "After each macrotask, the event loop:",
+      "options": [
+        "Waits 4 ms",
+        "Runs one microtask",
+        "Runs another macrotask immediately",
+        "Runs all queued microtasks"
+      ],
+      "answer": 3,
+      "explanation": "The microtask queue is drained completely."
+    },
+    {
+      "question": "Does `setTimeout(fn, 0)` run fn immediately?",
+      "options": [
+        "Yes",
+        "Only in Node",
+        "No, it runs after the current code and pending microtasks finish",
+        "It never runs"
+      ],
+      "answer": 2,
+      "explanation": "0 is a minimum delay, not a guarantee."
+    },
+    {
+      "question": "What happens during a long synchronous loop?",
+      "options": [
+        "Events are processed in parallel",
+        "It runs in a worker",
+        "Everything else (rendering, events, timers) is blocked",
+        "The browser speeds it up"
+      ],
+      "answer": 2,
+      "explanation": "There is one main thread."
+    },
+    {
+      "question": "An async function runs synchronously until:",
+      "options": [
+        "Its first await",
+        "It returns",
+        "A timer fires",
+        "The next tick"
+      ],
+      "answer": 0,
+      "explanation": "The rest continues as a microtask."
+    },
+    {
+      "question": "Which Node.js function runs a callback before promise microtasks?",
+      "options": [
+        "queueMicrotask",
+        "setImmediate",
+        "process.nextTick",
+        "setTimeout"
+      ],
+      "answer": 2,
+      "explanation": "nextTick has its own higher-priority queue."
+    },
+    {
+      "question": "Where do setTimeout timers actually count down?",
+      "options": [
+        "In the microtask queue",
+        "In the runtime's Web/Node APIs outside the JS thread",
+        "On the call stack",
+        "In the heap"
+      ],
+      "answer": 1,
+      "explanation": "When the timer expires, the callback is queued."
+    },
+    {
+      "question": "What is the difference between concurrency and parallelism in JS?",
+      "options": [
+        "JS is parallel by default",
+        "Promises run in parallel threads",
+        "None",
+        "JS interleaves tasks on one thread (concurrency); true parallelism needs workers"
+      ],
+      "answer": 3,
+      "explanation": "Web Workers and worker_threads give parallelism."
+    },
+    {
+      "question": "What is the output order?\n```js\nsetTimeout(() => console.log(\"a\"));\nqueueMicrotask(() => console.log(\"b\"));\nconsole.log(\"c\");\n```",
+      "options": [
+        "c b a",
+        "c a b",
+        "b c a",
+        "a b c"
+      ],
+      "answer": 0,
+      "explanation": "Sync, then microtask, then macrotask."
+    }
+  ],
+  "callbacks-promises-and-async-await": [
+    {
+      "question": "What are the three states of a Promise?",
+      "options": [
+        "start, middle, end",
+        "open, closed, error",
+        "waiting, done, failed",
+        "pending, fulfilled, rejected"
+      ],
+      "answer": 3,
+      "explanation": "Once settled, a promise never changes state."
+    },
+    {
+      "question": "What does `Promise.all` do if one promise rejects?",
+      "options": [
+        "Rejects immediately with that reason (fail-fast)",
+        "Ignores it",
+        "Retries it",
+        "Waits for all, then resolves"
+      ],
+      "answer": 0,
+      "explanation": "allSettled never rejects."
+    },
+    {
+      "question": "Which combinator resolves with the first FULFILLED promise?",
+      "options": [
+        "all",
+        "allSettled",
+        "any",
+        "race"
+      ],
+      "answer": 2,
+      "explanation": "race settles with the first settled promise, fulfilled or rejected."
+    },
+    {
+      "question": "What does an async function always return?",
+      "options": [
+        "A Promise",
+        "undefined",
+        "The raw value",
+        "A callback"
+      ],
+      "answer": 0,
+      "explanation": "Return values are wrapped in a promise."
+    },
+    {
+      "question": "How do you handle errors with await?",
+      "options": [
+        "if/else",
+        "try/catch around the await",
+        "Errors cannot happen",
+        "Use finally only"
+      ],
+      "answer": 1,
+      "explanation": "Rejections throw at the await."
+    },
+    {
+      "question": "Why is `await` inside `array.forEach` a mistake?",
+      "options": [
+        "It runs twice",
+        "forEach does not wait for the async callbacks",
+        "Syntax error",
+        "It is slower but correct"
+      ],
+      "answer": 1,
+      "explanation": "Use for...of or Promise.all with map."
+    },
+    {
+      "question": "How do you run two independent async calls in parallel?",
+      "options": [
+        "await a(); await b();",
+        "a().then(b)",
+        "Nested callbacks",
+        "await Promise.all([a(), b()])"
+      ],
+      "answer": 3,
+      "explanation": "Sequential awaits add up their delays."
+    },
+    {
+      "question": "What is \"callback hell\"?",
+      "options": [
+        "Deeply nested callbacks that are hard to read and handle errors in",
+        "An error type",
+        "A library",
+        "A browser bug"
+      ],
+      "answer": 0,
+      "explanation": "Promises and async/await flatten it."
+    },
+    {
+      "question": "What does `.finally()` receive as an argument?",
+      "options": [
+        "The error",
+        "The value",
+        "Both",
+        "Nothing; it runs regardless of the outcome"
+      ],
+      "answer": 3,
+      "explanation": "It is for cleanup."
+    },
+    {
+      "question": "What does `Promise.allSettled` resolve with?",
+      "options": [
+        "An array of {status, value or reason} objects",
+        "It rejects on error",
+        "The first value",
+        "Only fulfilled values"
+      ],
+      "answer": 0,
+      "explanation": "Useful when you want every result."
+    }
+  ],
+  "generators-iterators-and-symbols": [
+    {
+      "question": "What makes an object iterable?",
+      "options": [
+        "A length property",
+        "A [Symbol.iterator] method returning an iterator",
+        "Being an array",
+        "A next property"
+      ],
+      "answer": 1,
+      "explanation": "for...of uses that protocol."
+    },
+    {
+      "question": "Are plain objects iterable with for...of?",
+      "options": [
+        "No",
+        "Only with keys",
+        "Only if frozen",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "Use Object.entries(obj) instead."
+    },
+    {
+      "question": "What does for...in iterate over?",
+      "options": [
+        "Values",
+        "Only array indices as numbers",
+        "Enumerable property keys, including inherited ones",
+        "Symbols"
+      ],
+      "answer": 2,
+      "explanation": "Avoid it for arrays."
+    },
+    {
+      "question": "How is a generator function declared?",
+      "options": [
+        "gen function()",
+        "async gen()",
+        "function gen()",
+        "function* gen()"
+      ],
+      "answer": 3,
+      "explanation": "The asterisk marks a generator."
+    },
+    {
+      "question": "What does calling a generator function return?",
+      "options": [
+        "A generator object (iterator); the body has not run yet",
+        "undefined",
+        "An array",
+        "Its first value"
+      ],
+      "answer": 0,
+      "explanation": "The body runs as next() is called."
+    },
+    {
+      "question": "What does `next()` return?",
+      "options": [
+        "An object { value, done }",
+        "A promise",
+        "A boolean",
+        "The value"
+      ],
+      "answer": 0,
+      "explanation": "done becomes true at the end."
+    },
+    {
+      "question": "Are symbols unique?",
+      "options": [
+        "No",
+        "Only global ones",
+        "Only with a description",
+        "Yes, every Symbol() is distinct"
+      ],
+      "answer": 3,
+      "explanation": "Symbol.for creates shared, registry-based symbols."
+    },
+    {
+      "question": "Do symbol-keyed properties appear in `Object.keys` or JSON.stringify?",
+      "options": [
+        "No",
+        "Only in JSON",
+        "Yes",
+        "Only in keys"
+      ],
+      "answer": 0,
+      "explanation": "They are hidden from those."
+    },
+    {
+      "question": "What can `gen.next(value)` do?",
+      "options": [
+        "Skip a yield",
+        "Nothing extra",
+        "Reset the generator",
+        "Send a value back into the generator as the result of the paused yield"
+      ],
+      "answer": 3,
+      "explanation": "Generators are two-way."
+    },
+    {
+      "question": "What advantage do generators offer for large or infinite sequences?",
+      "options": [
+        "Parallelism",
+        "Sorting",
+        "Type safety",
+        "Lazy evaluation: values are produced on demand"
+      ],
+      "answer": 3,
+      "explanation": "Only what is consumed is computed."
+    }
+  ],
+  "error-handling-try-catch-finally-error-types-and-async-errors": [
+    {
+      "question": "When does a `finally` block run?",
+      "options": [
+        "Always, after try or catch",
+        "Never with return",
+        "Only on success",
+        "Only on error"
+      ],
+      "answer": 0,
+      "explanation": "Used for cleanup."
+    },
+    {
+      "question": "Which error is thrown by calling undefined as a function?",
+      "options": [
+        "ReferenceError",
+        "SyntaxError",
+        "TypeError",
+        "RangeError"
+      ],
+      "answer": 2,
+      "explanation": "e.g. obj.missing()."
+    },
+    {
+      "question": "Which error is thrown by using an undeclared variable?",
+      "options": [
+        "ReferenceError",
+        "RangeError",
+        "TypeError",
+        "EvalError"
+      ],
+      "answer": 0,
+      "explanation": "The name does not exist."
+    },
+    {
+      "question": "Why doesn't try/catch catch an error thrown inside a setTimeout callback?",
+      "options": [
+        "It does",
+        "The callback runs later, after the try block has finished",
+        "setTimeout swallows errors",
+        "Only in Node"
+      ],
+      "answer": 1,
+      "explanation": "Handle errors inside the callback."
+    },
+    {
+      "question": "How do you create a custom error type?",
+      "options": [
+        "function MyError()",
+        "new Error.custom()",
+        "throw 'MyError'",
+        "class MyError extends Error {}"
+      ],
+      "answer": 3,
+      "explanation": "Subclass Error to keep stack traces."
+    },
+    {
+      "question": "Why throw Error objects rather than strings?",
+      "options": [
+        "Error objects carry a stack trace and type",
+        "Strings are slower",
+        "Strings are not allowed",
+        "No difference"
+      ],
+      "answer": 0,
+      "explanation": "Stack traces aid debugging."
+    },
+    {
+      "question": "What does `new Error(\"msg\", { cause: err })` do?",
+      "options": [
+        "Chains the original error as the cause",
+        "Throws twice",
+        "Ignores err",
+        "Syntax error"
+      ],
+      "answer": 0,
+      "explanation": "ES2022 error causes."
+    },
+    {
+      "question": "What happens with an unhandled promise rejection in Node?",
+      "options": [
+        "It becomes resolved",
+        "Nothing",
+        "It retries",
+        "A warning or, in recent versions, the process crashes"
+      ],
+      "answer": 3,
+      "explanation": "Always attach .catch() or use try/await."
+    },
+    {
+      "question": "Which error results from `new Array(-1)`?",
+      "options": [
+        "RangeError",
+        "TypeError",
+        "ReferenceError",
+        "SyntaxError"
+      ],
+      "answer": 0,
+      "explanation": "Invalid array length."
+    },
+    {
+      "question": "What should a catch block do with an error it cannot handle?",
+      "options": [
+        "Log and continue always",
+        "Re-throw it",
+        "Return null",
+        "Ignore it"
+      ],
+      "answer": 1,
+      "explanation": "Swallowing errors hides bugs."
+    }
+  ],
+  "modules-es-modules-vs-commonjs": [
+    {
+      "question": "Which syntax belongs to ES Modules?",
+      "options": [
+        "define",
+        "import / export",
+        "include",
+        "require / module.exports"
+      ],
+      "answer": 1,
+      "explanation": "CommonJS uses require."
+    },
+    {
+      "question": "What is a key property of ESM imports?",
+      "options": [
+        "Copied values",
+        "Dynamic and synchronous",
+        "Global scope",
+        "Static and analysable, which enables tree-shaking"
+      ],
+      "answer": 3,
+      "explanation": "Bundlers can remove unused exports."
+    },
+    {
+      "question": "What are ESM imports?",
+      "options": [
+        "Copies of values",
+        "Strings",
+        "Live bindings to the exported variables",
+        "Deep clones"
+      ],
+      "answer": 2,
+      "explanation": "CommonJS gives copies of exported values."
+    },
+    {
+      "question": "How many default exports can a module have?",
+      "options": [
+        "Unlimited",
+        "One",
+        "Two",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Named exports can be many."
+    },
+    {
+      "question": "What does `import()` (the function form) return?",
+      "options": [
+        "A string",
+        "undefined",
+        "The module directly",
+        "A Promise for the module"
+      ],
+      "answer": 3,
+      "explanation": "Used for code splitting."
+    },
+    {
+      "question": "How many times does a module's code run when imported by several files?",
+      "options": [
+        "Every import",
+        "Never",
+        "Twice",
+        "Once"
+      ],
+      "answer": 3,
+      "explanation": "Modules are cached."
+    },
+    {
+      "question": "Is top-level await allowed in ES modules?",
+      "options": [
+        "Yes",
+        "Only in CommonJS",
+        "No",
+        "Only in browsers"
+      ],
+      "answer": 0,
+      "explanation": "It is not available in CommonJS."
+    },
+    {
+      "question": "Do ES modules run in strict mode?",
+      "options": [
+        "Only with 'use strict'",
+        "No",
+        "Only in Node",
+        "Yes, automatically"
+      ],
+      "answer": 3,
+      "explanation": "Module code is always strict."
+    },
+    {
+      "question": "How do you import a named export `sum`?",
+      "options": [
+        "require({ sum })",
+        "import { sum } from './m.js'",
+        "import sum from './m.js'",
+        "import * sum"
+      ],
+      "answer": 1,
+      "explanation": "Braces for named imports."
+    },
+    {
+      "question": "Variables declared at the top level of a module are:",
+      "options": [
+        "Global",
+        "Shared by all modules",
+        "Attached to window",
+        "Scoped to that module"
+      ],
+      "answer": 3,
+      "explanation": "Each module has its own scope."
+    }
+  ],
+  "the-dom-events-bubbling-and-event-delegation": [
+    {
+      "question": "Which method selects the first element matching a CSS selector?",
+      "options": [
+        "getElementById",
+        "querySelector",
+        "select",
+        "getElementsByClass"
+      ],
+      "answer": 1,
+      "explanation": "querySelectorAll returns all matches."
+    },
+    {
+      "question": "Why use textContent instead of innerHTML for user-provided data?",
+      "options": [
+        "textContent is shorter",
+        "innerHTML parses HTML and can allow XSS",
+        "No reason",
+        "Speed"
+      ],
+      "answer": 1,
+      "explanation": "textContent inserts plain text."
+    },
+    {
+      "question": "What is event bubbling?",
+      "options": [
+        "Events repeating",
+        "Events going from window down to the target",
+        "Events propagating from the target up through its ancestors",
+        "Events being cancelled"
+      ],
+      "answer": 2,
+      "explanation": "Listeners use the bubbling phase by default."
+    },
+    {
+      "question": "What are the three event propagation phases, in order?",
+      "options": [
+        "Capture, target, bubble",
+        "Bubble, target, capture",
+        "Target, capture, bubble",
+        "Bubble, capture"
+      ],
+      "answer": 0,
+      "explanation": "Down, at the target, then up."
+    },
+    {
+      "question": "What does `event.preventDefault()` do?",
+      "options": [
+        "Stops propagation",
+        "Removes the listener",
+        "Deletes the element",
+        "Prevents the browser's default action, such as following a link"
+      ],
+      "answer": 3,
+      "explanation": "stopPropagation stops bubbling instead."
+    },
+    {
+      "question": "What is event delegation?",
+      "options": [
+        "One listener on a parent that handles events from children via event.target",
+        "Adding a listener to every child",
+        "Removing events",
+        "Using async events"
+      ],
+      "answer": 0,
+      "explanation": "It also works for dynamically added children."
+    },
+    {
+      "question": "Which method helps find the relevant ancestor in delegation?",
+      "options": [
+        "event.target.closest(selector)",
+        "event.up()",
+        "document.find()",
+        "event.parent()"
+      ],
+      "answer": 0,
+      "explanation": "closest walks up from the target."
+    },
+    {
+      "question": "How do you remove a listener added with addEventListener?",
+      "options": [
+        "removeEventListener with the same function reference",
+        "event.off()",
+        "delete listener",
+        "listener = null"
+      ],
+      "answer": 0,
+      "explanation": "Anonymous functions cannot be removed this way."
+    },
+    {
+      "question": "What is the DOM?",
+      "options": [
+        "A database",
+        "A tree of objects representing the page",
+        "A CSS engine",
+        "A JavaScript library"
+      ],
+      "answer": 1,
+      "explanation": "Document Object Model."
+    },
+    {
+      "question": "What is the difference between `event.target` and `event.currentTarget`?",
+      "options": [
+        "target is always the document",
+        "None",
+        "currentTarget is the window",
+        "target is where the event started; currentTarget is the element whose listener is running"
+      ],
+      "answer": 3,
+      "explanation": "They differ with delegation."
+    }
+  ],
+  "memory-management-and-garbage-collection-in-javascript": [
+    {
+      "question": "When is an object eligible for garbage collection?",
+      "options": [
+        "When it is no longer reachable from roots",
+        "When set to null always",
+        "Never",
+        "After 1 minute"
+      ],
+      "answer": 0,
+      "explanation": "Reachability is what matters."
+    },
+    {
+      "question": "Which algorithm handles circular references correctly?",
+      "options": [
+        "None",
+        "Reference counting",
+        "Mark-and-sweep",
+        "Copy on write"
+      ],
+      "answer": 2,
+      "explanation": "Unreachable cycles are collected."
+    },
+    {
+      "question": "Which is a common memory leak?",
+      "options": [
+        "Using const",
+        "Timers or event listeners that are never cleared",
+        "Short functions",
+        "Using let"
+      ],
+      "answer": 1,
+      "explanation": "They keep references alive."
+    },
+    {
+      "question": "What is a detached DOM node leak?",
+      "options": [
+        "A node with no styles",
+        "An iframe",
+        "A removed node still referenced from JS, so it cannot be freed",
+        "A hidden element"
+      ],
+      "answer": 2,
+      "explanation": "Clear references after removal."
+    },
+    {
+      "question": "How do WeakMap keys help prevent leaks?",
+      "options": [
+        "They are faster",
+        "They expire after time",
+        "They are copied",
+        "They do not keep their key objects alive"
+      ],
+      "answer": 3,
+      "explanation": "Entries disappear when keys are collected."
+    },
+    {
+      "question": "What creates an accidental global in sloppy mode?",
+      "options": [
+        "Assigning to an undeclared variable: x = 1",
+        "var inside a function",
+        "const x = 1",
+        "let x = 1"
+      ],
+      "answer": 0,
+      "explanation": "Strict mode throws instead."
+    },
+    {
+      "question": "Which tool helps find memory leaks in the browser?",
+      "options": [
+        "Lighthouse score",
+        "CSS inspector",
+        "console.log",
+        "Heap snapshots in DevTools' Memory panel"
+      ],
+      "answer": 3,
+      "explanation": "Compare snapshots over time."
+    },
+    {
+      "question": "Does setting a variable to null immediately free the object?",
+      "options": [
+        "It throws",
+        "Yes",
+        "No, it only removes one reference; the GC frees it later if unreachable",
+        "Only for arrays"
+      ],
+      "answer": 2,
+      "explanation": "GC timing is up to the engine."
+    },
+    {
+      "question": "What risk does an unbounded cache (a plain Map that only grows) have?",
+      "options": [
+        "It gets slower to read only",
+        "Memory grows forever",
+        "None",
+        "It deletes entries"
+      ],
+      "answer": 1,
+      "explanation": "Use size limits or WeakMap."
+    },
+    {
+      "question": "What are \"roots\" in garbage collection?",
+      "options": [
+        "Starting points such as globals and the current call stack",
+        "Prototype objects",
+        "DOM nodes only",
+        "Leaf nodes"
+      ],
+      "answer": 0,
+      "explanation": "Everything reachable from roots stays alive."
+    }
+  ],
+  "functional-programming-pure-functions-immutability-currying-and-composition": [
+    {
+      "question": "What is a pure function?",
+      "options": [
+        "A function with no parameters",
+        "Same input always gives the same output, with no side effects",
+        "An async function",
+        "A function using this"
+      ],
+      "answer": 1,
+      "explanation": "Pure functions are easy to test."
+    },
+    {
+      "question": "Which is a side effect?",
+      "options": [
+        "Using a parameter",
+        "Adding two numbers",
+        "Returning a value",
+        "Modifying a global variable or doing I/O"
+      ],
+      "answer": 3,
+      "explanation": "Side effects change state outside the function."
+    },
+    {
+      "question": "What is currying?",
+      "options": [
+        "Running in parallel",
+        "Caching",
+        "Turning f(a, b, c) into f(a)(b)(c)",
+        "Error handling"
+      ],
+      "answer": 2,
+      "explanation": "Each call takes one argument."
+    },
+    {
+      "question": "What is partial application?",
+      "options": [
+        "Calling twice",
+        "Calling with no arguments",
+        "Fixing some arguments to create a new function",
+        "Throwing early"
+      ],
+      "answer": 2,
+      "explanation": "e.g. add.bind(null, 5)."
+    },
+    {
+      "question": "In which order does `compose(f, g)(x)` apply functions?",
+      "options": [
+        "g then f: f(g(x))",
+        "Both at once",
+        "f then g",
+        "Random"
+      ],
+      "answer": 0,
+      "explanation": "pipe applies left to right."
+    },
+    {
+      "question": "Which array method is non-mutating?",
+      "options": [
+        "reverse",
+        "map",
+        "push",
+        "sort"
+      ],
+      "answer": 1,
+      "explanation": "map returns a new array."
+    },
+    {
+      "question": "Why prefer immutability?",
+      "options": [
+        "It is faster always",
+        "Required by JS",
+        "Predictable state, easier debugging and change detection",
+        "It uses less memory always"
+      ],
+      "answer": 2,
+      "explanation": "Frameworks like React rely on it."
+    },
+    {
+      "question": "What does `const add = a => b => a + b; add(2)(3)` return?",
+      "options": [
+        "5",
+        "A function",
+        "Error",
+        "23"
+      ],
+      "answer": 0,
+      "explanation": "A curried add."
+    },
+    {
+      "question": "What does `pipe(f, g, h)(x)` compute?",
+      "options": [
+        "f(g(h(x)))",
+        "x",
+        "f(x) + g(x)",
+        "h(g(f(x)))"
+      ],
+      "answer": 3,
+      "explanation": "Left to right."
+    },
+    {
+      "question": "How do you add an item to an array immutably?",
+      "options": [
+        "arr.splice(0, 0, x)",
+        "[...arr, x]",
+        "arr.push(x)",
+        "arr[arr.length] = x"
+      ],
+      "answer": 1,
+      "explanation": "Spread creates a new array."
+    }
+  ],
+  "common-interview-implementations-polyfills-and-utilities": [
+    {
+      "question": "In a map polyfill, which arguments does the callback receive?",
+      "options": [
+        "Only the value",
+        "(index)",
+        "(value, index, array)",
+        "(array)"
+      ],
+      "answer": 2,
+      "explanation": "This matches the native method."
+    },
+    {
+      "question": "Why do polyfills often check `i in this` inside the loop?",
+      "options": [
+        "To skip holes in sparse arrays, as native methods do",
+        "Speed",
+        "It is required syntax",
+        "To check types"
+      ],
+      "answer": 0,
+      "explanation": "Sparse arrays have missing indices."
+    },
+    {
+      "question": "What does reduce use as the initial accumulator when none is given?",
+      "options": [
+        "An empty array",
+        "undefined",
+        "The first element",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "It throws on an empty array."
+    },
+    {
+      "question": "Why does a deepClone need a WeakMap?",
+      "options": [
+        "To handle circular references without infinite recursion",
+        "To freeze objects",
+        "To sort keys",
+        "Speed"
+      ],
+      "answer": 0,
+      "explanation": "It remembers already-cloned objects."
+    },
+    {
+      "question": "What does `[1, [2, [3]]].flat(Infinity)` return?",
+      "options": [
+        "[1, 2, 3]",
+        "[1, 2, [3]]",
+        "Error",
+        "[1, [2, [3]]]"
+      ],
+      "answer": 0,
+      "explanation": "Infinity flattens all levels."
+    },
+    {
+      "question": "What is an event emitter?",
+      "options": [
+        "A promise",
+        "A timer",
+        "A DOM API",
+        "A pub/sub object with on, off and emit methods"
+      ],
+      "answer": 3,
+      "explanation": "Listeners subscribe to named events."
+    },
+    {
+      "question": "What is `[] + []`?",
+      "options": [
+        "undefined",
+        "[]",
+        "\"\"",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "Both convert to empty strings."
+    },
+    {
+      "question": "What is `[] == false`?",
+      "options": [
+        "undefined",
+        "TypeError",
+        "false",
+        "true"
+      ],
+      "answer": 3,
+      "explanation": "[] becomes \"\", then 0; false becomes 0."
+    },
+    {
+      "question": "When implementing Promise.all, when should the result resolve?",
+      "options": [
+        "Immediately",
+        "After the first promise",
+        "When any promise rejects",
+        "When every promise has fulfilled, with results in input order"
+      ],
+      "answer": 3,
+      "explanation": "Reject on the first rejection."
+    },
+    {
+      "question": "What does `typeof NaN` return?",
+      "options": [
+        "\"object\"",
+        "\"number\"",
+        "\"undefined\"",
+        "\"NaN\""
+      ],
+      "answer": 1,
+      "explanation": "NaN is a special number value."
+    }
+  ]
+}

@@ -1,1 +1,2242 @@
-{}
+{
+  "database-and-dbms-basic-concepts": [
+    {
+      "question": "In a relational database, an entity corresponds to a…",
+      "options": [
+        "Row",
+        "Table",
+        "Database",
+        "Column"
+      ],
+      "answer": 0,
+      "explanation": "Entity → row, attribute → column, entity set → table."
+    },
+    {
+      "question": "What is a DBMS?",
+      "options": [
+        "Software that manages creating, storing, querying and securing databases",
+        "A file format",
+        "A programming language",
+        "An operating system"
+      ],
+      "answer": 0,
+      "explanation": "Examples: Oracle, MySQL, PostgreSQL."
+    },
+    {
+      "question": "How is an M:N relationship implemented in a relational database?",
+      "options": [
+        "A linking (junction) table",
+        "It cannot be",
+        "Arrays in a column",
+        "Single foreign key"
+      ],
+      "answer": 0,
+      "explanation": "The junction table holds both foreign keys."
+    },
+    {
+      "question": "Which problem of file systems does a DBMS reduce?",
+      "options": [
+        "Simplicity",
+        "Fast access",
+        "Data redundancy and inconsistency",
+        "Low cost"
+      ],
+      "answer": 2,
+      "explanation": "Plus dependence, integrity, concurrency, security and recovery problems."
+    },
+    {
+      "question": "What does the data dictionary store?",
+      "options": [
+        "Backups",
+        "Logs only",
+        "User data",
+        "Metadata: data about the data"
+      ],
+      "answer": 3,
+      "explanation": "Table definitions, constraints, users and so on."
+    },
+    {
+      "question": "What is data redundancy?",
+      "options": [
+        "The same data stored in several places",
+        "Indexed data",
+        "Data encryption",
+        "Missing data"
+      ],
+      "answer": 0,
+      "explanation": "It leads to inconsistency."
+    },
+    {
+      "question": "Which is an example of a 1:M relationship?",
+      "options": [
+        "Students–courses",
+        "Husband–wife",
+        "Person–passport",
+        "Department–employees"
+      ],
+      "answer": 3,
+      "explanation": "One department has many employees."
+    },
+    {
+      "question": "What is program-data dependence in file systems?",
+      "options": [
+        "A change in file structure forces changes to every program using it",
+        "There is no dependence",
+        "Data is encrypted",
+        "Programs run faster"
+      ],
+      "answer": 0,
+      "explanation": "A DBMS provides data independence."
+    },
+    {
+      "question": "Who is responsible for managing the database system overall?",
+      "options": [
+        "Compiler",
+        "Web designer",
+        "End user",
+        "Database Administrator (DBA)"
+      ],
+      "answer": 3,
+      "explanation": "Security, backups, tuning."
+    },
+    {
+      "question": "What is a field (attribute)?",
+      "options": [
+        "An index",
+        "A whole table",
+        "A single characteristic of an entity, such as name or age",
+        "A database"
+      ],
+      "answer": 2,
+      "explanation": "It is a column in a table."
+    }
+  ],
+  "dbms-architecture-three-schema-model-and-data-independence": [
+    {
+      "question": "What are the three levels of the ANSI/SPARC architecture?",
+      "options": [
+        "Client, server, database",
+        "Row, column, table",
+        "Physical, network, application",
+        "External, conceptual, internal"
+      ],
+      "answer": 3,
+      "explanation": "Views, logical design, physical storage."
+    },
+    {
+      "question": "What is physical data independence?",
+      "options": [
+        "Changing hardware",
+        "Changing storage structures without changing the conceptual schema",
+        "Changing users",
+        "Changing views without changing apps"
+      ],
+      "answer": 1,
+      "explanation": "e.g. adding an index."
+    },
+    {
+      "question": "Which kind of data independence is harder to achieve?",
+      "options": [
+        "Neither",
+        "Physical",
+        "Both equally",
+        "Logical"
+      ],
+      "answer": 3,
+      "explanation": "Applications depend heavily on the logical structure."
+    },
+    {
+      "question": "What is a schema?",
+      "options": [
+        "The current data",
+        "A query",
+        "The structure or design of the database",
+        "A backup"
+      ],
+      "answer": 2,
+      "explanation": "An instance is the data at one moment."
+    },
+    {
+      "question": "Which level describes how data is physically stored?",
+      "options": [
+        "External",
+        "Internal",
+        "Conceptual",
+        "View"
+      ],
+      "answer": 1,
+      "explanation": "Files, indexes, blocks."
+    },
+    {
+      "question": "CREATE, ALTER and DROP belong to which language category?",
+      "options": [
+        "DDL",
+        "DML",
+        "TCL",
+        "DCL"
+      ],
+      "answer": 0,
+      "explanation": "Data Definition Language."
+    },
+    {
+      "question": "GRANT and REVOKE belong to which category?",
+      "options": [
+        "TCL",
+        "DDL",
+        "DML",
+        "DCL"
+      ],
+      "answer": 3,
+      "explanation": "Data Control Language."
+    },
+    {
+      "question": "In a three-tier architecture, where does business logic usually live?",
+      "options": [
+        "Browser",
+        "Application server (middle tier)",
+        "Database",
+        "Network"
+      ],
+      "answer": 1,
+      "explanation": "Presentation → application → database."
+    },
+    {
+      "question": "Which level is closest to end users?",
+      "options": [
+        "External",
+        "Physical",
+        "Internal",
+        "Conceptual"
+      ],
+      "answer": 0,
+      "explanation": "Each user group gets its own view."
+    },
+    {
+      "question": "Which component converts high-level queries into efficient execution plans?",
+      "options": [
+        "Query processor / optimizer",
+        "File manager",
+        "Log manager",
+        "Buffer manager"
+      ],
+      "answer": 0,
+      "explanation": "It chooses an access path."
+    }
+  ],
+  "data-models-and-database-types-hierarchical-network-relational-object": [
+    {
+      "question": "The hierarchical model organizes data as a…",
+      "options": [
+        "Graph",
+        "Table",
+        "Hash",
+        "Tree with one parent per child"
+      ],
+      "answer": 3,
+      "explanation": "IBM IMS is an example."
+    },
+    {
+      "question": "What does the network model allow that the hierarchical model does not?",
+      "options": [
+        "Multiple parents per record (graph)",
+        "SQL",
+        "Keys",
+        "Tables"
+      ],
+      "answer": 0,
+      "explanation": "It is the CODASYL model."
+    },
+    {
+      "question": "Who proposed the relational model?",
+      "options": [
+        "Charles Bachman",
+        "Larry Ellison",
+        "E. F. Codd",
+        "Peter Chen"
+      ],
+      "answer": 2,
+      "explanation": "In 1970."
+    },
+    {
+      "question": "The relational model is based on…",
+      "options": [
+        "Set theory and predicate logic",
+        "Graph theory",
+        "Calculus",
+        "Probability"
+      ],
+      "answer": 0,
+      "explanation": "Relations are sets of tuples."
+    },
+    {
+      "question": "Who introduced the ER model?",
+      "options": [
+        "Codd",
+        "Peter Chen",
+        "Boyce",
+        "Date"
+      ],
+      "answer": 1,
+      "explanation": "In 1976."
+    },
+    {
+      "question": "How do relational tables relate to one another?",
+      "options": [
+        "File names",
+        "Values in common columns (keys)",
+        "Physical pointers",
+        "Indexes only"
+      ],
+      "answer": 1,
+      "explanation": "Older models navigated pointers."
+    },
+    {
+      "question": "Which is a typical property of NoSQL databases?",
+      "options": [
+        "Rigid schema",
+        "Always ACID",
+        "Always joins",
+        "Flexible schema and horizontal scaling"
+      ],
+      "answer": 3,
+      "explanation": "Often with eventual consistency."
+    },
+    {
+      "question": "What is an object-relational database?",
+      "options": [
+        "A relational DB extended with object features such as user-defined types",
+        "A file system",
+        "Pure OOP language",
+        "A key-value store"
+      ],
+      "answer": 0,
+      "explanation": "PostgreSQL is an example."
+    },
+    {
+      "question": "Which is a document-oriented NoSQL database?",
+      "options": [
+        "Oracle",
+        "MySQL",
+        "SQLite",
+        "MongoDB"
+      ],
+      "answer": 3,
+      "explanation": "It stores JSON-like documents."
+    },
+    {
+      "question": "In client/server databases, where are queries processed?",
+      "options": [
+        "On the server, sending only results back",
+        "Nowhere",
+        "On the client",
+        "On the network"
+      ],
+      "answer": 0,
+      "explanation": "This reduces network traffic."
+    }
+  ],
+  "the-relational-model-relations-tuples-attributes-degree-and-domain": [
+    {
+      "question": "What is the degree of a relation?",
+      "options": [
+        "Number of rows",
+        "Number of attributes (columns)",
+        "Number of keys",
+        "Number of tables"
+      ],
+      "answer": 1,
+      "explanation": "Cardinality is the number of rows."
+    },
+    {
+      "question": "What is the cardinality of a relation?",
+      "options": [
+        "Number of tuples (rows)",
+        "Number of keys",
+        "Number of domains",
+        "Number of columns"
+      ],
+      "answer": 0,
+      "explanation": "It changes as rows are added."
+    },
+    {
+      "question": "What is a domain?",
+      "options": [
+        "A web address",
+        "A table",
+        "The set of allowed values for an attribute",
+        "A key"
+      ],
+      "answer": 2,
+      "explanation": "e.g. ages 0–150."
+    },
+    {
+      "question": "What does NULL mean?",
+      "options": [
+        "Unknown or not applicable",
+        "False",
+        "Zero",
+        "Blank string"
+      ],
+      "answer": 0,
+      "explanation": "NULL is not equal to anything, not even NULL."
+    },
+    {
+      "question": "Does the order of rows matter in a relation?",
+      "options": [
+        "No, relations are unordered sets",
+        "Only for keys",
+        "Only in Oracle",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "Use ORDER BY to sort output."
+    },
+    {
+      "question": "What does atomicity of cell values mean?",
+      "options": [
+        "Each cell holds a single indivisible value",
+        "Values are numbers",
+        "Values are unique",
+        "Values are encrypted"
+      ],
+      "answer": 0,
+      "explanation": "This is the basis of 1NF."
+    },
+    {
+      "question": "Can a relation contain duplicate tuples?",
+      "options": [
+        "Yes",
+        "Only in views",
+        "Only with NULLs",
+        "No, a relation is a set"
+      ],
+      "answer": 3,
+      "explanation": "SQL tables can, unless constrained."
+    },
+    {
+      "question": "A table with columns (id, name, age) and 5 rows has degree…",
+      "options": [
+        "3",
+        "15",
+        "5",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "Degree counts columns."
+    },
+    {
+      "question": "What is a tuple?",
+      "options": [
+        "A database",
+        "A column",
+        "A table",
+        "A row"
+      ],
+      "answer": 3,
+      "explanation": "Relation = table, tuple = row."
+    },
+    {
+      "question": "What does the result of `NULL = NULL` evaluate to in SQL?",
+      "options": [
+        "UNKNOWN",
+        "TRUE",
+        "Error",
+        "FALSE"
+      ],
+      "answer": 0,
+      "explanation": "Use IS NULL instead."
+    }
+  ],
+  "keys-in-dbms-super-candidate-primary-composite-surrogate-and-foreign-keys": [
+    {
+      "question": "What is a super key?",
+      "options": [
+        "Any set of attributes that uniquely identifies a row",
+        "An index",
+        "A foreign key",
+        "A minimal key"
+      ],
+      "answer": 0,
+      "explanation": "It may contain extra attributes."
+    },
+    {
+      "question": "What is a candidate key?",
+      "options": [
+        "Any super key",
+        "A foreign key",
+        "A minimal super key",
+        "A non-unique column"
+      ],
+      "answer": 2,
+      "explanation": "Remove any attribute and it no longer identifies rows."
+    },
+    {
+      "question": "Which statement is true?",
+      "options": [
+        "Every candidate key is a super key",
+        "Primary keys can be NULL",
+        "Every super key is a candidate key",
+        "A table can have many primary keys"
+      ],
+      "answer": 0,
+      "explanation": "Candidate keys are minimal super keys."
+    },
+    {
+      "question": "Which property must a primary key have?",
+      "options": [
+        "It may be NULL",
+        "Unique and NOT NULL",
+        "It must be numeric",
+        "Duplicates allowed"
+      ],
+      "answer": 1,
+      "explanation": "One primary key per table."
+    },
+    {
+      "question": "What are alternate keys?",
+      "options": [
+        "Foreign keys",
+        "Composite keys",
+        "Surrogate keys",
+        "Candidate keys not chosen as the primary key"
+      ],
+      "answer": 3,
+      "explanation": "Often enforced with UNIQUE."
+    },
+    {
+      "question": "What is a surrogate key?",
+      "options": [
+        "An artificial ID with no business meaning",
+        "A foreign key",
+        "A natural business key",
+        "A composite key"
+      ],
+      "answer": 0,
+      "explanation": "e.g. an auto-increment id."
+    },
+    {
+      "question": "What does a foreign key reference?",
+      "options": [
+        "A primary or unique key in another (or the same) table",
+        "An index",
+        "Any column",
+        "A view"
+      ],
+      "answer": 0,
+      "explanation": "It enforces referential integrity."
+    },
+    {
+      "question": "Can a foreign key be NULL?",
+      "options": [
+        "Only if composite",
+        "Never",
+        "Only in Oracle",
+        "Yes, unless declared NOT NULL"
+      ],
+      "answer": 3,
+      "explanation": "NULL means no related row."
+    },
+    {
+      "question": "What is a composite key?",
+      "options": [
+        "A key made of two or more columns",
+        "A key from multiple tables",
+        "A surrogate key",
+        "An encrypted key"
+      ],
+      "answer": 0,
+      "explanation": "e.g. (order_id, product_id)."
+    },
+    {
+      "question": "How many candidate keys can a table have?",
+      "options": [
+        "Zero",
+        "One or more",
+        "Exactly two",
+        "Exactly one"
+      ],
+      "answer": 1,
+      "explanation": "Only one becomes the primary key."
+    }
+  ],
+  "integrity-constraints-entity-referential-and-domain-integrity": [
+    {
+      "question": "What does entity integrity require?",
+      "options": [
+        "No duplicate tables",
+        "Primary key columns are never NULL",
+        "Values in range",
+        "Foreign keys match"
+      ],
+      "answer": 1,
+      "explanation": "Every row must be identifiable."
+    },
+    {
+      "question": "What does referential integrity require?",
+      "options": [
+        "No NULLs at all",
+        "Primary keys are numeric",
+        "Unique columns",
+        "Each foreign key is NULL or matches an existing parent key"
+      ],
+      "answer": 3,
+      "explanation": "No orphan rows."
+    },
+    {
+      "question": "What does ON DELETE CASCADE do?",
+      "options": [
+        "Prevents deletion",
+        "Nothing",
+        "Deletes matching child rows when the parent is deleted",
+        "Sets children to NULL"
+      ],
+      "answer": 2,
+      "explanation": "SET NULL is the alternative."
+    },
+    {
+      "question": "Which constraint restricts values with a condition like age >= 18?",
+      "options": [
+        "UNIQUE",
+        "CHECK",
+        "FOREIGN KEY",
+        "INDEX"
+      ],
+      "answer": 1,
+      "explanation": "Domain integrity."
+    },
+    {
+      "question": "What is domain integrity?",
+      "options": [
+        "Primary key not NULL",
+        "Foreign key matching",
+        "Unique rows",
+        "Values in a column obey their data type, range and format"
+      ],
+      "answer": 3,
+      "explanation": "Enforced by type, NOT NULL, CHECK and DEFAULT."
+    },
+    {
+      "question": "What happens when inserting a child row whose foreign key has no matching parent?",
+      "options": [
+        "It succeeds",
+        "The FK is set to NULL",
+        "The parent is created",
+        "It is rejected with a constraint violation"
+      ],
+      "answer": 3,
+      "explanation": "That is referential integrity."
+    },
+    {
+      "question": "How is a business rule like \"salary cannot decrease\" typically enforced?",
+      "options": [
+        "A trigger or application logic",
+        "UNIQUE",
+        "Primary key",
+        "Index"
+      ],
+      "answer": 0,
+      "explanation": "User-defined integrity."
+    },
+    {
+      "question": "Does a UNIQUE constraint allow NULLs?",
+      "options": [
+        "Never",
+        "Only one table",
+        "Only numbers",
+        "Usually yes (DB-dependent number)"
+      ],
+      "answer": 3,
+      "explanation": "PRIMARY KEY disallows NULL."
+    },
+    {
+      "question": "What does DEFAULT do?",
+      "options": [
+        "Makes the column unique",
+        "Supplies a value when none is given",
+        "Prevents NULL",
+        "Creates an index"
+      ],
+      "answer": 1,
+      "explanation": "e.g. DEFAULT CURRENT_DATE."
+    },
+    {
+      "question": "What does ON DELETE RESTRICT do?",
+      "options": [
+        "Deletes the children",
+        "Ignores the constraint",
+        "Sets children to NULL",
+        "Blocks deleting a parent that still has children"
+      ],
+      "answer": 3,
+      "explanation": "It is the safest option."
+    }
+  ],
+  "relational-algebra": [
+    {
+      "question": "Which operator selects rows that meet a condition?",
+      "options": [
+        "π",
+        "σ",
+        "∪",
+        "×"
+      ],
+      "answer": 1,
+      "explanation": "Selection is a horizontal slice."
+    },
+    {
+      "question": "Which operator selects columns?",
+      "options": [
+        "⋈",
+        "π",
+        "÷",
+        "σ"
+      ],
+      "answer": 1,
+      "explanation": "Projection is a vertical slice; it removes duplicates."
+    },
+    {
+      "question": "What is a natural join?",
+      "options": [
+        "Division",
+        "Cartesian product only",
+        "Cartesian product + selection on equal common attributes + removing duplicate columns",
+        "Union"
+      ],
+      "answer": 2,
+      "explanation": "It joins on same-named columns."
+    },
+    {
+      "question": "What does union compatibility require?",
+      "options": [
+        "Same number of attributes with matching domains",
+        "Same table names",
+        "Same rows",
+        "Same keys"
+      ],
+      "answer": 0,
+      "explanation": "Needed for ∪, ∩ and −."
+    },
+    {
+      "question": "R has 3 rows and S has 4 rows. How many rows does R × S have?",
+      "options": [
+        "7",
+        "3",
+        "4",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "Every pair."
+    },
+    {
+      "question": "Which operation answers \"students enrolled in ALL courses\"?",
+      "options": [
+        "Division",
+        "Union",
+        "Projection",
+        "Selection"
+      ],
+      "answer": 0,
+      "explanation": "Division handles 'for all'."
+    },
+    {
+      "question": "Is relational algebra procedural or declarative?",
+      "options": [
+        "Declarative",
+        "Both",
+        "Neither",
+        "Procedural"
+      ],
+      "answer": 3,
+      "explanation": "It specifies a sequence of operations."
+    },
+    {
+      "question": "Which is NOT a fundamental relational algebra operation?",
+      "options": [
+        "Projection",
+        "Natural join",
+        "Selection",
+        "Set difference"
+      ],
+      "answer": 1,
+      "explanation": "Join is derived from × and σ."
+    },
+    {
+      "question": "What does ρ (rho) do?",
+      "options": [
+        "Selects rows",
+        "Renames a relation or attributes",
+        "Joins",
+        "Divides"
+      ],
+      "answer": 1,
+      "explanation": "Useful for self-joins."
+    },
+    {
+      "question": "What does R − S return?",
+      "options": [
+        "All rows",
+        "Rows in both",
+        "Rows in S but not R",
+        "Rows in R but not in S"
+      ],
+      "answer": 3,
+      "explanation": "Set difference."
+    }
+  ],
+  "relational-calculus-and-how-it-relates-to-sql": [
+    {
+      "question": "Is relational calculus procedural or declarative?",
+      "options": [
+        "Declarative",
+        "Imperative",
+        "Functional only",
+        "Procedural"
+      ],
+      "answer": 0,
+      "explanation": "It describes what to retrieve."
+    },
+    {
+      "question": "What does a TRC variable range over?",
+      "options": [
+        "Databases",
+        "Column values",
+        "Tuples (rows)",
+        "Tables"
+      ],
+      "answer": 2,
+      "explanation": "DRC variables range over domain values."
+    },
+    {
+      "question": "Which SQL keyword corresponds to the existential quantifier ∃?",
+      "options": [
+        "IN",
+        "EXISTS",
+        "ANY only",
+        "ALL"
+      ],
+      "answer": 1,
+      "explanation": "∃t (condition)."
+    },
+    {
+      "question": "How is ∀ (for all) expressed in SQL?",
+      "options": [
+        "FORALL",
+        "EVERY",
+        "NOT EXISTS ... NOT EXISTS (double negation)",
+        "ALL EXISTS"
+      ],
+      "answer": 2,
+      "explanation": "∀x P ≡ ¬∃x ¬P."
+    },
+    {
+      "question": "What is a safe expression?",
+      "options": [
+        "Encrypted",
+        "One without quantifiers",
+        "One without joins",
+        "One that produces a finite result"
+      ],
+      "answer": 3,
+      "explanation": "e.g. {t | ¬R(t)} is unsafe."
+    },
+    {
+      "question": "Algebra and safe relational calculus are…",
+      "options": [
+        "Equally expressive (relationally complete)",
+        "Calculus is stronger",
+        "Algebra is stronger",
+        "Unrelated"
+      ],
+      "answer": 0,
+      "explanation": "Codd's theorem."
+    },
+    {
+      "question": "Which language is based on domain relational calculus?",
+      "options": [
+        "SQL",
+        "Datalog only",
+        "Java",
+        "QBE (Query By Example)"
+      ],
+      "answer": 3,
+      "explanation": "QBE uses domain variables."
+    },
+    {
+      "question": "In SQL, the FROM clause corresponds to TRC's…",
+      "options": [
+        "Conditions",
+        "Output list",
+        "Tuple variables and their ranges",
+        "Quantifiers"
+      ],
+      "answer": 2,
+      "explanation": "WHERE holds the conditions."
+    },
+    {
+      "question": "{t | t ∈ Emp ∧ t.salary > 50000} returns…",
+      "options": [
+        "Count of employees",
+        "Employee tuples earning more than 50000",
+        "Salaries only",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "A TRC selection."
+    },
+    {
+      "question": "Which is closer to SQL's original design?",
+      "options": [
+        "Tuple relational calculus",
+        "Graph theory",
+        "Domain calculus only",
+        "Relational algebra only"
+      ],
+      "answer": 0,
+      "explanation": "SQL is mostly TRC-based, with algebra operators added."
+    }
+  ],
+  "er-model-and-er-diagrams": [
+    {
+      "question": "In Chen's notation, what shape represents an entity?",
+      "options": [
+        "Ellipse",
+        "Rectangle",
+        "Circle",
+        "Diamond"
+      ],
+      "answer": 1,
+      "explanation": "Diamonds are relationships; ellipses are attributes."
+    },
+    {
+      "question": "What is a multivalued attribute?",
+      "options": [
+        "Derived value",
+        "Key",
+        "One value",
+        "Can hold several values, such as phone numbers"
+      ],
+      "answer": 3,
+      "explanation": "It becomes a separate table."
+    },
+    {
+      "question": "What is a derived attribute?",
+      "options": [
+        "A key",
+        "Stored directly",
+        "Computed from other attributes, such as age from DOB",
+        "Composite"
+      ],
+      "answer": 2,
+      "explanation": "Dashed ellipse."
+    },
+    {
+      "question": "What is a weak entity?",
+      "options": [
+        "A deleted entity",
+        "An entity with few attributes",
+        "An entity that cannot be identified without its owner entity",
+        "A view"
+      ],
+      "answer": 2,
+      "explanation": "It uses a partial key plus the owner's key."
+    },
+    {
+      "question": "How is an M:N relationship resolved in tables?",
+      "options": [
+        "A composite (associative) entity with FKs to both",
+        "Merge the tables",
+        "Add an FK to one side",
+        "Ignore it"
+      ],
+      "answer": 0,
+      "explanation": "e.g. ENROLLMENT between STUDENT and COURSE."
+    },
+    {
+      "question": "What does cardinality (1, N) on an entity mean?",
+      "options": [
+        "None",
+        "At least one, at most many",
+        "Exactly one",
+        "Optional"
+      ],
+      "answer": 1,
+      "explanation": "(min, max)."
+    },
+    {
+      "question": "What is total participation?",
+      "options": [
+        "Recursive",
+        "Partial",
+        "Every entity instance must take part in the relationship",
+        "Optional"
+      ],
+      "answer": 2,
+      "explanation": "Drawn as a double line."
+    },
+    {
+      "question": "What is a recursive (unary) relationship?",
+      "options": [
+        "Between two entities",
+        "An entity related to itself, such as employee manages employee",
+        "Weak",
+        "Between three"
+      ],
+      "answer": 1,
+      "explanation": "Implemented with a self-referencing FK."
+    },
+    {
+      "question": "What is a composite attribute?",
+      "options": [
+        "Multivalued",
+        "Derived",
+        "A key",
+        "Divisible into parts, such as name → first and last"
+      ],
+      "answer": 3,
+      "explanation": "Each part becomes a column."
+    },
+    {
+      "question": "What do specialization/generalization model?",
+      "options": [
+        "Transactions",
+        "Subtype/supertype (IS-A) hierarchies",
+        "Keys",
+        "Indexes"
+      ],
+      "answer": 1,
+      "explanation": "EER concept."
+    }
+  ],
+  "functional-dependencies-full-partial-and-transitive": [
+    {
+      "question": "What does X → Y mean?",
+      "options": [
+        "X depends on Y",
+        "X equals Y",
+        "Each X value determines exactly one Y value",
+        "X is a subset of Y"
+      ],
+      "answer": 2,
+      "explanation": "Equal X values force equal Y values."
+    },
+    {
+      "question": "What is a partial dependency?",
+      "options": [
+        "A nonkey attribute depending on part of a composite key",
+        "Depends on the whole key",
+        "Trivial",
+        "Depends on a nonkey"
+      ],
+      "answer": 0,
+      "explanation": "2NF removes it."
+    },
+    {
+      "question": "What is a transitive dependency?",
+      "options": [
+        "None",
+        "Part of a key → nonkey",
+        "Key → nonkey → another nonkey",
+        "A → A"
+      ],
+      "answer": 2,
+      "explanation": "3NF removes it."
+    },
+    {
+      "question": "Which FD is trivial?",
+      "options": [
+        "AB → A",
+        "B → A",
+        "A → BC",
+        "A → B"
+      ],
+      "answer": 0,
+      "explanation": "Y ⊆ X."
+    },
+    {
+      "question": "Which is NOT one of Armstrong's axioms?",
+      "options": [
+        "Augmentation",
+        "Transitivity",
+        "Commutativity",
+        "Reflexivity"
+      ],
+      "answer": 2,
+      "explanation": "The three basic rules."
+    },
+    {
+      "question": "Augmentation means: if X → Y then…",
+      "options": [
+        "Z → Y",
+        "X → Z",
+        "Y → X",
+        "XZ → YZ"
+      ],
+      "answer": 3,
+      "explanation": "Add the same attribute to both sides."
+    },
+    {
+      "question": "How do you test whether X is a super key?",
+      "options": [
+        "Check NULLs",
+        "Count rows",
+        "Compute X⁺; if it contains all attributes, X is a super key",
+        "Check indexes"
+      ],
+      "answer": 2,
+      "explanation": "Attribute closure."
+    },
+    {
+      "question": "R(A,B,C) with A → B and B → C. What is A⁺?",
+      "options": [
+        "{B,C}",
+        "{A,B,C}",
+        "{A}",
+        "{A,B}"
+      ],
+      "answer": 1,
+      "explanation": "By transitivity."
+    },
+    {
+      "question": "R(A,B,C,D) with AB → C and C → D. What is the candidate key?",
+      "options": [
+        "C",
+        "A",
+        "D",
+        "AB"
+      ],
+      "answer": 3,
+      "explanation": "AB⁺ = {A,B,C,D}."
+    },
+    {
+      "question": "What is a full functional dependency?",
+      "options": [
+        "Transitive",
+        "Depends on the whole composite key, not any part of it",
+        "Trivial",
+        "Depends on part of a key"
+      ],
+      "answer": 1,
+      "explanation": "Required by 2NF."
+    }
+  ],
+  "anomalies-and-normalization-1nf-2nf-and-3nf": [
+    {
+      "question": "Which anomaly is it when you cannot add a new course until a student enrolls?",
+      "options": [
+        "Deletion",
+        "Update",
+        "Join",
+        "Insertion"
+      ],
+      "answer": 3,
+      "explanation": "Data is tied together unnecessarily."
+    },
+    {
+      "question": "Which anomaly is it when deleting the last student of a course loses the course info?",
+      "options": [
+        "Deletion",
+        "Insertion",
+        "Update",
+        "Read"
+      ],
+      "answer": 0,
+      "explanation": "Unrelated facts are lost."
+    },
+    {
+      "question": "Which anomaly is it when a change must be made in many rows or data becomes inconsistent?",
+      "options": [
+        "Insertion",
+        "Phantom",
+        "Update (modification)",
+        "Deletion"
+      ],
+      "answer": 2,
+      "explanation": "Caused by redundancy."
+    },
+    {
+      "question": "What does 1NF require?",
+      "options": [
+        "No transitive deps",
+        "No partial dependencies",
+        "Atomic values and no repeating groups, with a primary key",
+        "BCNF"
+      ],
+      "answer": 2,
+      "explanation": "One value per cell."
+    },
+    {
+      "question": "What does 2NF require?",
+      "options": [
+        "No keys",
+        "No transitive dependencies",
+        "1NF + no partial dependencies",
+        "Only atomic values"
+      ],
+      "answer": 2,
+      "explanation": "Every nonkey depends on the whole key."
+    },
+    {
+      "question": "What does 3NF require?",
+      "options": [
+        "4NF",
+        "No FDs",
+        "1NF only",
+        "2NF + no transitive dependencies"
+      ],
+      "answer": 3,
+      "explanation": "Nonkeys depend only on the key."
+    },
+    {
+      "question": "A 1NF table whose primary key is a single column is automatically in…",
+      "options": [
+        "2NF",
+        "3NF",
+        "4NF",
+        "BCNF"
+      ],
+      "answer": 0,
+      "explanation": "Partial dependency needs a composite key."
+    },
+    {
+      "question": "What is the memory aid for 3NF?",
+      "options": [
+        "No joins",
+        "The key, the whole key, and nothing but the key",
+        "One fact per row",
+        "No NULLs"
+      ],
+      "answer": 1,
+      "explanation": "1NF / 2NF / 3NF."
+    },
+    {
+      "question": "How is a transitive dependency removed?",
+      "options": [
+        "Add an index",
+        "Move dependent columns to a new table with their determinant as key; keep it as an FK",
+        "Delete the column",
+        "Denormalize"
+      ],
+      "answer": 1,
+      "explanation": "Decomposition."
+    },
+    {
+      "question": "Normalization decompositions should be…",
+      "options": [
+        "Lossy",
+        "Irreversible",
+        "Random",
+        "Lossless, so joins recover the original data"
+      ],
+      "answer": 3,
+      "explanation": "No spurious tuples."
+    }
+  ],
+  "bcnf-4nf-5nf-and-properties-of-decomposition": [
+    {
+      "question": "When is a relation in BCNF?",
+      "options": [
+        "No NULLs",
+        "No multivalued dependencies",
+        "2NF holds",
+        "For every non-trivial FD X → Y, X is a super key"
+      ],
+      "answer": 3,
+      "explanation": "Stricter than 3NF."
+    },
+    {
+      "question": "When can a 3NF relation fail BCNF?",
+      "options": [
+        "With overlapping composite candidate keys",
+        "Never",
+        "With single-column keys",
+        "With no keys"
+      ],
+      "answer": 0,
+      "explanation": "A nonkey attribute determines part of a key."
+    },
+    {
+      "question": "What does 4NF remove?",
+      "options": [
+        "Transitive deps",
+        "Partial deps",
+        "Join deps",
+        "Independent multivalued dependencies"
+      ],
+      "answer": 3,
+      "explanation": "e.g. employee skills and languages in one table."
+    },
+    {
+      "question": "What does 5NF remove?",
+      "options": [
+        "Partial deps",
+        "NULLs",
+        "MVDs",
+        "Join dependencies not implied by keys"
+      ],
+      "answer": 3,
+      "explanation": "Also called project-join normal form."
+    },
+    {
+      "question": "When is a decomposition of R into R1 and R2 lossless?",
+      "options": [
+        "If both are in BCNF",
+        "If R1 ∩ R2 is a key of R1 or R2",
+        "If they have no common columns",
+        "Always"
+      ],
+      "answer": 1,
+      "explanation": "The common columns determine one side."
+    },
+    {
+      "question": "Which normal form always allows a dependency-preserving, lossless decomposition?",
+      "options": [
+        "5NF",
+        "3NF",
+        "4NF",
+        "BCNF"
+      ],
+      "answer": 1,
+      "explanation": "BCNF may lose dependencies."
+    },
+    {
+      "question": "What does a multivalued dependency X →→ Y mean?",
+      "options": [
+        "Y determines X",
+        "Trivial FD",
+        "X determines a set of Y values independent of other attributes",
+        "X determines one Y"
+      ],
+      "answer": 2,
+      "explanation": "Written with a double arrow."
+    },
+    {
+      "question": "Is every BCNF relation in 3NF?",
+      "options": [
+        "Only without NULLs",
+        "Only with one key",
+        "Yes",
+        "No"
+      ],
+      "answer": 2,
+      "explanation": "BCNF ⊂ 3NF."
+    },
+    {
+      "question": "What is dependency preservation?",
+      "options": [
+        "No joins",
+        "Keeping indexes",
+        "Keeping all rows",
+        "All original FDs can be checked within individual decomposed tables"
+      ],
+      "answer": 3,
+      "explanation": "Avoids expensive joins to validate."
+    },
+    {
+      "question": "What does a lossy decomposition produce when joined?",
+      "options": [
+        "Spurious (extra) tuples",
+        "An error",
+        "Exact original",
+        "Fewer rows"
+      ],
+      "answer": 0,
+      "explanation": "Information is lost through ambiguity."
+    }
+  ],
+  "denormalization-when-to-break-the-rules": [
+    {
+      "question": "What is denormalization?",
+      "options": [
+        "Encryption",
+        "Deleting tables",
+        "Deliberately adding redundancy to speed up reads",
+        "Normalizing further"
+      ],
+      "answer": 2,
+      "explanation": "It reduces joins."
+    },
+    {
+      "question": "What is a cost of denormalization?",
+      "options": [
+        "Faster writes",
+        "Simpler queries",
+        "More storage, slower writes and risk of anomalies",
+        "Fewer joins"
+      ],
+      "answer": 2,
+      "explanation": "Redundant data must be kept in sync."
+    },
+    {
+      "question": "Which workload typically uses denormalized schemas?",
+      "options": [
+        "OLTP",
+        "OLAP/reporting (star schema)",
+        "Login systems",
+        "Banking transactions"
+      ],
+      "answer": 1,
+      "explanation": "Read-heavy analytics."
+    },
+    {
+      "question": "What is the recommended approach?",
+      "options": [
+        "Random",
+        "Normalize first, then denormalize where measurements show a need",
+        "Never normalize",
+        "Denormalize first"
+      ],
+      "answer": 1,
+      "explanation": "Base it on evidence."
+    },
+    {
+      "question": "Which is a denormalization technique?",
+      "options": [
+        "Adding a FK",
+        "Adding a CHECK",
+        "Storing a derived total such as order_total",
+        "Splitting tables"
+      ],
+      "answer": 2,
+      "explanation": "Precomputed values."
+    },
+    {
+      "question": "How can redundant columns be kept consistent?",
+      "options": [
+        "Comments",
+        "Hope",
+        "Triggers, application logic or materialized views",
+        "Indexes"
+      ],
+      "answer": 2,
+      "explanation": "Automate the sync."
+    },
+    {
+      "question": "What is a star schema?",
+      "options": [
+        "A graph DB",
+        "A central fact table surrounded by denormalized dimension tables",
+        "A key-value store",
+        "Normalized OLTP"
+      ],
+      "answer": 1,
+      "explanation": "Data warehousing."
+    },
+    {
+      "question": "What is a materialized view?",
+      "options": [
+        "A stored query result that is refreshed periodically",
+        "A trigger",
+        "A virtual view",
+        "An index"
+      ],
+      "answer": 0,
+      "explanation": "Speeds up repeated aggregate queries."
+    },
+    {
+      "question": "Which is generally best normalized?",
+      "options": [
+        "Reports",
+        "Caches",
+        "Transactional (OLTP) systems with frequent updates",
+        "Data warehouse"
+      ],
+      "answer": 2,
+      "explanation": "Write integrity matters."
+    },
+    {
+      "question": "What is a snowflake schema?",
+      "options": [
+        "No fact table",
+        "A star schema whose dimensions are normalized",
+        "A NoSQL model",
+        "Fully denormalized"
+      ],
+      "answer": 1,
+      "explanation": "More joins, less redundancy."
+    }
+  ],
+  "transactions-and-acid-properties": [
+    {
+      "question": "What is a transaction?",
+      "options": [
+        "An index",
+        "A logical unit of work that completes entirely or not at all",
+        "A single query always",
+        "A table"
+      ],
+      "answer": 1,
+      "explanation": "e.g. a funds transfer."
+    },
+    {
+      "question": "What does atomicity mean?",
+      "options": [
+        "No interference",
+        "All or nothing",
+        "Data is small",
+        "Permanent"
+      ],
+      "answer": 1,
+      "explanation": "Partial work is rolled back."
+    },
+    {
+      "question": "What does durability mean?",
+      "options": [
+        "Fast commits",
+        "Isolation",
+        "Committed changes survive crashes",
+        "No locks"
+      ],
+      "answer": 2,
+      "explanation": "Ensured through logs."
+    },
+    {
+      "question": "What does isolation mean?",
+      "options": [
+        "Concurrent transactions do not interfere with each other",
+        "Valid state",
+        "Data is encrypted",
+        "All or nothing"
+      ],
+      "answer": 0,
+      "explanation": "Handled by concurrency control."
+    },
+    {
+      "question": "What does consistency mean?",
+      "options": [
+        "Copies are equal",
+        "A transaction takes the DB from one valid state to another",
+        "Same speed",
+        "Permanent"
+      ],
+      "answer": 1,
+      "explanation": "Constraints hold."
+    },
+    {
+      "question": "Which statement undoes uncommitted changes?",
+      "options": [
+        "ROLLBACK",
+        "SAVEPOINT",
+        "COMMIT",
+        "GRANT"
+      ],
+      "answer": 0,
+      "explanation": "Back to the last commit or savepoint."
+    },
+    {
+      "question": "What does SAVEPOINT allow?",
+      "options": [
+        "Backups",
+        "Committing",
+        "Rolling back part of a transaction",
+        "Locking tables"
+      ],
+      "answer": 2,
+      "explanation": "ROLLBACK TO savepoint."
+    },
+    {
+      "question": "Which DBMS component mainly ensures atomicity and durability?",
+      "options": [
+        "Parser",
+        "Optimizer",
+        "Recovery manager using logs",
+        "Indexer"
+      ],
+      "answer": 2,
+      "explanation": "Undo/redo."
+    },
+    {
+      "question": "What is the transaction state after the last statement executes but before commit completes?",
+      "options": [
+        "Partially committed",
+        "Active",
+        "Failed",
+        "Aborted"
+      ],
+      "answer": 0,
+      "explanation": "Then committed."
+    },
+    {
+      "question": "What does BASE stand for in NoSQL?",
+      "options": [
+        "Batch And Serial Execution",
+        "Basically Available, Soft state, Eventually consistent",
+        "None",
+        "Basic Atomic Strong Enforced"
+      ],
+      "answer": 1,
+      "explanation": "It contrasts with ACID."
+    }
+  ],
+  "schedules-and-serializability": [
+    {
+      "question": "What is a serial schedule?",
+      "options": [
+        "Random",
+        "Interleaved operations",
+        "Transactions run one after another with no interleaving",
+        "Parallel"
+      ],
+      "answer": 2,
+      "explanation": "Always correct but slow."
+    },
+    {
+      "question": "What makes a concurrent schedule correct?",
+      "options": [
+        "Being serializable (equivalent to some serial schedule)",
+        "Speed",
+        "No reads",
+        "No writes"
+      ],
+      "answer": 0,
+      "explanation": "Same effect as some serial order."
+    },
+    {
+      "question": "When do two operations conflict?",
+      "options": [
+        "Different transactions, same item, at least one is a write",
+        "Both reads",
+        "Same transaction",
+        "Different items"
+      ],
+      "answer": 0,
+      "explanation": "R-W, W-R, W-W."
+    },
+    {
+      "question": "How is conflict serializability tested?",
+      "options": [
+        "Count operations",
+        "Locks",
+        "A precedence graph has no cycle",
+        "Timestamps"
+      ],
+      "answer": 2,
+      "explanation": "An acyclic graph gives a serial order."
+    },
+    {
+      "question": "Which problem is a lost update?",
+      "options": [
+        "Two transactions overwrite each other's update",
+        "Deadlock",
+        "Phantom rows",
+        "Reading uncommitted data"
+      ],
+      "answer": 0,
+      "explanation": "W-W after both read."
+    },
+    {
+      "question": "Which problem is a dirty read?",
+      "options": [
+        "Deadlock",
+        "A lost update",
+        "Reading data written by an uncommitted transaction",
+        "Reading committed data"
+      ],
+      "answer": 2,
+      "explanation": "That transaction may roll back."
+    },
+    {
+      "question": "When is a schedule recoverable?",
+      "options": [
+        "No reads",
+        "A transaction commits only after every transaction it read from has committed",
+        "Serial only",
+        "Always"
+      ],
+      "answer": 1,
+      "explanation": "Otherwise committed data could depend on aborted data."
+    },
+    {
+      "question": "What is a cascadeless schedule?",
+      "options": [
+        "No writes",
+        "Transactions read only committed data",
+        "Allows cascading rollback",
+        "Serial only"
+      ],
+      "answer": 1,
+      "explanation": "Prevents cascading aborts."
+    },
+    {
+      "question": "Is every conflict-serializable schedule view-serializable?",
+      "options": [
+        "Never",
+        "No",
+        "Only for 2 transactions",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "View serializability is broader."
+    },
+    {
+      "question": "What does a cycle T1 → T2 → T1 in the precedence graph mean?",
+      "options": [
+        "Deadlock always",
+        "Serializable",
+        "Recoverable",
+        "Not conflict serializable"
+      ],
+      "answer": 3,
+      "explanation": "No valid serial order."
+    }
+  ],
+  "concurrency-control-locks-two-phase-locking-and-timestamps": [
+    {
+      "question": "Which locks are compatible with each other?",
+      "options": [
+        "Shared with shared",
+        "None",
+        "Exclusive with exclusive",
+        "Shared with exclusive"
+      ],
+      "answer": 0,
+      "explanation": "Many readers, one writer."
+    },
+    {
+      "question": "What are the phases of two-phase locking?",
+      "options": [
+        "Lock, commit",
+        "Read, write",
+        "Growing (acquire locks), then shrinking (release locks)",
+        "Begin, end"
+      ],
+      "answer": 2,
+      "explanation": "No new locks after the first release."
+    },
+    {
+      "question": "What does basic 2PL guarantee?",
+      "options": [
+        "No deadlocks",
+        "No rollbacks",
+        "No starvation",
+        "Conflict serializability"
+      ],
+      "answer": 3,
+      "explanation": "Deadlocks can still occur."
+    },
+    {
+      "question": "What does strict 2PL add?",
+      "options": [
+        "Timestamps",
+        "No locks",
+        "Releasing early",
+        "Holding exclusive locks until commit or abort"
+      ],
+      "answer": 3,
+      "explanation": "Prevents cascading rollbacks."
+    },
+    {
+      "question": "How does timestamp ordering handle conflicts?",
+      "options": [
+        "Waits",
+        "Locks",
+        "Ignores them",
+        "Aborts operations that would violate timestamp order"
+      ],
+      "answer": 3,
+      "explanation": "It is deadlock-free."
+    },
+    {
+      "question": "What is MVCC?",
+      "options": [
+        "Single version",
+        "Locking all",
+        "Keeping multiple versions so readers don't block writers",
+        "Timestamps only"
+      ],
+      "answer": 2,
+      "explanation": "Used by PostgreSQL and Oracle."
+    },
+    {
+      "question": "What does optimistic concurrency control do?",
+      "options": [
+        "Never aborts",
+        "Locks everything first",
+        "Serial only",
+        "Runs without locks, validates at commit and aborts on conflict"
+      ],
+      "answer": 3,
+      "explanation": "Good for low-contention workloads."
+    },
+    {
+      "question": "What is lock granularity?",
+      "options": [
+        "Lock type",
+        "The size of the locked item: row, page, table",
+        "Lock speed",
+        "Lock count"
+      ],
+      "answer": 1,
+      "explanation": "Finer granularity gives more concurrency but more overhead."
+    },
+    {
+      "question": "What is lock escalation?",
+      "options": [
+        "Replacing many fine-grained locks with one coarser lock",
+        "Upgrading S to X",
+        "Deadlock",
+        "Releasing locks"
+      ],
+      "answer": 0,
+      "explanation": "Saves memory."
+    },
+    {
+      "question": "What does Thomas's write rule do?",
+      "options": [
+        "Delays reads",
+        "Ignores obsolete writes instead of aborting",
+        "Aborts all writes",
+        "Locks writes"
+      ],
+      "answer": 1,
+      "explanation": "An optimization of timestamp ordering."
+    }
+  ],
+  "deadlocks-detection-prevention-and-avoidance": [
+    {
+      "question": "Which is NOT a Coffman condition?",
+      "options": [
+        "Circular wait",
+        "Hold and wait",
+        "Preemption",
+        "Mutual exclusion"
+      ],
+      "answer": 2,
+      "explanation": "The condition is NO preemption."
+    },
+    {
+      "question": "How do most DBMSs handle deadlocks?",
+      "options": [
+        "Prevent all locking",
+        "Ignore them",
+        "Detect a cycle in the wait-for graph and roll back a victim",
+        "Restart the server"
+      ],
+      "answer": 2,
+      "explanation": "Oracle raises ORA-00060."
+    },
+    {
+      "question": "In wait-die, what happens when an older transaction requests a lock held by a younger one?",
+      "options": [
+        "Both abort",
+        "The older waits",
+        "The older dies",
+        "The younger dies"
+      ],
+      "answer": 1,
+      "explanation": "Younger requesters die."
+    },
+    {
+      "question": "In wound-wait, what happens when an older transaction requests a lock held by a younger one?",
+      "options": [
+        "Both wait",
+        "The older waits",
+        "The older wounds (aborts) the younger",
+        "The older dies"
+      ],
+      "answer": 2,
+      "explanation": "Younger requesters wait."
+    },
+    {
+      "question": "Why do wait-die and wound-wait restart transactions with their original timestamp?",
+      "options": [
+        "Logging",
+        "To avoid starvation: they eventually become the oldest",
+        "Speed",
+        "Required by SQL"
+      ],
+      "answer": 1,
+      "explanation": "Age wins eventually."
+    },
+    {
+      "question": "How is the deadlock victim typically chosen?",
+      "options": [
+        "Randomly always",
+        "The first",
+        "The transaction with the least cost to roll back",
+        "The oldest"
+      ],
+      "answer": 2,
+      "explanation": "Based on work done and locks held."
+    },
+    {
+      "question": "Which practice reduces deadlocks?",
+      "options": [
+        "More locks",
+        "Long transactions",
+        "Accessing tables and rows in a consistent order",
+        "Random order"
+      ],
+      "answer": 2,
+      "explanation": "Breaks circular wait."
+    },
+    {
+      "question": "How do starvation and deadlock differ?",
+      "options": [
+        "Starvation: one transaction waits indefinitely while others progress; deadlock: all in the cycle are stuck",
+        "Deadlock is harmless",
+        "Same thing",
+        "Starvation is faster"
+      ],
+      "answer": 0,
+      "explanation": "Fairness schemes prevent starvation."
+    },
+    {
+      "question": "What is a wait-for graph?",
+      "options": [
+        "A precedence graph",
+        "A B-tree",
+        "Nodes are transactions; an edge means T1 waits for a lock held by T2",
+        "An ER diagram"
+      ],
+      "answer": 2,
+      "explanation": "A cycle means deadlock."
+    },
+    {
+      "question": "Timeout-based deadlock handling means…",
+      "options": [
+        "Waiting forever",
+        "Preventing locks",
+        "Aborting a transaction that waits longer than a threshold",
+        "Never aborting"
+      ],
+      "answer": 2,
+      "explanation": "Simple but imprecise."
+    }
+  ],
+  "isolation-levels-and-read-phenomena": [
+    {
+      "question": "What is a non-repeatable read?",
+      "options": [
+        "Re-reading a row gives a different value because another transaction updated it",
+        "Lost update",
+        "New rows appear",
+        "Reading uncommitted data"
+      ],
+      "answer": 0,
+      "explanation": "It concerns the same row."
+    },
+    {
+      "question": "What is a phantom read?",
+      "options": [
+        "A changed value",
+        "Dirty data",
+        "Re-running a query returns new rows inserted by another transaction",
+        "A deadlock"
+      ],
+      "answer": 2,
+      "explanation": "It concerns a set of rows."
+    },
+    {
+      "question": "Which isolation level prevents all three phenomena?",
+      "options": [
+        "Repeatable read",
+        "Read uncommitted",
+        "Serializable",
+        "Read committed"
+      ],
+      "answer": 2,
+      "explanation": "The strongest level."
+    },
+    {
+      "question": "Which level allows dirty reads?",
+      "options": [
+        "Read committed",
+        "Repeatable read",
+        "Serializable",
+        "Read uncommitted"
+      ],
+      "answer": 3,
+      "explanation": "The weakest level."
+    },
+    {
+      "question": "What is the default isolation level in PostgreSQL and Oracle?",
+      "options": [
+        "Read uncommitted",
+        "Serializable",
+        "Repeatable read",
+        "Read committed"
+      ],
+      "answer": 3,
+      "explanation": "MySQL InnoDB uses REPEATABLE READ."
+    },
+    {
+      "question": "What does repeatable read prevent (per the standard)?",
+      "options": [
+        "Dirty and non-repeatable reads",
+        "Only phantoms",
+        "Nothing",
+        "Only deadlocks"
+      ],
+      "answer": 0,
+      "explanation": "Phantoms may still occur."
+    },
+    {
+      "question": "What is write skew?",
+      "options": [
+        "A lost update on one row",
+        "Two transactions read overlapping data and write different rows, breaking a constraint",
+        "A dirty read",
+        "A phantom"
+      ],
+      "answer": 1,
+      "explanation": "Possible under snapshot isolation."
+    },
+    {
+      "question": "What is the trade-off of higher isolation?",
+      "options": [
+        "None",
+        "More correctness but less concurrency and performance",
+        "Fewer locks",
+        "Less correctness"
+      ],
+      "answer": 1,
+      "explanation": "Choose per use case."
+    },
+    {
+      "question": "How do you set the isolation level in SQL?",
+      "options": [
+        "SET ISOLATION ON",
+        "ALTER ISOLATION",
+        "LOCK LEVEL",
+        "SET TRANSACTION ISOLATION LEVEL ..."
+      ],
+      "answer": 3,
+      "explanation": "Standard syntax."
+    },
+    {
+      "question": "What does snapshot isolation give each transaction?",
+      "options": [
+        "A consistent snapshot as of its start",
+        "Locks on all rows",
+        "Latest uncommitted data",
+        "No data"
+      ],
+      "answer": 0,
+      "explanation": "Implemented with MVCC."
+    }
+  ],
+  "database-recovery-logs-checkpoints-and-backups": [
+    {
+      "question": "What does write-ahead logging (WAL) require?",
+      "options": [
+        "No logging",
+        "Write data before log",
+        "Write log records to stable storage before the data page and before commit is reported",
+        "Log after commit"
+      ],
+      "answer": 2,
+      "explanation": "Recovery depends on it."
+    },
+    {
+      "question": "After a crash, what happens to committed transactions?",
+      "options": [
+        "Ignore",
+        "Delete",
+        "Redo",
+        "Undo"
+      ],
+      "answer": 2,
+      "explanation": "This gives durability."
+    },
+    {
+      "question": "After a crash, what happens to uncommitted transactions?",
+      "options": [
+        "Commit",
+        "Ignore",
+        "Redo",
+        "Undo"
+      ],
+      "answer": 3,
+      "explanation": "This gives atomicity."
+    },
+    {
+      "question": "What is the purpose of checkpoints?",
+      "options": [
+        "Indexing",
+        "Encryption",
+        "Limiting how much log must be processed during recovery",
+        "Locking"
+      ],
+      "answer": 2,
+      "explanation": "Dirty pages are flushed periodically."
+    },
+    {
+      "question": "What is needed to recover from media (disk) failure?",
+      "options": [
+        "A checkpoint",
+        "A backup plus archived logs (restore, then roll forward)",
+        "Only the log",
+        "A restart"
+      ],
+      "answer": 1,
+      "explanation": "Logs alone are not enough."
+    },
+    {
+      "question": "What is shadow paging?",
+      "options": [
+        "Logging",
+        "Caching",
+        "Locking",
+        "Keeping an old page table while writing to new pages, then swapping on commit"
+      ],
+      "answer": 3,
+      "explanation": "It needs no undo/redo log."
+    },
+    {
+      "question": "Which is the industry-standard recovery algorithm?",
+      "options": [
+        "Dijkstra",
+        "Paxos",
+        "ARIES",
+        "LRU"
+      ],
+      "answer": 2,
+      "explanation": "Analysis, redo, undo."
+    },
+    {
+      "question": "Deferred update needs which operations during recovery?",
+      "options": [
+        "Neither",
+        "Both",
+        "Redo only (no undo)",
+        "Undo only"
+      ],
+      "answer": 2,
+      "explanation": "Nothing reaches disk before commit."
+    },
+    {
+      "question": "What is an incremental backup?",
+      "options": [
+        "Logs only",
+        "The full database",
+        "Schema only",
+        "Only changes since the last backup"
+      ],
+      "answer": 3,
+      "explanation": "Faster to take, slower to restore."
+    },
+    {
+      "question": "What does a log record typically contain?",
+      "options": [
+        "Only timestamps",
+        "Transaction ID, item, old value and new value",
+        "Passwords",
+        "Only the query text"
+      ],
+      "answer": 1,
+      "explanation": "Before and after images."
+    }
+  ],
+  "indexing-b-trees-hashing-clustered-and-non-clustered-indexes": [
+    {
+      "question": "What is the main trade-off of indexes?",
+      "options": [
+        "No storage needed",
+        "None",
+        "Faster reads but extra storage and slower writes",
+        "Slower reads"
+      ],
+      "answer": 2,
+      "explanation": "Every write updates the indexes too."
+    },
+    {
+      "question": "How many clustered indexes can a table have?",
+      "options": [
+        "Two",
+        "One",
+        "Many",
+        "Zero"
+      ],
+      "answer": 1,
+      "explanation": "Rows are physically ordered by it."
+    },
+    {
+      "question": "Where are data or record pointers stored in a B+ tree?",
+      "options": [
+        "Only leaf nodes, which are linked",
+        "Nowhere",
+        "The root",
+        "Internal nodes"
+      ],
+      "answer": 0,
+      "explanation": "Linked leaves enable range scans."
+    },
+    {
+      "question": "What is the lookup complexity of a B+ tree?",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "It is balanced and has a high fan-out."
+    },
+    {
+      "question": "Which index type cannot support range queries efficiently?",
+      "options": [
+        "Hash index",
+        "B+ tree",
+        "Composite B-tree",
+        "Clustered"
+      ],
+      "answer": 0,
+      "explanation": "Hashing scatters ordered keys."
+    },
+    {
+      "question": "Which column is a poor candidate for an index?",
+      "options": [
+        "A frequently searched ID",
+        "A foreign key",
+        "A unique email",
+        "A low-cardinality column like gender in a small table"
+      ],
+      "answer": 3,
+      "explanation": "Low selectivity."
+    },
+    {
+      "question": "What is a covering index?",
+      "options": [
+        "An index containing every column a query needs, avoiding table access",
+        "An index on all tables",
+        "A hash index",
+        "A unique index"
+      ],
+      "answer": 0,
+      "explanation": "Index-only scans."
+    },
+    {
+      "question": "For a composite index on (a, b), which query uses it best?",
+      "options": [
+        "None",
+        "WHERE a = 1 AND b = 5",
+        "WHERE b = 5",
+        "WHERE c = 3"
+      ],
+      "answer": 1,
+      "explanation": "The leftmost-prefix rule."
+    },
+    {
+      "question": "What is a dense index?",
+      "options": [
+        "An entry for some records",
+        "A clustered only",
+        "An entry for every search-key value",
+        "A hash index"
+      ],
+      "answer": 2,
+      "explanation": "A sparse index has entries for some blocks."
+    },
+    {
+      "question": "Why is a B+ tree preferred over a binary search tree in databases?",
+      "options": [
+        "It uses less CPU",
+        "It is simpler",
+        "High fan-out means few disk reads (shallow tree)",
+        "No reason"
+      ],
+      "answer": 2,
+      "explanation": "Nodes are sized to disk pages."
+    }
+  ]
+}

@@ -222,5 +222,4037 @@
       "answer": 0,
       "explanation": "When combining complexities, lower-order terms are dropped. Since O(n) dominates O(log n), the total auxiliary space complexity is O(n)."
     }
+  ],
+  "arrays-and-address-calculation": [
+    {
+      "question": "Why does accessing an element in an array by its index take $O(1)$ constant time?",
+      "options": [
+        "Because array elements are kept sorted by their values",
+        "Because elements are contiguous and of equal size, allowing direct address calculation",
+        "Because array memory is always allocated in CPU cache registers",
+        "Because the operating system keeps a hash table of all array indices"
+      ],
+      "answer": 1,
+      "explanation": "Because array elements are of identical size and stored in contiguous memory locations, the address of any element can be computed immediately using a mathematical formula without scanning preceding elements."
+    },
+    {
+      "question": "A pseudocode array is defined with bounds `A[4..15]`. How many total elements can this array hold?",
+      "options": [
+        "11",
+        "12",
+        "15",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "The formula for the total number of elements in an array defined as `A[LB..UB]` is `UB - LB + 1`. Here, `15 - 4 + 1 = 12`."
+    },
+    {
+      "question": "An array `int a[8]` has a base address of `3000`. Assuming each integer occupies `4` bytes, what is the memory address of `a[5]`?",
+      "options": [
+        "3016",
+        "3024",
+        "3020",
+        "3032"
+      ],
+      "answer": 2,
+      "explanation": "Using the 1D address formula `Address(a[i]) = Base + i * w`, the address of `a[5]` is `3000 + 5 * 4 = 3020`."
+    },
+    {
+      "question": "Which of the following programming languages stores multi-dimensional arrays in column-major order?",
+      "options": [
+        "C",
+        "Java",
+        "C++",
+        "MATLAB"
+      ],
+      "answer": 3,
+      "explanation": "MATLAB and Fortran organize two-dimensional arrays in column-major order, whereas C, C++, and Java use row-major order."
+    },
+    {
+      "question": "Why does inserting an element into the middle of an array require $O(n)$ time complexity?",
+      "options": [
+        "Subsequent elements must be shifted in memory to maintain contiguity",
+        "The entire array must be moved to a newly allocated memory segment",
+        "The base address of the array must be recalculated",
+        "The size of every element in the array must be updated"
+      ],
+      "answer": 0,
+      "explanation": "Because arrays must reside in strictly contiguous memory blocks, inserting an element in the middle requires shifting all subsequent elements forward, which takes linear time."
+    },
+    {
+      "question": "An array declared as `A[2..10]` is stored starting at base address `1500`. If each element takes `2` bytes, what is the address of `A[7]`?",
+      "options": [
+        "1510",
+        "1514",
+        "1512",
+        "1508"
+      ],
+      "answer": 0,
+      "explanation": "When the lower bound is not 0, `Address(A[i]) = Base + (i - LB) * w`. Here, `1500 + (7 - 2) * 2 = 1500 + 10 = 1510`."
+    },
+    {
+      "question": "A two-dimensional array `int arr[4][5]` in C has a base address of `1000`. If each integer takes `4` bytes, what is the address of `arr[2][3]`?",
+      "options": [
+        "1044",
+        "1052",
+        "1068",
+        "1092"
+      ],
+      "answer": 1,
+      "explanation": "C uses row-major order where `Address = Base + (i * n + j) * w`. Here, `n = 5`, so `1000 + (2 * 5 + 3) * 4 = 1000 + 13 * 4 = 1052`."
+    },
+    {
+      "question": "A matrix `M[5][6]` is stored in column-major order starting at base address `4000` with element size `w = 4` bytes. What is the address of `M[3][2]`?",
+      "options": [
+        "4080",
+        "4068",
+        "4052",
+        "4088"
+      ],
+      "answer": 2,
+      "explanation": "In column-major order, `Address = Base + (j * m + i) * w`. Here `m = 5`, `i = 3`, and `j = 2`, giving `4000 + (2 * 5 + 3) * 4 = 4000 + 13 * 4 = 4052`."
+    },
+    {
+      "question": "Consider the following C code:\n\n```c\nint a[2][3] = {{10, 20, 30}, {40, 50, 60}};\n```\n\nIf the base address of `a` is `500` and `sizeof(int)` is `4`, what is the address of the element storing the value `40`?",
+      "options": [
+        "504",
+        "508",
+        "516",
+        "512"
+      ],
+      "answer": 3,
+      "explanation": "The value `40` is located at `a[1][0]`. Using C's row-major formula with `n = 3`, `Address = 500 + (1 * 3 + 0) * 4 = 512`."
+    },
+    {
+      "question": "In a 0-indexed 2D array `a[m][n]` stored in row-major order, which expression represents the total number of elements that precede `a[i][j]` in memory?",
+      "options": [
+        "j * m + i",
+        "i * m + j",
+        "i * n + j",
+        "(i + j) * n"
+      ],
+      "answer": 2,
+      "explanation": "In row-major order, `i` full rows of `n` elements each precede row `i`, plus `j` elements precede index `j` within that row, giving `i * n + j` preceding elements."
+    }
+  ],
+  "array-operations-traverse-insert-delete-search-update": [
+    {
+      "question": "What is the time complexity of updating an element at a known index in an array (for example, `a[i] = val`)?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "answer": 0,
+      "explanation": "Updating an element by its index takes O(1) time because arrays allow direct memory access via index calculation without shifting any elements."
+    },
+    {
+      "question": "When inserting an element at position `pos`, why does the shift loop start at index `n - 1` and move downward rather than starting at `pos`?",
+      "options": [
+        "Shifting from pos increases time complexity from O(n) to O(n^2).",
+        "Shifting from pos overwrites and destroys the next element before it can be moved.",
+        "C language arrays only allow right-to-left traversal.",
+        "Starting at pos causes an immediate underflow condition."
+      ],
+      "answer": 1,
+      "explanation": "If shifting started from pos moving forward, copying `a[pos]` into `a[pos+1]` would overwrite the original value of `a[pos+1]`. Starting from the last element (`n - 1`) moves each item into an unused or already-copied slot."
+    },
+    {
+      "question": "In the provided `INSERT` algorithm, which check is performed before shifting elements to avoid an overflow condition?",
+      "options": [
+        "pos < 0",
+        "n == 0",
+        "n == MAX",
+        "pos >= n"
+      ],
+      "answer": 2,
+      "explanation": "An array has a fixed capacity `MAX`. If `n == MAX`, the array is completely full, so inserting another element would exceed its allocated bounds and cause overflow."
+    },
+    {
+      "question": "Given the array `a = {2, 4, 6, 8}` with `n = 4`, what will be the elements from index 0 to `n - 1` after calling `insert(a, n, 1, 99)`?",
+      "options": [
+        "99, 2, 4, 6, 8",
+        "2, 4, 99, 6, 8",
+        "2, 4, 6, 8, 99",
+        "2, 99, 4, 6, 8"
+      ],
+      "answer": 3,
+      "explanation": "Elements at indices 1, 2, and 3 (values 4, 6, 8) shift right by one index to positions 2, 3, and 4. Value 99 is then inserted at index 1, yielding `2, 99, 4, 6, 8`."
+    },
+    {
+      "question": "Given `int a[10] = {10, 20, 30, 40, 50}` with `n = 5`, what will the array contain up to index `n - 1` after executing `n = delete_at(a, n, 2)`?",
+      "options": [
+        "10, 30, 40, 50",
+        "10, 20, 40, 50",
+        "10, 20, 30, 50",
+        "20, 30, 40, 50"
+      ],
+      "answer": 1,
+      "explanation": "Deleting at index 2 removes 30. Elements at index 3 (40) and index 4 (50) shift left into indices 2 and 3, resulting in `10, 20, 40, 50` with `n = 4`."
+    },
+    {
+      "question": "If the loop in `delete_at` is mistakenly written as `for (int j = pos; j < n; j++) a[j] = a[j + 1];`, what error occurs?",
+      "options": [
+        "It reads a[n], which is outside the n filled elements.",
+        "It leaves the element at pos unchanged.",
+        "It shifts elements one position to the right instead of left.",
+        "It creates an infinite loop."
+      ],
+      "answer": 0,
+      "explanation": "When `j = n - 1`, the expression `a[j + 1]` attempts to read `a[n]`. Since only `n` elements (indices `0` to `n - 1`) are populated, reading `a[n]` accesses uninitialized or out-of-bounds data."
+    },
+    {
+      "question": "Based on the complexity summary, what are the time complexities for inserting an element at the end of an array versus inserting at the beginning?",
+      "options": [
+        "End: O(n), Beginning: O(1)",
+        "End: O(1), Beginning: O(log n)",
+        "End: O(1), Beginning: O(n)",
+        "End: O(n), Beginning: O(n)"
+      ],
+      "answer": 2,
+      "explanation": "Inserting at the end requires no shifting and takes O(1) time. Inserting at the beginning requires shifting all `n` existing elements one slot to the right, which takes O(n) time."
+    },
+    {
+      "question": "Consider the following code execution:\n```c\nint a[MAX] = {5, 15, 25, 35};\nint n = 4;\nn = insert(a, n, 0, 50);\nn = delete_at(a, n, 2);\nprintf(\"%d\", search(a, n, 25));\n```\nWhat is printed to standard output?",
+      "options": [
+        "-1",
+        "1",
+        "3",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "After `insert(a, 4, 0, 50)`, the array becomes `{50, 5, 15, 25, 35}` (n = 5). Calling `delete_at(a, 5, 2)` removes 15, resulting in `{50, 5, 25, 35}` (n = 4). Linear search for 25 finds it at index 2."
+    },
+    {
+      "question": "In an array with `n = 8` filled elements, an element is inserted at `pos = 2`. Exactly how many elements are shifted right by the `INSERT` algorithm?",
+      "options": [
+        "2",
+        "5",
+        "6",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "The loop runs for `j = n - 1` down to `pos`. For `n = 8` and `pos = 2`, `j` takes values 7, 6, 5, 4, 3, and 2, which corresponds to `n - pos = 8 - 2 = 6` elements shifted."
+    },
+    {
+      "question": "Suppose an insertion routine incorrectly shifts elements forward:\n```c\nfor (int j = pos; j < n; j++) {\n    a[j + 1] = a[j];\n}\na[pos] = item;\n```\nIf `a = {1, 2, 3, 4}` and we insert `item = 9` at `pos = 1`, what will `a` contain from index 0 to 4?",
+      "options": [
+        "1, 9, 2, 3, 4",
+        "1, 9, 3, 4, 4",
+        "9, 1, 2, 3, 4",
+        "1, 9, 2, 2, 2"
+      ],
+      "answer": 3,
+      "explanation": "When `j = 1`, `a[2]` receives `a[1]` (2). In the next iteration `j = 2`, `a[3]` receives `a[2]` (which is now 2), and then `a[4]` receives `a[3]` (also 2). Finally, `a[1]` is assigned 9, leaving `1, 9, 2, 2, 2`."
+    }
+  ],
+  "sparse-matrices-and-the-triplet-representation": [
+    {
+      "question": "What makes a matrix *sparse*?",
+      "options": [
+        "Most of its elements are zero",
+        "It has more rows than columns",
+        "It is stored in column-major order",
+        "All its elements are distinct"
+      ],
+      "answer": 0,
+      "explanation": "A sparse matrix has very few non-zero elements compared with m × n, so storing every zero wastes memory."
+    },
+    {
+      "question": "In the triplet (3-tuple) representation, what does each row after the header store?",
+      "options": [
+        "(row, column) of one zero element",
+        "(row, column, value) of one non-zero element",
+        "The sum of one row of the matrix",
+        "A pointer to the next row"
+      ],
+      "answer": 1,
+      "explanation": "Each non-zero element is stored as a (row, column, value) triple."
+    },
+    {
+      "question": "What does the header row (row 0) of a triplet table usually contain?",
+      "options": [
+        "The first non-zero element",
+        "Number of rows, number of columns and number of non-zero elements",
+        "The address of the matrix",
+        "The largest value in the matrix"
+      ],
+      "answer": 1,
+      "explanation": "Row 0 records the matrix dimensions and the count t of non-zero values."
+    },
+    {
+      "question": "A matrix has t non-zero elements. How many cells does its triplet table (with header) need?",
+      "options": [
+        "m × n",
+        "t",
+        "3(t + 1)",
+        "3t"
+      ],
+      "answer": 2,
+      "explanation": "There are t + 1 rows (t elements plus the header), each with 3 columns."
+    },
+    {
+      "question": "A 4 × 5 matrix has 6 non-zero elements. How many integers does the triplet form use, including the header?",
+      "options": [
+        "21",
+        "20",
+        "24",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "3 × (6 + 1) = 21. For such a small matrix it barely differs from 20, but savings grow quickly with size."
+    },
+    {
+      "question": "A 1000 × 1000 matrix has 50 non-zero elements. Roughly how many cells does the triplet form need?",
+      "options": [
+        "3000",
+        "50",
+        "153",
+        "1,000,000"
+      ],
+      "answer": 2,
+      "explanation": "3 × (50 + 1) = 153 cells instead of one million."
+    },
+    {
+      "question": "How is the transpose of a sparse matrix in triplet form obtained?",
+      "options": [
+        "Reverse the order of the triplets",
+        "Negate every value",
+        "Swap the header with the last triplet",
+        "Swap row and column in every triplet and sort by the new row"
+      ],
+      "answer": 3,
+      "explanation": "Transposing exchanges each element's row and column; the triplets are then reordered by the new row index."
+    },
+    {
+      "question": "What is the time complexity of the *fast transpose* algorithm for a sparse matrix with `cols` columns and t non-zeros?",
+      "options": [
+        "O(t²)",
+        "O(cols + t)",
+        "O(rows × cols)",
+        "O(cols × t)"
+      ],
+      "answer": 1,
+      "explanation": "Fast transpose first counts elements per column, then places each triplet directly, giving O(cols + t)."
+    },
+    {
+      "question": "Which representation makes it easiest to insert new non-zero elements into a sparse matrix?",
+      "options": [
+        "A sorted triplet array",
+        "A full 2-D array",
+        "A linked-list representation",
+        "Row-major storage"
+      ],
+      "answer": 2,
+      "explanation": "Linked nodes (row, col, value, next) can be inserted without shifting array elements."
+    },
+    {
+      "question": "Why is the triplet representation useful besides saving memory?",
+      "options": [
+        "It removes duplicate rows",
+        "It makes random access O(1)",
+        "Operations can skip the zero elements entirely",
+        "It sorts the matrix automatically"
+      ],
+      "answer": 2,
+      "explanation": "Algorithms like addition or transpose process only the t stored elements instead of all m × n cells."
+    }
+  ],
+  "stack-concept-and-array-implementation": [
+    {
+      "question": "Which principle does a stack follow?",
+      "options": [
+        "FIFO",
+        "Random access",
+        "LIFO",
+        "Priority order"
+      ],
+      "answer": 2,
+      "explanation": "A stack is Last In, First Out: the most recently pushed element is popped first."
+    },
+    {
+      "question": "In an array stack with `top` starting at -1, what condition means the stack is empty?",
+      "options": [
+        "top == MAX - 1",
+        "top == MAX",
+        "top == -1",
+        "top == 0"
+      ],
+      "answer": 2,
+      "explanation": "`top` is -1 before any push, so `top == -1` means empty."
+    },
+    {
+      "question": "In an array stack of capacity MAX, when is the stack full?",
+      "options": [
+        "top == MAX",
+        "top == -1",
+        "top == 0",
+        "top == MAX - 1"
+      ],
+      "answer": 3,
+      "explanation": "Indices run from 0 to MAX − 1, so the stack is full when top reaches MAX − 1."
+    },
+    {
+      "question": "What happens when you push onto a full stack?",
+      "options": [
+        "Overflow",
+        "The bottom element is removed",
+        "Underflow",
+        "The stack doubles automatically"
+      ],
+      "answer": 0,
+      "explanation": "Pushing onto a full array stack is stack overflow."
+    },
+    {
+      "question": "What is the time complexity of push and pop on an array stack?",
+      "options": [
+        "O(1) and O(1)",
+        "O(n) and O(1)",
+        "O(log n) and O(log n)",
+        "O(1) and O(n)"
+      ],
+      "answer": 0,
+      "explanation": "Both only change `top` and access one array slot."
+    },
+    {
+      "question": "Which line correctly implements push for an array stack?",
+      "options": [
+        "`stack[top] = x; top--;`",
+        "`stack[top++] = x;`",
+        "`stack[--top] = x;`",
+        "`stack[++top] = x;`"
+      ],
+      "answer": 3,
+      "explanation": "Increment `top` first, then store: `stack[++top] = x;`."
+    },
+    {
+      "question": "After push(10), push(20), pop(), push(30), push(40), pop(), what does peek() return?",
+      "options": [
+        "30",
+        "10",
+        "20",
+        "40"
+      ],
+      "answer": 0,
+      "explanation": "Stack evolves: [10] → [10,20] → [10] → [10,30] → [10,30,40] → [10,30]. The top is 30."
+    },
+    {
+      "question": "Which of these is NOT a typical application of a stack?",
+      "options": [
+        "Checking balanced parentheses",
+        "Serving print jobs in arrival order",
+        "Undo in a text editor",
+        "Function call management"
+      ],
+      "answer": 1,
+      "explanation": "Serving jobs in arrival order is FIFO, which needs a queue."
+    },
+    {
+      "question": "What does peek() (or top()) do?",
+      "options": [
+        "Returns the top element without removing it",
+        "Removes and returns the top element",
+        "Empties the stack",
+        "Returns the bottom element"
+      ],
+      "answer": 0,
+      "explanation": "peek reads the top element and leaves the stack unchanged."
+    },
+    {
+      "question": "The sequence 1, 2, 3 is pushed in order, with pops allowed at any time. Which output order is impossible?",
+      "options": [
+        "3 1 2",
+        "2 3 1",
+        "3 2 1",
+        "1 2 3"
+      ],
+      "answer": 0,
+      "explanation": "To output 3 first, 1 and 2 must both still be in the stack with 2 on top, so 1 cannot come before 2."
+    }
+  ],
+  "expression-notations-infix-prefix-and-postfix": [
+    {
+      "question": "Postfix notation is also called:",
+      "options": [
+        "Hungarian notation",
+        "Reverse Polish notation",
+        "Infix notation",
+        "Polish notation"
+      ],
+      "answer": 1,
+      "explanation": "Prefix is Polish notation; postfix is Reverse Polish notation (RPN)."
+    },
+    {
+      "question": "What is the postfix form of `A + B * C`?",
+      "options": [
+        "A B + C *",
+        "+ A * B C",
+        "A B C + *",
+        "A B C * +"
+      ],
+      "answer": 3,
+      "explanation": "`*` binds tighter: A + (B * C) → A B C * +."
+    },
+    {
+      "question": "What is the prefix form of `(A + B) * (C - D)`?",
+      "options": [
+        "A B + C D - *",
+        "+ * A B - C D",
+        "* + A B - C D",
+        "* A B + C D -"
+      ],
+      "answer": 2,
+      "explanation": "Move each operator before its operands: * (+ A B) (- C D)."
+    },
+    {
+      "question": "Why do compilers prefer postfix expressions for evaluation?",
+      "options": [
+        "They are shorter to type",
+        "They can only contain integers",
+        "They need no parentheses or precedence rules and can be evaluated in one scan with a stack",
+        "They use fewer operands"
+      ],
+      "answer": 2,
+      "explanation": "The operator order alone determines the evaluation order, so one left-to-right pass with a stack suffices."
+    },
+    {
+      "question": "Between infix, prefix and postfix forms of the same expression, what stays the same?",
+      "options": [
+        "Nothing",
+        "The number of parentheses",
+        "The relative order of operands",
+        "The position of operators"
+      ],
+      "answer": 2,
+      "explanation": "Only operator positions change; operands appear in the same order."
+    },
+    {
+      "question": "What is the postfix form of `A ^ B ^ C` (with ^ right-associative)?",
+      "options": [
+        "A B C ^ ^",
+        "A ^ B C ^",
+        "A B ^ C ^",
+        "^ ^ A B C"
+      ],
+      "answer": 0,
+      "explanation": "Right associativity means A ^ (B ^ C), giving A B C ^ ^."
+    },
+    {
+      "question": "Convert `A + B * C - D` to postfix.",
+      "options": [
+        "A B C * D - +",
+        "A B C * + D -",
+        "A B + C * D -",
+        "A B C D * + -"
+      ],
+      "answer": 1,
+      "explanation": "((A + (B * C)) - D) → A B C * + D -."
+    },
+    {
+      "question": "Which operator has the highest precedence in the usual convention?",
+      "options": [
+        "-",
+        "*",
+        "^",
+        "+"
+      ],
+      "answer": 2,
+      "explanation": "Exponentiation ^ binds tighter than * / %, which bind tighter than + -."
+    },
+    {
+      "question": "A valid postfix expression with only binary operators has 5 operands. How many operators does it have?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "For binary operators, operands = operators + 1, so 4 operators."
+    },
+    {
+      "question": "What is the infix form of the postfix expression `A B - C D + *`?",
+      "options": [
+        "(A - B * C) + D",
+        "A - (B * C) + D",
+        "A - B * C + D",
+        "(A - B) * (C + D)"
+      ],
+      "answer": 3,
+      "explanation": "A B - gives (A - B), C D + gives (C + D), then * combines them."
+    }
+  ],
+  "infix-to-postfix-conversion-using-a-stack": [
+    {
+      "question": "During infix-to-postfix conversion, what does the stack hold?",
+      "options": [
+        "Operators and left parentheses",
+        "Operands only",
+        "Numbers and results",
+        "The final output"
+      ],
+      "answer": 0,
+      "explanation": "Operands go straight to the output; the stack holds operators and '('."
+    },
+    {
+      "question": "When an operand is read, what does the algorithm do?",
+      "options": [
+        "Push it on the stack",
+        "Pop the stack",
+        "Discard it",
+        "Append it to the output"
+      ],
+      "answer": 3,
+      "explanation": "Operands are written directly to the postfix output."
+    },
+    {
+      "question": "When a ')' is read, what happens?",
+      "options": [
+        "The whole stack is emptied",
+        "Pop operators to the output until '(' is popped; discard both parentheses",
+        "It is pushed",
+        "It is written to the output"
+      ],
+      "answer": 1,
+      "explanation": "A closing parenthesis pops operators back to the matching '(' which is then discarded."
+    },
+    {
+      "question": "The stack top is `*` and the incoming operator is `+`. What happens?",
+      "options": [
+        "Discard +",
+        "Pop + immediately",
+        "Push + on top of *",
+        "Pop * to the output, then continue comparing, then push +"
+      ],
+      "answer": 3,
+      "explanation": "* has higher precedence than +, so it is popped before + is pushed."
+    },
+    {
+      "question": "The stack top is `^` and the incoming operator is `^`. With ^ right-associative, what happens?",
+      "options": [
+        "The expression is invalid",
+        "The new ^ is pushed without popping",
+        "Both are discarded",
+        "The top ^ is popped first"
+      ],
+      "answer": 1,
+      "explanation": "For right-associative operators of equal precedence, the stack top is not popped."
+    },
+    {
+      "question": "What is the postfix of `A + B * (C - D) / E`?",
+      "options": [
+        "A B C - D * E / +",
+        "A B C D - E / * +",
+        "A B C D - * E / +",
+        "A B + C D - * E /"
+      ],
+      "answer": 2,
+      "explanation": "Tracing the algorithm: A B C D - * E / +, since * is popped when / (equal precedence, left-assoc) arrives."
+    },
+    {
+      "question": "What is the time complexity of infix-to-postfix conversion for an expression of length n?",
+      "options": [
+        "O(n log n)",
+        "O(1)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Each symbol is pushed and popped at most once."
+    },
+    {
+      "question": "At the end of the scan, what is done with operators remaining on the stack?",
+      "options": [
+        "They are popped and appended to the output",
+        "They are reversed and prepended",
+        "They are discarded",
+        "An error is reported"
+      ],
+      "answer": 0,
+      "explanation": "Remaining operators are popped to the output in stack order."
+    },
+    {
+      "question": "What is the postfix of `(A + B) * C`?",
+      "options": [
+        "A B C + *",
+        "* + A B C",
+        "A B + C *",
+        "A + B C *"
+      ],
+      "answer": 2,
+      "explanation": "The parentheses force + first: A B +, then C *."
+    },
+    {
+      "question": "Which step is part of one common method for infix-to-prefix conversion?",
+      "options": [
+        "Sort the operands alphabetically",
+        "Remove all operators",
+        "Reverse the infix string and swap ( and )",
+        "Evaluate the expression first"
+      ],
+      "answer": 2,
+      "explanation": "Reverse the expression, swap parentheses, convert to postfix, then reverse the result."
+    }
+  ],
+  "evaluating-a-postfix-expression": [
+    {
+      "question": "What does the stack hold while evaluating a postfix expression?",
+      "options": [
+        "Parentheses",
+        "The infix string",
+        "Operands and intermediate results",
+        "Operators"
+      ],
+      "answer": 2,
+      "explanation": "Operands are pushed; operators pop operands and push the result."
+    },
+    {
+      "question": "Evaluate the postfix expression `5 6 2 + * 12 4 / -`.",
+      "options": [
+        "40",
+        "37",
+        "43",
+        "34"
+      ],
+      "answer": 1,
+      "explanation": "6+2=8, 5*8=40, 12/4=3, 40-3=37."
+    },
+    {
+      "question": "When an operator is read, the first value popped is:",
+      "options": [
+        "Always discarded",
+        "The left operand",
+        "The result",
+        "The right operand"
+      ],
+      "answer": 3,
+      "explanation": "The top of the stack is the right operand B; the next is the left operand A; compute A op B."
+    },
+    {
+      "question": "Evaluate `8 2 /`.",
+      "options": [
+        "6",
+        "4",
+        "16",
+        "0.25"
+      ],
+      "answer": 1,
+      "explanation": "Pop 2 (right), pop 8 (left): 8 / 2 = 4."
+    },
+    {
+      "question": "Evaluate `2 3 1 * + 9 -`.",
+      "options": [
+        "14",
+        "-4",
+        "4",
+        "-5"
+      ],
+      "answer": 1,
+      "explanation": "3*1=3, 2+3=5, 5-9=-4."
+    },
+    {
+      "question": "For a valid postfix expression, how many values remain on the stack at the end?",
+      "options": [
+        "Zero",
+        "Two",
+        "Exactly one",
+        "It depends on the number of operators"
+      ],
+      "answer": 2,
+      "explanation": "The single remaining value is the result."
+    },
+    {
+      "question": "Evaluate `4 5 + 3 2 - *`.",
+      "options": [
+        "1",
+        "45",
+        "9",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "4+5=9, 3-2=1, 9*1=9."
+    },
+    {
+      "question": "What is the time complexity of postfix evaluation for n symbols?",
+      "options": [
+        "O(log n)",
+        "O(n log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "One pass, with O(1) work per symbol."
+    },
+    {
+      "question": "How is a prefix expression evaluated with a stack?",
+      "options": [
+        "Scan left to right exactly like postfix",
+        "Convert it to infix first",
+        "Prefix expressions cannot be evaluated with a stack",
+        "Scan right to left; the first value popped is the left operand"
+      ],
+      "answer": 3,
+      "explanation": "Prefix is scanned from the right, and the operand order on popping is reversed compared with postfix."
+    },
+    {
+      "question": "While evaluating, an operator is read but the stack holds only one value. What does this mean?",
+      "options": [
+        "Skip the operator",
+        "Push the operator",
+        "The expression is invalid (too few operands)",
+        "The result is that value"
+      ],
+      "answer": 2,
+      "explanation": "Every binary operator needs two operands; underflow means the expression is malformed."
+    }
+  ],
+  "recursion-the-call-stack-and-backtracking": [
+    {
+      "question": "What is stored in an activation record (stack frame)?",
+      "options": [
+        "Global variables",
+        "Parameters, local variables and the return address",
+        "Only the function's code",
+        "The heap"
+      ],
+      "answer": 1,
+      "explanation": "Each call's frame holds its parameters, locals, return address and saved registers."
+    },
+    {
+      "question": "Why is a stack the natural structure for function calls?",
+      "options": [
+        "It uses less memory than a queue",
+        "It allows random access to frames",
+        "The most recently called function returns first",
+        "Functions are called in alphabetical order"
+      ],
+      "answer": 2,
+      "explanation": "Calls complete in LIFO order, matching a stack."
+    },
+    {
+      "question": "What happens if a recursive function has no reachable base case?",
+      "options": [
+        "The compiler adds a base case",
+        "It causes a stack overflow",
+        "It returns 0",
+        "It runs forever without using memory"
+      ],
+      "answer": 1,
+      "explanation": "Frames keep being pushed until the call stack runs out of space."
+    },
+    {
+      "question": "How many moves does the Tower of Hanoi need for n disks?",
+      "options": [
+        "n²",
+        "2ⁿ − 1",
+        "2n",
+        "n!"
+      ],
+      "answer": 1,
+      "explanation": "T(n) = 2T(n − 1) + 1 gives 2ⁿ − 1."
+    },
+    {
+      "question": "What is the extra space used by a recursive function with recursion depth d?",
+      "options": [
+        "O(d)",
+        "O(log d)",
+        "O(1)",
+        "O(d²)"
+      ],
+      "answer": 0,
+      "explanation": "Each level keeps a frame on the call stack."
+    },
+    {
+      "question": "What is tail recursion?",
+      "options": [
+        "Recursion where the recursive call is the last action of the function",
+        "Recursion that starts at the end of an array",
+        "Recursion with two base cases",
+        "Recursion that uses a queue"
+      ],
+      "answer": 0,
+      "explanation": "When nothing remains to do after the call, compilers can turn it into a loop."
+    },
+    {
+      "question": "Any recursive algorithm can be rewritten iteratively by using:",
+      "options": [
+        "A queue",
+        "A sorted array",
+        "An explicit stack",
+        "A hash table"
+      ],
+      "answer": 2,
+      "explanation": "An explicit stack simulates what the call stack does automatically."
+    },
+    {
+      "question": "What does `fact(4)` return for `int fact(int n){ if(n<=1) return 1; return n*fact(n-1); }`?",
+      "options": [
+        "10",
+        "24",
+        "4",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "4 × 3 × 2 × 1 = 24."
+    },
+    {
+      "question": "In backtracking, what happens when a dead end is reached?",
+      "options": [
+        "The program terminates",
+        "All choices are cleared and the search restarts",
+        "The last choice is undone and the next alternative is tried",
+        "The current state is printed as the answer"
+      ],
+      "answer": 2,
+      "explanation": "Backtracking pops the most recent decision and tries another option, a LIFO behaviour."
+    },
+    {
+      "question": "Which problem is typically solved with backtracking?",
+      "options": [
+        "N-Queens",
+        "Computing a running sum",
+        "Finding the maximum of an array",
+        "Reversing a string"
+      ],
+      "answer": 0,
+      "explanation": "N-Queens places queens one by one and backtracks on conflicts."
+    }
+  ],
+  "queue-concept-and-array-implementation": [
+    {
+      "question": "Which principle does a queue follow?",
+      "options": [
+        "LIFO",
+        "Random order",
+        "FIFO",
+        "Priority order"
+      ],
+      "answer": 2,
+      "explanation": "First In, First Out: elements leave in the order they arrived."
+    },
+    {
+      "question": "At which end is an element inserted in a queue?",
+      "options": [
+        "Rear",
+        "Either end",
+        "Front",
+        "Middle"
+      ],
+      "answer": 0,
+      "explanation": "Enqueue adds at the rear; dequeue removes from the front."
+    },
+    {
+      "question": "In a linear array queue with front = rear = -1 initially, what does the first enqueue do?",
+      "options": [
+        "Leaves front at -1",
+        "Reports underflow",
+        "Sets rear = MAX - 1",
+        "Sets front = 0 and stores the element at index 0"
+      ],
+      "answer": 3,
+      "explanation": "The first insertion sets front to 0 and increments rear to 0."
+    },
+    {
+      "question": "In a linear array queue, when does overflow occur?",
+      "options": [
+        "front == rear",
+        "rear == -1",
+        "rear == MAX - 1",
+        "front == 0"
+      ],
+      "answer": 2,
+      "explanation": "No more slots remain at the rear once rear reaches MAX − 1."
+    },
+    {
+      "question": "What is the main drawback of a linear array queue?",
+      "options": [
+        "It cannot store integers",
+        "Slots freed at the front cannot be reused",
+        "Dequeue is O(n)",
+        "It needs two arrays"
+      ],
+      "answer": 1,
+      "explanation": "After dequeues, the front slots stay empty but the queue still reports full when rear hits the end."
+    },
+    {
+      "question": "After enqueue(10), enqueue(20), enqueue(30), dequeue(), what is at the front?",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "Empty"
+      ],
+      "answer": 1,
+      "explanation": "10 left first, so 20 is now at the front."
+    },
+    {
+      "question": "What is the time complexity of enqueue and dequeue in an array queue?",
+      "options": [
+        "O(1) both",
+        "O(1) and O(n)",
+        "O(n) both",
+        "O(log n) both"
+      ],
+      "answer": 0,
+      "explanation": "Both only move an index."
+    },
+    {
+      "question": "Which traversal uses a queue?",
+      "options": [
+        "Breadth-first search",
+        "Depth-first search",
+        "Preorder traversal",
+        "Inorder traversal"
+      ],
+      "answer": 0,
+      "explanation": "BFS processes vertices level by level, which needs FIFO order."
+    },
+    {
+      "question": "Which is a typical application of a queue?",
+      "options": [
+        "CPU scheduling and print spooling",
+        "Checking balanced brackets",
+        "Undo operations",
+        "Evaluating postfix expressions"
+      ],
+      "answer": 0,
+      "explanation": "Requests are served in arrival order."
+    },
+    {
+      "question": "Trying to dequeue from an empty queue is called:",
+      "options": [
+        "Underflow",
+        "Collision",
+        "Fragmentation",
+        "Overflow"
+      ],
+      "answer": 0,
+      "explanation": "Removing from an empty structure is underflow."
+    }
+  ],
+  "circular-queue-deque-and-priority-queue": [
+    {
+      "question": "How does a circular queue advance the rear index?",
+      "options": [
+        "rear = (rear + 1) % MAX",
+        "rear = rear + 1",
+        "rear = rear - 1",
+        "rear = MAX - rear"
+      ],
+      "answer": 0,
+      "explanation": "Modulo wraps the index back to 0 after MAX − 1."
+    },
+    {
+      "question": "With front = -1 meaning empty, when is a circular queue full?",
+      "options": [
+        "(rear + 1) % MAX == front",
+        "front == 0",
+        "rear == MAX - 1",
+        "front == rear"
+      ],
+      "answer": 0,
+      "explanation": "The queue is full when the slot after rear is the front."
+    },
+    {
+      "question": "What problem of the linear queue does the circular queue solve?",
+      "options": [
+        "Need for sorting",
+        "Wasted space at the front after deletions",
+        "Inability to store duplicates",
+        "Slow dequeue"
+      ],
+      "answer": 1,
+      "explanation": "Wrapping around lets freed slots be reused."
+    },
+    {
+      "question": "In the convention where front = rear = 0 initially and one slot is kept empty, what is the usable capacity of an array of size MAX?",
+      "options": [
+        "MAX − 1",
+        "MAX / 2",
+        "MAX",
+        "MAX + 1"
+      ],
+      "answer": 0,
+      "explanation": "One slot stays empty so that full and empty can be told apart."
+    },
+    {
+      "question": "A circular queue has MAX = 5, front = 3, rear = 1 (not empty). How many elements does it hold?",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "(rear − front + MAX) % MAX + 1 = (1 − 3 + 5) % 5 + 1 = 4: the elements are at indices 3, 4, 0 and 1."
+    },
+    {
+      "question": "What is a deque?",
+      "options": [
+        "A queue stored in a tree",
+        "A sorted queue",
+        "A queue where insertion and deletion happen at both ends",
+        "A queue that only allows deletion"
+      ],
+      "answer": 2,
+      "explanation": "A double-ended queue supports operations at both front and rear."
+    },
+    {
+      "question": "An input-restricted deque allows:",
+      "options": [
+        "No deletions",
+        "Insertion at one end, deletion at both ends",
+        "Operations only in the middle",
+        "Insertion at both ends, deletion at one end"
+      ],
+      "answer": 1,
+      "explanation": "Input is restricted to one end; output can happen at both."
+    },
+    {
+      "question": "In a priority queue, which element is removed first?",
+      "options": [
+        "The element with the highest priority",
+        "A random element",
+        "The newest element",
+        "The oldest element"
+      ],
+      "answer": 0,
+      "explanation": "Removal order depends on priority, not arrival."
+    },
+    {
+      "question": "Which implementation gives O(log n) insert and delete for a priority queue?",
+      "options": [
+        "Unsorted array",
+        "Simple queue",
+        "Binary heap",
+        "Sorted linked list"
+      ],
+      "answer": 2,
+      "explanation": "A binary heap supports both operations in O(log n)."
+    },
+    {
+      "question": "Which algorithm uses a priority queue?",
+      "options": [
+        "Dijkstra's shortest path",
+        "Binary search",
+        "Bubble sort",
+        "Linear search"
+      ],
+      "answer": 0,
+      "explanation": "Dijkstra repeatedly extracts the vertex with the smallest tentative distance."
+    }
+  ],
+  "singly-linked-list-creation-insertion-and-deletion": [
+    {
+      "question": "What does each node of a singly linked list contain?",
+      "options": [
+        "Data and a pointer to the next node",
+        "Data and its index",
+        "Data and pointers to the next and previous nodes",
+        "Only data"
+      ],
+      "answer": 0,
+      "explanation": "A singly linked list node stores its data and a `next` pointer."
+    },
+    {
+      "question": "How is the end of a singly linked list marked?",
+      "options": [
+        "The last node's next is NULL",
+        "The head points to itself",
+        "The last node's data is 0",
+        "A special END node is required"
+      ],
+      "answer": 0,
+      "explanation": "The final node's `next` pointer is NULL."
+    },
+    {
+      "question": "What is the time complexity of inserting a node at the beginning of a singly linked list?",
+      "options": [
+        "O(log n)",
+        "O(n²)",
+        "O(n)",
+        "O(1)"
+      ],
+      "answer": 3,
+      "explanation": "Only the new node's next and the head pointer change."
+    },
+    {
+      "question": "What is the time complexity of accessing the i-th element of a linked list?",
+      "options": [
+        "O(i), i.e. O(n) in the worst case",
+        "O(n log n)",
+        "O(1)",
+        "O(log n)"
+      ],
+      "answer": 0,
+      "explanation": "Nodes must be followed one by one from the head."
+    },
+    {
+      "question": "When inserting node n after node p, which order of statements is correct?",
+      "options": [
+        "`n->next = p; p->next = n;`",
+        "`p->next = n->next; n->next = p;`",
+        "`p->next = n; n->next = p->next;`",
+        "`n->next = p->next; p->next = n;`"
+      ],
+      "answer": 3,
+      "explanation": "Link n to p's successor first; doing p->next = n first would lose the rest of the list."
+    },
+    {
+      "question": "What must be done after unlinking a node during deletion in C?",
+      "options": [
+        "Nothing",
+        "Set the head to NULL",
+        "Call free() on the node",
+        "Reverse the list"
+      ],
+      "answer": 2,
+      "explanation": "Unlinked nodes must be freed, otherwise memory leaks."
+    },
+    {
+      "question": "Deleting the head node of a non-empty list requires:",
+      "options": [
+        "Copying the list",
+        "Setting every node's next to NULL",
+        "Making the second node the new head and freeing the old head",
+        "Traversing to the last node"
+      ],
+      "answer": 2,
+      "explanation": "head = head->next, then free the old head."
+    },
+    {
+      "question": "Compared with an array, which is an advantage of a linked list?",
+      "options": [
+        "Better cache locality",
+        "Less memory per element",
+        "O(1) random access",
+        "Dynamic size and O(1) insertion at the front"
+      ],
+      "answer": 3,
+      "explanation": "Linked lists grow at run time and insert at the head in O(1)."
+    },
+    {
+      "question": "Which is a disadvantage of linked lists compared with arrays?",
+      "options": [
+        "Extra memory for a pointer in every node",
+        "Insertion at the front is slow",
+        "Fixed size",
+        "They cannot store integers"
+      ],
+      "answer": 0,
+      "explanation": "Every node carries a next pointer in addition to its data."
+    },
+    {
+      "question": "Inserting at the end of a singly linked list that has only a head pointer takes:",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 0,
+      "explanation": "You must walk to the last node first (unless a tail pointer is kept)."
+    }
+  ],
+  "linked-list-operations-traverse-search-count-and-reverse": [
+    {
+      "question": "What is the time complexity of searching for a value in a singly linked list?",
+      "options": [
+        "O(n log n)",
+        "O(1)",
+        "O(log n)",
+        "O(n)"
+      ],
+      "answer": 3,
+      "explanation": "In the worst case every node is visited."
+    },
+    {
+      "question": "Why is binary search impractical on a linked list?",
+      "options": [
+        "It needs a stack",
+        "Linked lists cannot be sorted",
+        "Reaching the middle node takes O(n)",
+        "Linked lists store only characters"
+      ],
+      "answer": 2,
+      "explanation": "There is no random access, so finding the middle is linear."
+    },
+    {
+      "question": "How many pointers does the standard iterative list reversal use?",
+      "options": [
+        "Two",
+        "One",
+        "Three (prev, cur, next)",
+        "Four"
+      ],
+      "answer": 2,
+      "explanation": "prev, cur and next let you flip each pointer without losing the rest."
+    },
+    {
+      "question": "What is the extra space used by iterative reversal of a linked list?",
+      "options": [
+        "O(log n)",
+        "O(n²)",
+        "O(n)",
+        "O(1)"
+      ],
+      "answer": 3,
+      "explanation": "Only a few pointer variables are used."
+    },
+    {
+      "question": "What is the extra space used by recursive reversal of a linked list of n nodes?",
+      "options": [
+        "None",
+        "O(log n)",
+        "O(n) for the call stack",
+        "O(1)"
+      ],
+      "answer": 2,
+      "explanation": "The recursion goes n levels deep."
+    },
+    {
+      "question": "In iterative reversal, what does the function return at the end?",
+      "options": [
+        "head",
+        "cur",
+        "prev (the new head)",
+        "NULL"
+      ],
+      "answer": 2,
+      "explanation": "When cur becomes NULL, prev points at the old last node, which is the new head."
+    },
+    {
+      "question": "How do you find the middle node of a linked list in one pass?",
+      "options": [
+        "Reverse the list",
+        "Count nodes, then walk n/2",
+        "Move slow one step and fast two steps; when fast reaches the end, slow is at the middle",
+        "Use binary search"
+      ],
+      "answer": 2,
+      "explanation": "The slow/fast pointer technique finds the middle in a single traversal."
+    },
+    {
+      "question": "Floyd's algorithm with slow and fast pointers detects:",
+      "options": [
+        "The maximum value",
+        "Duplicate values",
+        "A cycle in the list",
+        "Whether the list is sorted"
+      ],
+      "answer": 2,
+      "explanation": "If there is a loop, the fast pointer eventually meets the slow pointer."
+    },
+    {
+      "question": "When freeing an entire linked list, why must `next` be saved before calling free()?",
+      "options": [
+        "It makes free() faster",
+        "It is not necessary",
+        "free() changes the data",
+        "After free(node), node->next must not be accessed"
+      ],
+      "answer": 3,
+      "explanation": "Accessing a freed node is undefined behaviour, so read next first."
+    },
+    {
+      "question": "The list 1 → 2 → 3 → NULL is reversed. What does the new head's next point to?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "NULL"
+      ],
+      "answer": 0,
+      "explanation": "After reversal the list is 3 → 2 → 1 → NULL, so head 3 points to 2."
+    }
+  ],
+  "polynomial-representation-and-addition-using-linked-lists": [
+    {
+      "question": "What does each node store when a polynomial is represented as a linked list?",
+      "options": [
+        "Only the exponent",
+        "Coefficient, exponent and next pointer",
+        "Only the coefficient",
+        "The value of the polynomial at x"
+      ],
+      "answer": 1,
+      "explanation": "Each non-zero term is a node with coefficient, exponent and a link."
+    },
+    {
+      "question": "In what order are terms usually stored?",
+      "options": [
+        "Decreasing exponent",
+        "Alphabetical order",
+        "Increasing coefficient",
+        "Random order"
+      ],
+      "answer": 0,
+      "explanation": "Keeping exponents in decreasing order makes addition a simple merge."
+    },
+    {
+      "question": "Why is a linked list better than an array indexed by exponent for `x¹⁰⁰⁰ + 1`?",
+      "options": [
+        "Linked lists are always faster",
+        "The array would need 1001 slots for 2 terms",
+        "Arrays cannot hold negative numbers",
+        "Arrays cannot store integers"
+      ],
+      "answer": 1,
+      "explanation": "The linked list stores only the two non-zero terms."
+    },
+    {
+      "question": "During addition, the current terms have exponents 4 (in P) and 2 (in Q). What happens?",
+      "options": [
+        "Copy Q's term and advance Q",
+        "Stop",
+        "Add the coefficients",
+        "Copy P's term to the result and advance P"
+      ],
+      "answer": 3,
+      "explanation": "The larger exponent is copied first to keep the result in decreasing order."
+    },
+    {
+      "question": "If both current terms have the same exponent, what does the algorithm do?",
+      "options": [
+        "Multiply the coefficients",
+        "Discard both terms",
+        "Add the coefficients and advance both pointers",
+        "Copy both terms separately"
+      ],
+      "answer": 2,
+      "explanation": "Like terms are combined into one term."
+    },
+    {
+      "question": "What happens if the coefficients of like terms add up to 0?",
+      "options": [
+        "No term is added to the result",
+        "A term with coefficient 0 is appended",
+        "The algorithm stops",
+        "The exponent becomes 0"
+      ],
+      "answer": 0,
+      "explanation": "Zero terms are dropped from the result."
+    },
+    {
+      "question": "Add P1 = 5x² + 4x + 2 and P2 = 5x + 5.",
+      "options": [
+        "10x + 7",
+        "5x² + 9x + 2",
+        "5x² + 9x + 7",
+        "10x² + 4x + 7"
+      ],
+      "answer": 2,
+      "explanation": "x² term: 5; x terms: 4 + 5 = 9; constants: 2 + 5 = 7."
+    },
+    {
+      "question": "What is the time complexity of adding polynomials with m and n terms?",
+      "options": [
+        "O(m × n)",
+        "O(max(m, n)²)",
+        "O(m + n)",
+        "O(log(m + n))"
+      ],
+      "answer": 2,
+      "explanation": "Each term of both lists is visited once, like merging sorted lists."
+    },
+    {
+      "question": "What is the time complexity of naive polynomial multiplication with m and n terms (before combining like terms)?",
+      "options": [
+        "O(1)",
+        "O(log m)",
+        "O(m + n)",
+        "O(m × n)"
+      ],
+      "answer": 3,
+      "explanation": "Every term of one polynomial is multiplied by every term of the other."
+    },
+    {
+      "question": "After one list is exhausted during addition, what happens to the other list?",
+      "options": [
+        "It is reversed",
+        "Its remaining terms are discarded",
+        "Addition restarts",
+        "Its remaining terms are copied to the result"
+      ],
+      "answer": 3,
+      "explanation": "The leftover terms have no match and are appended as they are."
+    }
+  ],
+  "doubly-linked-list": [
+    {
+      "question": "How many pointers does a doubly linked list node have?",
+      "options": [
+        "None",
+        "Three",
+        "One",
+        "Two (prev and next)"
+      ],
+      "answer": 3,
+      "explanation": "Each node links to both its predecessor and successor."
+    },
+    {
+      "question": "What is the main advantage of a doubly linked list over a singly linked list?",
+      "options": [
+        "Uses less memory",
+        "Can be traversed in both directions",
+        "No need for malloc",
+        "Faster random access"
+      ],
+      "answer": 1,
+      "explanation": "The prev pointer allows backward traversal."
+    },
+    {
+      "question": "Given only a pointer to a node in a doubly linked list, deleting it takes:",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "It is impossible",
+        "O(n)"
+      ],
+      "answer": 0,
+      "explanation": "Its predecessor is reachable through d->prev, so no traversal is needed."
+    },
+    {
+      "question": "What is the prev pointer of the first node in a (non-circular) doubly linked list?",
+      "options": [
+        "NULL",
+        "Points to the second node",
+        "Points to the last node",
+        "Points to itself"
+      ],
+      "answer": 0,
+      "explanation": "The head has no predecessor."
+    },
+    {
+      "question": "When inserting new node n after node p (p is not the last node), which pointers change?",
+      "options": [
+        "Only n->prev",
+        "Only p->next",
+        "head and tail only",
+        "n->next, n->prev, p->next->prev and p->next"
+      ],
+      "answer": 3,
+      "explanation": "Four links are updated to splice n between p and its successor."
+    },
+    {
+      "question": "Inserting at the beginning of a non-empty doubly linked list requires setting:",
+      "options": [
+        "head->next = n",
+        "Only head = n",
+        "n->prev = head",
+        "n->next = head; head->prev = n; head = n"
+      ],
+      "answer": 3,
+      "explanation": "The new node points to the old head, the old head points back to it, and head moves."
+    },
+    {
+      "question": "What is a cost of using a doubly linked list?",
+      "options": [
+        "One extra pointer per node and more pointer updates per operation",
+        "Slower deletion",
+        "Fixed size",
+        "No backward traversal"
+      ],
+      "answer": 0,
+      "explanation": "The extra prev pointer costs memory and maintenance."
+    },
+    {
+      "question": "Deleting node d that is the head of a doubly linked list requires:",
+      "options": [
+        "head = d->prev",
+        "Traversing to the tail",
+        "Nothing special",
+        "head = d->next and, if it exists, head->prev = NULL"
+      ],
+      "answer": 3,
+      "explanation": "The successor becomes the head and its prev is cleared."
+    },
+    {
+      "question": "Which structure commonly uses a doubly linked list together with a hash map?",
+      "options": [
+        "Postfix evaluation",
+        "LRU cache",
+        "Binary search",
+        "Bubble sort"
+      ],
+      "answer": 1,
+      "explanation": "An LRU cache moves and removes nodes in O(1) using a DLL plus a hash map."
+    },
+    {
+      "question": "Browser back/forward navigation is a natural fit for a:",
+      "options": [
+        "Hash table",
+        "Doubly linked list",
+        "Sparse matrix",
+        "Binary heap"
+      ],
+      "answer": 1,
+      "explanation": "Moving to the previous or next page maps to prev and next links."
+    }
+  ],
+  "circular-linked-list": [
+    {
+      "question": "In a singly circular linked list, the last node's next points to:",
+      "options": [
+        "The first node",
+        "Itself always",
+        "NULL",
+        "The second-last node"
+      ],
+      "answer": 0,
+      "explanation": "The list forms a ring back to the first node."
+    },
+    {
+      "question": "Why is a pointer to the last node often kept instead of the head?",
+      "options": [
+        "It saves memory",
+        "The first node is last->next, so both ends are reachable in O(1)",
+        "It allows binary search",
+        "The head cannot be stored"
+      ],
+      "answer": 1,
+      "explanation": "With last, insertion at both the front and the end is O(1)."
+    },
+    {
+      "question": "In a list with one node, what does its next pointer point to?",
+      "options": [
+        "Itself",
+        "NULL",
+        "The head variable",
+        "A sentinel"
+      ],
+      "answer": 0,
+      "explanation": "A single node forms a ring with itself."
+    },
+    {
+      "question": "Why does traversal of a circular list use a do-while loop?",
+      "options": [
+        "do-while is faster",
+        "To avoid recursion",
+        "The start node must be processed before checking whether we are back at the start",
+        "C does not allow while loops on pointers"
+      ],
+      "answer": 2,
+      "explanation": "A while (p != first) check would stop immediately before printing anything."
+    },
+    {
+      "question": "After addEnd(x) on a circular list kept by `last`, what does `last` point to?",
+      "options": [
+        "The first node",
+        "The old last node",
+        "NULL",
+        "The new node"
+      ],
+      "answer": 3,
+      "explanation": "The new node becomes the last node."
+    },
+    {
+      "question": "Inserting at the beginning of a circular list (last pointer) involves:",
+      "options": [
+        "n->next = NULL;",
+        "Traversing the whole list",
+        "n->next = last->next; last->next = n;",
+        "last = n;"
+      ],
+      "answer": 2,
+      "explanation": "The new node points to the old first node and last points to the new node; last itself does not move."
+    },
+    {
+      "question": "Which application suits a circular linked list?",
+      "options": [
+        "Binary search",
+        "Round-robin CPU scheduling",
+        "Hashing with chaining",
+        "Expression trees"
+      ],
+      "answer": 1,
+      "explanation": "The scheduler cycles through processes repeatedly."
+    },
+    {
+      "question": "Starting from an empty list: addToEmpty(6), addBegin(4), addBegin(2), addEnd(8). What does traversal print?",
+      "options": [
+        "2 4 6 8",
+        "8 2 4 6",
+        "4 2 6 8",
+        "6 4 2 8"
+      ],
+      "answer": 0,
+      "explanation": "Begin insertions put 4 then 2 in front of 6; 8 goes at the end."
+    },
+    {
+      "question": "What is the risk when traversing a circular list with a wrong stopping condition?",
+      "options": [
+        "An infinite loop",
+        "Losing the first node",
+        "Nothing",
+        "Segmentation fault from NULL"
+      ],
+      "answer": 0,
+      "explanation": "There is no NULL, so traversal never ends unless you stop at the start node."
+    },
+    {
+      "question": "The Josephus problem (eliminating every k-th person in a circle) is naturally modelled with a:",
+      "options": [
+        "Circular linked list",
+        "Sparse matrix",
+        "Stack",
+        "Binary search tree"
+      ],
+      "answer": 0,
+      "explanation": "People sit in a ring and are removed in turn."
+    }
+  ],
+  "stack-and-queue-using-linked-lists": [
+    {
+      "question": "In a linked-list stack, where are push and pop performed?",
+      "options": [
+        "In the middle",
+        "At the head of the list",
+        "Push at head, pop at tail",
+        "At the tail"
+      ],
+      "answer": 1,
+      "explanation": "Both happen at the head so they are O(1)."
+    },
+    {
+      "question": "Why is the tail a poor choice for popping in a singly linked stack?",
+      "options": [
+        "The tail is always NULL",
+        "The tail cannot be freed",
+        "Finding the node before the tail takes O(n)",
+        "It reverses the order"
+      ],
+      "answer": 2,
+      "explanation": "Removing the tail requires its predecessor, which needs a traversal."
+    },
+    {
+      "question": "When does a linked-list stack overflow?",
+      "options": [
+        "When top is NULL",
+        "When it has MAX elements",
+        "Never pop before push",
+        "Only when malloc fails (out of memory)"
+      ],
+      "answer": 3,
+      "explanation": "There is no fixed capacity."
+    },
+    {
+      "question": "How many pointers does a linked-list queue keep for O(1) operations?",
+      "options": [
+        "One (front)",
+        "None",
+        "Two (front and rear)",
+        "Three"
+      ],
+      "answer": 2,
+      "explanation": "Enqueue at rear and dequeue at front."
+    },
+    {
+      "question": "In a linked queue, after dequeuing the last remaining element, what must also be done?",
+      "options": [
+        "Set rear = NULL",
+        "Reverse the list",
+        "Set rear = front->next",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Otherwise rear would point to a freed node."
+    },
+    {
+      "question": "What is the time complexity of enqueue in a linked queue with a rear pointer?",
+      "options": [
+        "O(n²)",
+        "O(log n)",
+        "O(1)",
+        "O(n)"
+      ],
+      "answer": 2,
+      "explanation": "Link the new node after rear and move rear."
+    },
+    {
+      "question": "In a linked-list stack, the condition for an empty stack is:",
+      "options": [
+        "top == MAX",
+        "top == NULL",
+        "top->next == NULL",
+        "top == -1"
+      ],
+      "answer": 1,
+      "explanation": "With no nodes, the top pointer is NULL."
+    },
+    {
+      "question": "Compared with array implementations, linked stacks and queues use:",
+      "options": [
+        "The same memory",
+        "More memory per element, because of the pointer",
+        "No memory",
+        "Less memory per element"
+      ],
+      "answer": 1,
+      "explanation": "Each node stores a next pointer as well as the data."
+    },
+    {
+      "question": "Push 1, 2, 3 on a linked stack, then pop twice. What are the popped values in order?",
+      "options": [
+        "2 3",
+        "1 2",
+        "3 1",
+        "3 2"
+      ],
+      "answer": 3,
+      "explanation": "LIFO: 3 is popped first, then 2."
+    },
+    {
+      "question": "Why is `printf(\"%d %d\", pop(), pop());` risky in C?",
+      "options": [
+        "The order in which the two calls are evaluated is unspecified",
+        "pop() returns void",
+        "printf cannot print two values",
+        "It frees memory twice"
+      ],
+      "answer": 0,
+      "explanation": "C does not specify the evaluation order of function arguments."
+    }
+  ],
+  "memory-allocation-free-lists-and-garbage-collection": [
+    {
+      "question": "Where does dynamically allocated memory come from in C?",
+      "options": [
+        "CPU registers",
+        "The heap",
+        "The code segment",
+        "The stack"
+      ],
+      "answer": 1,
+      "explanation": "malloc, calloc and realloc allocate from the heap."
+    },
+    {
+      "question": "Which function allocates memory and initialises it to zero?",
+      "options": [
+        "calloc",
+        "malloc",
+        "realloc",
+        "free"
+      ],
+      "answer": 0,
+      "explanation": "calloc(n, size) returns zero-filled memory."
+    },
+    {
+      "question": "What does malloc return if it cannot allocate memory?",
+      "options": [
+        "-1",
+        "NULL",
+        "0xFFFF",
+        "It terminates the program"
+      ],
+      "answer": 1,
+      "explanation": "Always check the result of malloc for NULL."
+    },
+    {
+      "question": "What is the AVAIL list?",
+      "options": [
+        "A linked list of free nodes available for allocation",
+        "A list of used memory blocks",
+        "The list of variables on the stack",
+        "A list of compiler errors"
+      ],
+      "answer": 0,
+      "explanation": "Free nodes are chained together and handed out on allocation."
+    },
+    {
+      "question": "Requesting a node when the AVAIL list is empty is called:",
+      "options": [
+        "Compaction",
+        "Underflow",
+        "Overflow",
+        "Garbage collection"
+      ],
+      "answer": 2,
+      "explanation": "No free storage is available, which is overflow."
+    },
+    {
+      "question": "What is a memory leak?",
+      "options": [
+        "Using memory after freeing it",
+        "Reading uninitialised memory",
+        "Allocating too little memory",
+        "Allocated memory that is no longer reachable but never freed"
+      ],
+      "answer": 3,
+      "explanation": "Leaked memory stays allocated until the program ends."
+    },
+    {
+      "question": "In mark-and-sweep garbage collection, what happens in the mark phase?",
+      "options": [
+        "All nodes are freed",
+        "All nodes reachable from the roots are marked",
+        "Memory is compacted",
+        "Unreachable nodes are marked"
+      ],
+      "answer": 1,
+      "explanation": "Reachable nodes are marked; the sweep phase reclaims the unmarked ones."
+    },
+    {
+      "question": "What problem does compaction solve?",
+      "options": [
+        "Memory leaks",
+        "Internal fragmentation",
+        "Dangling pointers",
+        "External fragmentation"
+      ],
+      "answer": 3,
+      "explanation": "Moving allocated blocks together merges scattered free holes into one block."
+    },
+    {
+      "question": "Which allocation strategy picks the smallest free block that is large enough?",
+      "options": [
+        "First fit",
+        "Next fit",
+        "Best fit",
+        "Worst fit"
+      ],
+      "answer": 2,
+      "explanation": "Best fit minimises leftover space in the chosen block."
+    },
+    {
+      "question": "What is a dangling pointer?",
+      "options": [
+        "A pointer that still refers to memory that has been freed",
+        "A pointer that is NULL",
+        "A pointer that was never declared",
+        "A pointer to the stack"
+      ],
+      "answer": 0,
+      "explanation": "Using it is undefined behaviour; set pointers to NULL after free."
+    }
+  ],
+  "trees-and-binary-tree-terminology": [
+    {
+      "question": "How many edges does a tree with n nodes have?",
+      "options": [
+        "n + 1",
+        "n",
+        "n − 1",
+        "2n"
+      ],
+      "answer": 2,
+      "explanation": "Every node except the root has exactly one edge to its parent."
+    },
+    {
+      "question": "A node with no children is called:",
+      "options": [
+        "The root",
+        "A sibling",
+        "An internal node",
+        "A leaf (external node)"
+      ],
+      "answer": 3,
+      "explanation": "Leaves are the nodes at the bottom with degree 0."
+    },
+    {
+      "question": "What is the maximum number of nodes at level l of a binary tree (root at level 0)?",
+      "options": [
+        "l",
+        "2l",
+        "2ˡ",
+        "2ˡ − 1"
+      ],
+      "answer": 2,
+      "explanation": "Each level can double the previous one."
+    },
+    {
+      "question": "What is the maximum number of nodes in a binary tree of height h (height in edges)?",
+      "options": [
+        "2h + 1",
+        "h²",
+        "2ʰ⁺¹ − 1",
+        "2ʰ"
+      ],
+      "answer": 2,
+      "explanation": "Summing 2⁰ + 2¹ + ... + 2ʰ gives 2ʰ⁺¹ − 1."
+    },
+    {
+      "question": "A binary tree has 10 nodes with two children. How many leaves does it have?",
+      "options": [
+        "10",
+        "11",
+        "9",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "In any binary tree, n₀ = n₂ + 1."
+    },
+    {
+      "question": "What is the maximum height of a binary tree with n nodes?",
+      "options": [
+        "n − 1",
+        "log₂ n",
+        "n / 2",
+        "√n"
+      ],
+      "answer": 0,
+      "explanation": "A skewed tree is essentially a linked list of n nodes."
+    },
+    {
+      "question": "Nodes that share the same parent are called:",
+      "options": [
+        "Leaves",
+        "Descendants",
+        "Siblings",
+        "Ancestors"
+      ],
+      "answer": 2,
+      "explanation": "Children of the same parent are siblings."
+    },
+    {
+      "question": "The depth of a node is:",
+      "options": [
+        "The number of children it has",
+        "The number of nodes below it",
+        "The number of edges from the root to the node",
+        "Its value"
+      ],
+      "answer": 2,
+      "explanation": "Depth is measured from the root down."
+    },
+    {
+      "question": "What is the minimum height of a binary tree with 15 nodes (height in edges)?",
+      "options": [
+        "3",
+        "2",
+        "14",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "⌈log₂(15 + 1)⌉ − 1 = 4 − 1 = 3; a perfect tree of height 3 has 15 nodes."
+    },
+    {
+      "question": "The degree of a node is:",
+      "options": [
+        "Its depth",
+        "The number of its ancestors",
+        "Its height",
+        "The number of its children"
+      ],
+      "answer": 3,
+      "explanation": "Degree counts a node's children in a rooted tree."
+    }
+  ],
+  "types-of-binary-trees-and-their-representation": [
+    {
+      "question": "In a strictly (full) binary tree, every node has:",
+      "options": [
+        "Exactly one child",
+        "At most 3 children",
+        "Exactly 2 children, including leaves",
+        "0 or 2 children"
+      ],
+      "answer": 3,
+      "explanation": "Internal nodes have exactly two children; leaves have none."
+    },
+    {
+      "question": "A strictly binary tree has 8 leaves. How many nodes does it have?",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "A strictly binary tree with L leaves has 2L − 1 nodes."
+    },
+    {
+      "question": "In a complete binary tree (modern definition), the last level is:",
+      "options": [
+        "Filled from left to right",
+        "Empty",
+        "Always full",
+        "Filled from right to left"
+      ],
+      "answer": 0,
+      "explanation": "All levels are full except possibly the last, which is filled left to right."
+    },
+    {
+      "question": "With 0-based array storage, where is the left child of the node at index k?",
+      "options": [
+        "2k + 2",
+        "2k",
+        "k / 2",
+        "2k + 1"
+      ],
+      "answer": 3,
+      "explanation": "Children are at 2k + 1 (left) and 2k + 2 (right)."
+    },
+    {
+      "question": "With 0-based array storage, where is the parent of the node at index 6?",
+      "options": [
+        "5",
+        "3",
+        "12",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "⌊(6 − 1) / 2⌋ = 2."
+    },
+    {
+      "question": "With 1-based array storage, the children of node k are at:",
+      "options": [
+        "2k and 2k + 1",
+        "k − 1 and k + 1",
+        "2k + 1 and 2k + 2",
+        "k + 1 and k + 2"
+      ],
+      "answer": 0,
+      "explanation": "1-based indexing uses 2k and 2k + 1, with the parent at ⌊k / 2⌋."
+    },
+    {
+      "question": "How many NULL child pointers does a linked binary tree with N nodes have?",
+      "options": [
+        "N + 1",
+        "N",
+        "N − 1",
+        "2N"
+      ],
+      "answer": 0,
+      "explanation": "There are 2N pointer fields and only N − 1 are used by edges."
+    },
+    {
+      "question": "Why is array representation wasteful for a right-skewed tree?",
+      "options": [
+        "Arrays cannot store trees",
+        "Most array slots stay empty, since space grows like 2^(height)",
+        "Right children cannot be stored",
+        "It needs two arrays"
+      ],
+      "answer": 1,
+      "explanation": "Positions are reserved for missing nodes on every level."
+    },
+    {
+      "question": "Which binary tree type has all leaves at the same level and every internal node with two children?",
+      "options": [
+        "Skewed",
+        "Perfect",
+        "Almost complete",
+        "Degenerate"
+      ],
+      "answer": 1,
+      "explanation": "A perfect tree of height h has exactly 2ʰ⁺¹ − 1 nodes."
+    },
+    {
+      "question": "Threaded binary trees use the NULL links to:",
+      "options": [
+        "Mark deleted nodes",
+        "Point to inorder predecessor/successor, allowing traversal without a stack",
+        "Store extra data",
+        "Link to the root"
+      ],
+      "answer": 1,
+      "explanation": "Threads replace NULL pointers with links that support stackless inorder traversal."
+    }
+  ],
+  "binary-tree-traversals": [
+    {
+      "question": "What is the order of an inorder traversal?",
+      "options": [
+        "Level by level",
+        "Left, Root, Right",
+        "Root, Left, Right",
+        "Left, Right, Root"
+      ],
+      "answer": 1,
+      "explanation": "Inorder visits the left subtree, then the node, then the right subtree."
+    },
+    {
+      "question": "For the tree A(B(D, E), C(F, G)), what is the preorder traversal?",
+      "options": [
+        "A B C D E F G",
+        "D E B F G C A",
+        "D B E A F C G",
+        "A B D E C F G"
+      ],
+      "answer": 3,
+      "explanation": "Preorder: root first, then the left subtree, then the right."
+    },
+    {
+      "question": "For the same tree A(B(D, E), C(F, G)), what is the postorder traversal?",
+      "options": [
+        "D E B F G C A",
+        "D B E A F C G",
+        "G F C E D B A",
+        "A B D E C F G"
+      ],
+      "answer": 0,
+      "explanation": "Postorder: left subtree, right subtree, then root."
+    },
+    {
+      "question": "Which data structure does level-order traversal use?",
+      "options": [
+        "Queue",
+        "Hash table",
+        "Stack",
+        "Heap"
+      ],
+      "answer": 0,
+      "explanation": "Level order is BFS and processes nodes in FIFO order."
+    },
+    {
+      "question": "What is the time complexity of any standard traversal of a binary tree with n nodes?",
+      "options": [
+        "O(log n)",
+        "O(n)",
+        "O(n²)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "Every node is visited exactly once."
+    },
+    {
+      "question": "What is the extra space of recursive inorder traversal on a tree of height h?",
+      "options": [
+        "O(h)",
+        "O(1)",
+        "O(2ʰ)",
+        "O(n²)"
+      ],
+      "answer": 0,
+      "explanation": "The recursion stack holds at most one frame per level."
+    },
+    {
+      "question": "Which pair of traversals uniquely determines a binary tree?",
+      "options": [
+        "Inorder and preorder",
+        "Preorder and postorder",
+        "Only level order",
+        "Only inorder"
+      ],
+      "answer": 0,
+      "explanation": "Inorder plus preorder (or postorder) is enough to rebuild the tree."
+    },
+    {
+      "question": "In postorder, which node is visited last?",
+      "options": [
+        "It depends on the tree's values",
+        "The leftmost leaf",
+        "The rightmost leaf",
+        "The root"
+      ],
+      "answer": 3,
+      "explanation": "The root comes after both subtrees."
+    },
+    {
+      "question": "Preorder is A B D E C F and inorder is D B E A F C. What is the root's right child?",
+      "options": [
+        "E",
+        "C",
+        "F",
+        "B"
+      ],
+      "answer": 1,
+      "explanation": "Root A splits inorder into D B E (left) and F C (right); the first of F, C in preorder is C."
+    },
+    {
+      "question": "In an iterative inorder traversal with an explicit stack, what do you do first from the current node?",
+      "options": [
+        "Go right",
+        "Push nodes while going as far left as possible",
+        "Print it",
+        "Pop everything"
+      ],
+      "answer": 1,
+      "explanation": "Push the path to the leftmost node, then pop, visit and move right."
+    }
+  ],
+  "expression-trees": [
+    {
+      "question": "In an expression tree, what are the leaves?",
+      "options": [
+        "Results",
+        "Operators",
+        "Operands",
+        "Parentheses"
+      ],
+      "answer": 2,
+      "explanation": "Leaves hold variables or constants; internal nodes hold operators."
+    },
+    {
+      "question": "Which traversal of an expression tree gives the postfix expression?",
+      "options": [
+        "Inorder",
+        "Preorder",
+        "Postorder",
+        "Level order"
+      ],
+      "answer": 2,
+      "explanation": "Postorder visits both operands before the operator."
+    },
+    {
+      "question": "Which traversal of an expression tree gives the prefix expression?",
+      "options": [
+        "Reverse level order",
+        "Postorder",
+        "Inorder",
+        "Preorder"
+      ],
+      "answer": 3,
+      "explanation": "Preorder visits the operator before its operands."
+    },
+    {
+      "question": "What is the root of the expression tree for `(a + b) * (c - d)`?",
+      "options": [
+        "-",
+        "+",
+        "*",
+        "a"
+      ],
+      "answer": 2,
+      "explanation": "* is applied last, so it is at the root."
+    },
+    {
+      "question": "Why does an inorder traversal of an expression tree usually need added parentheses?",
+      "options": [
+        "It produces prefix form",
+        "Inorder reverses operands",
+        "The tree's shape encodes precedence, which plain infix output loses",
+        "Inorder skips operators"
+      ],
+      "answer": 2,
+      "explanation": "Without parentheses `a + b * c - d` no longer means (a + b) * (c - d)."
+    },
+    {
+      "question": "When building an expression tree from postfix with a stack, what happens on reading an operator?",
+      "options": [
+        "Push it as a leaf",
+        "Discard it",
+        "Pop one node",
+        "Pop two nodes; the first popped is the right child, the second is the left child"
+      ],
+      "answer": 3,
+      "explanation": "The operator node takes the two most recent subtrees as its operands."
+    },
+    {
+      "question": "Evaluating an expression tree is which kind of traversal?",
+      "options": [
+        "Inorder without recursion",
+        "Postorder",
+        "Preorder",
+        "Level order"
+      ],
+      "answer": 1,
+      "explanation": "Both children must be evaluated before the operator can be applied."
+    },
+    {
+      "question": "What is the value of the expression tree built from postfix `3 5 + 8 2 - *`?",
+      "options": [
+        "48",
+        "30",
+        "64",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "(3 + 5) × (8 − 2) = 8 × 6 = 48."
+    },
+    {
+      "question": "An expression tree with only binary operators has 4 operators. How many leaves does it have?",
+      "options": [
+        "5",
+        "3",
+        "8",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "It is a strictly binary tree, so leaves = internal nodes + 1."
+    },
+    {
+      "question": "Where is the operator evaluated first located in an expression tree?",
+      "options": [
+        "Always the leftmost leaf",
+        "Lower in the tree (deeper)",
+        "At level 1",
+        "At the root"
+      ],
+      "answer": 1,
+      "explanation": "Deeper subtrees are computed first; the root operator is applied last."
+    }
+  ],
+  "binary-search-trees": [
+    {
+      "question": "What is the BST property?",
+      "options": [
+        "Parent ≥ children",
+        "All leaves at one level",
+        "Left subtree keys > node key",
+        "Left subtree keys < node < right subtree keys"
+      ],
+      "answer": 3,
+      "explanation": "Every key in the left subtree is smaller and every key in the right subtree is larger."
+    },
+    {
+      "question": "Which traversal of a BST prints keys in sorted order?",
+      "options": [
+        "Postorder",
+        "Preorder",
+        "Level order",
+        "Inorder"
+      ],
+      "answer": 3,
+      "explanation": "Inorder visits left (smaller), node, right (larger)."
+    },
+    {
+      "question": "Where is the minimum key in a BST?",
+      "options": [
+        "At the leftmost node",
+        "At the root",
+        "At the rightmost node",
+        "At any leaf"
+      ],
+      "answer": 0,
+      "explanation": "Keep following left pointers."
+    },
+    {
+      "question": "What is the worst-case time to search an unbalanced BST with n nodes?",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(n log n)",
+        "O(log n)"
+      ],
+      "answer": 1,
+      "explanation": "A skewed BST behaves like a linked list."
+    },
+    {
+      "question": "Inserting 10, 20, 30, 40, 50 in that order into an empty BST produces:",
+      "options": [
+        "A complete tree",
+        "A perfectly balanced tree",
+        "A left-skewed tree",
+        "A right-skewed tree"
+      ],
+      "answer": 3,
+      "explanation": "Each key is larger than the previous one, so it always goes right."
+    },
+    {
+      "question": "When deleting a node with two children, it is replaced by:",
+      "options": [
+        "Its inorder successor (or predecessor)",
+        "The root",
+        "Its left child",
+        "Any leaf"
+      ],
+      "answer": 0,
+      "explanation": "The inorder successor keeps the BST property, and it has at most one child."
+    },
+    {
+      "question": "Where is the inorder successor of a node that has a right subtree?",
+      "options": [
+        "The maximum of its left subtree",
+        "Its parent",
+        "The minimum of its right subtree",
+        "The root"
+      ],
+      "answer": 2,
+      "explanation": "It is the smallest key larger than the node."
+    },
+    {
+      "question": "Keys 50, 30, 70, 20, 40, 60, 80 are inserted in order. After deleting 50 (using the inorder successor), what is the new root?",
+      "options": [
+        "40",
+        "60",
+        "70",
+        "30"
+      ],
+      "answer": 1,
+      "explanation": "The inorder successor of 50 is 60, which replaces it."
+    },
+    {
+      "question": "What is the average time for search in a BST built from random keys?",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(1)",
+        "O(log n)"
+      ],
+      "answer": 3,
+      "explanation": "Random insertion orders give expected height O(log n)."
+    },
+    {
+      "question": "How does BST insertion handle the search path?",
+      "options": [
+        "It follows the BST comparisons down to a NULL spot and attaches the new node there",
+        "It inserts at the root",
+        "It rebuilds the tree",
+        "It inserts at a random leaf"
+      ],
+      "answer": 0,
+      "explanation": "New keys always become leaves at the position where the search fails."
+    }
+  ],
+  "avl-trees-and-rotations": [
+    {
+      "question": "What is the balance factor of an AVL node?",
+      "options": [
+        "height(left) − height(right)",
+        "Depth of the node",
+        "Number of children",
+        "Key of the left child minus key of the right child"
+      ],
+      "answer": 0,
+      "explanation": "AVL defines balance factor as left height minus right height."
+    },
+    {
+      "question": "Which balance factors are allowed in an AVL tree?",
+      "options": [
+        "−1, 0, +1",
+        "Any value",
+        "0 only",
+        "−2 to +2"
+      ],
+      "answer": 0,
+      "explanation": "A node becomes unbalanced when its factor reaches ±2."
+    },
+    {
+      "question": "Keys 10, 20, 30 are inserted into an empty AVL tree. Which rotation fixes it?",
+      "options": [
+        "Left-right double rotation",
+        "Single left rotation",
+        "Single right rotation",
+        "Right-left double rotation"
+      ],
+      "answer": 1,
+      "explanation": "This is the RR case at 10, fixed by a left rotation, making 20 the root."
+    },
+    {
+      "question": "Keys 30, 20, 10 are inserted. Which case occurs?",
+      "options": [
+        "RR, fixed by a left rotation",
+        "LL, fixed by a right rotation",
+        "LR",
+        "RL"
+      ],
+      "answer": 1,
+      "explanation": "The new key went into the left subtree of the left child."
+    },
+    {
+      "question": "Keys 30, 10, 20 are inserted. Which fix is needed?",
+      "options": [
+        "Single right rotation at 30",
+        "No rotation",
+        "Single left rotation at 30",
+        "Left rotation at 10, then right rotation at 30"
+      ],
+      "answer": 3,
+      "explanation": "This is the LR case and needs a double rotation."
+    },
+    {
+      "question": "What is the time complexity of a single rotation?",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(h²)",
+        "O(log n)"
+      ],
+      "answer": 0,
+      "explanation": "Only a constant number of pointers change."
+    },
+    {
+      "question": "What is the worst-case time for search in an AVL tree with n nodes?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n log n)",
+        "O(n)"
+      ],
+      "answer": 1,
+      "explanation": "AVL trees keep their height O(log n)."
+    },
+    {
+      "question": "Does a rotation preserve the BST ordering?",
+      "options": [
+        "Only for left rotations",
+        "No",
+        "Only for leaf nodes",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "Rotations restructure the tree while keeping inorder order intact."
+    },
+    {
+      "question": "How many rotations (single or double) are needed to fix an AVL tree after one insertion?",
+      "options": [
+        "At most one",
+        "O(log n) in the worst case",
+        "O(n)",
+        "Always two"
+      ],
+      "answer": 0,
+      "explanation": "Fixing the lowest unbalanced ancestor restores balance for the whole tree after an insertion."
+    },
+    {
+      "question": "Compared with red-black trees, AVL trees:",
+      "options": [
+        "Do not use rotations",
+        "Are less strictly balanced",
+        "Are more strictly balanced, giving faster lookups but more rotations",
+        "Cannot store integers"
+      ],
+      "answer": 2,
+      "explanation": "AVL's stricter balance favours read-heavy workloads."
+    }
+  ],
+  "b-trees-and-b-trees": [
+    {
+      "question": "Why are B-trees used for disk-based indexes?",
+      "options": [
+        "They use the least CPU time",
+        "They need no balancing",
+        "Their high fan-out keeps the tree short, minimising disk block reads",
+        "They store data only in the root"
+      ],
+      "answer": 2,
+      "explanation": "Each node fills a disk block and has many children, so few levels are needed."
+    },
+    {
+      "question": "In a B-tree, all leaves are:",
+      "options": [
+        "At the same level",
+        "Linked into a cycle",
+        "Stored in the root",
+        "At different levels"
+      ],
+      "answer": 0,
+      "explanation": "B-trees are always perfectly height-balanced."
+    },
+    {
+      "question": "In a B-tree of order m, what is the maximum number of keys in a node?",
+      "options": [
+        "m + 1",
+        "m",
+        "m − 1",
+        "2m"
+      ],
+      "answer": 2,
+      "explanation": "A node has at most m children and therefore m − 1 keys."
+    },
+    {
+      "question": "In a B+ tree, where are the data records (or pointers to them) stored?",
+      "options": [
+        "Only in the leaves",
+        "Only in internal nodes",
+        "In every node",
+        "Only in the root"
+      ],
+      "answer": 0,
+      "explanation": "Internal nodes hold only routing keys."
+    },
+    {
+      "question": "Why are B+ tree leaves linked together?",
+      "options": [
+        "To save memory",
+        "To balance the tree",
+        "To support efficient range queries and sequential scans",
+        "To detect cycles"
+      ],
+      "answer": 2,
+      "explanation": "Find the start key, then follow leaf links."
+    },
+    {
+      "question": "Why does a B+ tree have a higher fan-out than a B-tree with the same node size?",
+      "options": [
+        "It has fewer levels of leaves",
+        "It stores keys twice",
+        "It uses compression",
+        "Internal nodes store no data, so more keys fit"
+      ],
+      "answer": 3,
+      "explanation": "Without data in internal nodes, each node holds more keys and child pointers."
+    },
+    {
+      "question": "When a B+ tree leaf splits, what happens to the separator key?",
+      "options": [
+        "It goes to the root only",
+        "It is moved up and removed from the leaf",
+        "It is deleted",
+        "It is copied up into the parent and stays in the leaf"
+      ],
+      "answer": 3,
+      "explanation": "Leaf splits copy the key up; internal splits move it up."
+    },
+    {
+      "question": "How does a B-tree grow in height?",
+      "options": [
+        "By rotating nodes",
+        "By adding a new level of leaves at the bottom",
+        "It never grows",
+        "By splitting the root, creating a new root"
+      ],
+      "answer": 3,
+      "explanation": "Growth at the root keeps all leaves at the same depth."
+    },
+    {
+      "question": "A B+ tree of order d holds between d and 2d keys per non-root node. What happens when a leaf drops below d keys and a sibling has more than d keys?",
+      "options": [
+        "Split the leaf",
+        "Delete the leaf",
+        "Merge with the sibling",
+        "Redistribute (borrow) a key from the sibling and update the parent separator"
+      ],
+      "answer": 3,
+      "explanation": "Borrowing is tried first; merging happens only if siblings are at the minimum."
+    },
+    {
+      "question": "Pages are 4096 bytes, keys 6 bytes, pointers 4 bytes. What is the largest order d such that 2d keys and 2d + 1 pointers fit in one page?",
+      "options": [
+        "341",
+        "204",
+        "409",
+        "512"
+      ],
+      "answer": 1,
+      "explanation": "12d + 8d + 4 ≤ 4096 → 20d ≤ 4092 → d ≤ 204.6, so d = 204."
+    }
+  ],
+  "graphs-terminology-and-properties": [
+    {
+      "question": "A simple undirected graph has 6 vertices. What is the maximum number of edges?",
+      "options": [
+        "12",
+        "15",
+        "36",
+        "30"
+      ],
+      "answer": 1,
+      "explanation": "n(n − 1)/2 = 6 × 5 / 2 = 15."
+    },
+    {
+      "question": "What does the handshaking lemma state?",
+      "options": [
+        "Σ deg(v) = 2m",
+        "Σ deg(v) = m",
+        "Every vertex has even degree",
+        "m = n − 1"
+      ],
+      "answer": 0,
+      "explanation": "Each edge contributes 1 to the degree of both endpoints."
+    },
+    {
+      "question": "In any undirected graph, the number of vertices with odd degree is:",
+      "options": [
+        "Always zero",
+        "Always even",
+        "Always odd",
+        "Equal to the number of edges"
+      ],
+      "answer": 1,
+      "explanation": "Since Σ deg = 2m is even, odd-degree vertices come in pairs."
+    },
+    {
+      "question": "A graph's vertex degrees are 3, 3, 2, 2, 2. How many edges does it have?",
+      "options": [
+        "6",
+        "10",
+        "5",
+        "12"
+      ],
+      "answer": 0,
+      "explanation": "Σ deg = 12 = 2m, so m = 6."
+    },
+    {
+      "question": "What is a DAG?",
+      "options": [
+        "A doubly-linked array graph",
+        "A dense adjacency graph",
+        "A directed acyclic graph",
+        "A disconnected graph"
+      ],
+      "answer": 2,
+      "explanation": "A directed graph with no directed cycles."
+    },
+    {
+      "question": "In a directed graph, the number of edges entering a vertex is its:",
+      "options": [
+        "Weight",
+        "Out-degree",
+        "In-degree",
+        "Rank"
+      ],
+      "answer": 2,
+      "explanation": "In-degree counts incoming arrows."
+    },
+    {
+      "question": "A connected undirected graph with n vertices and exactly n − 1 edges is:",
+      "options": [
+        "Disconnected",
+        "A tree",
+        "Always cyclic",
+        "A complete graph"
+      ],
+      "answer": 1,
+      "explanation": "Connected plus n − 1 edges means no cycles, i.e. a tree."
+    },
+    {
+      "question": "A directed graph where every vertex can reach every other vertex is called:",
+      "options": [
+        "Weakly connected",
+        "Complete",
+        "Bipartite",
+        "Strongly connected"
+      ],
+      "answer": 3,
+      "explanation": "Strong connectivity requires directed paths in both directions."
+    },
+    {
+      "question": "What is the maximum number of edges in a simple directed graph with n vertices?",
+      "options": [
+        "n(n − 1)/2",
+        "n²",
+        "n(n − 1)",
+        "2n"
+      ],
+      "answer": 2,
+      "explanation": "Each ordered pair (u, v) with u ≠ v can have an edge."
+    },
+    {
+      "question": "A graph is called sparse when:",
+      "options": [
+        "It has close to n² edges",
+        "Its number of edges is close to n",
+        "It has no vertices",
+        "Every vertex has degree n − 1"
+      ],
+      "answer": 1,
+      "explanation": "Sparse graphs have relatively few edges; dense graphs approach n²."
+    }
+  ],
+  "graph-representation-adjacency-matrix-and-adjacency-list": [
+    {
+      "question": "What is the space complexity of an adjacency matrix for V vertices?",
+      "options": [
+        "O(V + E)",
+        "O(V²)",
+        "O(V)",
+        "O(E²)"
+      ],
+      "answer": 1,
+      "explanation": "It always stores a V × V grid."
+    },
+    {
+      "question": "What is the space complexity of adjacency lists?",
+      "options": [
+        "O(V²)",
+        "O(V log V)",
+        "O(V + E)",
+        "O(E²)"
+      ],
+      "answer": 2,
+      "explanation": "One list head per vertex plus one entry per edge end."
+    },
+    {
+      "question": "Checking whether edge (u, v) exists takes O(1) in which representation?",
+      "options": [
+        "Edge list",
+        "Neither",
+        "Adjacency list",
+        "Adjacency matrix"
+      ],
+      "answer": 3,
+      "explanation": "Just read adj[u][v]."
+    },
+    {
+      "question": "For an undirected graph, the adjacency matrix is always:",
+      "options": [
+        "All ones",
+        "Upper triangular",
+        "Diagonal",
+        "Symmetric"
+      ],
+      "answer": 3,
+      "explanation": "adj[u][v] = adj[v][u] for every edge."
+    },
+    {
+      "question": "In an adjacency matrix of a directed graph, the sum of row i gives:",
+      "options": [
+        "Number of edges",
+        "In-degree of i",
+        "Number of vertices",
+        "Out-degree of i"
+      ],
+      "answer": 3,
+      "explanation": "Row i lists arrows leaving vertex i; column sums give in-degree."
+    },
+    {
+      "question": "An undirected graph with m edges stored as adjacency lists has how many list entries?",
+      "options": [
+        "m / 2",
+        "m",
+        "2m",
+        "m²"
+      ],
+      "answer": 2,
+      "explanation": "Each edge appears in the lists of both endpoints."
+    },
+    {
+      "question": "What is the time of BFS or DFS over a whole graph stored as an adjacency matrix?",
+      "options": [
+        "O(V + E)",
+        "O(V)",
+        "O(E log V)",
+        "O(V²)"
+      ],
+      "answer": 3,
+      "explanation": "Finding neighbours of each vertex scans a full row of V entries."
+    },
+    {
+      "question": "Which representation is preferred for a sparse graph?",
+      "options": [
+        "Adjacency list",
+        "A 3-D array",
+        "Incidence matrix always",
+        "Adjacency matrix"
+      ],
+      "answer": 0,
+      "explanation": "Lists use O(V + E) space and iterate only over real neighbours."
+    },
+    {
+      "question": "Which algorithm naturally uses an adjacency matrix?",
+      "options": [
+        "Kruskal's algorithm",
+        "Floyd–Warshall",
+        "Kahn's topological sort",
+        "BFS on a social network"
+      ],
+      "answer": 1,
+      "explanation": "Floyd–Warshall reads and updates a V × V distance matrix."
+    },
+    {
+      "question": "Kruskal's minimum spanning tree algorithm typically uses which representation?",
+      "options": [
+        "Adjacency matrix",
+        "Edge list",
+        "Adjacency list only",
+        "Sparse triplets"
+      ],
+      "answer": 1,
+      "explanation": "Kruskal sorts all edges by weight, which suits a list of (u, v, w) triples."
+    }
+  ],
+  "graph-traversal-bfs-and-dfs": [
+    {
+      "question": "Which data structure does BFS use?",
+      "options": [
+        "Queue",
+        "Hash table",
+        "Stack",
+        "Priority queue"
+      ],
+      "answer": 0,
+      "explanation": "BFS explores level by level in FIFO order."
+    },
+    {
+      "question": "Which data structure does DFS use?",
+      "options": [
+        "Stack (or recursion)",
+        "Deque only",
+        "Queue",
+        "Heap"
+      ],
+      "answer": 0,
+      "explanation": "DFS goes deep and backtracks, a LIFO pattern."
+    },
+    {
+      "question": "Which traversal finds the shortest path (fewest edges) in an unweighted graph?",
+      "options": [
+        "Inorder",
+        "BFS",
+        "DFS",
+        "Both always"
+      ],
+      "answer": 1,
+      "explanation": "BFS reaches vertices in increasing order of distance from the source."
+    },
+    {
+      "question": "What is the time complexity of BFS with adjacency lists?",
+      "options": [
+        "O(E log V)",
+        "O(V × E)",
+        "O(V + E)",
+        "O(V²)"
+      ],
+      "answer": 2,
+      "explanation": "Each vertex and each edge is processed a constant number of times."
+    },
+    {
+      "question": "Why is a visited array needed in graph traversal?",
+      "options": [
+        "To avoid processing vertices repeatedly and looping on cycles",
+        "To count edges",
+        "To sort vertices",
+        "To store edge weights"
+      ],
+      "answer": 0,
+      "explanation": "Graphs can contain cycles, unlike trees."
+    },
+    {
+      "question": "Graph edges: 0–1, 0–2, 1–3, 1–4, 2–4. Visiting neighbours in increasing order, what is BFS from 0?",
+      "options": [
+        "0 1 2 3 4",
+        "0 1 4 2 3",
+        "0 1 3 4 2",
+        "0 2 4 1 3"
+      ],
+      "answer": 0,
+      "explanation": "Level 0: 0; level 1: 1, 2; level 2: 3, 4."
+    },
+    {
+      "question": "For the same graph, what is the recursive DFS order from 0?",
+      "options": [
+        "0 1 4 3 2",
+        "0 1 3 4 2",
+        "0 1 2 3 4",
+        "0 2 4 1 3"
+      ],
+      "answer": 1,
+      "explanation": "0 → 1 → 3 (dead end) → back to 1 → 4 → 2."
+    },
+    {
+      "question": "How can you count the connected components of an undirected graph?",
+      "options": [
+        "Count the edges",
+        "Run BFS/DFS from each unvisited vertex and count the runs",
+        "Compute the matrix determinant",
+        "Sort the vertices"
+      ],
+      "answer": 1,
+      "explanation": "Each new traversal start discovers one component."
+    },
+    {
+      "question": "Which problem is typically solved with DFS?",
+      "options": [
+        "Cycle detection and topological sort",
+        "Finding the closest vertex",
+        "Shortest path in an unweighted graph",
+        "Level-order printing"
+      ],
+      "answer": 0,
+      "explanation": "DFS's finishing order underlies topological sort and cycle detection."
+    },
+    {
+      "question": "In BFS, when should a vertex be marked visited to avoid enqueueing it twice?",
+      "options": [
+        "Never",
+        "After the whole traversal",
+        "When it is dequeued",
+        "When it is enqueued (first discovered)"
+      ],
+      "answer": 3,
+      "explanation": "Marking on discovery prevents duplicates in the queue."
+    }
+  ],
+  "topological-sorting": [
+    {
+      "question": "Topological sorting is possible only for:",
+      "options": [
+        "Complete graphs",
+        "Weighted graphs",
+        "Directed acyclic graphs (DAGs)",
+        "Undirected graphs"
+      ],
+      "answer": 2,
+      "explanation": "A cycle makes it impossible to order its vertices consistently."
+    },
+    {
+      "question": "In a topological order, for every edge u → v:",
+      "options": [
+        "u and v have equal positions",
+        "u and v are adjacent in the order",
+        "v comes before u",
+        "u comes before v"
+      ],
+      "answer": 3,
+      "explanation": "Every task comes before the tasks that depend on it."
+    },
+    {
+      "question": "Is the topological order of a DAG always unique?",
+      "options": [
+        "Only for trees",
+        "No, there can be several valid orders",
+        "Yes",
+        "Only if weights are distinct"
+      ],
+      "answer": 1,
+      "explanation": "Independent vertices can appear in different relative orders."
+    },
+    {
+      "question": "In the DFS method, when is a vertex pushed onto the stack?",
+      "options": [
+        "When it has in-degree 0",
+        "Before visiting its neighbours",
+        "When it is first visited",
+        "After all its descendants have been finished"
+      ],
+      "answer": 3,
+      "explanation": "Reverse postorder gives a valid topological order."
+    },
+    {
+      "question": "Kahn's algorithm starts by enqueueing vertices with:",
+      "options": [
+        "Out-degree 0",
+        "The largest degree",
+        "In-degree 0",
+        "Odd degree"
+      ],
+      "answer": 2,
+      "explanation": "Vertices with no prerequisites can come first."
+    },
+    {
+      "question": "How does Kahn's algorithm detect a cycle?",
+      "options": [
+        "A vertex has in-degree 0",
+        "The queue never empties",
+        "The stack overflows",
+        "Fewer than V vertices are output"
+      ],
+      "answer": 3,
+      "explanation": "Vertices on a cycle never reach in-degree 0."
+    },
+    {
+      "question": "What is the time complexity of topological sorting?",
+      "options": [
+        "O(V²) always",
+        "O(V + E)",
+        "O(V!)",
+        "O(E log V)"
+      ],
+      "answer": 1,
+      "explanation": "Both DFS and Kahn's methods are linear in vertices plus edges."
+    },
+    {
+      "question": "Edges: 5→2, 5→0, 4→0, 4→1, 2→3, 3→1. Which is a valid topological order?",
+      "options": [
+        "2 5 4 3 1 0",
+        "1 3 2 5 4 0",
+        "0 1 2 3 4 5",
+        "5 4 2 3 1 0"
+      ],
+      "answer": 3,
+      "explanation": "Every edge goes from left to right in 5 4 2 3 1 0."
+    },
+    {
+      "question": "Which is a real-world use of topological sorting?",
+      "options": [
+        "Compressing files",
+        "Sorting numbers",
+        "Finding shortest paths in road maps",
+        "Ordering courses by prerequisites or build steps"
+      ],
+      "answer": 3,
+      "explanation": "Dependencies define a DAG whose topological order is a valid schedule."
+    },
+    {
+      "question": "For the DAG with edges 5→2, 5→0, 4→0, 4→1, 2→3, 3→1, which vertices have in-degree 0?",
+      "options": [
+        "0 and 1",
+        "Only 5",
+        "2 and 3",
+        "4 and 5"
+      ],
+      "answer": 3,
+      "explanation": "No edges enter 4 or 5."
+    }
+  ],
+  "all-pairs-shortest-paths-floyd-warshall": [
+    {
+      "question": "What does the Floyd–Warshall algorithm compute?",
+      "options": [
+        "Shortest distances between every pair of vertices",
+        "Shortest paths from one source only",
+        "A minimum spanning tree",
+        "A topological order"
+      ],
+      "answer": 0,
+      "explanation": "It is an all-pairs shortest path algorithm."
+    },
+    {
+      "question": "What is the core update step of Floyd–Warshall?",
+      "options": [
+        "dist[i][j] = dist[j][i]",
+        "dist[i][j] = max(dist[i][j], dist[k][j])",
+        "dist[i][j] = dist[i][k] * dist[k][j]",
+        "dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])"
+      ],
+      "answer": 3,
+      "explanation": "Allow vertex k as an intermediate stop if it shortens the path."
+    },
+    {
+      "question": "What is the time complexity of Floyd–Warshall on V vertices?",
+      "options": [
+        "O(V + E)",
+        "O(V²)",
+        "O(V³)",
+        "O(E log V)"
+      ],
+      "answer": 2,
+      "explanation": "Three nested loops over V."
+    },
+    {
+      "question": "Which loop must be the outermost in Floyd–Warshall?",
+      "options": [
+        "The loop over i (source)",
+        "The loop over k (intermediate vertex)",
+        "The loop over j (destination)",
+        "Any order works"
+      ],
+      "answer": 1,
+      "explanation": "Paths through vertices 0..k must be complete before k + 1 is considered."
+    },
+    {
+      "question": "Floyd–Warshall can handle:",
+      "options": [
+        "Negative cycles",
+        "Only trees",
+        "Only unweighted graphs",
+        "Negative edge weights but not negative cycles"
+      ],
+      "answer": 3,
+      "explanation": "Negative edges are fine; negative cycles make shortest paths undefined."
+    },
+    {
+      "question": "How can Floyd–Warshall detect a negative cycle?",
+      "options": [
+        "All distances become 0",
+        "Some dist[i][i] becomes negative",
+        "dist[i][j] becomes INF",
+        "The algorithm never ends"
+      ],
+      "answer": 1,
+      "explanation": "A vertex that can reach itself with negative total cost lies on a negative cycle."
+    },
+    {
+      "question": "How is dist initialised for a pair with no direct edge?",
+      "options": [
+        "0",
+        "The number of vertices",
+        "-1",
+        "INF (infinity)"
+      ],
+      "answer": 3,
+      "explanation": "Unknown distances start at infinity; dist[i][i] = 0."
+    },
+    {
+      "question": "Edges: 0→1 (5), 1→2 (3), 2→3 (1), 0→3 (10). What is the shortest distance from 0 to 3?",
+      "options": [
+        "9",
+        "10",
+        "8",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "0 → 1 → 2 → 3 costs 5 + 3 + 1 = 9, better than the direct 10."
+    },
+    {
+      "question": "For a single source with non-negative weights on a large sparse graph, which algorithm is usually better?",
+      "options": [
+        "DFS",
+        "Bubble sort",
+        "Floyd–Warshall",
+        "Dijkstra with a binary heap"
+      ],
+      "answer": 3,
+      "explanation": "Dijkstra runs in O((V + E) log V) per source."
+    },
+    {
+      "question": "Floyd–Warshall is an example of which algorithm design technique?",
+      "options": [
+        "Divide and conquer",
+        "Backtracking",
+        "Greedy",
+        "Dynamic programming"
+      ],
+      "answer": 3,
+      "explanation": "It builds solutions from previously computed sub-results."
+    }
+  ],
+  "searching-linear-search-and-binary-search": [
+    {
+      "question": "What is the worst-case time of linear search on n elements?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n log n)",
+        "O(n)"
+      ],
+      "answer": 3,
+      "explanation": "The key may be last or absent."
+    },
+    {
+      "question": "What is the precondition for binary search?",
+      "options": [
+        "The array must be stored as a linked list",
+        "The elements must be distinct primes",
+        "The array must have an even length",
+        "The array must be sorted"
+      ],
+      "answer": 3,
+      "explanation": "Binary search relies on order to discard half the range."
+    },
+    {
+      "question": "Why is `mid = low + (high - low) / 2` preferred over `(low + high) / 2`?",
+      "options": [
+        "It rounds up",
+        "It works on unsorted arrays",
+        "It is faster",
+        "It avoids integer overflow when low + high is large"
+      ],
+      "answer": 3,
+      "explanation": "low + high can exceed the int range for very large arrays."
+    },
+    {
+      "question": "What is the maximum number of comparisons binary search needs for 1,000,000 elements?",
+      "options": [
+        "About 1000",
+        "About 500,000",
+        "About 20",
+        "1,000,000"
+      ],
+      "answer": 2,
+      "explanation": "⌊log₂ 1,000,000⌋ + 1 = 20."
+    },
+    {
+      "question": "Searching for 23 in 2 5 8 12 16 23 38 56 72 91 with binary search, what is the first mid value examined?",
+      "options": [
+        "16",
+        "38",
+        "12",
+        "23"
+      ],
+      "answer": 0,
+      "explanation": "low = 0, high = 9, mid = 4, a[4] = 16."
+    },
+    {
+      "question": "If a[mid] < key in binary search, what is the next step?",
+      "options": [
+        "low = mid",
+        "low = mid + 1",
+        "high = mid − 1",
+        "Return mid"
+      ],
+      "answer": 1,
+      "explanation": "The key can only be in the right half."
+    },
+    {
+      "question": "Which is true about linear search?",
+      "options": [
+        "It needs random access",
+        "It requires a sorted array",
+        "It works on unsorted arrays and linked lists",
+        "It is O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Linear search only needs sequential access."
+    },
+    {
+      "question": "Why is binary search not suitable for a linked list?",
+      "options": [
+        "There is no O(1) random access to the middle element",
+        "It needs more memory",
+        "Lists store only strings",
+        "Lists cannot be sorted"
+      ],
+      "answer": 0,
+      "explanation": "Reaching the middle node already costs O(n)."
+    },
+    {
+      "question": "What does the sentinel technique in linear search achieve?",
+      "options": [
+        "Finds all occurrences",
+        "Makes it O(log n)",
+        "Removes the `i < n` check from the loop",
+        "Sorts the array"
+      ],
+      "answer": 2,
+      "explanation": "Placing the key at the end guarantees the loop stops."
+    },
+    {
+      "question": "What is the space complexity of recursive binary search?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "answer": 2,
+      "explanation": "The recursion depth is about log₂ n."
+    }
+  ],
+  "simple-sorts-bubble-selection-and-insertion-sort": [
+    {
+      "question": "Which sort repeatedly swaps adjacent out-of-order elements?",
+      "options": [
+        "Selection sort",
+        "Merge sort",
+        "Heap sort",
+        "Bubble sort"
+      ],
+      "answer": 3,
+      "explanation": "Bubble sort compares and swaps neighbours, bubbling the largest to the end."
+    },
+    {
+      "question": "What is the best-case time of bubble sort with an early-exit flag?",
+      "options": [
+        "O(n log n)",
+        "O(n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 1,
+      "explanation": "On sorted input one pass with no swaps ends the sort."
+    },
+    {
+      "question": "Which simple sort performs at most n − 1 swaps?",
+      "options": [
+        "Bubble sort",
+        "None of them",
+        "Selection sort",
+        "Insertion sort"
+      ],
+      "answer": 2,
+      "explanation": "Selection sort swaps once per pass."
+    },
+    {
+      "question": "Which sort is best for an almost-sorted array?",
+      "options": [
+        "Radix sort",
+        "Heap sort",
+        "Insertion sort",
+        "Selection sort"
+      ],
+      "answer": 2,
+      "explanation": "Insertion sort does very little shifting when elements are nearly in place: close to O(n)."
+    },
+    {
+      "question": "Which of these simple sorts is NOT stable?",
+      "options": [
+        "Bubble sort",
+        "Selection sort",
+        "All are stable",
+        "Insertion sort"
+      ],
+      "answer": 1,
+      "explanation": "The long-distance swap in selection sort can reorder equal keys."
+    },
+    {
+      "question": "What does it mean for a sort to be stable?",
+      "options": [
+        "It always runs in O(n log n)",
+        "It never crashes",
+        "Equal keys keep their original relative order",
+        "It uses O(1) memory"
+      ],
+      "answer": 2,
+      "explanation": "Stability matters when sorting records by one field after another."
+    },
+    {
+      "question": "After the first pass of bubble sort on 5 1 4 2 8, what is the array?",
+      "options": [
+        "1 5 4 2 8",
+        "5 1 4 2 8",
+        "1 4 2 5 8",
+        "1 2 4 5 8"
+      ],
+      "answer": 2,
+      "explanation": "Swaps: (5,1), (5,4), (5,2); 5 and 8 are in order."
+    },
+    {
+      "question": "How many comparisons does selection sort make on n elements?",
+      "options": [
+        "n(n − 1)/2 always",
+        "It depends on the input",
+        "n log n",
+        "n − 1"
+      ],
+      "answer": 0,
+      "explanation": "Every pass scans the whole unsorted part regardless of order."
+    },
+    {
+      "question": "In insertion sort on 12 11 13 5 6, what is the array after processing index 3 (the 5)?",
+      "options": [
+        "5 11 12 13 6",
+        "11 5 12 13 6",
+        "11 12 13 5 6",
+        "5 6 11 12 13"
+      ],
+      "answer": 0,
+      "explanation": "5 is shifted past 13, 12 and 11 to the front."
+    },
+    {
+      "question": "What is the extra space used by bubble, selection and insertion sort?",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(1)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "All three sort in place."
+    }
+  ],
+  "merge-sort-and-quick-sort": [
+    {
+      "question": "What is the worst-case time of merge sort?",
+      "options": [
+        "O(log n)",
+        "O(n)",
+        "O(n log n)",
+        "O(n²)"
+      ],
+      "answer": 2,
+      "explanation": "T(n) = 2T(n/2) + O(n) in every case."
+    },
+    {
+      "question": "What is the AVERAGE-case time of quick sort?",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(n)",
+        "O(log n)"
+      ],
+      "answer": 0,
+      "explanation": "Only the worst case is quadratic; on average quick sort is O(n log n)."
+    },
+    {
+      "question": "When does quick sort hit its O(n²) worst case?",
+      "options": [
+        "When all elements are distinct",
+        "When n is a power of 2",
+        "When the pivot is always the smallest or largest element, e.g. sorted input with the last element as pivot",
+        "When the input is random"
+      ],
+      "answer": 2,
+      "explanation": "Each partition then removes only one element."
+    },
+    {
+      "question": "What extra space does merge sort need for arrays?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(1)",
+        "O(n²)"
+      ],
+      "answer": 0,
+      "explanation": "Merging needs a temporary array."
+    },
+    {
+      "question": "Which of these sorts is stable?",
+      "options": [
+        "Merge sort",
+        "Quick sort",
+        "Selection sort",
+        "Heap sort"
+      ],
+      "answer": 0,
+      "explanation": "Merge sort keeps equal keys in order when it takes from the left half on ties."
+    },
+    {
+      "question": "In quick sort, where does the pivot end up after partitioning?",
+      "options": [
+        "In the middle index",
+        "At index 0",
+        "At the end of the array",
+        "In its final sorted position"
+      ],
+      "answer": 3,
+      "explanation": "All smaller elements go to its left and larger ones to its right."
+    },
+    {
+      "question": "Which pivot strategy makes quick sort's worst case unlikely?",
+      "options": [
+        "Always the last element",
+        "Always the first element",
+        "Always the maximum",
+        "A random element or median of three"
+      ],
+      "answer": 3,
+      "explanation": "Random or median-of-three pivots avoid consistently bad splits."
+    },
+    {
+      "question": "In merge sort, most of the work happens in:",
+      "options": [
+        "Swapping adjacent elements",
+        "The merge (combine) step",
+        "The divide step",
+        "Choosing a pivot"
+      ],
+      "answer": 1,
+      "explanation": "Splitting is trivial; merging does the comparisons."
+    },
+    {
+      "question": "Which sort is preferred for sorting a linked list or data on disk?",
+      "options": [
+        "Quick sort",
+        "Merge sort",
+        "Selection sort",
+        "Heap sort"
+      ],
+      "answer": 1,
+      "explanation": "Merge sort needs only sequential access."
+    },
+    {
+      "question": "Partition 10 80 30 90 40 50 70 with Lomuto (pivot 70). What is the array afterwards?",
+      "options": [
+        "10 80 30 90 40 50 70",
+        "70 10 80 30 90 40 50",
+        "10 30 40 50 70 80 90",
+        "10 30 40 50 70 90 80"
+      ],
+      "answer": 3,
+      "explanation": "10, 30, 40, 50 move left of the pivot, then 70 is swapped into index 4."
+    }
+  ],
+  "heaps-and-heap-sort": [
+    {
+      "question": "In a max-heap, which element is at the root?",
+      "options": [
+        "The median",
+        "The last inserted",
+        "The minimum",
+        "The maximum"
+      ],
+      "answer": 3,
+      "explanation": "Every parent is ≥ its children, so the maximum is at the top."
+    },
+    {
+      "question": "A binary heap is always a:",
+      "options": [
+        "Complete binary tree",
+        "Skewed tree",
+        "Binary search tree",
+        "Perfect binary tree"
+      ],
+      "answer": 0,
+      "explanation": "Being complete lets it be stored in an array without gaps."
+    },
+    {
+      "question": "What is the time complexity of building a heap from n elements bottom-up?",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(log n)",
+        "O(n log n)"
+      ],
+      "answer": 0,
+      "explanation": "Most nodes are near the bottom and need little sifting, giving O(n)."
+    },
+    {
+      "question": "What is the time complexity of inserting into a binary heap?",
+      "options": [
+        "O(log n)",
+        "O(1)",
+        "O(n log n)",
+        "O(n)"
+      ],
+      "answer": 0,
+      "explanation": "The new element sifts up at most the height of the tree."
+    },
+    {
+      "question": "What is the worst-case time complexity of heap sort?",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(n log n)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Building is O(n), then n − 1 heapify calls cost O(log n) each."
+    },
+    {
+      "question": "What extra space does heap sort use?",
+      "options": [
+        "O(n log n)",
+        "O(log n) for the recursion only, or O(1) iteratively",
+        "O(n²)",
+        "O(n)"
+      ],
+      "answer": 1,
+      "explanation": "Heap sort works inside the array; an iterative heapify needs O(1) space."
+    },
+    {
+      "question": "Is heap sort stable?",
+      "options": [
+        "No",
+        "Yes",
+        "Only for integers",
+        "Only when there are no duplicates"
+      ],
+      "answer": 0,
+      "explanation": "Swapping the root with the last element can reorder equal keys."
+    },
+    {
+      "question": "With 0-based indexing, what are the children of node i in a heap array?",
+      "options": [
+        "2i and 2i + 1",
+        "2i + 1 and 2i + 2",
+        "i + 1 and i + 2",
+        "i/2 and i/2 + 1"
+      ],
+      "answer": 1,
+      "explanation": "Children are at 2i + 1 and 2i + 2."
+    },
+    {
+      "question": "In heap sort, after building a max-heap, what is the next step?",
+      "options": [
+        "Reverse the array",
+        "Pick a pivot",
+        "Merge the two halves",
+        "Swap the root with the last heap element, shrink the heap and heapify the root"
+      ],
+      "answer": 3,
+      "explanation": "Each iteration moves the current maximum to its final position."
+    },
+    {
+      "question": "Which is a typical use of a heap?",
+      "options": [
+        "Storing a sparse matrix",
+        "Evaluating postfix expressions",
+        "Implementing a priority queue",
+        "Binary search"
+      ],
+      "answer": 2,
+      "explanation": "Heaps give O(log n) insert and extract-max."
+    }
+  ],
+  "radix-sort-and-comparison-of-sorting-algorithms": [
+    {
+      "question": "Radix sort (LSD) processes digits in which order?",
+      "options": [
+        "Most significant to least significant",
+        "Random order",
+        "Least significant to most significant",
+        "Only the largest digit"
+      ],
+      "answer": 2,
+      "explanation": "LSD radix sort starts at the units digit."
+    },
+    {
+      "question": "Why must the per-digit sort in radix sort be stable?",
+      "options": [
+        "To save memory",
+        "So that the order established by earlier digits is kept among equal current digits",
+        "To handle negative numbers",
+        "It does not need to be stable"
+      ],
+      "answer": 1,
+      "explanation": "Without stability, previous passes' work would be lost."
+    },
+    {
+      "question": "Sorting 170, 45, 75, 90, 802, 24, 2, 66 by the units digit (stably) gives:",
+      "options": [
+        "45, 75, 170, 90, 802, 24, 2, 66",
+        "2, 24, 45, 66, 75, 90, 170, 802",
+        "802, 2, 24, 45, 66, 170, 75, 90",
+        "170, 90, 802, 2, 24, 45, 75, 66"
+      ],
+      "answer": 3,
+      "explanation": "Units digits 0, 0, 2, 2, 4, 5, 5, 6, keeping the original order within ties."
+    },
+    {
+      "question": "What is the time complexity of radix sort for n numbers with d digits in base k?",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(k^d)",
+        "O(d(n + k))"
+      ],
+      "answer": 3,
+      "explanation": "Each of d passes is a counting sort costing O(n + k)."
+    },
+    {
+      "question": "What is the lower bound for comparison-based sorting?",
+      "options": [
+        "Ω(n)",
+        "Ω(log n)",
+        "Ω(n log n)",
+        "Ω(n²)"
+      ],
+      "answer": 2,
+      "explanation": "Radix and counting sort avoid this bound by not comparing elements."
+    },
+    {
+      "question": "Which sort is the best choice for a small or nearly sorted array?",
+      "options": [
+        "Merge sort",
+        "Insertion sort",
+        "Heap sort",
+        "Radix sort"
+      ],
+      "answer": 1,
+      "explanation": "Insertion sort is close to O(n) on nearly sorted data with tiny overhead."
+    },
+    {
+      "question": "Which algorithm guarantees O(n log n) in the worst case using O(1) extra space?",
+      "options": [
+        "Quick sort",
+        "Heap sort",
+        "Bubble sort",
+        "Merge sort"
+      ],
+      "answer": 1,
+      "explanation": "Heap sort is in place and never worse than O(n log n)."
+    },
+    {
+      "question": "Which of these sorts is NOT a comparison sort?",
+      "options": [
+        "Quick sort",
+        "Counting sort",
+        "Merge sort",
+        "Insertion sort"
+      ],
+      "answer": 1,
+      "explanation": "Counting sort places elements by counting key occurrences."
+    },
+    {
+      "question": "Which sort is stable and always O(n log n)?",
+      "options": [
+        "Selection sort",
+        "Merge sort",
+        "Quick sort",
+        "Heap sort"
+      ],
+      "answer": 1,
+      "explanation": "Merge sort combines both properties at the cost of O(n) extra space."
+    },
+    {
+      "question": "Which sort has O(n²) time even in the best case?",
+      "options": [
+        "Bubble sort with a flag",
+        "Merge sort",
+        "Selection sort",
+        "Insertion sort"
+      ],
+      "answer": 2,
+      "explanation": "Selection sort always scans the full unsorted part."
+    }
+  ],
+  "hashing-hash-tables-and-collision-resolution": [
+    {
+      "question": "What is the average time complexity of search in a well-designed hash table?",
+      "options": [
+        "O(n)",
+        "O(1)",
+        "O(log n)",
+        "O(n log n)"
+      ],
+      "answer": 1,
+      "explanation": "A good hash function with a bounded load factor gives constant average time."
+    },
+    {
+      "question": "What is a collision in hashing?",
+      "options": [
+        "Deleting a key twice",
+        "The table becoming full",
+        "A key that hashes to a negative number",
+        "Two keys mapping to the same index"
+      ],
+      "answer": 3,
+      "explanation": "Different keys with the same hash index collide."
+    },
+    {
+      "question": "What is the load factor α of a hash table?",
+      "options": [
+        "n / m (stored keys / slots)",
+        "n × m",
+        "m / n",
+        "The number of collisions"
+      ],
+      "answer": 0,
+      "explanation": "It measures how full the table is."
+    },
+    {
+      "question": "In separate chaining, each slot holds:",
+      "options": [
+        "A linked list of keys that hash to it",
+        "One key only",
+        "A stack of deleted keys",
+        "A binary heap"
+      ],
+      "answer": 0,
+      "explanation": "Colliding keys are chained together in that slot's list."
+    },
+    {
+      "question": "Which problem is associated with linear probing?",
+      "options": [
+        "Stack overflow",
+        "Secondary indexing",
+        "Underflow",
+        "Primary clustering"
+      ],
+      "answer": 3,
+      "explanation": "Filled slots form long runs that keep growing."
+    },
+    {
+      "question": "Using h(k) = k mod 7 with linear probing, keys 50, 85 and 92 are inserted in that order into an empty table. Where does 92 go?",
+      "options": [
+        "Index 2",
+        "Index 1",
+        "Index 3",
+        "Index 4"
+      ],
+      "answer": 2,
+      "explanation": "All three hash to 1: 50 takes 1, 85 goes to 2, 92 goes to 3."
+    },
+    {
+      "question": "Why can't a deleted key simply be emptied in open addressing?",
+      "options": [
+        "It would break probe sequences, so later keys could not be found",
+        "It changes the hash function",
+        "It wastes memory",
+        "It increases the load factor"
+      ],
+      "answer": 0,
+      "explanation": "A tombstone marks the slot as deleted without ending searches."
+    },
+    {
+      "question": "Java's String.hashCode gives \"Aa\" and \"BB\" the same value (2112). This illustrates:",
+      "options": [
+        "Rehashing",
+        "A collision",
+        "Open addressing",
+        "A perfect hash"
+      ],
+      "answer": 1,
+      "explanation": "Different strings, same hash code."
+    },
+    {
+      "question": "Which collision resolution method uses a second hash function to compute the probe step?",
+      "options": [
+        "Quadratic probing",
+        "Linear probing",
+        "Double hashing",
+        "Separate chaining"
+      ],
+      "answer": 2,
+      "explanation": "Probes are (h₁(k) + i·h₂(k)) mod m."
+    },
+    {
+      "question": "What happens when a hash table's load factor exceeds its threshold (e.g. 0.75)?",
+      "options": [
+        "Searches become O(1) worst case",
+        "The hash function is removed",
+        "The table is resized and all keys are rehashed",
+        "Keys are deleted"
+      ],
+      "answer": 2,
+      "explanation": "Rehashing into a larger table keeps chains and probe sequences short."
+    }
+  ],
+  "hash-functions-division-multiplication-and-universal-hashing": [
+    {
+      "question": "What is the division method hash function?",
+      "options": [
+        "h(k) = k × m",
+        "h(k) = ⌊m × k⌋",
+        "h(k) = k / m",
+        "h(k) = k mod m"
+      ],
+      "answer": 3,
+      "explanation": "The key's remainder when divided by the table size."
+    },
+    {
+      "question": "For the division method, m should preferably be:",
+      "options": [
+        "Always 100",
+        "A prime not close to a power of 2",
+        "A power of 2",
+        "A power of 10"
+      ],
+      "answer": 1,
+      "explanation": "Powers of 2 or 10 only use the low bits or digits of the key."
+    },
+    {
+      "question": "Why is m = 2ᵖ a poor choice for the division method?",
+      "options": [
+        "h(k) depends only on the lowest p bits of k",
+        "It causes overflow",
+        "It is too large",
+        "It is not an integer"
+      ],
+      "answer": 0,
+      "explanation": "Keys that differ only in higher bits would collide."
+    },
+    {
+      "question": "What is the multiplication method hash function?",
+      "options": [
+        "h(k) = (k + A) mod m",
+        "h(k) = ⌊m (kA mod 1)⌋",
+        "h(k) = kA mod m",
+        "h(k) = k² mod m"
+      ],
+      "answer": 1,
+      "explanation": "Take the fractional part of kA and scale it by m."
+    },
+    {
+      "question": "Which value of A does Knuth suggest for the multiplication method?",
+      "options": [
+        "1 / e",
+        "π / 4",
+        "(√5 − 1)/2 ≈ 0.618",
+        "0.5"
+      ],
+      "answer": 2,
+      "explanation": "The golden-ratio conjugate spreads keys well."
+    },
+    {
+      "question": "An advantage of the multiplication method is that:",
+      "options": [
+        "It needs no multiplication",
+        "m can be a power of 2, which is fast to compute",
+        "It never causes collisions",
+        "m must be prime"
+      ],
+      "answer": 1,
+      "explanation": "The choice of m is not critical."
+    },
+    {
+      "question": "Mid-square hashing of k = 3205 squares it to 10272025. Taking the middle two digits gives:",
+      "options": [
+        "20",
+        "72",
+        "27",
+        "02"
+      ],
+      "answer": 1,
+      "explanation": "10272025 has middle digits 7 and 2 → 72."
+    },
+    {
+      "question": "What problem does universal hashing address?",
+      "options": [
+        "Hash tables using too much memory",
+        "Slow multiplication",
+        "Deleting keys",
+        "An adversary choosing keys that all collide under a fixed hash function"
+      ],
+      "answer": 3,
+      "explanation": "Picking h at random means no input is bad for every choice."
+    },
+    {
+      "question": "A family H of hash functions is universal if, for distinct x and y, Pr[h(x) = h(y)] is at most:",
+      "options": [
+        "1/m",
+        "1/n",
+        "0",
+        "1/2"
+      ],
+      "answer": 0,
+      "explanation": "Collisions are no more likely than with a truly random function."
+    },
+    {
+      "question": "Which is a property of a good hash function?",
+      "options": [
+        "It is deterministic, fast and spreads keys uniformly",
+        "It uses only the first character of the key",
+        "It always returns 0",
+        "It changes on every call"
+      ],
+      "answer": 0,
+      "explanation": "The same key must always map to the same index, with keys spread evenly."
+    }
   ]
 }

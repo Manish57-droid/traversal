@@ -34,6 +34,17 @@ function loadEnv() {
 }
 
 // Must match slugify() and parseTopics() in lib/interview-guides/index.ts.
+// Gemini sometimes writes LaTeX-style backslashes ("\log n") without
+// escaping them, which is invalid JSON. Double any backslash that does not
+// start a valid JSON escape, then parse.
+function parseLooseJson(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return JSON.parse(text.replace(/\\(?!["\\/bfnrtu])/g, "\\\\"));
+  }
+}
+
 function slugify(title) {
   return title.toLowerCase().replace(/\+\+/g, "pp").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
@@ -113,7 +124,7 @@ async function generateTopic(ai, guideName, topic) {
         contents: [{ role: "user", parts: [{ text: prompt(guideName, topic) }] }],
         config: { responseMimeType: "application/json", temperature: 0.7, maxOutputTokens: 16384 },
       });
-      const list = JSON.parse((res.text ?? "").replace(/^```(?:json)?\s*|\s*```$/g, ""));
+      const list = parseLooseJson((res.text ?? "").replace(/^```(?:json)?\s*|\s*```$/g, ""));
       const cleaned = Array.isArray(list)
         ? list.slice(0, PER_TOPIC).map((q) => ({
             question: String(q.question ?? "").trim(),
