@@ -45,7 +45,7 @@ function validateOptions(options: unknown, correct_option: unknown) {
 }
 
 // A topic is mandatory (aptitude_questions.topic is NOT NULL) and
-// scoped to its category — resolves the pair together so `topic` (the
+// scoped to its category - resolves the pair together so `topic` (the
 // denormalized display text every other reader relies on) can never
 // point at a topic from a different category than the question.
 async function resolveTopic(
@@ -118,7 +118,7 @@ async function handlePatch(req: Request) {
     if (optionsError) return NextResponse.json({ error: optionsError }, { status: 400 });
   }
 
-  // A category change must carry its new topic along — a topic_id
+  // A category change must carry its new topic along - a topic_id
   // from the old category would otherwise silently point nowhere.
   let topicUpdate: { topic_id: string; topic: string } | Record<string, never> = {};
   if (category || topic_id !== undefined) {

@@ -45,7 +45,7 @@ const HIGHLIGHTS: FooterHighlight[] = [
 export default function Footer() {
   return (
     <SiteFooter
-      tagline="Placement prep that actually feels real — built for students and the colleges training them."
+      tagline="Placement prep that actually feels real - built for students and the colleges training them."
       columns={COLUMNS}
       highlights={HIGHLIGHTS}
       cta={{

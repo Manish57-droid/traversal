@@ -4,7 +4,7 @@ import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveCo
 import type { ClassAnalyticsSummary } from "@/types";
 
 // Recharts renders straight to SVG attributes/inline styles, so plain
-// Tailwind token classes don't reach it — these pull the same design
+// Tailwind token classes don't reach it - these pull the same design
 // tokens via `rgb(var(--x))` CSS color strings instead, which resolve
 // live against whichever theme is active (no JS re-read needed on
 // toggle, same as any other CSS var reference).

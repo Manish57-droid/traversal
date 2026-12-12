@@ -22,7 +22,7 @@ export default function TopicPage({ params }: { params: { slug: string } }) {
 
   const [steps, setSteps] = useState(topic?.steps ?? []);
   // ConceptPlayer keeps its own "current step" index internally and
-  // isn't otherwise told when `steps` is replaced — without this,
+  // isn't otherwise told when `steps` is replaced - without this,
   // re-running on shorter output than whatever step the student was
   // scrubbed to would leave it pointing past the end of the new array.
   // Bumping this remounts it (via `key` below) so it resets to step 0.
@@ -30,7 +30,7 @@ export default function TopicPage({ params }: { params: { slug: string } }) {
 
   // Reset to the canned example whenever the student navigates to a
   // different topic (client-side nav keeps this component mounted, so
-  // state wouldn't otherwise reset on its own) — TopicInputPanel below
+  // state wouldn't otherwise reset on its own) - TopicInputPanel below
   // is also remounted via `key={topic.slug}` for the same reason.
   useEffect(() => {
     setSteps(topic?.steps ?? []);
@@ -90,7 +90,7 @@ export default function TopicPage({ params }: { params: { slug: string } }) {
           renderScene={renderScene}
         />
       ) : (
-        <p className="card p-6 text-center text-sm text-fg-muted">Nothing to play — try running with some input below.</p>
+        <p className="card p-6 text-center text-sm text-fg-muted">Nothing to play - try running with some input below.</p>
       )}
 
       <TopicInputPanel key={topic.slug} fields={topic.inputFields} defaultInput={topic.defaultInput} onRun={handleRun} />

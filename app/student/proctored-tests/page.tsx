@@ -68,7 +68,7 @@ export default function StudentProctoredTestsPage() {
       <div>
         <h1 className="font-display text-2xl text-fg sm:text-3xl">Proctored tests</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          Timed exams assigned by your teacher — run in fullscreen, with your activity logged.
+          Timed exams assigned by your teacher - run in fullscreen, with your activity logged.
         </p>
       </div>
 

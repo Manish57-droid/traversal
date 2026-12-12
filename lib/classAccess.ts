@@ -4,7 +4,7 @@ import type { UserRole } from "@/types";
 export type ClassAuthorization = "owner" | "collaborator" | "admin" | "none";
 
 /**
- * Single source of truth for "can this user manage this class?" — the
+ * Single source of truth for "can this user manage this class?" - the
  * owner (classes.teacher_id) and any approved collaborator
  * (class_collaborators) have equal rights; admin always does too.
  * Every class-scoped route calls this instead of a raw
@@ -56,7 +56,7 @@ export async function isClassMember(classId: string, studentId: string): Promise
 
 /**
  * Class ids this user may manage (owner or approved collaborator).
- * Returns `null` for admin, meaning "no filter — every class" rather
+ * Returns `null` for admin, meaning "no filter - every class" rather
  * than an actual (possibly huge) id list; callers should treat `null`
  * as "don't scope the query" and a non-null array (including empty)
  * as an explicit id filter.

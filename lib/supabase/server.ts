@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 // Server-only client. Uses the service role key, which bypasses RLS,
-// so this must NEVER be imported into client components — only into
+// so this must NEVER be imported into client components - only into
 // route handlers / server components where we've already checked the
 // caller's Clerk auth + role ourselves.
 export function supabaseAdmin() {

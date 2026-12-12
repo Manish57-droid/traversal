@@ -1,5 +1,5 @@
 // PostgREST (Supabase's REST layer) caps every unpaginated select at
-// 1000 rows regardless of how large the table actually is — a plain
+// 1000 rows regardless of how large the table actually is - a plain
 // `.select()` on a 3000+ row table silently truncates with no error.
 // This loops `.range()` until a page comes back short, accumulating
 // every row. `buildQuery` must return a FRESH query each call (apply
@@ -11,7 +11,7 @@ export async function fetchAllRows<T>(
 ): Promise<T[]> {
   const all: T[] = [];
   let from = 0;
-  for (;;) {
+  for (; ;) {
     const { data, error } = await buildQuery(from, from + pageSize - 1);
     if (error) throw new Error(error.message);
     all.push(...(data ?? []));

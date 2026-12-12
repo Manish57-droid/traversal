@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { QuizQuestion } from "@/lib/concepts/data";
 
-// A short, scored recap quiz — the "did this actually sink in" check
+// A short, scored recap quiz - the "did this actually sink in" check
 // after playing through the 3D steps. Purely client-side, no accounts
 // or backend needed since it's not something we track over time.
 export default function TopicQuiz({ questions }: { questions: QuizQuestion[] }) {
@@ -45,10 +45,10 @@ export default function TopicQuiz({ questions }: { questions: QuizQuestion[] }) 
         </p>
         <p className="mt-2 text-sm text-fg-muted">
           {allCorrect
-            ? "Perfect score — this one's locked in."
+            ? "Perfect score - this one's locked in."
             : score === 0
-            ? "Worth another pass through the steps above before retrying."
-            : "Good start — replay the steps above and try again for a perfect score."}
+              ? "Worth another pass through the steps above before retrying."
+              : "Good start - replay the steps above and try again for a perfect score."}
         </p>
         <button onClick={handleRestart} className="btn-primary mt-4">
           Try again

@@ -5,10 +5,10 @@ import { CACHE_TAGS, invalidatesAfter } from "@/lib/cache";
 
 // POST /api/proctored-questions/bulk-import { questions: [{ prompt, options, correct_option, subject_id, set_ids?, explanation?, difficulty? }] }
 // -> teacher/admin only. Only ever called from the review screen after
-// the teacher has confirmed every parsed question — nothing from the
+// the teacher has confirmed every parsed question - nothing from the
 // paste-and-parse step reaches here unreviewed. Each question needs
 // its own subject_id (either the bulk target applied to all, or a
-// per-question override — resolved client-side before this call);
+// per-question override - resolved client-side before this call);
 // set_ids is optional. All-or-nothing: if any row fails validation,
 // nothing is inserted.
 async function handlePost(req: Request) {

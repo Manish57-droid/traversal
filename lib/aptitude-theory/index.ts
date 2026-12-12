@@ -1,4 +1,4 @@
-// Static, read-only theory for aptitude practice topics — the concepts,
+// Static, read-only theory for aptitude practice topics - the concepts,
 // formulas and shortcuts a student reads on a topic's "Theory" tab
 // before attempting its questions. Like lib/interview-guides, this
 // lives in the repo, not the DB: edit the .md files next to this one
@@ -11,7 +11,7 @@
 //   Markdown body (```calc for worked examples, GFM tables)
 //
 // Aptitude topics are teacher-managed rows (aptitude_topics.name is
-// free text), so a section is matched to a topic by normalized name —
+// free text), so a section is matched to a topic by normalized name -
 // case, "&" vs "and" and punctuation don't matter. A topic with no
 // section here simply has no Theory tab.
 
@@ -58,7 +58,7 @@ export function getAptitudeTheory(category: AptitudeCategory, topic: string): Ap
   return THEORY[category]?.get(normalizeTopicName(topic)) ?? null;
 }
 
-/** Normalized names of every topic with theory, per category — small
+/** Normalized names of every topic with theory, per category - small
  * enough to hand to the client topic picker for its "Theory" badges. */
 export function theoryTopicKeys(category: AptitudeCategory): string[] {
   return Array.from(THEORY[category]?.keys() ?? []);

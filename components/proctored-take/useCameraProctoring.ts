@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { FaceLandmarker, ObjectDetector, FilesetResolver } from "@mediapipe/tasks-vision";
 
 // Every check here runs against the live video element already
-// attached to the exam's camera stream — nothing is ever uploaded or
+// attached to the exam's camera stream - nothing is ever uploaded or
 // stored; frames are analyzed in-browser (WASM) and discarded
 // immediately, same privacy posture as the rest of this screen (see
 // project.md's proctoring "honest limits" section, which this extends
@@ -13,7 +13,7 @@ import { FaceLandmarker, ObjectDetector, FilesetResolver } from "@mediapipe/task
 // These are heuristics, not certainties, and that's disclosed on
 // purpose rather than oversold:
 //  - phone detection is a general-purpose object detector
-//    (EfficientDet-Lite0), not phone-specific — small/angled/partially
+//    (EfficientDet-Lite0), not phone-specific - small/angled/partially
 //    covered phones can be missed, and a similarly-shaped object could
 //    in principle be misread.
 //  - "multiple people" counts distinct FACES the model finds, which is
@@ -21,11 +21,11 @@ import { FaceLandmarker, ObjectDetector, FilesetResolver } from "@mediapipe/task
 //    depends on both faces being lit and facing roughly toward the
 //    camera.
 //  - "talking" is read from the jawOpen blendshape sustained across
-//    several samples — real speech, chewing, and a long yawn can all
+//    several samples - real speech, chewing, and a long yawn can all
 //    look similar to this signal; there's no audio involved at all.
 //  - "looking away" and "face not visible" are both read from face-mesh
 //    presence/pose, each gated behind its own sustained streak (not a
-//    single frame) so a blink or a momentary glance doesn't fire it —
+//    single frame) so a blink or a momentary glance doesn't fire it -
 //    still the least precise of the checks here, just no longer
 //    swallowed as a toast-only nicety.
 const DETECTION_INTERVAL_MS = 2500;
@@ -39,7 +39,7 @@ const TALK_WINDOW_SIZE = 4; // ~10s of samples
 const TALK_HITS_REQUIRED = 3; // mouth open in at least 3 of the last 4 samples
 
 // Per-type cooldown after a violation fires, before the same type can
-// fire again — phone gets a shorter one than the others since a phone
+// fire again - phone gets a shorter one than the others since a phone
 // can be shown, put away, and shown again within seconds; the
 // streak-gated checks already take several seconds to re-arm on their
 // own, so they can afford the longer default.
@@ -49,7 +49,7 @@ const COOLDOWN_MS: Partial<Record<keyof CameraProctoringCallbacks, number>> = {
 };
 
 // jsDelivr, not self-hosted: the WASM runtime bundled with this
-// package is ~35MB across its SIMD/non-SIMD variants — too large to
+// package is ~35MB across its SIMD/non-SIMD variants - too large to
 // commit into this repo or serve from our own bucket. Pinned to the
 // exact installed package version so this never silently drifts to
 // an incompatible runtime build.
@@ -71,7 +71,7 @@ interface CameraProctoringCallbacks {
 /**
  * Starts (and cleans up) the camera-vision proctoring loop for a
  * `<video>` element that's already playing the exam's camera stream.
- * `active` gates the whole thing — pass `test.require_camera` so this
+ * `active` gates the whole thing - pass `test.require_camera` so this
  * never runs (and never even downloads the ML models) for a test that
  * didn't ask for a camera.
  */
@@ -80,7 +80,7 @@ export function useCameraProctoring(
   active: boolean,
   callbacks: CameraProctoringCallbacks
 ) {
-  // Captured via a ref so the effect below only depends on `active` —
+  // Captured via a ref so the effect below only depends on `active` -
   // a new inline callback identity on every parent render must not
   // tear down and reload the ML models.
   const callbacksRef = useRef(callbacks);
@@ -147,7 +147,7 @@ export function useCameraProctoring(
             );
             if (phoneSeen) maybeFire("onPhoneDetected");
           } catch {
-            // Best-effort — one failed inference tick shouldn't affect the exam.
+            // Best-effort - one failed inference tick shouldn't affect the exam.
           }
 
           try {
@@ -161,7 +161,7 @@ export function useCameraProctoring(
             } else if (faces.length === 0) {
               multiFaceStreak = 0;
               // Covered lens, stepped out of frame, or the room went
-              // dark enough that no face resolves at all — all of these
+              // dark enough that no face resolves at all - all of these
               // mean "we can't verify who's there anymore."
               noFaceStreak++;
               if (noFaceStreak >= NO_FACE_STREAK_REQUIRED) maybeFire("onFaceNotVisible");
@@ -170,7 +170,7 @@ export function useCameraProctoring(
               noFaceStreak = 0;
             }
 
-            // Pose/mouth checks only make sense with exactly one face —
+            // Pose/mouth checks only make sense with exactly one face -
             // with zero, there's nothing to read; with two+, whose face
             // would it even be measuring.
             if (faces.length === 1) {
@@ -204,12 +204,12 @@ export function useCameraProctoring(
               }
             }
           } catch {
-            // Best-effort — one failed inference tick shouldn't affect the exam.
+            // Best-effort - one failed inference tick shouldn't affect the exam.
           }
         }, DETECTION_INTERVAL_MS);
       } catch (err) {
         // Model/WASM failed to load (blocked asset, no WebGL2, very low-
-        // end device, offline...) — the screen's other checks
+        // end device, offline...) - the screen's other checks
         // (fullscreen/tab/copy/camera-off) are unaffected; this is
         // additive, never required for the exam to proceed.
         console.warn("Camera proctoring vision models failed to load:", err);

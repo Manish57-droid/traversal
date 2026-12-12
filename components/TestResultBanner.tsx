@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { CheckCircle2, Clock, ShieldAlert } from "lucide-react";
 
-// Shared post-submit "score only" screen — used by both Proctored
+// Shared post-submit "score only" screen - used by both Proctored
 // Tests and Aptitude Test Mode. Score-only by design (no per-question
 // reveal here, that's the review page, gated separately behind the
 // teacher's release toggle). `auto_submitted_violation` never applies
@@ -43,7 +43,7 @@ export default function TestResultBanner({
   total: number | null;
   backHref: string;
   backLabel: string;
-  /** Proctored-only — true when the test has theory questions a
+  /** Proctored-only - true when the test has theory questions a
    * teacher hasn't finished grading yet, so `score` is partial. */
   pendingGrading?: boolean;
 }) {
@@ -64,7 +64,7 @@ export default function TestResultBanner({
 
       {pendingGrading && (
         <p className="text-sm text-warn">
-          This includes theory questions your teacher hasn't graded yet — your score will update once they're graded.
+          This includes theory questions your teacher hasn't graded yet - your score will update once they're graded.
         </p>
       )}
 

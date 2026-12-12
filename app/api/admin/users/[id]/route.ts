@@ -16,7 +16,7 @@ import { CACHE_TAGS, invalidatesAfter } from "@/lib/cache";
 //   3. Re-captures the blast-radius counts server-side (never trusts
 //      whatever the client displayed in the confirmation dialog) and
 //      writes them to `user_deletion_log` BEFORE any destructive call
-//      — this is the one record guaranteed to survive, since the
+//      - this is the one record guaranteed to survive, since the
 //      `admin_delete_user_cascade` function that follows runs as a
 //      single Postgres transaction (all-or-nothing) and the log
 //      insert already committed independently before it's invoked.
@@ -40,14 +40,14 @@ async function handleDelete(req: Request, { params }: { params: { id: string } }
   // Belt-and-suspenders: under the current access model this branch
   // can never actually fire. This whole route requires the caller to
   // already be an admin (requireRole above), and the self-delete guard
-  // just above already rejects target.id === admin.id — so any request
+  // just above already rejects target.id === admin.id - so any request
   // that reaches this point necessarily involves two DISTINCT admin
   // accounts (the caller and the target), meaning the count below can
   // never be <= 1 in practice (the caller alone proves a second admin
   // exists). Zero admins is already impossible via this endpoint
   // purely from the self-delete guard. This check stays in as explicit
-  // defense-in-depth — e.g. if the self-delete guard is ever loosened,
-  // or this logic is reused from a context without that check — rather
+  // defense-in-depth - e.g. if the self-delete guard is ever loosened,
+  // or this logic is reused from a context without that check - rather
   // than relying on one guard alone to hold forever. Confirmed live:
   // deleting one of two admins succeeds (correct); deleting the sole
   // admin is only reachable by self-delete, which the earlier guard
@@ -64,7 +64,7 @@ async function handleDelete(req: Request, { params }: { params: { id: string } }
 
   const { confirmEmail } = await req.json().catch(() => ({ confirmEmail: null }));
   if (!confirmEmail || confirmEmail.trim().toLowerCase() !== target.email.toLowerCase()) {
-    return NextResponse.json({ error: "Typed email does not match — deletion cancelled." }, { status: 400 });
+    return NextResponse.json({ error: "Typed email does not match - deletion cancelled." }, { status: 400 });
   }
 
   const { data: ownedClasses } = await supabase.from("classes").select("id").eq("teacher_id", params.id);
@@ -111,7 +111,7 @@ async function handleDelete(req: Request, { params }: { params: { id: string } }
   const { error: authError } = await supabase.auth.admin.deleteUser(params.id);
   if (authError) {
     // The public.users row and all their content are already gone at
-    // this point (the cascade above succeeded) — only the Auth
+    // this point (the cascade above succeeded) - only the Auth
     // account itself failed to delete. Surface this plainly rather
     // than pretending the whole operation failed.
     return NextResponse.json(

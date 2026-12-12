@@ -19,7 +19,7 @@ interface TheoryQuestionToGrade {
   marks_awarded: number | null;
 }
 
-// Inline grading form for one attempt's theory answers — mirrors this
+// Inline grading form for one attempt's theory answers - mirrors this
 // panel's existing "expand a row to see more" pattern (TestDetail)
 // rather than a separate page, since no other proctored-test detail
 // lives outside this client component.
@@ -86,7 +86,7 @@ function TheoryGradingPanel({ testId, attemptId, onGraded }: { testId: string; a
                 <p className="whitespace-pre-wrap">{q.answer}</p>
                 <p className="mt-1 text-xs text-fg-subtle">
                   {wordCount} word{wordCount === 1 ? "" : "s"}
-                  {q.min_word_count && wordCount < q.min_word_count && ` — under the ${q.min_word_count}-word guideline`}
+                  {q.min_word_count && wordCount < q.min_word_count && ` - under the ${q.min_word_count}-word guideline`}
                 </p>
               </div>
             ) : (
@@ -123,7 +123,7 @@ function TheoryGradingPanel({ testId, attemptId, onGraded }: { testId: string; a
 }
 
 function formatDuration(seconds: number | null) {
-  if (seconds === null) return "—";
+  if (seconds === null) return "-";
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
   return `${m}m ${s}s`;
@@ -210,8 +210,8 @@ function TestDetail({ testId, testName, onDeleted }: { testId: string; testName:
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-fg-muted">
           {released
-            ? "Results are released — students can see their full right/wrong review."
-            : "Results are not released yet — students only see their score."}
+            ? "Results are released - students can see their full right/wrong review."
+            : "Results are not released yet - students only see their score."}
         </p>
         <div className="flex shrink-0 items-center gap-2">
           <a href={`/api/proctored-tests/${testId}/report`} className="btn-secondary flex items-center gap-1.5 py-1.5 text-xs">
@@ -250,7 +250,7 @@ function TestDetail({ testId, testName, onDeleted }: { testId: string; testName:
           <ChevronDown className={`h-3 w-3 transition-transform ${showLeaderboard ? "rotate-180" : ""}`} />
         </button>
         <p className="mt-1 text-xs text-fg-subtle">
-          Always visible to you regardless of release status — students only see this once you release results.
+          Always visible to you regardless of release status - students only see this once you release results.
         </p>
 
         {showLeaderboard && (
@@ -310,11 +310,10 @@ function TestDetail({ testId, testName, onDeleted }: { testId: string; testName:
                     <button
                       type="button"
                       onClick={() => setGradingAttemptId((cur) => (cur === a.attempt_id ? null : a.attempt_id))}
-                      className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs transition-colors ${
-                        a.grading_status === "pending"
+                      className={`flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs transition-colors ${a.grading_status === "pending"
                           ? "border-warn/40 bg-warn/10 text-warn"
                           : "border-success/40 bg-success/10 text-success"
-                      }`}
+                        }`}
                     >
                       <PenLine className="h-3 w-3" />
                       {a.grading_status === "pending" ? "Grade theory" : "Graded"}
@@ -455,9 +454,8 @@ function SectionEditor({
           {sets.map((s) => (
             <label
               key={s.id}
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${
-                section.set_ids.includes(s.id) ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
-              }`}
+              className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${section.set_ids.includes(s.id) ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
+                }`}
             >
               <input type="checkbox" className="sr-only" checked={section.set_ids.includes(s.id)} onChange={() => toggleSet(s.id)} />
               {s.name} ({s.question_count})
@@ -468,13 +466,13 @@ function SectionEditor({
 
       <p className="mt-2 text-xs text-fg-subtle">
         {questionCount} question{questionCount === 1 ? "" : "s"} in this section
-        {questionCount === 0 && section.set_ids.length > 0 && " — enabled Sets are empty"}
+        {questionCount === 0 && section.set_ids.length > 0 && " - enabled Sets are empty"}
       </p>
 
       <div className="mt-2 grid gap-2 sm:grid-cols-3">
         <div>
           <label className="mb-1 block text-xs text-fg-muted">
-            Time limit (min){timerMode === "combined" && " — ignored (Combined)"}
+            Time limit (min){timerMode === "combined" && " - ignored (Combined)"}
           </label>
           <input
             type="number"
@@ -511,7 +509,7 @@ function SectionEditor({
 
 // Only rendered for a class where the caller already has
 // owner/collaborator/admin authorization (gated by the parent, same
-// as ClassAccessPanel) — every request here still re-checks
+// as ClassAccessPanel) - every request here still re-checks
 // authorization server-side, this just controls visibility.
 export default function ProctoredTestsPanel({ classId }: { classId: string }) {
   const testsRes = useSWR<{ tests?: ProctoredTestWithQuestions[] }>(`/api/proctored-tests?classId=${classId}`);
@@ -711,7 +709,7 @@ export default function ProctoredTestsPanel({ classId }: { classId: string }) {
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs text-fg-muted">
-                Overall time limit (minutes){form.timer_mode === "per_section" && " — used as a fallback"}
+                Overall time limit (minutes){form.timer_mode === "per_section" && " - used as a fallback"}
               </label>
               <input
                 type="number"
@@ -767,7 +765,7 @@ export default function ProctoredTestsPanel({ classId }: { classId: string }) {
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs text-fg-muted">
-                Sections — <span className={totalQuestionCount > 0 ? "text-success" : "text-warn"}>{totalQuestionCount} question{totalQuestionCount === 1 ? "" : "s"} total</span>
+                Sections - <span className={totalQuestionCount > 0 ? "text-success" : "text-warn"}>{totalQuestionCount} question{totalQuestionCount === 1 ? "" : "s"} total</span>
               </p>
               <button type="button" onClick={() => setSections((prev) => [...prev, newSection()])} className="text-xs text-success hover:underline">
                 + Add section
@@ -775,7 +773,7 @@ export default function ProctoredTestsPanel({ classId }: { classId: string }) {
             </div>
             {sets.length === 0 && (
               <p className="mb-2 text-xs text-fg-subtle">
-                No Sets in the proctored bank yet — add some from the Proctored Questions page first.
+                No Sets in the proctored bank yet - add some from the Proctored Questions page first.
               </p>
             )}
             <div className="space-y-2">

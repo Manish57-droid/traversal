@@ -45,12 +45,12 @@ const HIGHLIGHTS: FooterHighlight[] = [
 export default function StudentFooter() {
   return (
     <SiteFooter
-      tagline="Everything you need to practice, prepare, and get placed — in one place."
+      tagline="Everything you need to practice, prepare, and get placed - in one place."
       columns={COLUMNS}
       highlights={HIGHLIGHTS}
       cta={{
         title: "Stuck somewhere or found a bug?",
-        hint: "We read every message — reach out and we'll help you out.",
+        hint: "We read every message - reach out and we'll help you out.",
         label: "Write to us",
         href: `mailto:${CONTACT_EMAIL}`,
       }}

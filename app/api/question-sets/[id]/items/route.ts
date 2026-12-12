@@ -5,7 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 // POST   /api/question-sets/:id/items { question_id } -> add one question
 // DELETE /api/question-sets/:id/items { question_id } -> remove one question
 // Teacher/admin only, and only the set's own creator (or admin) may
-// mutate it — otherwise any teacher could add/remove questions from a
+// mutate it - otherwise any teacher could add/remove questions from a
 // set they don't own just by knowing its id.
 async function assertOwnsSet(supabase: ReturnType<typeof supabaseAdmin>, setId: string, userId: string, isAdmin: boolean) {
   if (isAdmin) return true;

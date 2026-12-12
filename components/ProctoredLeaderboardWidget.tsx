@@ -7,7 +7,7 @@ import type { ProctoredLeaderboardWidget as WidgetData, ProctoredLeaderboardRow 
 // Rank 1-3 get a medal treatment (icon, color, bigger text); everyone
 // else falls back to a plain numbered row. Colors come from the
 // dedicated gold/silver/bronze tokens (app/globals.css) rather than
-// the success/warn/review tokens — gold/silver/bronze is a fixed,
+// the success/warn/review tokens - gold/silver/bronze is a fixed,
 // universal association, not one of this app's semantic states, and
 // those tokens are theme-aware (light/dark) the same way as the rest
 // of the app's palette.
@@ -46,9 +46,8 @@ function LeaderboardRow({ row, highlight }: { row: ProctoredLeaderboardRow; high
 
   return (
     <div
-      className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm ${
-        highlight ? "border border-accent/40 bg-accent/5" : "bg-surface-2"
-      }`}
+      className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm ${highlight ? "border border-accent/40 bg-accent/5" : "bg-surface-2"
+        }`}
     >
       <div className="flex min-w-0 items-center gap-3">
         <span className={`w-6 shrink-0 text-right font-display ${highlight ? "text-accent" : "text-fg-muted"}`}>
@@ -69,7 +68,7 @@ function LeaderboardRow({ row, highlight }: { row: ProctoredLeaderboardRow; high
 
 // The student dashboard's "Top 5" card for their most recently
 // completed AND released proctored test. The server does all the
-// gating/picking (see /api/student/proctored-tests/leaderboard) — this
+// gating/picking (see /api/student/proctored-tests/leaderboard) - this
 // component only renders whatever it gets back, including the "no
 // released test yet" empty state.
 export default function ProctoredLeaderboardWidget() {
@@ -83,12 +82,12 @@ export default function ProctoredLeaderboardWidget() {
       <div className="mb-4 flex items-center gap-2">
         <Trophy className="h-4 w-4 text-gold" />
         <h2 className="text-sm font-medium text-fg">Leaderboard</h2>
-        {data.test && <span className="text-xs text-fg-muted">— {data.test.name} ({data.test.class_name})</span>}
+        {data.test && <span className="text-xs text-fg-muted">- {data.test.name} ({data.test.class_name})</span>}
       </div>
 
       {!data.test && (
         <p className="text-sm text-fg-subtle">
-          No released proctored test results yet — once a teacher releases a test you've completed, its leaderboard
+          No released proctored test results yet - once a teacher releases a test you've completed, its leaderboard
           shows up here.
         </p>
       )}

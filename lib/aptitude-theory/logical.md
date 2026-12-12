@@ -31,7 +31,7 @@ Put each **generation on its own level**. Grandparents go at the top and childre
 | Only son of my grandfather | My father (or uncle, if more sons are mentioned) |
 | Only daughter of my mother | Myself (if the speaker is female) or my sister |
 
-### Shortcut 1 — Start from the end
+### Shortcut 1 - Start from the end
 
 In "Pointing to a man, Rita said: *His mother is the only daughter of my mother*", work **backwards from the last phrase**:
 
@@ -41,11 +41,11 @@ In "Pointing to a man, Rita said: *His mother is the only daughter of my mother*
 "His mother is Rita"         → Rita is the man's mother
 ```
 
-### Shortcut 2 — Gender is not always given
+### Shortcut 2 - Gender is not always given
 
 "A is the child of B" does **not** tell you A's gender. If an option depends on it, the answer may be **"cannot be determined"**. Mark gender only when the statement makes it clear (father, sister, he/she, son).
 
-### Shortcut 3 — Count the generations
+### Shortcut 3 - Count the generations
 
 For grandparent-type questions, count how many levels apart the two people are:
 
@@ -75,7 +75,7 @@ So A is the mother of C as well → A is C's mother
 ---
 In coding-decoding, a word or number is converted into a code by a hidden rule. Your job is to **find the rule from the example** and apply it to the new word.
 
-### Step 1 — Memorise letter positions
+### Step 1 - Memorise letter positions
 
 You need to know each letter's position instantly, both forwards and backwards.
 
@@ -85,7 +85,7 @@ You need to know each letter's position instantly, both forwards and backwards.
 | **N** | **O** | **P** | **Q** | **R** | **S** | **T** | **U** | **V** | **W** | **X** | **Y** | **Z** |
 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
 
-> **Memory trick — "EJOTY".** E = 5, J = 10, O = 15, T = 20, Y = 25. From these anchors, every other letter is at most 2 steps away.
+> **Memory trick - "EJOTY".** E = 5, J = 10, O = 15, T = 20, Y = 25. From these anchors, every other letter is at most 2 steps away.
 
 **Reverse position = 27 − position.** For example, the reverse of C (3) is 27 − 3 = 24 → X.
 
@@ -103,7 +103,7 @@ You need to know each letter's position instantly, both forwards and backwards.
 | Letters → positions | CAB → 3-1-2 |
 | Substitution (letter-for-letter) | Compare common letters between words |
 
-### Shortcut 1 — Write the shift under each pair
+### Shortcut 1 - Write the shift under each pair
 
 Put the word and its code in two rows and note the change for each letter.
 
@@ -113,11 +113,11 @@ M→N (+1)  O→P (+1)  U→V (+1)  S→T (+1)  E→F (+1)
 Rule: +1 → TIGER becomes UJHFS
 ```
 
-### Shortcut 2 — Wrap around Z
+### Shortcut 2 - Wrap around Z
 
 Shifting past Z wraps back to A: Y + 2 = A and Z + 1 = A. Subtract 26 if the position is more than 26.
 
-### Shortcut 3 — Substitution codes: match common letters
+### Shortcut 3 - Substitution codes: match common letters
 
 When two words share a letter, the code shares a symbol in the same place.
 
@@ -128,7 +128,7 @@ T is 1st in TEA (3) and last in EAT (3) → T = 3
 So A = 1 → ATE = 1 3 9 → 139
 ```
 
-### Shortcut 4 — Eliminate options
+### Shortcut 4 - Eliminate options
 
 Check just the **first and last letter** of each option using the rule. This usually rules out three options at once.
 
@@ -169,7 +169,7 @@ The direction a person faces after turning depends on which way they were facing
 
 > **Trick:** a right turn is **clockwise** and a left turn is **anticlockwise**. One right turn = 90° clockwise. Two right turns = 180°, so the person faces the opposite way.
 
-### Shortcut 1 — Turning by degrees
+### Shortcut 1 - Turning by degrees
 
 Write the directions in clockwise order: **N → E → S → W → N**. Every 90° clockwise moves one step forward; every 90° anticlockwise moves one step back. 45° moves you to the in-between direction (NE, SE, and so on).
 
@@ -178,7 +178,7 @@ Facing North, turn 90° clockwise, then 180° more.
 N → E (90°) → W (another 180°)
 ```
 
-### Shortcut 2 — Shortest distance (Pythagoras)
+### Shortcut 2 - Shortest distance (Pythagoras)
 
 After a set of moves, add up the total North–South movement and the total East–West movement separately. The straight-line distance from the start is:
 
@@ -192,7 +192,7 @@ Distance = √(1² + 3²) = √10 km, towards the North-East
 
 **Useful Pythagorean triples:** 3-4-5, 6-8-10, 5-12-13, 8-15-17. If you spot these, the answer is instant.
 
-### Shortcut 3 — Direction of the final point
+### Shortcut 3 - Direction of the final point
 
 Use the net movements: North + East → **North-East**; South + West → **South-West**; and so on. If one of them is zero, the direction is a plain one (for example, net 0 North–South and 4 km West → **West**).
 
@@ -214,7 +214,7 @@ If "North-East becomes West", work out how far the whole compass has turned (her
 ---
 In a number series, every term follows a rule. Find the rule, then apply it to get the next or missing term. Work through the checks below **in order**. Most series are solved by the first two.
 
-### Step 1 — Look at the differences
+### Step 1 - Look at the differences
 
 Write the difference between each pair of consecutive terms.
 
@@ -232,7 +232,7 @@ If the differences are not constant, take the **differences of the differences**
 Next term = 35 + 13 = 48
 ```
 
-### Step 2 — Look at the ratios
+### Step 2 - Look at the ratios
 
 If the numbers grow quickly, try dividing:
 
@@ -242,7 +242,7 @@ If the numbers grow quickly, try dividing:
 
 Also check mixed rules such as **×2 + 1**: 3, 7, 15, 31, 63 → 127.
 
-### Step 3 — Look for known number families
+### Step 3 - Look for known number families
 
 | Family | Series |
 |---|---|
@@ -256,7 +256,7 @@ Also check mixed rules such as **×2 + 1**: 3, 7, 15, 31, 63 → 127.
 
 > **Learn squares up to 30 and cubes up to 15.** They appear in series questions all the time.
 
-### Step 4 — Alternating series
+### Step 4 - Alternating series
 
 If nothing fits, split the series into **odd positions** and **even positions**. They are often two separate series.
 
@@ -267,7 +267,7 @@ Even positions: 10, 20, 30
 Next term (7th, odd position) = 8
 ```
 
-### Step 5 — Mixed operations
+### Step 5 - Mixed operations
 
 Some series use a repeating pattern of operations, such as ×1 + 1, ×2 + 2, ×3 + 3, ... Look at how each term is made from the previous one.
 
@@ -275,7 +275,7 @@ Some series use a repeating pattern of operations, such as ×1 + 1, ×2 + 2, ×3
 
 In "find the wrong number" questions, find the rule from most of the series, then look for the one term that breaks it.
 
-### Shortcut — Use the options
+### Shortcut - Use the options
 
 If the rule is not obvious after 30 seconds, test each option. The correct one will make the pattern consistent.
 
@@ -322,11 +322,11 @@ B is to A's immediate left (clockwise from A)
 
 "Opposite" in a circle of n people means **n/2 seats away**.
 
-### Shortcut 1 — Place the most definite clue first
+### Shortcut 1 - Place the most definite clue first
 
 Start with clues that fix a position exactly ("D is second from the left end", "A sits at an extreme end"). Leave relative clues ("C is not next to E") for last, and use them to eliminate options.
 
-### Shortcut 2 — Draw two cases
+### Shortcut 2 - Draw two cases
 
 When a clue allows two positions (for example, "two people sit between A and B" could put B on either side), **draw both cases** side by side. Later clues will usually rule one out.
 
@@ -359,7 +359,7 @@ Kunal is 17th from the top in a class of 40. Rank from the bottom?
 ---
 Series completion covers **letter series**, **mixed letter–number series**, and **odd one out** questions. The same habit applies to all of them: turn letters into numbers, then look for a pattern.
 
-### Letter series — convert to positions
+### Letter series - convert to positions
 
 Use A = 1 … Z = 26 (remember the **EJOTY** anchors: E 5, J 10, O 15, T 20, Y 25).
 
@@ -374,7 +374,7 @@ Z, X, V, T, ?
 Positions: 26, 24, 22, 20 → −2 each → 18 = R
 ```
 
-### Letter groups — split by position
+### Letter groups - split by position
 
 For groups like **AZ, BY, CX, DW**, look at the first letters and the second letters as **separate series**:
 
@@ -409,10 +409,10 @@ Find the property that **all but one** share.
 | Vowels / consonants in letter groups | |
 | Category (shapes, animals, tools) | Triangle, Square, Circle, Hexagon → Circle has no straight sides |
 
-### Shortcut — Quick checks for number patterns
+### Shortcut - Quick checks for number patterns
 
-- **Squares to 30** and **cubes to 15** — recognise them instantly.
-- **Differences, then ratios, then alternating terms** — check them in that order.
+- **Squares to 30** and **cubes to 15** - recognise them instantly.
+- **Differences, then ratios, then alternating terms** - check them in that order.
 - If one number is far from the others, check it first.
 
 ### Common traps

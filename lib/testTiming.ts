@@ -1,5 +1,5 @@
 // Shared server-authoritative timer math for every timed-test mode
-// (Proctored Tests, Aptitude Test Mode) — kept in one place so the
+// (Proctored Tests, Aptitude Test Mode) - kept in one place so the
 // "remaining time is computed from started_at, never trusted from the
 // client" rule can't drift between the two.
 export function remainingSeconds(startedAt: string, timeLimitMinutes: number): number {

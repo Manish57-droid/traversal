@@ -8,7 +8,7 @@ import Footer from "./Footer";
 
 // Theming is unified site-wide now: next-themes writes its class
 // straight to <html> (see components/ThemeProvider.tsx) and every
-// page — this one included — reads the same design tokens from
+// page - this one included - reads the same design tokens from
 // app/globals.css, so there's nothing theme-specific to do here
 // beyond just using token classes (bg-bg, text-fg, ...) like the rest
 // of the app does.

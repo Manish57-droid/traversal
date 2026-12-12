@@ -1,11 +1,11 @@
 -- ============================================================
--- 0005_interview_prep — 2026-09-11
+-- 0005_interview_prep - 2026-09-11
 -- Interview Preparation module: categories organized by
 -- language/technology (C++, Java, Python, SQL, DBMS, OS, Networking,
--- System Design, OOP, JavaScript — see project.md §3/§5), each holding
+-- System Design, OOP, JavaScript - see project.md §3/§5), each holding
 -- a flat list of question+answer pairs. Content is authored by
 -- teacher/admin through the app's own CRUD UI, not imported from
--- anywhere — this migration creates empty tables only.
+-- anywhere - this migration creates empty tables only.
 -- ============================================================
 
 create table if not exists interview_categories (
@@ -19,7 +19,7 @@ create table if not exists interview_categories (
 );
 
 -- Reuses the existing question_difficulty enum (easy/medium/hard/unknown)
--- from the DSA module — no need for a second difficulty type.
+-- from the DSA module - no need for a second difficulty type.
 create table if not exists interview_questions (
   id uuid primary key default gen_random_uuid(),
   category_id uuid not null references interview_categories(id) on delete cascade,
@@ -35,4 +35,4 @@ create index if not exists idx_interview_questions_category on interview_questio
 -- ---------- ROW LEVEL SECURITY (this migration's tables only) ----------
 alter table interview_categories enable row level security;
 alter table interview_questions enable row level security;
--- No policies — service-role only, same posture as every other table.
+-- No policies - service-role only, same posture as every other table.

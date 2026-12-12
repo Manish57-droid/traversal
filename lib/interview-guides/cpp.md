@@ -25,8 +25,8 @@ int square(int x)        // 5. function definition
 ```
 
 **Line by line:**
-- `#include <iostream>` is not a C++ statement — it is an instruction to the **preprocessor**, which literally pastes the contents of the `iostream` header into your file before compilation. Modern C++ headers have no `.h` extension.
-- `using namespace std;` — everything in the C++ standard library lives inside the namespace `std`. Without this line you would write `std::cout` and `std::cin`.
+- `#include <iostream>` is not a C++ statement - it is an instruction to the **preprocessor**, which literally pastes the contents of the `iostream` header into your file before compilation. Modern C++ headers have no `.h` extension.
+- `using namespace std;` - everything in the C++ standard library lives inside the namespace `std`. Without this line you would write `std::cout` and `std::cin`.
 - The **prototype** `int square(int x);` tells the compiler the function's name, return type and parameters before it is used, so the call inside `main()` can be type-checked. In C++ prototypes are *mandatory* for any function called before it is defined.
 - `cout <<` is the **insertion** (output) operator and `cin >>` is the **extraction** (input) operator. They are just overloaded versions of the shift operators.
 - `return 0;` from `main()` reports success to the operating system. If you leave it out, C++ automatically returns 0 from `main` (and only from `main`).
@@ -44,9 +44,9 @@ flowchart LR
     F --> H["Executable"]
 ```
 
-1. **Preprocessing** — handles `#include`, `#define`, `#ifdef` and strips comments. The output is one big "translation unit".
-2. **Compilation** — translates that unit into machine code, producing an **object file** (`.o` / `.obj`). Calls to functions defined elsewhere are left as unresolved references.
-3. **Linking** — the linker combines your object files with library code (for example the code behind `cout`) and resolves every reference. A missing function body shows up here as an "undefined reference" error, not as a compile error.
+1. **Preprocessing** - handles `#include`, `#define`, `#ifdef` and strips comments. The output is one big "translation unit".
+2. **Compilation** - translates that unit into machine code, producing an **object file** (`.o` / `.obj`). Calls to functions defined elsewhere are left as unresolved references.
+3. **Linking** - the linker combines your object files with library code (for example the code behind `cout`) and resolves every reference. A missing function body shows up here as an "undefined reference" error, not as a compile error.
 
 This also explains **separate compilation**: a large project is split into many `.cpp` files that are compiled independently, so changing one file only recompiles that file before re-linking.
 
@@ -58,12 +58,12 @@ This also explains **separate compilation**: a large project is split into many 
 
 **Common interview questions:**
 - *What is the difference between a declaration and a definition?* A declaration introduces a name and type; a definition also allocates storage or provides the body. You may declare many times but define only once (the One Definition Rule).
-- *Is `cout` a keyword?* No — it is an object of class `ostream` declared in `<iostream>`.
+- *Is `cout` a keyword?* No - it is an object of class `ostream` declared in `<iostream>`.
 
 === Key Differences Between C and C++
 difficulty: easy
 ---
-"What is the difference between C and C++?" is one of the most common opening questions in a technical interview. C++ was created by **Bjarne Stroustrup** at Bell Labs starting in 1979, originally called "C with Classes". It is almost a superset of C — the book's Part I is literally "The C Subset" — but it adds object-oriented programming, generic programming and many safety and convenience features.
+"What is the difference between C and C++?" is one of the most common opening questions in a technical interview. C++ was created by **Bjarne Stroustrup** at Bell Labs starting in 1979, originally called "C with Classes". It is almost a superset of C - the book's Part I is literally "The C Subset" - but it adds object-oriented programming, generic programming and many safety and convenience features.
 
 | Feature | C | C++ |
 |---|---|---|
@@ -100,7 +100,7 @@ Beyond the big features, the book lists a number of small differences that can t
 
 ### Why choose one over the other?
 - **C** remains popular for operating-system kernels, embedded firmware and anywhere a tiny, predictable runtime matters. It is simpler, and its ABI is the "lingua franca" other languages use to talk to each other.
-- **C++** is chosen for large systems where abstraction pays off without sacrificing performance: game engines, browsers, databases, trading systems, compilers. Its design principle is the **zero-overhead abstraction** — you do not pay for features you do not use, and what you do use is as efficient as hand-written code.
+- **C++** is chosen for large systems where abstraction pays off without sacrificing performance: game engines, browsers, databases, trading systems, compilers. Its design principle is the **zero-overhead abstraction** - you do not pay for features you do not use, and what you do use is as efficient as hand-written code.
 
 Most valid C programs are also valid C++ programs (with a few exceptions like the `void*` conversion above), so C++ code can call C libraries directly. To call C functions from C++, wrap their declarations in `extern "C" { ... }` to turn off C++ **name mangling**.
 
@@ -113,7 +113,7 @@ Most valid C programs are also valid C++ programs (with a few exceptions like th
 === Basic Data Types, Modifiers and Type Conversion
 difficulty: easy
 ---
-C++ inherits **five basic data types** from C — `char`, `int`, `float`, `double` and `void` — and adds **`bool`** (and `wchar_t` for wide characters). Each type can be adjusted with **type modifiers**: `signed`, `unsigned`, `short` and `long`. Interviewers like this topic because it hides several traps: overflow, signed/unsigned comparisons, and silent conversions.
+C++ inherits **five basic data types** from C - `char`, `int`, `float`, `double` and `void` - and adds **`bool`** (and `wchar_t` for wide characters). Each type can be adjusted with **type modifiers**: `signed`, `unsigned`, `short` and `long`. Interviewers like this topic because it hides several traps: overflow, signed/unsigned comparisons, and silent conversions.
 
 | Type | Typical size | Typical range |
 |---|---|---|
@@ -179,7 +179,7 @@ cast: 3.5
 
 **Key points:**
 - Use `sizeof` rather than assuming sizes.
-- Integer division truncates toward zero — convert one operand to get a fractional result.
+- Integer division truncates toward zero - convert one operand to get a fractional result.
 - Mixing signed and unsigned in comparisons is dangerous.
 - Prefer `static_cast<>` over C-style casts.
 
@@ -189,11 +189,11 @@ difficulty: medium
 A **storage class specifier** tells the compiler *where* and *for how long* a variable lives, and *who can see it*. C++ supports `extern`, `static`, `register` and `mutable` (in modern C++ `auto` has been reused for type deduction, and `register` is deprecated). Questions about `static` are extremely common, because the keyword means different things in different places.
 
 Before storage classes, remember the three places a variable can be declared:
-- **Local variables** — declared inside a block. Created when the block is entered and destroyed when it exits.
-- **Formal parameters** — the variables in a function's parameter list; they behave like locals.
-- **Global variables** — declared outside every function. They exist for the whole run of the program and are visible to any code after the declaration.
+- **Local variables** - declared inside a block. Created when the block is entered and destroyed when it exits.
+- **Formal parameters** - the variables in a function's parameter list; they behave like locals.
+- **Global variables** - declared outside every function. They exist for the whole run of the program and are visible to any code after the declaration.
 
-### static local variables — remember the value between calls
+### static local variables - remember the value between calls
 
 ```cpp
 #include <iostream>
@@ -225,12 +225,12 @@ int main()
 }
 ```
 
-A `static` local is stored in the same permanent memory area as globals, so it keeps its value between calls, but it is still only *visible* inside its function. This gives you persistence without exposing the variable to the rest of the program — a nice example of encapsulation even in procedural code. A typical use is a random-number generator that must remember its seed.
+A `static` local is stored in the same permanent memory area as globals, so it keeps its value between calls, but it is still only *visible* inside its function. This gives you persistence without exposing the variable to the rest of the program - a nice example of encapsulation even in procedural code. A typical use is a random-number generator that must remember its seed.
 
-### static global variables — file scope only
+### static global variables - file scope only
 A global declared `static` is visible only inside the file in which it is declared. Other files cannot reference it even with `extern`. This hides implementation details of a module. (In modern C++ an **unnamed namespace** does the same job.)
 
-### extern — "this variable is defined somewhere else"
+### extern - "this variable is defined somewhere else"
 In a multi-file program a global variable must be **defined** in exactly one file, but other files need to **declare** it:
 
 ```cpp
@@ -276,7 +276,7 @@ const int MAX_STUDENTS = 60;
 
 Unlike a `#define` macro, a `const` has a type, obeys scope rules and is visible in a debugger.
 
-### const with pointers — read right to left
+### const with pointers - read right to left
 There are two things that can be constant: the **data pointed to**, and the **pointer itself**.
 
 ```cpp
@@ -309,7 +309,7 @@ int main()
 
 **The trick:** read the declaration from right to left. `int * const p2` reads "p2 is a const pointer to int". `const int *p1` reads "p1 is a pointer to an int that is const". `int const *p` means exactly the same as `const int *p`.
 
-### const parameters — protecting the caller's data
+### const parameters - protecting the caller's data
 A very common use of `const` is in function parameters, to promise that the function will not modify the argument:
 
 ```cpp
@@ -339,20 +339,20 @@ int main()
 The same idea in C++ style is passing objects by **const reference** (`const string &s`): no copy is made, and the function cannot change the caller's object. Many standard library functions use this pattern.
 
 ### volatile
-`volatile` tells the compiler that a variable's value may change in ways not visible in the code — for example, a hardware register, a variable changed by an interrupt handler, or memory shared with another device. The compiler must then re-read the variable from memory every time it is used instead of caching it in a register. Without `volatile`, an optimizer might turn `while (flag == 0) {}` into an infinite loop because it "knows" nothing in the loop changes `flag`.
+`volatile` tells the compiler that a variable's value may change in ways not visible in the code - for example, a hardware register, a variable changed by an interrupt handler, or memory shared with another device. The compiler must then re-read the variable from memory every time it is used instead of caching it in a register. Without `volatile`, an optimizer might turn `while (flag == 0) {}` into an infinite loop because it "knows" nothing in the loop changes `flag`.
 
-A variable can be both: `const volatile int *port;` — your program may not write to it, but something external may change it.
+A variable can be both: `const volatile int *port;` - your program may not write to it, but something external may change it.
 
 **Key points:**
 - `const int *p` → data is constant; `int *const p` → pointer is constant.
 - `const` objects must be initialized at declaration.
-- Pass large objects as `const T&` — efficient and safe.
+- Pass large objects as `const T&` - efficient and safe.
 - `volatile` disables caching optimizations; it does **not** make code thread-safe (use `std::atomic` for that).
 
 === Operators: Increment, Bitwise, Ternary, sizeof and Precedence
 difficulty: easy
 ---
-C++ has a rich set of operators. Most are obvious, but a few — prefix vs postfix increment, bitwise operators, the ternary operator, `sizeof` and the comma operator — come up again and again in interviews and output-prediction questions.
+C++ has a rich set of operators. Most are obvious, but a few - prefix vs postfix increment, bitwise operators, the ternary operator, `sizeof` and the comma operator - come up again and again in interviews and output-prediction questions.
 
 ### Prefix vs postfix increment
 
@@ -381,7 +381,7 @@ int main()
 
 When the increment is a statement on its own (`i++;`), both forms do the same thing. For class types such as iterators, **prefer `++it`**, because postfix must create and return a copy of the old value.
 
-> Trap: expressions like `i = i++ + ++i;` modify `i` more than once without a sequence point. The result is **undefined behaviour** — the correct interview answer is "it is undefined", not a number.
+> Trap: expressions like `i = i++ + ++i;` modify `i` more than once without a sequence point. The result is **undefined behaviour** - the correct interview answer is "it is undefined", not a number.
 
 ### Bitwise operators
 `&` (AND), `|` (OR), `^` (XOR), `~` (one's complement), `<<` (left shift) and `>>` (right shift) work on the individual bits of integers.
@@ -413,7 +413,7 @@ int main()
 }
 ```
 
-`t &= t - 1` removes the lowest set bit each time — a favourite trick in coding rounds. Shifting left by k multiplies by 2ᵏ and shifting right divides by 2ᵏ (for unsigned values).
+`t &= t - 1` removes the lowest set bit each time - a favourite trick in coding rounds. Shifting left by k multiplies by 2ᵏ and shifting right divides by 2ᵏ (for unsigned values).
 
 ### The ternary operator `? :`
 `Exp1 ? Exp2 : Exp3` evaluates `Exp1`; if true, the result is `Exp2`, otherwise `Exp3`. It is an *expression*, so it produces a value:
@@ -423,16 +423,16 @@ int big = (a > b) ? a : b;
 ```
 
 ### sizeof and the comma operator
-- **`sizeof`** is a *compile-time* operator that gives the size in bytes of a type or variable. `sizeof(arr) / sizeof(arr[0])` gives the number of elements in an array — but only where the real array is visible, not inside a function that received it as a pointer.
+- **`sizeof`** is a *compile-time* operator that gives the size in bytes of a type or variable. `sizeof(arr) / sizeof(arr[0])` gives the number of elements in an array - but only where the real array is visible, not inside a function that received it as a pointer.
 - The **comma operator** evaluates its left operand, discards the result, then evaluates the right operand: `x = (y = 3, y + 1);` sets `x` to 4.
 
 ### Precedence
 Precedence decides grouping; associativity decides the order for equal precedence. Common traps:
 - `a & b == c` means `a & (b == c)` because `==` binds tighter than `&`.
-- `*p++` means `*(p++)` — it reads the value, then advances the pointer.
+- `*p++` means `*(p++)` - it reads the value, then advances the pointer.
 - `x = y = z = 0;` works because `=` is right-associative.
 
-When in doubt, add parentheses — it costs nothing and makes intent clear.
+When in doubt, add parentheses - it costs nothing and makes intent clear.
 
 **Key points:**
 - Prefix changes then uses; postfix uses then changes.
@@ -446,7 +446,7 @@ difficulty: easy
 Control statements decide which statements run and how many times. C++ groups them into **selection** (`if`, `switch`), **iteration** (`for`, `while`, `do-while`), and **jump** statements (`break`, `continue`, `return`, `goto`). Interviewers usually test the subtle parts: what counts as "true", switch fall-through, and when to use which loop.
 
 ### True and false
-In C++ any non-zero value is true and zero is false. So `if (n)` means "if n is not zero" and `if (!p)` means "if the pointer is null". A classic bug is writing `if (x = 5)` instead of `if (x == 5)` — the assignment yields 5, which is always true.
+In C++ any non-zero value is true and zero is false. So `if (n)` means "if n is not zero" and `if (!p)` means "if the pointer is null". A classic bug is writing `if (x = 5)` instead of `if (x == 5)` - the assignment yields 5, which is always true.
 
 ### The if-else-if ladder
 
@@ -465,7 +465,7 @@ int main()
 }
 ```
 
-Conditions are tested from top to bottom, and only the first true branch runs. An `else` always belongs to the nearest unmatched `if` — use braces to avoid the "dangling else" confusion.
+Conditions are tested from top to bottom, and only the first true branch runs. An `else` always belongs to the nearest unmatched `if` - use braces to avoid the "dangling else" confusion.
 
 ### switch and fall-through
 
@@ -500,7 +500,7 @@ You passed
 ```
 
 **Things to know about `switch`:**
-- It only tests **equality** against **integer or character constants** — no ranges, no strings, no floating-point values.
+- It only tests **equality** against **integer or character constants** - no ranges, no strings, no floating-point values.
 - Without `break`, execution "falls through" into the next case. Sometimes deliberate (as with 'B' and 'C'), often a bug.
 - `default` runs when nothing matches; it is optional and can appear anywhere.
 - A `switch` is often faster than a long `if-else` chain because the compiler can build a jump table.
@@ -523,7 +523,7 @@ do {
 } while (choice != 2);
 ```
 
-All three parts of a `for` header are optional: `for (;;)` is an infinite loop, typically left with `break`. A `for` with no body, like `for (i = 0; s[i]; i++);`, can be used to find the length of a string — note the semicolon.
+All three parts of a `for` header are optional: `for (;;)` is an infinite loop, typically left with `break`. A `for` with no body, like `for (i = 0; s[i]; i++);`, can be used to find the length of a string - note the semicolon.
 
 ### Jump statements
 - **`break`** exits the nearest enclosing loop or `switch` immediately.
@@ -549,7 +549,7 @@ for (int i = 1; i <= 10; i++) {
 === Arrays and Null-Terminated Strings
 difficulty: easy
 ---
-An **array** is a collection of variables of the same type stored in **contiguous memory** and accessed by an index. In C++ the first element is index 0, so an array of size N has valid indices 0 to N-1. C++ performs **no bounds checking** — writing past the end of an array silently corrupts other memory, which is one of the most common sources of bugs.
+An **array** is a collection of variables of the same type stored in **contiguous memory** and accessed by an index. In C++ the first element is index 0, so an array of size N has valid indices 0 to N-1. C++ performs **no bounds checking** - writing past the end of an array silently corrupts other memory, which is one of the most common sources of bugs.
 
 ```cpp
 #include <iostream>
@@ -573,7 +573,7 @@ int main()
 ### An array name is (almost) a pointer
 When you use the name of an array without an index, you get a **pointer to its first element**. So `marks` is equivalent to `&marks[0]`, and `marks[i]` is the same as `*(marks + i)`.
 
-This leads to a very important rule: **you cannot pass an entire array to a function** — only a pointer to its first element is passed. That is called *array decay*.
+This leads to a very important rule: **you cannot pass an entire array to a function** - only a pointer to its first element is passed. That is called *array decay*.
 
 ```cpp
 #include <iostream>
@@ -602,10 +602,10 @@ int main()
 }
 ```
 
-Because only an address is passed, the function works on the **original** array (not a copy), and it has no idea how large the array is — that is why the size is passed separately.
+Because only an address is passed, the function works on the **original** array (not a copy), and it has no idea how large the array is - that is why the size is passed separately.
 
 ### Null-terminated strings
-C++ supports two kinds of strings: the `string` class, and the C-style **null-terminated string** — a `char` array ending with the null character `'\0'`. When declaring one you must leave room for the terminator: the text "hello" needs `char s[6]`.
+C++ supports two kinds of strings: the `string` class, and the C-style **null-terminated string** - a `char` array ending with the null character `'\0'`. When declaring one you must leave room for the terminator: the text "hello" needs `char s[6]`.
 
 ```cpp
 #include <iostream>
@@ -646,11 +646,11 @@ void print(int m[][3], int rows);   // the column count (3) is required
 === Pointers and Pointer Arithmetic
 difficulty: medium
 ---
-A **pointer** is a variable that holds a **memory address**, usually the address of another variable. Pointers are what make C++ powerful (dynamic memory, efficient parameter passing, data structures such as linked lists and trees) — and they are also the source of its most dangerous bugs. Expect at least one pointer question in every C++ interview.
+A **pointer** is a variable that holds a **memory address**, usually the address of another variable. Pointers are what make C++ powerful (dynamic memory, efficient parameter passing, data structures such as linked lists and trees) - and they are also the source of its most dangerous bugs. Expect at least one pointer question in every C++ interview.
 
 ### The two pointer operators
-- `&` — the **address-of** operator: `&x` gives the address of `x`.
-- `*` — the **dereference** (indirection) operator: `*p` gives the value stored at the address in `p`.
+- `&` - the **address-of** operator: `&x` gives the address of `x`.
+- `*` - the **dereference** (indirection) operator: `*p` gives the value stored at the address in `p`.
 
 ```cpp
 #include <iostream>
@@ -682,7 +682,7 @@ flowchart LR
 The **base type** of a pointer matters: an `int *` tells the compiler that the address points to an `int`, so `*p` reads 4 bytes and pointer arithmetic moves in steps of `sizeof(int)`.
 
 ### Pointer arithmetic
-Only four arithmetic operations are allowed on pointers: `++`, `--`, `+` integer and `-` integer — plus subtracting two pointers into the same array to get the distance between them.
+Only four arithmetic operations are allowed on pointers: `++`, `--`, `+` integer and `-` integer - plus subtracting two pointers into the same array to get the distance between them.
 
 ```cpp
 #include <iostream>
@@ -724,11 +724,11 @@ int compute(int (*op)(int, int), int x, int y) { return op(x, y); }
 
 ### Problems with pointers
 The book stresses that a pointer bug is hard to find because the program often appears to work. The usual suspects:
-1. **Uninitialized (wild) pointer** — `int *p; *p = 10;` writes to a random address. Always initialize pointers, using `nullptr` if there is nothing to point to yet.
-2. **Null pointer dereference** — dereferencing `nullptr` crashes the program. Check before use.
-3. **Dangling pointer** — the pointer still holds an address after the memory has been freed or the local variable has gone out of scope (for example, returning the address of a local variable).
-4. **Memory leak** — memory allocated with `new` is never `delete`d.
-5. **Misunderstanding `*p++`** — it advances the pointer, it does not increment the value. Use `(*p)++` to increment the value.
+1. **Uninitialized (wild) pointer** - `int *p; *p = 10;` writes to a random address. Always initialize pointers, using `nullptr` if there is nothing to point to yet.
+2. **Null pointer dereference** - dereferencing `nullptr` crashes the program. Check before use.
+3. **Dangling pointer** - the pointer still holds an address after the memory has been freed or the local variable has gone out of scope (for example, returning the address of a local variable).
+4. **Memory leak** - memory allocated with `new` is never `delete`d.
+5. **Misunderstanding `*p++`** - it advances the pointer, it does not increment the value. Use `(*p)++` to increment the value.
 
 **Key points:**
 - `&` gives an address; `*` follows an address to its value.
@@ -740,7 +740,7 @@ The book stresses that a pointer bug is hard to find because the program often a
 === Call by Value vs Call by Reference
 difficulty: easy
 ---
-When you call a function, the arguments must somehow be given to its parameters. C++ supports three ways of doing this: **call by value**, **call by reference using pointers** (the C way) and **call by reference using reference parameters** (the C++ way). Knowing the difference — and the classic `swap()` example — is essential.
+When you call a function, the arguments must somehow be given to its parameters. C++ supports three ways of doing this: **call by value**, **call by reference using pointers** (the C way) and **call by reference using reference parameters** (the C++ way). Knowing the difference - and the classic `swap()` example - is essential.
 
 ### Call by value
 By default C++ uses call by value: the **value** of each argument is **copied** into the parameter. The function works on its own copy, so changes do not affect the caller's variable.
@@ -800,7 +800,7 @@ flowchart LR
 Passing **addresses** (`&x`) lets the function reach back and change the caller's variables through `*a`. The pointer itself is still passed by value, but since it is a copy of an *address*, it reaches the same memory. This is how C functions such as `scanf()` return values through their arguments.
 
 ### Call by reference with reference parameters
-C++ adds **reference parameters**, declared with `&` in the parameter list. Inside the function the parameter is simply another name (an alias) for the argument — no `*` and no `&` are needed when calling. The compiler handles the addresses for you, so the code is cleaner and you cannot accidentally pass a null pointer.
+C++ adds **reference parameters**, declared with `&` in the parameter list. Inside the function the parameter is simply another name (an alias) for the argument - no `*` and no `&` are needed when calling. The compiler handles the addresses for you, so the code is cleaner and you cannot accidentally pass a null pointer.
 
 ### Which one to use?
 | Situation | Best choice |
@@ -889,7 +889,7 @@ double average(int arr[], int n);   // prototype: parameter names are optional
 
 Standard library prototypes come from headers, which is why you `#include <cmath>` before calling `sqrt()`.
 
-### argc and argv — arguments to main()
+### argc and argv - arguments to main()
 Information can be passed to a program from the command line. `main()` can receive it through two parameters:
 
 ```cpp
@@ -916,7 +916,7 @@ int main(int argc, char *argv[])
 - Numbers arrive as text and must be converted with `atoi()`, `atof()` or `stoi()`.
 
 ### What does main() return?
-`main()` returns an `int` to the calling process (usually the operating system). By convention 0 (or `EXIT_SUCCESS`) means success and non-zero means failure — shell scripts and build tools check this value.
+`main()` returns an `int` to the calling process (usually the operating system). By convention 0 (or `EXIT_SUCCESS`) means success and non-zero means failure - shell scripts and build tools check this value.
 
 **Key points:**
 - Every function must be declared (prototyped) before use in C++.
@@ -927,7 +927,7 @@ int main(int argc, char *argv[])
 === References in C++ (Reference vs Pointer)
 difficulty: medium
 ---
-A **reference** is an **alias** — another name for an existing variable. It is essentially an implicit pointer: under the hood the compiler usually implements it with an address, but in your code you use it exactly like the original variable. References can be used in three ways: as **function parameters**, as **function return values**, and as **independent references**.
+A **reference** is an **alias** - another name for an existing variable. It is essentially an implicit pointer: under the hood the compiler usually implements it with an address, but in your code you use it exactly like the original variable. References can be used in three ways: as **function parameters**, as **function return values**, and as **independent references**.
 
 ### Reference parameters
 Covered in "Call by Value vs Call by Reference": `void f(int &x)` lets the function change the caller's variable directly, without pointer syntax.
@@ -986,7 +986,7 @@ An independent reference must be initialized when it is declared and can never b
 - A reference must be initialized (except class members, which are initialized in the constructor, and parameters/return values, which are bound at the call).
 - There are no null references.
 
-### Pointer vs reference — the classic comparison
+### Pointer vs reference - the classic comparison
 
 | | Pointer | Reference |
 |---|---|---|
@@ -1047,7 +1047,7 @@ int main()
 ```
 
 Important details:
-- `inline` is a **request, not a command**. The compiler may refuse — typically for functions with loops, recursion, `static` variables or a large body — and it may also inline functions you did not mark.
+- `inline` is a **request, not a command**. The compiler may refuse - typically for functions with loops, recursion, `static` variables or a large body - and it may also inline functions you did not mark.
 - Inlining trades **speed for size**: each call site gets a copy of the code, so inlining large functions makes the executable bigger and can even slow it down (worse cache behaviour).
 - Any member function **defined inside a class declaration** is automatically inline. This is why short getters and setters are usually written inside the class.
 
@@ -1092,8 +1092,8 @@ i = 7
 ```
 
 The two macro bugs shown here are classic interview material:
-1. **Operator precedence** — without parentheses around every parameter and the whole body, the expanded text groups incorrectly.
-2. **Multiple evaluation** — an argument with a side effect (`i++`) is pasted, and therefore executed, more than once.
+1. **Operator precedence** - without parentheses around every parameter and the whole body, the expanded text groups incorrectly.
+2. **Multiple evaluation** - an argument with a side effect (`i++`) is pasted, and therefore executed, more than once.
 
 ### Inline function vs macro
 
@@ -1110,7 +1110,7 @@ The two macro bugs shown here are classic interview material:
 - `inline` removes call overhead for small, frequently called functions.
 - It is only a hint; the compiler decides.
 - Functions defined inside a class body are implicitly inline.
-- Prefer inline functions (and `const`/`constexpr`) over macros — they are type-safe and evaluate arguments once.
+- Prefer inline functions (and `const`/`constexpr`) over macros - they are type-safe and evaluate arguments once.
 
 === Structures, Unions, Enumerations and typedef
 difficulty: easy
@@ -1155,12 +1155,12 @@ int main()
 }
 ```
 
-Members are accessed with the **dot operator** (`a.roll`) on an object and with the **arrow operator** (`p->roll`) through a pointer. Assigning one structure to another copies all members, including arrays inside it. Passing a whole structure **by value** copies it too, which is slow for large structures — pass a pointer or a reference instead.
+Members are accessed with the **dot operator** (`a.roll`) on an object and with the **arrow operator** (`p->roll`) through a pointer. Assigning one structure to another copies all members, including arrays inside it. Passing a whole structure **by value** copies it too, which is slow for large structures - pass a pointer or a reference instead.
 
 **Structure padding:** `sizeof(Student)` is often larger than the sum of its members' sizes, because the compiler inserts padding bytes so that each member is properly aligned in memory. Ordering members from largest to smallest can reduce the padding.
 
 ### struct vs class in C++
-In C++ a structure can have member functions, constructors, access specifiers and inheritance — it is a class. The **only** difference is the default access:
+In C++ a structure can have member functions, constructors, access specifiers and inheritance - it is a class. The **only** difference is the default access:
 
 | | `struct` | `class` |
 |---|---|---|
@@ -1195,7 +1195,7 @@ int main()
 Unions are used to save memory (for example in a node that stores *either* an integer or a string) and for low-level byte manipulation. Reading a member other than the one last written is technically undefined behaviour in C++; modern code uses `std::variant` for type-safe unions.
 
 ### Bit-fields
-A **bit-field** lets a structure member occupy a specified number of bits — useful for hardware registers or packing flags:
+A **bit-field** lets a structure member occupy a specified number of bits - useful for hardware registers or packing flags:
 
 ```cpp
 struct Status {
@@ -1238,9 +1238,9 @@ using ll = long long;     // modern C++ equivalent
 === The Preprocessor: #define, Macros, #include and Conditional Compilation
 difficulty: medium
 ---
-The **preprocessor** runs before the compiler. It reads lines that begin with `#` — **directives** — and transforms the source text: pasting header files, replacing macros and removing code that should not be compiled. The directives are `#define`, `#undef`, `#include`, `#if`, `#ifdef`, `#ifndef`, `#else`, `#elif`, `#endif`, `#error`, `#line` and `#pragma`.
+The **preprocessor** runs before the compiler. It reads lines that begin with `#` - **directives** - and transforms the source text: pasting header files, replacing macros and removing code that should not be compiled. The directives are `#define`, `#undef`, `#include`, `#if`, `#ifdef`, `#ifndef`, `#else`, `#elif`, `#endif`, `#error`, `#line` and `#pragma`.
 
-### #define — macro substitution
+### #define - macro substitution
 `#define` tells the preprocessor to replace every later occurrence of a name with a piece of text:
 
 ```cpp
@@ -1251,9 +1251,9 @@ The **preprocessor** runs before the compiler. It reads lines that begin with `#
 double a = AREA(2.0);                // becomes (3.14159 * (2.0) * (2.0))
 ```
 
-Because it is plain text replacement, a macro has **no type and no scope**, and the compiler never sees its name — error messages refer to the replaced text. Always wrap macro parameters and the whole body in parentheses (see [Inline Functions vs Macros](/student/interview-prep/guides/cpp/inline-functions-vs-macros) for what goes wrong otherwise). In C++, prefer `const`/`constexpr` for constants and inline functions or templates for function-like macros.
+Because it is plain text replacement, a macro has **no type and no scope**, and the compiler never sees its name - error messages refer to the replaced text. Always wrap macro parameters and the whole body in parentheses (see [Inline Functions vs Macros](/student/interview-prep/guides/cpp/inline-functions-vs-macros) for what goes wrong otherwise). In C++, prefer `const`/`constexpr` for constants and inline functions or templates for function-like macros.
 
-### #include — two forms
+### #include - two forms
 
 ```cpp
 #include <iostream>    // search the standard system directories
@@ -1291,12 +1291,12 @@ int main()
 }
 ```
 
-- `#if expr` — compiles the block if the constant expression is non-zero.
-- `#ifdef NAME` / `#ifndef NAME` — compiles if the macro is / is not defined.
+- `#if expr` - compiles the block if the constant expression is non-zero.
+- `#ifdef NAME` / `#ifndef NAME` - compiles if the macro is / is not defined.
 - `#elif` and `#else` work like `else if` and `else`; every `#if` needs an `#endif`.
 - `defined(NAME)` can be combined with `&&` and `||` inside `#if`.
 
-### Include guards — the most common use
+### Include guards - the most common use
 If a header is included twice in one translation unit (directly or through other headers), its classes would be defined twice and compilation fails. Include guards prevent this:
 
 ```cpp
@@ -1346,7 +1346,7 @@ cout << "Error in " << __FILE__ << " at line " << __LINE__ << "\n";
 === Dynamic Memory Allocation: new and delete vs malloc and free
 difficulty: medium
 ---
-Variables declared normally have their size fixed at compile time and live on the **stack** (locals) or in static memory (globals). When a program needs memory whose size is only known at run time — an array whose length the user types in, or the nodes of a linked list — it allocates it from the **heap** (free store) using **dynamic allocation**. C++ provides two operators for this: **`new`** and **`delete`**.
+Variables declared normally have their size fixed at compile time and live on the **stack** (locals) or in static memory (globals). When a program needs memory whose size is only known at run time - an array whose length the user types in, or the nodes of a linked list - it allocates it from the **heap** (free store) using **dynamic allocation**. C++ provides two operators for this: **`new`** and **`delete`**.
 
 ```cpp
 #include <iostream>
@@ -1387,7 +1387,7 @@ flowchart LR
     P --> A
 ```
 
-The pointer variable itself lives on the stack, but the memory it points to lives on the heap and stays allocated until you `delete` it — even after the function that allocated it returns.
+The pointer variable itself lives on the stack, but the memory it points to lives on the heap and stays allocated until you `delete` it - even after the function that allocated it returns.
 
 ### Allocating objects
 When `new` allocates an object of a class, it **calls the constructor**; `delete` **calls the destructor** before freeing the memory. This is the main reason C++ has its own operators instead of using C's `malloc()`.
@@ -1413,7 +1413,7 @@ int main()
 }
 ```
 
-### new/delete vs malloc/free — a top interview question
+### new/delete vs malloc/free - a top interview question
 
 | | `new` / `delete` | `malloc()` / `free()` |
 |---|---|---|
@@ -1424,7 +1424,7 @@ int main()
 | On failure | Throws `std::bad_alloc` | Returns `NULL` |
 | Initialization | `new int(5)`, `new T(args)` | None (`calloc` zeroes) |
 
-Never mix them: memory from `new` must be released with `delete`, memory from `new[]` with `delete[]`, and memory from `malloc` with `free`. Using `delete` on an array allocated with `new[]` is undefined behaviour — the destructors of all but the first element may not run.
+Never mix them: memory from `new` must be released with `delete`, memory from `new[]` with `delete[]`, and memory from `malloc` with `free`. Using `delete` on an array allocated with `new[]` is undefined behaviour - the destructors of all but the first element may not run.
 
 ### Handling allocation failure
 Standard C++ `new` throws a `bad_alloc` exception when memory runs out. If you prefer a null pointer, use the **nothrow** form:
@@ -1439,10 +1439,10 @@ if (!big) cout << "Allocation failed\n";
 A special form, **placement new**, constructs an object at a memory address you already own, without allocating: `new (buffer) T(args)`. It is used in memory pools and in the implementation of containers such as `vector`.
 
 ### Common dynamic memory bugs
-1. **Memory leak** — forgetting `delete`, or losing the only pointer (`p = new int; p = new int;`).
-2. **Dangling pointer** — using a pointer after `delete`.
-3. **Double delete** — deleting the same memory twice (crash or heap corruption). Setting the pointer to `nullptr` after deleting makes a second `delete` harmless.
-4. **Mismatched forms** — `delete` vs `delete[]`, or `free` on `new`ed memory.
+1. **Memory leak** - forgetting `delete`, or losing the only pointer (`p = new int; p = new int;`).
+2. **Dangling pointer** - using a pointer after `delete`.
+3. **Double delete** - deleting the same memory twice (crash or heap corruption). Setting the pointer to `nullptr` after deleting makes a second `delete` harmless.
+4. **Mismatched forms** - `delete` vs `delete[]`, or `free` on `new`ed memory.
 
 In modern C++ you rarely write `new`/`delete` by hand: use `std::vector` for dynamic arrays and smart pointers (`std::unique_ptr`, `std::shared_ptr`) for single objects, so memory is released automatically (RAII).
 
@@ -1450,7 +1450,7 @@ In modern C++ you rarely write `new`/`delete` by hand: use `std::vector` for dyn
 - `new` allocates on the heap and calls constructors; `delete` calls destructors and frees.
 - Use `delete[]` for arrays allocated with `new[]`.
 - `new` throws `bad_alloc` on failure; `new (nothrow)` returns `nullptr`.
-- Every `new` needs exactly one matching `delete` — or let a smart pointer handle it.
+- Every `new` needs exactly one matching `delete` - or let a smart pointer handle it.
 
 === Function Overloading, Default Arguments and Ambiguity
 difficulty: medium
@@ -1474,12 +1474,12 @@ int main()
 }
 ```
 
-The functions must differ in the **number** or **types** of parameters. **Return type alone is not enough** — `int f(int)` and `double f(int)` cannot coexist, because the compiler could not tell from a call like `f(3);` which one you meant.
+The functions must differ in the **number** or **types** of parameters. **Return type alone is not enough** - `int f(int)` and `double f(int)` cannot coexist, because the compiler could not tell from a call like `f(3);` which one you meant.
 
 How does the linker tell the versions apart if they have the same name? The compiler performs **name mangling**: it encodes the parameter types into each function's internal symbol name (something like `_Z4areai` and `_Z4areaii`). This is also why C functions must be declared `extern "C"` when called from C++.
 
 ### Overloading constructors
-Constructors are overloaded very often, so that objects can be created in different ways — for example a `Date` that can be built from three integers or from a string. This also lets you create both initialized and uninitialized objects, and arrays of objects (which need a constructor with no arguments).
+Constructors are overloaded very often, so that objects can be created in different ways - for example a `Date` that can be built from three integers or from a string. This also lets you create both initialized and uninitialized objects, and arrays of objects (which need a constructor with no arguments).
 
 ### Default function arguments
 A **default argument** is a value used when the caller does not supply one:
@@ -1541,7 +1541,7 @@ g(4, 5);        // OK: only the two-parameter version fits
 g(10);          // ERROR: both versions can be called with one argument
 ```
 
-The fix is always to make the intended call unambiguous — add an explicit cast (`myfunc(10.0f)`), rename one function, or remove the overlapping default.
+The fix is always to make the intended call unambiguous - add an explicit cast (`myfunc(10.0f)`), rename one function, or remove the overlapping default.
 
 **Key points:**
 - Overloads must differ in parameter number or types, not just return type.
@@ -1552,7 +1552,7 @@ The fix is always to make the intended call unambiguous — add an explicit cast
 === Operator Overloading
 difficulty: hard
 ---
-**Operator overloading** lets you define what operators such as `+`, `==`, `<<` or `[]` mean for objects of your own classes. It makes user-defined types feel like built-in ones: `c = a + b;` for complex numbers or matrices is far more readable than `c = a.add(b);`. It is closely related to function overloading — an overloaded operator is just a function named `operator+`, `operator==`, and so on.
+**Operator overloading** lets you define what operators such as `+`, `==`, `<<` or `[]` mean for objects of your own classes. It makes user-defined types feel like built-in ones: `c = a + b;` for complex numbers or matrices is far more readable than `c = a.add(b);`. It is closely related to function overloading - an overloaded operator is just a function named `operator+`, `operator==`, and so on.
 
 The book uses a `loc` class that stores a longitude and latitude. Here is an expanded version:
 
@@ -1636,7 +1636,7 @@ int main()
 Friend versions are **required** when the left operand is not an object of your class. `2 * ob4` would be `2.operator*(ob4)`, which is impossible because `2` is an `int`. Likewise `cout << ob` needs a non-member `operator<<` because the left operand is `cout`, an `ostream`.
 
 ### Prefix vs postfix ++
-C++ distinguishes them with a **dummy `int` parameter**: `operator++()` is prefix and `operator++(int)` is postfix. Prefix returns a reference to the updated object; postfix saves a copy, increments, and returns the copy — that extra copy is why prefix is preferred for iterators.
+C++ distinguishes them with a **dummy `int` parameter**: `operator++()` is prefix and `operator++(int)` is postfix. Prefix returns a reference to the updated object; postfix saves a copy, increments, and returns the copy - that extra copy is why prefix is preferred for iterators.
 
 ### Overloading [ ] and ( )
 `operator[]` should return a **reference** so that it can be used on the left of an assignment, and it is the natural place for bounds checking:
@@ -1653,14 +1653,14 @@ public:
 // arr[3] = 7;   works because operator[] returns int&
 ```
 
-Overloading `()` creates a **function object (functor)** — an object that can be called like a function, used heavily with STL algorithms. `operator->` is overloaded by smart pointers.
+Overloading `()` creates a **function object (functor)** - an object that can be called like a function, used heavily with STL algorithms. `operator->` is overloaded by smart pointers.
 
 ### Restrictions
 - You **cannot** change an operator's precedence, associativity or number of operands.
 - You **cannot** create new operators (no `**` for power).
 - These operators **cannot** be overloaded: `.` `::` `.*` `?:` and `sizeof`.
 - `=`, `()`, `[]` and `->` must be member functions.
-- At least one operand must be a user-defined type — you cannot redefine `+` for two `int`s.
+- At least one operand must be a user-defined type - you cannot redefine `+` for two `int`s.
 - Keep the usual meaning: overloading `+` to subtract is legal but terrible design.
 
 Remember that the assignment operator `=` is generated automatically (memberwise copy). For classes that manage dynamic memory you must overload it yourself together with the copy constructor (see [Copy Constructor, Deep Copy and Shallow Copy](/student/interview-prep/guides/oop/copy-constructor-deep-copy-and-shallow-copy)).
@@ -1712,7 +1712,7 @@ int main()
 }
 ```
 
-**How it works:** the line `template <class X>` tells the compiler that `X` is a type to be filled in later (`typename` can be used instead of `class` — they mean the same here). The function itself is only a pattern; no code exists until it is used. When the compiler sees `swapargs(i, j)` it **deduces** that `X` is `int` and **instantiates** a real function with `X` replaced by `int`. Each such generated version is called a **specialization** or **instantiation**.
+**How it works:** the line `template <class X>` tells the compiler that `X` is a type to be filled in later (`typename` can be used instead of `class` - they mean the same here). The function itself is only a pattern; no code exists until it is used. When the compiler sees `swapargs(i, j)` it **deduces** that `X` is `int` and **instantiates** a real function with `X` replaced by `int`. Each such generated version is called a **specialization** or **instantiation**.
 
 ```mermaid
 flowchart TB
@@ -1780,7 +1780,7 @@ void bubble(T *items, int count)
 }
 ```
 
-It sorts `int` arrays, `double` arrays, `string` arrays — and arrays of your own class, as long as it overloads `operator>`.
+It sorts `int` arrays, `double` arrays, `string` arrays - and arrays of your own class, as long as it overloads `operator>`.
 
 ### Templates vs overloading vs macros
 - **Overloaded functions** can do *different* things for different types; a **template** does the *same* thing for every type.
@@ -1798,7 +1798,7 @@ It sorts `int` arrays, `double` arrays, `string` arrays — and arrays of your o
 === Class Templates (Generic Classes)
 difficulty: hard
 ---
-Just as functions can be generic, so can classes. A **class template** defines all the algorithms of a class once, while the actual type of data it stores is supplied when an object is created. This is perfect for **container classes** — stacks, queues, linked lists, arrays — whose logic does not depend on what they hold. Every STL container (`vector<int>`, `map<string,int>` ...) is a class template.
+Just as functions can be generic, so can classes. A **class template** defines all the algorithms of a class once, while the actual type of data it stores is supplied when an object is created. This is perfect for **container classes** - stacks, queues, linked lists, arrays - whose logic does not depend on what they hold. Every STL container (`vector<int>`, `map<string,int>` ...) is a class template.
 
 The book builds a generic stack. Here it is with a few improvements:
 
@@ -1943,9 +1943,9 @@ difficulty: medium
 **Exception handling** is C++'s structured way of dealing with run-time errors such as division by zero, invalid input, a failed memory allocation or a file that will not open. Instead of every function returning an error code that every caller must remember to check, the code that detects a problem **throws** an exception, and control jumps to the nearest matching **handler** somewhere up the call chain.
 
 C++ exception handling uses three keywords:
-- **`try`** — a block of code that is monitored for exceptions.
-- **`throw`** — signals that an error has occurred, sending an exception object.
-- **`catch`** — a handler that receives the exception if its parameter type matches.
+- **`try`** - a block of code that is monitored for exceptions.
+- **`throw`** - signals that an error has occurred, sending an exception object.
+- **`catch`** - a handler that receives the exception if its parameter type matches.
 
 ```cpp
 #include <iostream>
@@ -1982,7 +1982,7 @@ Caught: Division by zero!
 End
 ```
 
-When `throw` executes, the rest of the `try` block is skipped and control transfers to the first `catch` whose type matches. After the handler finishes, the program continues with the statement **after** the whole try/catch — it does **not** go back to the point of the throw. If no handler matches anywhere, the program calls **`terminate()`**, which by default ends the program abnormally.
+When `throw` executes, the rest of the `try` block is skipped and control transfers to the first `catch` whose type matches. After the handler finishes, the program continues with the statement **after** the whole try/catch - it does **not** go back to the point of the throw. If no handler matches anywhere, the program calls **`terminate()`**, which by default ends the program abnormally.
 
 ### Stack unwinding
 If the throw happens deep inside several nested function calls, C++ **unwinds the stack**: it leaves each function in turn, running the **destructors of all local objects** as it goes, until it reaches a matching handler. This is why resources owned by objects (RAII) are released safely even when errors occur.
@@ -1995,7 +1995,7 @@ flowchart BT
 ```
 
 ### Catching class types and multiple handlers
-You can throw any type — `int`, `const char*` or, best of all, an **object of a class**, which can carry detailed information about the error:
+You can throw any type - `int`, `const char*` or, best of all, an **object of a class**, which can carry detailed information about the error:
 
 ```cpp
 #include <iostream>
@@ -2044,7 +2044,7 @@ Short by 400
 
 Handlers are checked **in order**, and the first match wins. `catch (...)` (with a literal ellipsis) catches every type of exception, so it should come last.
 
-### Handling derived-class exceptions — order matters
+### Handling derived-class exceptions - order matters
 A `catch` for a **base class** also matches any **derived class** object. So handlers for derived classes must come **before** handlers for their base classes, otherwise the derived handler is unreachable:
 
 ```cpp
@@ -2058,7 +2058,7 @@ catch (Base &b)    { cout << "Caught Base\n"; }
 
 The standard exceptions form such a hierarchy: `exception` is the root, with `logic_error` (`invalid_argument`, `out_of_range`...), `runtime_error` (`overflow_error`...), `bad_alloc` (thrown by `new`) and `bad_cast` (thrown by `dynamic_cast` on references). Catching `const exception &e` handles all of them, and `e.what()` returns a description.
 
-Always **catch by reference** — catching by value copies the object and *slices* away the derived part.
+Always **catch by reference** - catching by value copies the object and *slices* away the derived part.
 
 ### Rethrowing an exception
 A handler can do partial work (such as logging) and pass the exception on with a bare `throw;`:
@@ -2079,7 +2079,7 @@ Older C++ allowed `void f() throw(int, char);` to list allowed exception types. 
 ### Important rules
 - **Never let an exception escape a destructor**: if a destructor throws during stack unwinding, `terminate()` is called.
 - A constructor has no return value, so throwing is the standard way to report that construction failed. The destructor of a partially constructed object does not run, but its fully built members are destroyed.
-- Exceptions are for **exceptional** situations, not normal control flow — throwing is relatively expensive.
+- Exceptions are for **exceptional** situations, not normal control flow - throwing is relatively expensive.
 
 **Key points:**
 - `try` monitors, `throw` signals, `catch` handles.
@@ -2091,7 +2091,7 @@ Older C++ allowed `void f() throw(int, char);` to list allowed exception types. 
 === Namespaces and the std Namespace
 difficulty: easy
 ---
-In a large program built from many libraries, two pieces of code may easily use the same name — two different `log()` functions, or two classes called `Matrix`. Before namespaces, all global names lived in one shared space and such **name collisions** were a constant problem. A **namespace** creates a named **declarative region** so that identically named things in different namespaces do not conflict.
+In a large program built from many libraries, two pieces of code may easily use the same name - two different `log()` functions, or two classes called `Matrix`. Before namespaces, all global names lived in one shared space and such **name collisions** were a constant problem. A **namespace** creates a named **declarative region** so that identically named things in different namespaces do not conflict.
 
 ```cpp
 #include <iostream>
@@ -2130,12 +2130,12 @@ cout << grow(200);          // OK
 ```
 
 ### The std namespace
-The entire C++ standard library — `cout`, `cin`, `string`, `vector`, `sort` and so on — is declared inside the namespace **`std`**. That is why programs either write `std::cout` or start with `using namespace std;`.
+The entire C++ standard library - `cout`, `cin`, `string`, `vector`, `sort` and so on - is declared inside the namespace **`std`**. That is why programs either write `std::cout` or start with `using namespace std;`.
 
 **Interview point:** `using namespace std;` is fine in small programs and in `.cpp` files, but you should **never put it in a header file**. Every file that includes the header would have the whole standard library dumped into its global scope, which can cause collisions with the user's own names (for example a user function called `count` or `distance`). In larger code, prefer `std::` or individual using-declarations.
 
 ### Namespaces are open
-A namespace can be split across several places — even several files. Later blocks with the same name add to it:
+A namespace can be split across several places - even several files. Later blocks with the same name add to it:
 
 ```cpp
 namespace Utils { int a; }
@@ -2172,7 +2172,7 @@ This is the modern C++ replacement for declaring global variables and functions 
 
 ### Rules
 - Namespaces must be declared at global scope or inside another namespace, not inside a function.
-- `::name` with nothing before it refers to the **global** namespace — useful when a local variable hides a global one.
+- `::name` with nothing before it refers to the **global** namespace - useful when a local variable hides a global one.
 
 **Key points:**
 - Namespaces prevent name collisions by grouping names into named regions.
@@ -2185,7 +2185,7 @@ difficulty: hard
 ---
 C++ supports the old C-style cast `(type) expr`, but it also provides **four casting operators** that make the *intent* of a conversion explicit and let the compiler catch misuse. Together with **Run-Time Type Identification (RTTI)**, they are a common topic in interviews for experienced roles.
 
-### static_cast — ordinary, compile-time-checked conversions
+### static_cast - ordinary, compile-time-checked conversions
 Use `static_cast` for "normal" conversions the compiler can check: between numeric types, from `void*` to a typed pointer, and **up or down** a class hierarchy when you are sure of the type. No run-time check is made.
 
 ```cpp
@@ -2196,7 +2196,7 @@ void *vp = &total;
 int *ip = static_cast<int*>(vp);
 ```
 
-### dynamic_cast — safe downcasting at run time
+### dynamic_cast - safe downcasting at run time
 `dynamic_cast` converts a pointer or reference to a base class into a pointer or reference to a derived class, **checking at run time** whether the object really is of that type. It works only with **polymorphic** classes (classes that have at least one virtual function).
 - With pointers, a failed cast returns **`nullptr`**.
 - With references, a failed cast throws **`std::bad_cast`**.
@@ -2246,7 +2246,7 @@ int main()
 
 The `dynamic_cast` succeeds for the `Circle` and returns `nullptr` for the `Square`, so the radius is printed only once. (The exact text from `typeid(...).name()` depends on the compiler.)
 
-### const_cast — add or remove const
+### const_cast - add or remove const
 `const_cast` is the only cast that can remove `const` (or `volatile`). It is mainly used to call an old API that takes a non-const pointer but does not actually modify the data:
 
 ```cpp
@@ -2257,7 +2257,7 @@ legacyPrint(const_cast<char*>(msg));
 
 Modifying an object that was **originally declared const** through such a pointer is undefined behaviour.
 
-### reinterpret_cast — reinterpret the bits
+### reinterpret_cast - reinterpret the bits
 `reinterpret_cast` converts between unrelated pointer types, or between pointers and integers. It is inherently non-portable and is used for low-level work such as hardware access or serialization:
 
 ```cpp
@@ -2273,12 +2273,12 @@ char *bytes = reinterpret_cast<char*>(&x);    // view the int as raw bytes
 | `dynamic_cast` | Run time | Safe downcast in polymorphic hierarchies |
 | `const_cast` | Compile time | Adding or removing `const` |
 | `reinterpret_cast` | None | Low-level bit reinterpretation |
-| C-style `(T)x` | None | Silently tries static, const and reinterpret casts — avoid in C++ |
+| C-style `(T)x` | None | Silently tries static, const and reinterpret casts - avoid in C++ |
 
 The C-style cast is dangerous precisely because it silently does whatever it takes, including a `reinterpret_cast` or casting away `const`. The named casts are also easy to search for in a codebase.
 
 ### RTTI and typeid
-**Run-Time Type Identification** lets a program find the actual type of an object while it runs — which matters with polymorphism, because a `Shape*` may point to a `Circle`, a `Square` or anything else derived from `Shape`. Include `<typeinfo>` and use `typeid(expr)`, which returns a `type_info` object that can be compared with `==` and `!=` and has a `name()` member:
+**Run-Time Type Identification** lets a program find the actual type of an object while it runs - which matters with polymorphism, because a `Shape*` may point to a `Circle`, a `Square` or anything else derived from `Shape`. Include `<typeinfo>` and use `typeid(expr)`, which returns a `type_info` object that can be compared with `==` and `!=` and has a `name()` member:
 
 ```cpp
 if (typeid(*sp) == typeid(Circle)) cout << "It's a circle\n";
@@ -2334,10 +2334,10 @@ int main()
 }
 ```
 
-**Rule of thumb:** make every member function that does not change the object `const`. If you forget, your class cannot be used with const references — and much of the standard library passes objects that way.
+**Rule of thumb:** make every member function that does not change the object `const`. If you forget, your class cannot be used with const references - and much of the standard library passes objects that way.
 
-### mutable — an exception to const
-Sometimes a member is an implementation detail that may change even in a const function — a cache, a counter of how many times something was accessed, or a mutex. Declaring it **`mutable`** allows a const member function to modify it:
+### mutable - an exception to const
+Sometimes a member is an implementation detail that may change even in a const function - a cache, a counter of how many times something was accessed, or a mutex. Declaring it **`mutable`** allows a const member function to modify it:
 
 ```cpp
 class Document {
@@ -2355,7 +2355,7 @@ public:
 
 The object is still logically unchanged from the user's point of view (its "observable state" is the same), which is the idea behind const: **logical constness**, not bit-for-bit constness.
 
-### explicit constructors — stopping silent conversions
+### explicit constructors - stopping silent conversions
 A constructor that can be called with **one argument** also acts as an **implicit conversion** from that argument's type to the class type:
 
 ```cpp
@@ -2390,9 +2390,9 @@ int main()
 }
 ```
 
-Silent conversions can hide bugs — passing a plain number where a distance was expected compiles happily. Marking single-argument constructors **`explicit`** forces the caller to write the conversion. The standard library does this for e.g. `vector(size_t n)`, so `vector<int> v = 10;` is an error.
+Silent conversions can hide bugs - passing a plain number where a distance was expected compiles happily. Marking single-argument constructors **`explicit`** forces the caller to write the conversion. The standard library does this for e.g. `vector(size_t n)`, so `vector<int> v = 10;` is an error.
 
-### Conversion functions — converting the other way
+### Conversion functions - converting the other way
 A constructor converts *into* your class. A **conversion function** converts an object of your class *into* another type. It is written as `operator type()` with no return type and no parameters:
 
 ```cpp
@@ -2408,7 +2408,7 @@ double d = f;            // calls operator double(): 0.75
 double x = f * 2;        // f converted to double first: 1.5
 ```
 
-Conversion functions can also be `explicit` (C++11). A typical example is `explicit operator bool()`, which lets an object be used in `if (obj)` without allowing accidental arithmetic — this is how streams (`if (cin)`) and smart pointers work.
+Conversion functions can also be `explicit` (C++11). A typical example is `explicit operator bool()`, which lets an object be used in `if (obj)` without allowing accidental arithmetic - this is how streams (`if (cin)`) and smart pointers work.
 
 **Key points:**
 - Mark member functions that do not modify the object as `const`; only those can be called on const objects.
@@ -2419,7 +2419,7 @@ Conversion functions can also be `explicit` (C++11). A typical example is `expli
 === STL Overview: Containers, Iterators and Algorithms
 difficulty: medium
 ---
-The **Standard Template Library (STL)** is a collection of general-purpose template classes and functions that implement the most common data structures and algorithms. Because it is built from templates, it works with any type — including your own classes. In coding interviews you are expected to use it fluently instead of writing your own linked lists and sorts.
+The **Standard Template Library (STL)** is a collection of general-purpose template classes and functions that implement the most common data structures and algorithms. Because it is built from templates, it works with any type - including your own classes. In coding interviews you are expected to use it fluently instead of writing your own linked lists and sorts.
 
 The STL is built on three core components:
 
@@ -2431,8 +2431,8 @@ flowchart LR
 
 1. **Containers** are objects that hold other objects.
    - **Sequence containers:** `vector` (dynamic array), `deque` (double-ended queue), `list` (doubly linked list).
-   - **Associative containers:** `set`, `multiset`, `map`, `multimap` — keep elements sorted by key (implemented as balanced binary search trees, typically red-black trees). C++11 added the hash-based `unordered_set` and `unordered_map`.
-   - **Container adaptors:** `stack`, `queue`, `priority_queue` — restricted interfaces built on top of another container.
+   - **Associative containers:** `set`, `multiset`, `map`, `multimap` - keep elements sorted by key (implemented as balanced binary search trees, typically red-black trees). C++11 added the hash-based `unordered_set` and `unordered_map`.
+   - **Container adaptors:** `stack`, `queue`, `priority_queue` - restricted interfaces built on top of another container.
 2. **Algorithms** act on containers: sorting, searching, counting, transforming, reversing, and many more. They live in `<algorithm>` and work on **ranges** given as a pair of iterators.
 3. **Iterators** are objects that act like pointers: you can dereference them (`*it`) and move them (`++it`) to cycle through a container. They are the glue that lets one algorithm work with every container.
 
@@ -2445,7 +2445,7 @@ Every container has `begin()`, which returns an iterator to the first element, a
 for (auto it = v.begin(); it != v.end(); ++it) cout << *it;
 ```
 
-Iterators come in categories: **random-access** (`vector`, `deque` — support `it + 5`), **bidirectional** (`list`, `set`, `map` — `++` and `--`), **forward**, **input** and **output**. An algorithm states which category it needs; for example `sort()` needs random-access iterators, which is why `list` has its own `sort()` member function.
+Iterators come in categories: **random-access** (`vector`, `deque` - support `it + 5`), **bidirectional** (`list`, `set`, `map` - `++` and `--`), **forward**, **input** and **output**. An algorithm states which category it needs; for example `sort()` needs random-access iterators, which is why `list` has its own `sort()` member function.
 
 ### A tour in one program
 
@@ -2507,7 +2507,7 @@ count of 2: 3
 found 5 at index 5
 ```
 
-### Choosing a container — the interview question
+### Choosing a container - the interview question
 
 | Need | Use | Why |
 |---|---|---|
@@ -2527,7 +2527,7 @@ int evens = count_if(v.begin(), v.end(),
                      [](int x) { return x % 2 == 0; });  // lambda predicate
 ```
 
-The book also covers `transform()` (apply a function to every element) and `remove()`/`replace()`. Note that `remove()` does not shrink the container — it moves the kept elements forward and returns the new logical end, so it is combined with `erase()` (the "erase-remove idiom").
+The book also covers `transform()` (apply a function to every element) and `remove()`/`replace()`. Note that `remove()` does not shrink the container - it moves the kept elements forward and returns the new logical end, so it is combined with `erase()` (the "erase-remove idiom").
 
 **Key points:**
 - STL = containers + iterators + algorithms, all templates.
@@ -2540,7 +2540,7 @@ difficulty: medium
 ---
 `vector`, `list` and `map` are the three containers the book covers in detail, and the ones interviewers ask about most: "How does a vector grow?", "When would you use a list instead?", "What is the complexity of map lookup?".
 
-### vector — a dynamic array
+### vector - a dynamic array
 A `vector` stores its elements in **contiguous memory**, like an array, but grows automatically as elements are added.
 
 ```cpp
@@ -2568,7 +2568,7 @@ int main()
 
 **How it grows:** a vector has a **size** (elements in use) and a **capacity** (space allocated). When `push_back` finds size == capacity, the vector allocates a *larger* block (typically 1.5x or 2x the old capacity), copies or moves every element into it, and frees the old block. Because the capacity grows geometrically, `push_back` is **amortized O(1)** even though an individual reallocation is O(n).
 
-**Important consequence — iterator invalidation:** after a reallocation, every pointer, reference and iterator into the old memory is **invalid**. Inserting or erasing in the middle also invalidates iterators after that point. Calling `v.reserve(n)` in advance avoids repeated reallocations when you know the final size.
+**Important consequence - iterator invalidation:** after a reallocation, every pointer, reference and iterator into the old memory is **invalid**. Inserting or erasing in the middle also invalidates iterators after that point. Calling `v.reserve(n)` in advance avoids repeated reallocations when you know the final size.
 
 | Operation | vector complexity |
 |---|---|
@@ -2577,7 +2577,7 @@ int main()
 | `insert` / `erase` in the middle | O(n) |
 | `find` (unsorted) | O(n) |
 
-### list — a doubly linked list
+### list - a doubly linked list
 A `list` stores each element in a separate node with pointers to the previous and next node. It has **no random access** (`lst[3]` does not exist), but inserting or erasing anywhere is **O(1)** once you hold an iterator to the position, and doing so **never invalidates other iterators**.
 
 ```cpp
@@ -2605,9 +2605,9 @@ int main()
 
 `push_front()` and `push_back()` both run in constant time. `list` provides its own `sort()`, `merge()`, `reverse()`, `remove()` and `splice()` because the general algorithms either need random-access iterators or would be less efficient.
 
-**vector vs list:** in practice `vector` is faster for almost everything — even middle insertions for moderate sizes — because contiguous memory is cache-friendly. Choose `list` only when you need stable iterators or constant-time splicing of large sequences.
+**vector vs list:** in practice `vector` is faster for almost everything - even middle insertions for moderate sizes - because contiguous memory is cache-friendly. Choose `list` only when you need stable iterators or constant-time splicing of large sequences.
 
-### map — sorted key/value pairs
+### map - sorted key/value pairs
 A `map` stores **unique keys**, each associated with a value, kept **sorted by key**. It is usually implemented as a red-black tree, so lookup, insertion and deletion are **O(log n)**. Each element is a `pair<const Key, Value>`, accessed through `.first` and `.second`.
 
 ```cpp
@@ -2654,7 +2654,7 @@ contains cat? 1
 
 **The `operator[]` trap:** `freq["dog"]` *inserts* the key with a default value (0) if it is missing. To check whether a key exists without changing the map, use `find()` or `count()`.
 
-**Storing class objects:** a class used as a map **key** must support `operator<` (or you supply a comparison object), because the map orders keys. A class stored in a `vector` or `list` should have a default constructor, copy constructor and assignment operator available — the containers copy elements around.
+**Storing class objects:** a class used as a map **key** must support `operator<` (or you supply a comparison object), because the map orders keys. A class stored in a `vector` or `list` should have a default constructor, copy constructor and assignment operator available - the containers copy elements around.
 
 **map vs unordered_map:** `unordered_map` is a hash table with O(1) average lookup but no ordering and O(n) worst case. Use `map` when you need sorted iteration or range queries (`lower_bound`), `unordered_map` when you only need fast lookup.
 
@@ -2667,7 +2667,7 @@ contains cat? 1
 === The string Class
 difficulty: easy
 ---
-C++ supports two kinds of strings: the C-style **null-terminated character array**, and the standard library's **`string` class** (in `<string>`). The `string` class exists because null-terminated strings cannot be handled with normal operators — you cannot assign them with `=`, join them with `+` or compare them with `==` — and the C library functions such as `strcpy()` cannot protect against overflowing the array. A `string` manages its own memory and grows as needed.
+C++ supports two kinds of strings: the C-style **null-terminated character array**, and the standard library's **`string` class** (in `<string>`). The `string` class exists because null-terminated strings cannot be handled with normal operators - you cannot assign them with `=`, join them with `+` or compare them with `==` - and the C library functions such as `strcpy()` cannot protect against overflowing the array. A `string` manages its own memory and grows as needed.
 
 ```cpp
 #include <iostream>
@@ -2745,7 +2745,7 @@ int main()
 **`string::npos`** is a special value (the largest possible `size_t`) returned by `find` when nothing is found. Always compare with `npos` rather than with -1 or 0.
 
 ### Reading strings
-`cin >> s` reads only up to the first whitespace. To read a whole line, use `getline(cin, s)`. A classic bug: after `cin >> n;` the newline is still in the buffer, so a following `getline` reads an empty line — call `cin.ignore()` in between.
+`cin >> s` reads only up to the first whitespace. To read a whole line, use `getline(cin, s)`. A classic bug: after `cin >> n;` the newline is still in the buffer, so a following `getline` reads an empty line - call `cin.ignore()` in between.
 
 ### Strings are containers
 `string` behaves like an STL container of `char`: it has `begin()`, `end()`, `push_back()` and iterators, so all the algorithms work on it:
@@ -2758,7 +2758,7 @@ bool palindrome = (w == r);          // true
 sort(w.begin(), w.end());            // aaccerr
 ```
 
-You can also store strings in other containers — `vector<string>`, `map<string,int>` — which is extremely common in interview problems.
+You can also store strings in other containers - `vector<string>`, `map<string,int>` - which is extremely common in interview problems.
 
 **string vs char array:**
 - `string` grows automatically; a `char` array has a fixed size and can overflow.
@@ -2812,7 +2812,7 @@ int main()
 }
 ```
 
-Manipulators such as `setw()` (field width — applies to the next item only), `setprecision()`, `setfill()`, `fixed`, `hex`, `left` and `endl` are inserted directly into the stream. Formatting can also be controlled with member functions like `cout.width()`, `cout.precision()` and `cout.setf()`.
+Manipulators such as `setw()` (field width - applies to the next item only), `setprecision()`, `setfill()`, `fixed`, `hex`, `left` and `endl` are inserted directly into the stream. Formatting can also be controlled with member functions like `cout.width()`, `cout.precision()` and `cout.setf()`.
 
 **`endl` vs `"\n"`:** both end the line, but `endl` also **flushes** the buffer, which is slower in loops. Use `"\n"` unless you need the output to appear immediately.
 
@@ -2871,7 +2871,7 @@ int main()
 
 **Open modes** (combine with `|`): `ios::in` (read), `ios::out` (write), `ios::app` (append to the end), `ios::ate` (start at the end), `ios::trunc` (discard existing content), `ios::binary` (no character translation).
 
-**Checking for errors:** a stream converts to `false` when it has failed, so `if (!in)` checks whether the file opened and `while (in >> x)` loops until input fails. The member functions `good()`, `eof()`, `fail()` and `bad()` report the detailed state, and `clear()` resets it. Avoid `while (!in.eof())` — it usually processes the last item twice because `eof()` only becomes true *after* a read fails.
+**Checking for errors:** a stream converts to `false` when it has failed, so `if (!in)` checks whether the file opened and `while (in >> x)` loops until input fails. The member functions `good()`, `eof()`, `fail()` and `bad()` report the detailed state, and `clear()` resets it. Avoid `while (!in.eof())` - it usually processes the last item twice because `eof()` only becomes true *after* a read fails.
 
 ### Binary and random-access I/O
 For binary data use `read()` and `write()`, which transfer raw bytes, and open the file with `ios::binary`:
@@ -2885,7 +2885,7 @@ bout.write(reinterpret_cast<char*>(&r), sizeof(r));
 
 Random access moves the file position: `seekg()`/`tellg()` for the read ("get") pointer and `seekp()`/`tellp()` for the write ("put") pointer. Other useful functions: `get()`/`put()` for single characters, `getline()`, `ignore()`, `peek()` and `flush()`.
 
-Files are closed automatically when the stream object is destroyed — another example of RAII.
+Files are closed automatically when the stream object is destroyed - another example of RAII.
 
 **Key points:**
 - `cin`, `cout`, `cerr`, `clog` are opened automatically.

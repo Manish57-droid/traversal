@@ -14,7 +14,7 @@ const CATEGORY_LABELS: Record<AptitudeCategory, string> = {
 };
 
 function formatTime(seconds: number | null) {
-  if (seconds === null) return "—";
+  if (seconds === null) return "-";
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
   return `${m}m ${s}s`;
@@ -66,8 +66,8 @@ function TestDetail({ testId, classId }: { testId: string; classId: string }) {
   const avgScore =
     finishedCount > 0
       ? Math.round(
-          ((attempts!.filter((a) => a.score !== null).reduce((sum, a) => sum + (a.score ?? 0), 0)) / finishedCount) * 100
-        ) / 100
+        ((attempts!.filter((a) => a.score !== null).reduce((sum, a) => sum + (a.score ?? 0), 0)) / finishedCount) * 100
+      ) / 100
       : null;
   const distribution = attempts ? scoreDistribution(attempts) : [];
 
@@ -76,8 +76,8 @@ function TestDetail({ testId, classId }: { testId: string; classId: string }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-fg-muted">
           {released
-            ? "Results are released — students can see their full right/wrong review."
-            : "Results are not released yet — students only see their score."}
+            ? "Results are released - students can see their full right/wrong review."
+            : "Results are not released yet - students only see their score."}
         </p>
         <div className="flex shrink-0 items-center gap-2">
           <a
@@ -379,7 +379,7 @@ export default function AptitudeTestsPanel({ classId }: { classId: string }) {
             </div>
             {bank.length === 0 && (
               <p className="text-xs text-fg-subtle">
-                No questions in the Aptitude bank yet — add some from the Aptitude Questions page first.
+                No questions in the Aptitude bank yet - add some from the Aptitude Questions page first.
               </p>
             )}
             <div className="max-h-64 space-y-2 overflow-y-auto pr-1">

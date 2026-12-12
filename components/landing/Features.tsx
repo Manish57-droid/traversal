@@ -5,15 +5,16 @@ const FEATURES: { icon: LucideIcon; title: string; description: string }[] = [
     icon: Binary,
     title: "DSA Practice & Tracking",
     description:
-      "LeetCode, CodeChef, GfG, HackerRank — assigned by your teacher, tracked automatically the moment you check it off.",
+      "LeetCode, CodeChef, GfG, HackerRank - assigned by your teacher, tracked automatically the moment you check it off.",
   },
   {
     icon: Calculator,
     title: "Aptitude Practice",
     description:
-      "Quant, logical, and verbal MCQs by topic, with instant feedback that actually explains itself — plus timed tests your teacher assigns.",
+      "Quant, logical, and verbal MCQs by topic, with instant feedback that actually explains itself - plus timed tests your teacher assigns.",
   },
   {
+
     icon: Cpu,
     title: "Technical Round Practice",
     description:
@@ -23,19 +24,19 @@ const FEATURES: { icon: LucideIcon; title: string; description: string }[] = [
     icon: Briefcase,
     title: "Off-Campus Opportunities",
     description:
-      "Internships and jobs beyond your campus drive — filtered, tracked, and in one board instead of six browser tabs.",
+      "Internships and jobs beyond your campus drive - filtered, tracked, and in one board instead of six browser tabs.",
   },
   {
     icon: Flag,
     title: "Simulated Placement Drives",
     description:
-      "Timed, multi-round drives that mirror the real thing — aptitude, technical, coding, results, pass/fail gating and all.",
+      "Timed, multi-round drives that mirror the real thing - aptitude, technical, coding, results, pass/fail gating and all.",
   },
   {
     icon: LineChart,
     title: "Classroom & Progress Analytics",
     description:
-      "One rollup per class, per student — who's crushing it, who needs a nudge, at a glance.",
+      "One rollup per class, per student - who's crushing it, who needs a nudge, at a glance.",
   },
 ];
 
@@ -44,9 +45,9 @@ export default function Features() {
     <section id="features" className="scroll-mt-20 border-t border-line/70 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl text-fg sm:text-4xl">Everything placement season throws at you — in one place</h2>
+          <h2 className="font-display text-3xl text-fg sm:text-4xl">Everything placement season throws at you - in one place</h2>
           <p className="mt-4 text-base text-fg-muted">
-            Not just another DSA sheet. Practice, opportunities, and simulated drives — built
+            Not just another DSA sheet. Practice, opportunities, and simulated drives - built
             around how hiring actually works.
           </p>
         </div>

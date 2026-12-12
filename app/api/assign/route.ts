@@ -57,11 +57,11 @@ export async function POST(req: Request) {
 
   const supabase = supabaseAdmin();
 
-  // Authorization check — without this, any signed-in teacher could
+  // Authorization check - without this, any signed-in teacher could
   // assign into a class they don't own/collaborate on (or assign a
   // question set they didn't build) just by knowing/guessing its id.
   // Class access: owner, approved collaborator, or admin. Question
-  // sets are NOT part of the class-collaboration model in this pass —
+  // sets are NOT part of the class-collaboration model in this pass -
   // a collaborator can only assign sets they personally created, same
   // as before; sharing sets across collaborators is a separate,
   // unbuilt feature.

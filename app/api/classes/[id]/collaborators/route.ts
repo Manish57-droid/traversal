@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 import { getClassAuthorization, isAuthorized } from "@/lib/classAccess";
 
 // GET /api/classes/:id/collaborators -> approved collaborators on this
-// class (not the owner — the owner is classes.teacher_id, surfaced
+// class (not the owner - the owner is classes.teacher_id, surfaced
 // separately). Anyone authorized for the class (owner/collaborator/
 // admin) can see who else has access.
 export async function GET(req: Request, { params }: { params: { id: string } }) {

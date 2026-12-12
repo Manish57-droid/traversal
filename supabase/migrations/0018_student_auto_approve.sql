@@ -1,10 +1,10 @@
 -- ============================================================
--- 0018_student_auto_approve — 2026-09-22
+-- 0018_student_auto_approve - 2026-09-22
 -- Students no longer need admin approval to sign in: they can't see
 -- or do anything until they join a class with a code, so the pending-
 -- approval gate was only ever protecting teacher/admin-only actions,
 -- which students don't have. Teachers still require approval
--- (unchanged) — only the student branch of handle_new_user's status
+-- (unchanged) - only the student branch of handle_new_user's status
 -- decision changes, from 'pending' to 'approved'. Also backfills
 -- every already-pending student row to 'approved', so this applies
 -- retroactively to anyone stuck waiting under the old rule, not just

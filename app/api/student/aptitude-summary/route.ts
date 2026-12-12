@@ -5,7 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 // GET /api/student/aptitude-summary -> { attempted, total } for the
 // signed-in student's own aptitude practice, across every category.
 // Counts only (head: true), so this stays cheap regardless of how big
-// the aptitude bank grows — same posture as the DSA sheet needing the
+// the aptitude bank grows - same posture as the DSA sheet needing the
 // full bank, just without needing the actual rows here.
 export async function GET() {
   const user = await getCurrentAppUser();

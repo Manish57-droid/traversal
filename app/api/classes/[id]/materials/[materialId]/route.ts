@@ -7,7 +7,7 @@ const BUCKET = "class-materials";
 
 // DELETE /api/classes/[id]/materials/[materialId] -> teacher/admin
 // only, and only with class authorization. Removes the storage object
-// first, then the row — if the storage remove fails the DB row is
+// first, then the row - if the storage remove fails the DB row is
 // left in place rather than pointing at a file that's already gone.
 export async function DELETE(req: Request, { params }: { params: { id: string; materialId: string } }) {
   const user = await requireRole(["teacher", "admin"]).catch(() => null);

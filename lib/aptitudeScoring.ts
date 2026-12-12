@@ -17,7 +17,7 @@ interface TestRow {
 
 /**
  * The single place an Aptitude Test Mode attempt is ever scored and
- * closed out — mirrors lib/proctoredScoring.ts's finalizeAttempt, but
+ * closed out - mirrors lib/proctoredScoring.ts's finalizeAttempt, but
  * with no violation concept: status is derived purely from elapsed
  * time vs. the limit (in_progress -> submitted, or expired on
  * timeout), never from anything the client claims. Idempotent: if

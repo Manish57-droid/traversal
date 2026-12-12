@@ -5,7 +5,7 @@ import { newReportWorkbook, styleHeaderRow, safeFilenamePart, excelResponse } fr
 
 // GET /api/proctored-questions/export?setId=... or ?subjectId=...
 // -> downloads an .xlsx listing every question in the Set (or every
-// question under the Subject) for a teacher's own records/backup —
+// question under the Subject) for a teacher's own records/backup -
 // not a student-facing export, so correct answers and explanations
 // are included in full.
 export async function GET(req: Request) {

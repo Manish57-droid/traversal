@@ -1,23 +1,23 @@
 "use client";
 
-// Shared full per-question right/wrong + explanation review — used by
+// Shared full per-question right/wrong + explanation review - used by
 // both Proctored Tests and Aptitude Test Mode's review pages, once the
 // teacher has released results. Domain-specific gating/fetching stays
 // in the caller; this only renders the already-fetched data.
 export interface ReviewQuestion {
   id: string;
   prompt: string;
-  /** MCQ only — empty for a theory question. */
+  /** MCQ only - empty for a theory question. */
   options: string[];
-  /** MCQ only — null for a theory question. */
+  /** MCQ only - null for a theory question. */
   correct_option: number | null;
   explanation: string | null;
   /** The selected option's index for an MCQ, the written text for a
    * theory question, or null if unanswered. */
   selected_option: number | string | null;
-  /** Proctored-only — Aptitude questions never have one. */
+  /** Proctored-only - Aptitude questions never have one. */
   image_url?: string | null;
-  /** Proctored-only — Aptitude has no theory questions. */
+  /** Proctored-only - Aptitude has no theory questions. */
   question_type?: "mcq" | "theory";
   min_word_count?: number | null;
   max_marks?: number | null;

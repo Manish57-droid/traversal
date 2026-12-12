@@ -45,7 +45,7 @@ export default function TeacherAssignPage() {
       body: JSON.stringify({ question_set_id: setId, class_id: classId, due_date: dueDate || null }),
     });
     const data = await res.json();
-    setMessage(res.ok ? "Assigned — the whole set now shows up on each student's sheet." : data.error);
+    setMessage(res.ok ? "Assigned - the whole set now shows up on each student's sheet." : data.error);
   }
 
   return (

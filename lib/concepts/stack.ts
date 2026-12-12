@@ -35,19 +35,19 @@ function generateSteps(input: Record<string, string>): Step<StackStepState>[] {
       stack = [...stack, op.value];
       steps.push({
         title: `Push ${op.value}`,
-        description: "Pushing adds a new element on top — O(1), no shifting needed.",
+        description: "Pushing adds a new element on top - O(1), no shifting needed.",
         state: { stack, action: "push", note: `Stack: [${stack.join(", ")}]` },
       });
     } else if (op.op === "pop") {
       if (stack.length === 0) {
-        steps.push({ title: "Pop on empty stack", description: "There's nothing to pop.", state: { stack, action: "idle", note: "Stack is empty — pop has nothing to remove." } });
+        steps.push({ title: "Pop on empty stack", description: "There's nothing to pop.", state: { stack, action: "idle", note: "Stack is empty - pop has nothing to remove." } });
         continue;
       }
       const popped = stack[stack.length - 1];
       stack = stack.slice(0, -1);
       steps.push({
         title: "Pop",
-        description: "Popping removes and returns the top element — the most recently added one.",
+        description: "Popping removes and returns the top element - the most recently added one.",
         state: { stack, action: "pop", note: `Popped ${popped}. Stack: [${stack.join(", ")}]` },
       });
     } else {
@@ -69,7 +69,7 @@ function generateSteps(input: Record<string, string>): Step<StackStepState>[] {
 export const stackTopic: ConceptTopic<StackStepState> = withDefaultSteps({
   slug: "stacks",
   title: "Stack",
-  summary: "Last in, first out — the only two moves are push and pop, both O(1).",
+  summary: "Last in, first out - the only two moves are push and pop, both O(1).",
   theory: {
     definition:
       "A Last-In-First-Out (LIFO) structure where you can only add or remove from one end, called the top.",

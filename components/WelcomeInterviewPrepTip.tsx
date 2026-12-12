@@ -10,7 +10,7 @@ import { Sparkles, X } from "lucide-react";
 // page they land on) rather than dashboard-only, since a new student
 // might land anywhere first. `interview_prep_tip_seen` (see
 // supabase/migrations/0023_interview_prep_welcome_tip.sql) is scoped
-// to genuinely new accounts — existing students were backfilled to
+// to genuinely new accounts - existing students were backfilled to
 // "already seen" so this doesn't suddenly nag everyone. Only marked
 // seen on an explicit dismiss or click-through, not just on display,
 // so a quick reload before they've read it doesn't make it vanish.
@@ -21,10 +21,10 @@ export default function WelcomeInterviewPrepTip() {
 
   function dismiss() {
     mutate({ seen: true }, { revalidate: false });
-    fetch("/api/student/welcome-tip", { method: "PATCH" }).catch(() => {});
+    fetch("/api/student/welcome-tip", { method: "PATCH" }).catch(() => { });
   }
 
-  // Same distraction-free exclusion as StudentGuide — a promo banner
+  // Same distraction-free exclusion as StudentGuide - a promo banner
   // has no place on a monitored, fullscreen exam screen.
   if (pathname.includes("/proctored-tests/") && pathname.endsWith("/take")) return null;
   if (!show) return null;
@@ -37,7 +37,7 @@ export default function WelcomeInterviewPrepTip() {
           Welcome to Traversal! Want a quick revision on any topic before an interview?
         </p>
         <p className="mt-0.5 text-xs text-fg-muted">
-          Head to <span className="font-medium text-fg">Interview Preparation</span> — short, focused explanations for
+          Head to <span className="font-medium text-fg">Interview Preparation</span> - short, focused explanations for
           the topics that come up most.
         </p>
       </div>

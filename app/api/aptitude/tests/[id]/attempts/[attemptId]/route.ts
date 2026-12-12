@@ -6,7 +6,7 @@ import { finalizeAptitudeAttempt } from "@/lib/aptitudeScoring";
 
 // PATCH /api/aptitude/tests/[id]/attempts/[attemptId] { question_id, selected_option }
 // Autosaves one answer into the attempt's `answers` jsonb immediately
-// on selection — matches Proctored Tests' pattern, so a timeout still
+// on selection - matches Proctored Tests' pattern, so a timeout still
 // scores real saved answers, never client-only state.
 export async function PATCH(req: Request, { params }: { params: { id: string; attemptId: string } }) {
   const user = await getCurrentAppUser();
@@ -38,7 +38,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string; at
   if (remaining <= 0) {
     const result = await finalizeAptitudeAttempt(attempt, test);
     return NextResponse.json(
-      { error: "Time's up — this test was auto-submitted.", ...result },
+      { error: "Time's up - this test was auto-submitted.", ...result },
       { status: 409 }
     );
   }

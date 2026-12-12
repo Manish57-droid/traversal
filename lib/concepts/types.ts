@@ -3,7 +3,7 @@
 // interactive input form, a pure `generateSteps` function that turns
 // that input into a step-by-step animation, and a short recap quiz.
 // `steps` on a topic is that function pre-run once against
-// `defaultInput` — the canned example every topic ships with — so
+// `defaultInput` - the canned example every topic ships with - so
 // nothing about the existing walkthrough changes; `generateSteps` is
 // what lets a student re-run the same walkthrough on their own input.
 
@@ -25,7 +25,7 @@ export interface Step<TState> {
   state: TState;
 }
 
-/** Raw string values keyed by an InputFieldSpec's `key` — exactly what
+/** Raw string values keyed by an InputFieldSpec's `key` - exactly what
  * a <form> gives you, parsed by each topic's own `generateSteps`. */
 export type TopicInput = Record<string, string>;
 
@@ -43,7 +43,7 @@ export interface ConceptTopic<TState> {
   inputFields: InputFieldSpec[];
   defaultInput: TopicInput;
   generateSteps: (input: TopicInput) => Step<TState>[];
-  /** `generateSteps(defaultInput)`, computed once at module load — the
+  /** `generateSteps(defaultInput)`, computed once at module load - the
    * pre-fed example every topic starts on. */
   steps: Step<TState>[];
   quiz: QuizQuestion[];
@@ -60,7 +60,7 @@ export function withDefaultSteps<TState>(
 // ---------- Shared input parsing ----------
 // Every generator gets raw strings from the input form; these turn
 // them into the numbers/pairs the algorithms actually need. Malformed
-// or empty entries are dropped rather than thrown — a student typing
+// or empty entries are dropped rather than thrown - a student typing
 // "3, , 7" or a trailing comma shouldn't crash the visualizer.
 
 export function parseNumberList(raw: string | undefined): number[] {
@@ -77,7 +77,7 @@ export function parseSingleNumber(raw: string | undefined, fallback = 0): number
   return Number.isFinite(n) ? n : fallback;
 }
 
-/** "0-1, 1-2, 2-0" -> [[0,1],[1,2],[2,0]] — pairs reference node
+/** "0-1, 1-2, 2-0" -> [[0,1],[1,2],[2,0]] - pairs reference node
  * *positions* in the accompanying node list, not arbitrary labels. */
 export function parseEdgeList(raw: string | undefined): [number, number][] {
   return (raw ?? "")

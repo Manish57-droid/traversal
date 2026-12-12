@@ -9,7 +9,7 @@ const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 // POST /api/proctored-questions/upload-image (multipart/form-data, field "file")
 // -> teacher/admin only. Uploads to the public "proctored-question-images"
 // bucket using the service-role client (same pattern as every other
-// write in this app — the client never talks to Supabase Storage
+// write in this app - the client never talks to Supabase Storage
 // directly), returns the public URL to store as image_url.
 export async function POST(req: Request) {
   const user = await requireRole(["teacher", "admin"]).catch(() => null);

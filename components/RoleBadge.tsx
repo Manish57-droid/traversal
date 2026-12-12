@@ -6,7 +6,7 @@ const ROLE_LABEL: Record<UserRole, string> = {
   admin: "Admin",
 };
 
-// One consistent accent-based pill style regardless of role — the
+// One consistent accent-based pill style regardless of role - the
 // role name is what differs, not the color, per the "don't invent a
 // new color per role" instruction.
 export default function RoleBadge({ role }: { role: UserRole }) {

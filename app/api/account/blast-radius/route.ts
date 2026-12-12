@@ -5,7 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 // GET /api/account/blast-radius -> real counts of what would be
 // destroyed if the signed-in user deleted their own account, for the
 // confirmation panel on the profile page. Any signed-in, approved
-// user — read-only, computing these counts never mutates anything.
+// user - read-only, computing these counts never mutates anything.
 // Same shape/logic as the admin blast-radius route
 // (app/api/admin/users/[id]/blast-radius/route.ts), just scoped to
 // the caller instead of an arbitrary target id.

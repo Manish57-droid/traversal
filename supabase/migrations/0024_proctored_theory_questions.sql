@@ -1,14 +1,14 @@
 -- ============================================================
--- 0024_proctored_theory_questions — 2026-09-25
+-- 0024_proctored_theory_questions - 2026-09-25
 -- Adds long-answer "theory" questions to the proctored question bank
--- alongside MCQs (same Subject/Set bank — a Set is just curated by a
+-- alongside MCQs (same Subject/Set bank - a Set is just curated by a
 -- teacher to hold one kind or the other, so a section built from it
 -- naturally ends up type-pure without any DB-level enforcement).
 --
 -- A theory question can't be auto-graded like an MCQ, so it carries
 -- its own `max_marks` (set by the teacher at authoring time) instead
 -- of the fixed 1-point MCQ scoring, and its `min_word_count` is a
--- guideline shown to the student (not DB-enforced — the take screen
+-- guideline shown to the student (not DB-enforced - the take screen
 -- shows a live counter). Grading happens after submission: a teacher
 -- awards marks per theory answer (proctored_test_attempts.theory_grades),
 -- which lib/proctoredScoring.ts folds into the attempt's score once
@@ -36,7 +36,7 @@ alter table proctored_questions drop constraint if exists proctored_questions_op
 alter table proctored_questions drop constraint if exists proctored_questions_correct_option_range;
 
 -- One shape check covers both kinds: an MCQ must have its options/
--- correct_option (and no marks override — always worth 1 point); a
+-- correct_option (and no marks override - always worth 1 point); a
 -- theory question must have max_marks and no options/correct_option.
 alter table proctored_questions drop constraint if exists proctored_questions_type_shape;
 alter table proctored_questions add constraint proctored_questions_type_shape check (
@@ -60,13 +60,13 @@ alter table proctored_questions add constraint proctored_questions_type_shape ch
 );
 
 -- `answers` already stores per-question values as jsonb (option index
--- for MCQ) — a theory answer is just a string in the same map, no
+-- for MCQ) - a theory answer is just a string in the same map, no
 -- column change needed there.
 --
 -- `theory_grades` is the analogous map for marks a teacher has awarded
 -- so far: { [question_id]: marks_awarded }. `max_score` is the total
 -- possible marks for the attempt (mcq count + sum of theory max_marks)
--- — the denominator that belongs next to `score` once theory questions
+-- - the denominator that belongs next to `score` once theory questions
 -- are in the mix, since `total_questions` is just a question count and
 -- no longer equals "max possible marks" when a theory question is
 -- worth more than 1.

@@ -1,7 +1,7 @@
 import { getCompanyIcon } from "@/lib/companyIcons";
 
 // Real brand icon when we have one for this company, otherwise a
-// colored circle with its initial — never a broken/missing icon.
+// colored circle with its initial - never a broken/missing icon.
 export default function CompanyBadge({ name, frequency }: { name: string; frequency?: number | null }) {
   const { Icon, color, initial } = getCompanyIcon(name);
   return (

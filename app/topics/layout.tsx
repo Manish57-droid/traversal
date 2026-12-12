@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import StudentNavbar from "@/components/StudentNavbar";
 import TeacherNavbar from "@/components/TeacherNavbar";
 
-// Topics are public — anyone can read the 3D explanations without an
+// Topics are public - anyone can read the 3D explanations without an
 // account, so unlike every other section this layout never redirects.
 // If someone happens to be signed in and approved, the nav shows their
 // normal role navbar (the same responsive one as the rest of their
@@ -29,7 +29,7 @@ export default async function TopicsLayout({ children }: { children: React.React
             className="card mb-6 flex flex-wrap items-center justify-between gap-3 border-accent/30 p-4 transition-colors hover:border-accent/60"
           >
             <p className="text-sm text-fg">
-              Reading for free — <span className="text-fg">sign up</span> to get questions
+              Reading for free - <span className="text-fg">sign up</span> to get questions
               assigned by a teacher and track your own DSA progress.
             </p>
             <span className="btn-primary shrink-0 px-4 py-2 text-sm">Create free account</span>

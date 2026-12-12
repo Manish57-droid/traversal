@@ -1,8 +1,8 @@
 -- ============================================================
--- 0016_class_materials — 2026-09-20
+-- 0016_class_materials - 2026-09-20
 -- Lets a teacher upload reference documents (PDF/Word) to a class,
 -- visible to every student who's joined it, to view or download for
--- practice. Flat list per class, no folders/versioning — same
+-- practice. Flat list per class, no folders/versioning - same
 -- posture as the rest of this app's file features.
 -- ============================================================
 
@@ -26,11 +26,11 @@ create index if not exists idx_class_materials_class on class_materials(class_id
 -- the first time it's needed (see app/api/classes/[id]/materials/
 -- route.ts's ensureBucket) rather than via a one-off script someone
 -- has to remember to run (0011's "proctored-question-images" bucket
--- needed that extra step) — no manual Dashboard step for this one.
+-- needed that extra step) - no manual Dashboard step for this one.
 -- No storage.objects RLS policy is added for writes: the upload goes
 -- through a server API route using the service-role client (same
 -- pattern as every other write in this app), which bypasses RLS by
 -- design. Public READ works via the bucket's own `public: true` flag.
 
 alter table class_materials enable row level security;
--- No policies — service-role only, same posture as every other table.
+-- No policies - service-role only, same posture as every other table.

@@ -36,7 +36,7 @@ function formatClock(totalSeconds: number) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-// Combined pre-test check + take screen — unlike Proctored Tests,
+// Combined pre-test check + take screen - unlike Proctored Tests,
 // there's no fullscreen/camera permission gesture to arrange for, so
 // there's no need for a separate /start route just to host that click.
 export default function AptitudeTestPage() {
@@ -49,7 +49,7 @@ export default function AptitudeTestPage() {
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
 
-  // Take-phase state — populated once an in_progress attempt exists.
+  // Take-phase state - populated once an in_progress attempt exists.
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [test, setTest] = useState<TestConfig | null>(null);
   const [questions, setQuestions] = useState<AptitudeAttemptQuestion[]>([]);
@@ -130,7 +130,7 @@ export default function AptitudeTestPage() {
     }
   }, [params.testId, goToResult]);
 
-  // Client-visible countdown — cosmetic only, seeded from the
+  // Client-visible countdown - cosmetic only, seeded from the
   // server-given remaining_seconds and re-synced every 30s. The server
   // independently recomputes elapsed time on every write and force-
   // closes an overdue attempt regardless of what this timer shows.
@@ -163,7 +163,7 @@ export default function AptitudeTestPage() {
           }
           if (typeof d.remaining_seconds === "number") setRemaining(d.remaining_seconds);
         })
-        .catch(() => {});
+        .catch(() => { });
     }, RESYNC_INTERVAL_MS);
     return () => clearInterval(resync);
   }, [test, params.testId, goToResult]);
@@ -232,7 +232,7 @@ export default function AptitudeTestPage() {
           <p>{summary.time_limit_minutes} minute time limit</p>
           {summary.negative_marking_fraction > 0 && <p>-{summary.negative_marking_fraction} per wrong answer</p>}
           <p className="text-fg-subtle">
-            This is a plain timed test — no fullscreen lock, no camera, no activity monitoring.
+            This is a plain timed test - no fullscreen lock, no camera, no activity monitoring.
           </p>
         </div>
 
@@ -272,14 +272,12 @@ export default function AptitudeTestPage() {
                       key={i}
                       type="button"
                       onClick={() => selectOption(current.id, i)}
-                      className={`flex w-full items-center gap-3 rounded-lg border px-4 py-2.5 text-left text-sm transition-colors ${
-                        selected ? "border-success/60 bg-success/10 text-success" : "border-line/70 hover:border-line text-fg"
-                      }`}
+                      className={`flex w-full items-center gap-3 rounded-lg border px-4 py-2.5 text-left text-sm transition-colors ${selected ? "border-success/60 bg-success/10 text-success" : "border-line/70 hover:border-line text-fg"
+                        }`}
                     >
                       <span
-                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                          selected ? "border-success bg-success" : "border-line"
-                        }`}
+                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${selected ? "border-success bg-success" : "border-line"
+                          }`}
                       >
                         {selected && <span className="h-1.5 w-1.5 rounded-full bg-ink-fixed" />}
                       </span>

@@ -5,14 +5,22 @@ const PUBLIC_PATHS = ["/", "/sign-in", "/sign-up", "/forgot-password", "/reset-p
 const TRUSTED_USER_HEADER = "x-verified-user-id";
 const TRUSTED_PROFILE_HEADER = "x-verified-user-profile";
 
+// /auth/callback (Google OAuth return) and /api/auth/** (OTP sign-up and
+// password-reset endpoints) are used by signed-out visitors; each of
+// those handlers enforces its own origin check, rate limit, and OTP/
+// grant validation.
 function isPublicPath(pathname: string) {
-  return PUBLIC_PATHS.includes(pathname);
+  return (
+    PUBLIC_PATHS.includes(pathname) ||
+    pathname === "/auth/callback" ||
+    pathname.startsWith("/api/auth/")
+  );
 }
 
 export async function middleware(req: NextRequest) {
-  // Client-supplied values for our trusted header are never honored —
+  // Client-supplied values for our trusted header are never honored -
   // stripped immediately, before anything else runs. Every matched
-  // path (this middleware covers all pages AND all /api/** routes —
+  // path (this middleware covers all pages AND all /api/** routes -
   // see `config.matcher` below) goes through this middleware before
   // reaching any layout or route handler, so whatever we set on
   // `requestHeaders` below is the only value downstream code will
@@ -46,7 +54,7 @@ export async function middleware(req: NextRequest) {
 
   // Builds the one, final response for this request: carries the
   // (possibly refreshed) session cookies and the request headers
-  // downstream code reads — including TRUSTED_USER_HEADER once we
+  // downstream code reads - including TRUSTED_USER_HEADER once we
   // know the verified user id.
   function buildResponse() {
     const res = NextResponse.next({ request: { headers: requestHeaders } });
@@ -65,20 +73,23 @@ export async function middleware(req: NextRequest) {
     return buildResponse();
   }
 
-  if (!user) {
+  // Defence in depth: an account whose email was never verified (e.g.
+  // one made by calling Supabase signUp directly, bypassing our OTP
+  // flow) gets no access even if it somehow holds a session.
+  if (!user || !user.email_confirmed_at) {
     return NextResponse.redirect(new URL("/sign-in", req.url));
   }
 
-  // This ID is verified — the JWT check above just confirmed it via
+  // This ID is verified - the JWT check above just confirmed it via
   // Supabase Auth. Every downstream layout/API route reached from here
   // can trust it via `getCurrentAppUser()` instead of independently
-  // re-verifying the same session (see lib/roles.ts) — that redundant
+  // re-verifying the same session (see lib/roles.ts) - that redundant
   // re-check (one `auth.getUser()` network round-trip per layer, times
   // however many layers a single page load touches) was the dominant
   // cost behind the site feeling slow everywhere; see changelog.md.
   requestHeaders.set(TRUSTED_USER_HEADER, user.id);
 
-  // Role + approval status live in `users`, not in the session token —
+  // Role + approval status live in `users`, not in the session token -
   // service-role key bypasses RLS, same client used by the API routes.
   const { createClient } = await import("@supabase/supabase-js");
   const admin = createClient(
@@ -105,7 +116,7 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL("/pending-approval", req.url));
   }
 
-  // An admin-set password (new account or a reset — see
+  // An admin-set password (new account or a reset - see
   // app/api/admin/users/route.ts and .../[id]/reset-password) must be
   // replaced before anything else is reachable.
   if (pathname === "/change-password") {

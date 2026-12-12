@@ -9,7 +9,7 @@ export interface GraphStepState {
   note: string;
 }
 
-/** Nodes placed evenly around a circle — simple, and guaranteed
+/** Nodes placed evenly around a circle - simple, and guaranteed
  * non-overlapping for any node count without a real force-directed
  * layout, which would be overkill for a handful of nodes. */
 function circleLayout(count: number): [number, number, number][] {
@@ -59,7 +59,7 @@ function generateSteps(input: Record<string, string>): Step<GraphStepState>[] {
   const steps: Step<GraphStepState>[] = [
     {
       title: "The graph",
-      description: `${labels.length} node${labels.length === 1 ? "" : "s"} and ${edges.length} edge${edges.length === 1 ? "" : "s"} — undirected, so every edge connects both ways.`,
+      description: `${labels.length} node${labels.length === 1 ? "" : "s"} and ${edges.length} edge${edges.length === 1 ? "" : "s"} - undirected, so every edge connects both ways.`,
       state: { labels, edges, positions, visited: [], activeNode: null, note: `Starting BFS from node ${labels[0]} (position 0).` },
     },
   ];
@@ -72,7 +72,7 @@ function generateSteps(input: Record<string, string>): Step<GraphStepState>[] {
     steps.push({
       title: i === 0 ? "Visit the start node" : "Next in the queue",
       description: i === 0 ? "BFS starts at the given node and enqueues all of its neighbors." : "Dequeue the next node and enqueue any of its neighbors not seen yet.",
-      state: { labels, edges, positions, visited: [...visited], activeNode: idx, note: `Visit ${labels[idx]} — neighbors: ${neighbors}.${i === order.length - 1 ? " Queue empty, traversal complete." : ""}` },
+      state: { labels, edges, positions, visited: [...visited], activeNode: idx, note: `Visit ${labels[idx]} - neighbors: ${neighbors}.${i === order.length - 1 ? " Queue empty, traversal complete." : ""}` },
     });
   });
 
@@ -80,8 +80,8 @@ function generateSteps(input: Record<string, string>): Step<GraphStepState>[] {
   if (unreached > 0) {
     steps.push({
       title: "Unreachable nodes",
-      description: "BFS only visits what it can reach from the start — a disconnected graph leaves some nodes untouched.",
-      state: { labels, edges, positions, visited: [...visited], activeNode: null, note: `${unreached} node${unreached === 1 ? "" : "s"} never reached — not connected to the start node.` },
+      description: "BFS only visits what it can reach from the start - a disconnected graph leaves some nodes untouched.",
+      state: { labels, edges, positions, visited: [...visited], activeNode: null, note: `${unreached} node${unreached === 1 ? "" : "s"} never reached - not connected to the start node.` },
     });
   }
 
@@ -94,7 +94,7 @@ export const graphTopic: ConceptTopic<GraphStepState> = withDefaultSteps({
   summary: "Breadth-first search over your own nodes and edges, starting from the first node.",
   theory: {
     definition:
-      "A set of nodes (vertices) connected by edges. Unlike a tree, a graph can have cycles and a node can connect to any number of others — this visualizer builds an undirected graph, so every edge is two-way.",
+      "A set of nodes (vertices) connected by edges. Unlike a tree, a graph can have cycles and a node can connect to any number of others - this visualizer builds an undirected graph, so every edge is two-way.",
     operations: [
       { name: "BFS / DFS traversal", complexity: "O(V + E)" },
       { name: "Add an edge", complexity: "O(1)" },
@@ -102,7 +102,7 @@ export const graphTopic: ConceptTopic<GraphStepState> = withDefaultSteps({
     ],
     useCases: [
       "Social networks and friend/follow relationships",
-      "Maps and routing — shortest path between two points",
+      "Maps and routing - shortest path between two points",
       "Dependency graphs (build systems, package managers)",
       "Network topology and connectivity checks",
     ],
@@ -126,14 +126,14 @@ export const graphTopic: ConceptTopic<GraphStepState> = withDefaultSteps({
     },
     {
       question: "What does BFS do when it reaches a node with neighbors it has already visited?",
-      options: ["Visits them again", "Skips them — each node is only visited once", "Stops immediately", "Restarts from the beginning"],
+      options: ["Visits them again", "Skips them - each node is only visited once", "Stops immediately", "Restarts from the beginning"],
       correctIndex: 1,
     },
     {
       question: "Why might BFS from a given start node not visit every node in the graph?",
       options: [
         "BFS is broken for graphs",
-        "The graph might be disconnected — some nodes simply aren't reachable from the start",
+        "The graph might be disconnected - some nodes simply aren't reachable from the start",
         "BFS only works on trees",
         "There must be a cycle",
       ],

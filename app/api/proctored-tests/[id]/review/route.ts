@@ -7,7 +7,7 @@ import { getFlatQuestionsForTest } from "@/lib/proctoredSections";
 // wrong + explanation for the signed-in student's own attempt.
 // Gated on two things: the attempt must actually be finished, and the
 // teacher must have explicitly released results for this test
-// (`results_released`) — before that, this always 403s regardless of
+// (`results_released`) - before that, this always 403s regardless of
 // how long ago the student submitted.
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const user = await getCurrentAppUser();

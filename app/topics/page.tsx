@@ -7,7 +7,7 @@ export default function TopicsIndexPage() {
       <div>
         <h1 className="font-display text-2xl text-fg sm:text-3xl">DSA topics</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          Step through each concept in 3D — play it end to end, or scrub through at your own pace.
+          Step through each concept in 3D - play it end to end, or scrub through at your own pace.
         </p>
       </div>
 

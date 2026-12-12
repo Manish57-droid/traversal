@@ -12,7 +12,7 @@ const STATUS_LABEL: Record<QuestionStatus, string> = {
   completed: "Completed",
 };
 
-// Overlay, not a page navigation — fixed backdrop + a right-hand panel,
+// Overlay, not a page navigation - fixed backdrop + a right-hand panel,
 // closes on backdrop click, the X, or Escape.
 export default function StudentDrawer({
   studentId,
@@ -72,13 +72,12 @@ export default function StudentDrawer({
                       <p className="text-xs text-fg-muted">{PLATFORM_LABELS[q.platform]}</p>
                     </div>
                     <span
-                      className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${
-                        q.status === "completed"
+                      className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${q.status === "completed"
                           ? "border-success/40 text-success"
                           : q.status === "attempted"
-                          ? "border-warn/40 text-warn"
-                          : "border-line text-fg-subtle"
-                      }`}
+                            ? "border-warn/40 text-warn"
+                            : "border-line text-fg-subtle"
+                        }`}
                     >
                       {STATUS_LABEL[q.status]}
                     </span>
@@ -100,15 +99,14 @@ export default function StudentDrawer({
                       </p>
                     </div>
                     <span
-                      className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${
-                        q.last_correct === true
+                      className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${q.last_correct === true
                           ? "border-success/40 text-success"
                           : q.last_correct === false
-                          ? "border-warn/40 text-warn"
-                          : "border-line text-fg-subtle"
-                      }`}
+                            ? "border-warn/40 text-warn"
+                            : "border-line text-fg-subtle"
+                        }`}
                     >
-                      {q.last_correct === true ? "Correct" : q.last_correct === false ? "Incorrect" : "—"}
+                      {q.last_correct === true ? "Correct" : q.last_correct === false ? "Incorrect" : "-"}
                     </span>
                   </div>
                 ))}

@@ -10,13 +10,13 @@ import { CACHE_TAGS, invalidatesAfter } from "@/lib/cache";
 // content), their `users` row, then their Supabase Auth account.
 // Reuses the same audit log + atomic cascade function the admin
 // user-deletion flow uses (see app/api/admin/users/[id]/route.ts and
-// supabase/migrations/0011_images_and_user_deletion.sql) — `deleted_by`
+// supabase/migrations/0011_images_and_user_deletion.sql) - `deleted_by`
 // is set to the caller's own id here, which is how a self-delete is
 // told apart from an admin-triggered one in that log (deleted_by ===
 // deleted_user_id means the user deleted themselves).
 //
 // Safeguards, in order:
-//   1. Requires re-entering the current password — verified with a
+//   1. Requires re-entering the current password - verified with a
 //      real signInWithPassword call server-side (never trusts a
 //      client-side-only check), same "prove you are you" bar as
 //      changing a password on this same page.
@@ -52,7 +52,7 @@ async function handleDelete(req: Request) {
       .eq("role", "admin");
     if ((adminCount ?? 0) <= 1) {
       return NextResponse.json(
-        { error: "You're the last remaining admin — promote another admin before deleting this account." },
+        { error: "You're the last remaining admin - promote another admin before deleting this account." },
         { status: 400 }
       );
     }

@@ -14,7 +14,7 @@ export async function GET() {
   const supabase = supabaseAdmin();
   const { data, error } = await supabase
     .from("class_access_requests")
-    // Same ambiguous-FK situation as classes/[id]/access-requests —
+    // Same ambiguous-FK situation as classes/[id]/access-requests -
     // class_access_requests has two FKs to users, so this needs the
     // explicit constraint name.
     .select(

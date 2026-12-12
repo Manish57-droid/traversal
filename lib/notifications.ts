@@ -3,7 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 export type NotificationType = "class_material" | "proctored_test";
 
 /**
- * Fans a notification out to every student currently in a class —
+ * Fans a notification out to every student currently in a class -
  * called right after the teacher-side write that should trigger one
  * (a class material upload, a new proctored test). One row per
  * class_members row, so a class with zero students is a no-op rather

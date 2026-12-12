@@ -1,13 +1,13 @@
 -- ============================================================
--- 0004_role_change_log — 2026-09-11
+-- 0004_role_change_log - 2026-09-11
 -- An admin account's role was found silently changed to 'teacher'
--- with no record of how. Audit found no ID-mixup bug — PATCH
--- /api/admin/users always targets the row's own id correctly — but
+-- with no record of how. Audit found no ID-mixup bug - PATCH
+-- /api/admin/users always targets the row's own id correctly - but
 -- nothing stopped (or logged) an admin accidentally changing their
 -- own role via that same generic endpoint (see changelog.md). This
 -- table makes any future role change traceable after the fact; it
 -- doesn't prevent anything by itself (a `id === admin.id` guard was
--- added at the application layer instead — see app/api/admin/users/
+-- added at the application layer instead - see app/api/admin/users/
 -- route.ts).
 -- ============================================================
 
@@ -24,4 +24,4 @@ create index if not exists idx_role_change_log_target on role_change_log(target_
 
 -- ---------- ROW LEVEL SECURITY (this migration's table only) ----------
 alter table role_change_log enable row level security;
--- No policies — service-role only, same posture as every other table.
+-- No policies - service-role only, same posture as every other table.

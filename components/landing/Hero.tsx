@@ -13,7 +13,7 @@ export default function Hero({ userId }: { userId?: string }) {
           <p className="mt-6 max-w-md text-base text-fg-muted sm:text-lg">
             Aptitude, technical rounds, and DSA practice, plus a live board of off-campus roles
             and simulated drives that mirror the real hiring process, round for round. Built for
-            solo grinders — and for colleges tracking a whole batch.
+            solo grinders - and for colleges tracking a whole batch.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             {userId ? (

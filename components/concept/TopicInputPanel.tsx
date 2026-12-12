@@ -5,7 +5,7 @@ import { RotateCcw, Play } from "lucide-react";
 import type { InputFieldSpec, TopicInput } from "@/lib/concepts/data";
 
 // Lets a student replace a topic's canned example with their own
-// input and re-run the exact same walkthrough on it — "Run" calls
+// input and re-run the exact same walkthrough on it - "Run" calls
 // back into the topic's own `generateSteps`, so this component knows
 // nothing about any specific algorithm, just how to collect strings.
 export default function TopicInputPanel({

@@ -36,7 +36,7 @@ export default function AptitudeTopicPicker({
         </Link>
         <h1 className="mt-2 font-display text-2xl text-fg sm:text-3xl">{APTITUDE_CATEGORY_LABELS[category]} topics</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          Pick a topic. Each one opens with its theory and shortcuts — read those first, then practice.
+          Pick a topic. Each one opens with its theory and shortcuts - read those first, then practice.
         </p>
       </div>
 
@@ -44,7 +44,7 @@ export default function AptitudeTopicPicker({
 
       {!loading && topics.length === 0 && (
         <p className="card p-6 text-center text-sm text-fg-muted">
-          No questions in this category yet — check back once your teacher adds some.
+          No questions in this category yet - check back once your teacher adds some.
         </p>
       )}
 

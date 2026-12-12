@@ -7,13 +7,13 @@ import { remainingSeconds, finalizeAttempt } from "@/lib/proctoredScoring";
 // PATCH /api/proctored-tests/[id]/attempts/[attemptId]
 //   { question_id, selected_option?: number | string | null, visited?: boolean, marked_for_review?: boolean }
 // Autosaves immediately on every Save & Next / Clear Response / Mark
-// for Review / plain navigation — so a violation-triggered auto-submit
+// for Review / plain navigation - so a violation-triggered auto-submit
 // (or a crashed tab) always reflects real saved state, never
 // client-only state. `selected_option: number` sets an MCQ answer (the
 // selected option's index); `selected_option: string` sets a theory
-// answer (the student's written text — length-capped well past any
+// answer (the student's written text - length-capped well past any
 // reasonable ~150-word answer, just as a sanity bound); `selected_option:
-// null` clears it (Clear Response — answered becomes false); omitting
+// null` clears it (Clear Response - answered becomes false); omitting
 // it leaves the existing answer untouched (e.g. a pure "mark for
 // review" or "visited" ping). `visited`/`marked_for_review` merge into
 // `question_status`, independent of the answer.
@@ -51,7 +51,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string; at
 
   const { data: test } = await supabase.from("proctored_tests").select("*").eq("id", params.id).single();
   // The combined-timer deadline is the hard ceiling only in "combined"
-  // mode — in "per_section" mode, time is enforced per section (see
+  // mode - in "per_section" mode, time is enforced per section (see
   // the sections/[sectionId] endpoint and the take screen's own
   // per-section countdown), so the attempt-level time_limit_minutes
   // (just a fallback value in that mode) shouldn't independently block
@@ -61,7 +61,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string; at
     if (remaining <= 0) {
       const result = await finalizeAttempt(attempt, test);
       return NextResponse.json(
-        { error: "Time's up — this test was auto-submitted.", ...result },
+        { error: "Time's up - this test was auto-submitted.", ...result },
         { status: 409 }
       );
     }
@@ -96,7 +96,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string; at
 // only, class-authorized. "Allow retake": deletes a finished attempt
 // outright (proctored_violations and proctored_section_attempts cascade
 // with it) so the student's next visit to the start screen sees no
-// attempt at all and can begin completely fresh — a clean reset, not a
+// attempt at all and can begin completely fresh - a clean reset, not a
 // side-by-side attempt history. Refused for an attempt still
 // in_progress; the student needs to actually be done first.
 export async function DELETE(req: Request, { params }: { params: { id: string; attemptId: string } }) {

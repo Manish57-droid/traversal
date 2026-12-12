@@ -3,14 +3,14 @@ import { getCurrentAppUser, requireRole } from "@/lib/roles";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import type { ProctoredSetWithCount } from "@/types";
 
-// GET    /api/proctored-sets -> every Set (flat, subject-less — a Set
+// GET    /api/proctored-sets -> every Set (flat, subject-less - a Set
 //         is just a named, optional bundle of questions any teacher
 //         can freely mix subjects into), each with a live question
 //         count. Any signed-in role can read.
 // POST   /api/proctored-sets { name } -> teacher/admin only.
 // PATCH  /api/proctored-sets { id, name } -> teacher/admin only.
 // DELETE /api/proctored-sets { id } -> teacher/admin only. Its
-//         questions simply lose that bundle membership — a question's
+//         questions simply lose that bundle membership - a question's
 //         categorization depends only on its Subject, never its Sets.
 export async function GET() {
   const user = await getCurrentAppUser();

@@ -18,7 +18,7 @@ async function ensureBucket() {
   const { data } = await supabase.storage.getBucket(BUCKET);
   if (data) return;
   // Race-safe: if another request created it between the check above
-  // and here, createBucket errors "already exists" — safe to ignore.
+  // and here, createBucket errors "already exists" - safe to ignore.
   await supabase.storage.createBucket(BUCKET, {
     public: true,
     fileSizeLimit: MAX_BYTES,
@@ -30,7 +30,7 @@ async function ensureBucket() {
 //      class, newest first. Any signed-in role can read as long as
 //      they're actually connected to the class: a teacher/admin via
 //      getClassAuthorization (owner/collaborator/admin), a student via
-//      class_members (isClassMember) — this is the one place both
+//      class_members (isClassMember) - this is the one place both
 //      sides of a class read the same list.
 // POST /api/classes/[id]/materials (multipart/form-data: file, title?)
 //      -> teacher/admin only, and only with class authorization.
@@ -128,13 +128,13 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  // Best-effort — a notification failing shouldn't fail the upload
+  // Best-effort - a notification failing shouldn't fail the upload
   // that already succeeded.
   await notifyClassMembers(params.id, {
     type: "class_material",
     title: `New material: ${material.title}`,
     href: "/student/study-material",
-  }).catch(() => {});
+  }).catch(() => { });
 
   return NextResponse.json({ material }, { status: 201 });
 }

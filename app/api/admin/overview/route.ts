@@ -37,7 +37,7 @@ export async function GET() {
   };
 
   // role_change_log has two FKs to users (target_user_id, changed_by)
-  // — same PGRST201 ambiguity as class_access_requests elsewhere in
+  // - same PGRST201 ambiguity as class_access_requests elsewhere in
   // this app, so both embeds need the explicit constraint-name hint.
   const { data: roleLogs } = await supabase
     .from("role_change_log")
@@ -57,9 +57,8 @@ export async function GET() {
 
   const roleActivity: AdminActivityItem[] = (roleLogs ?? []).map((r: any) => ({
     id: `role-${r.id}`,
-    description: `${r.changed_by_user?.full_name || r.changed_by_user?.email || "Someone"} changed ${
-      r.target?.full_name || r.target?.email || "a user"
-    }'s role: ${ROLE_LABEL[r.previous_role]} → ${ROLE_LABEL[r.new_role]}`,
+    description: `${r.changed_by_user?.full_name || r.changed_by_user?.email || "Someone"} changed ${r.target?.full_name || r.target?.email || "a user"
+      }'s role: ${ROLE_LABEL[r.previous_role]} → ${ROLE_LABEL[r.new_role]}`,
     timestamp: r.changed_at,
   }));
 

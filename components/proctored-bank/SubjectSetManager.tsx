@@ -96,7 +96,7 @@ export default function SubjectSetManager({
   }
 
   async function handleSetDelete(id: string) {
-    if (!confirm("Delete this set? Its questions aren't deleted — they just lose this bundle membership. This can't be undone.")) return;
+    if (!confirm("Delete this set? Its questions aren't deleted - they just lose this bundle membership. This can't be undone.")) return;
     await fetch("/api/proctored-sets", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
@@ -123,7 +123,7 @@ export default function SubjectSetManager({
         <div>
           <h2 className="text-sm font-medium text-fg">Subjects &amp; Sets</h2>
           <p className="mt-0.5 text-xs text-fg-muted">
-            {subjects.length} subject{subjects.length === 1 ? "" : "s"} · {sets.length} set{sets.length === 1 ? "" : "s"} — Subjects
+            {subjects.length} subject{subjects.length === 1 ? "" : "s"} · {sets.length} set{sets.length === 1 ? "" : "s"} - Subjects
             categorize each question; Sets are independent exam bundles that can freely mix subjects.
           </p>
         </div>

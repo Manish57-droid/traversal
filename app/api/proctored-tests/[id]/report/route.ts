@@ -48,10 +48,10 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
 
   const { data: violations } = attemptIds.length
     ? await supabase
-        .from("proctored_violations")
-        .select("attempt_id, violation_type, occurred_at")
-        .in("attempt_id", attemptIds)
-        .order("occurred_at", { ascending: true })
+      .from("proctored_violations")
+      .select("attempt_id, violation_type, occurred_at")
+      .in("attempt_id", attemptIds)
+      .order("occurred_at", { ascending: true })
     : { data: [] };
 
   const questions = await getFlatQuestionsForTest(params.id);
@@ -62,7 +62,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
 
   // ---------- Sheet 1: Summary ----------
   // `max_score` (total possible marks) is the real denominator once a
-  // theory question can be worth more than 1 point — it falls back to
+  // theory question can be worth more than 1 point - it falls back to
   // total_questions for pre-theory attempts, where they were always
   // equal (every question was worth exactly 1).
   const finished = attemptRows.filter((a) => a.score !== null && (a.max_score ?? a.total_questions));
@@ -81,7 +81,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
   )}% of max score (hardcoded).`;
   summarySheet.getCell(`A${tableStartRow - 1}`).font = { italic: true, size: 10, color: { argb: "FF666666" } };
 
-  // Width-only column config — no `header`/`key` here, since assigning
+  // Width-only column config - no `header`/`key` here, since assigning
   // `.columns` with a `header` auto-writes row 1, which would collide
   // with the chart image anchored there. The header row is written
   // manually below, at `tableStartRow`, instead.
@@ -136,7 +136,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
           studentName,
           q.prompt,
           answered ? answerText : "(not answered)",
-          `Theory — up to ${q.max_marks} marks`,
+          `Theory - up to ${q.max_marks} marks`,
           answered ? (graded ? "Graded" : "Pending grading") : "Unanswered",
           graded ? theoryGrades[q.id] : "Pending",
         ]);

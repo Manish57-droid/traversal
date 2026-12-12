@@ -8,7 +8,7 @@ import type { ClassAnalyticsSummary, StudentAnalyticsRow } from "@/types";
 // Combined DSA + Aptitude rollup for one class: class-wide totals for
 // the summary charts, plus a per-student row for the sortable table.
 // Teacher/admin only, and a teacher must be the class's owner or an
-// approved collaborator (equal rights) — checked via the single
+// approved collaborator (equal rights) - checked via the single
 // getClassAuthorization helper, not a raw ownership comparison.
 export async function GET(req: Request) {
   const user = await requireRole(["teacher", "admin"]).catch(() => null);
@@ -62,7 +62,7 @@ export async function GET(req: Request) {
   if (progressError) return NextResponse.json({ error: progressError.message }, { status: 500 });
 
   // Aptitude: practice mode has no class/assignment scoping yet (Test
-  // Mode isn't built) — every practice-history row for these students.
+  // Mode isn't built) - every practice-history row for these students.
   const { data: aptitudeRows, error: aptitudeError } = await supabase
     .from("aptitude_practice_history")
     .select("student_id, last_correct")

@@ -1,8 +1,8 @@
 -- ============================================================
--- 0003_class_collaboration — 2026-09-09
+-- 0003_class_collaboration - 2026-09-09
 -- A class has exactly one owner (classes.teacher_id, unchanged) plus
 -- zero or more approved collaborator teachers with equal rights to the
--- owner. The owner is never duplicated into class_collaborators — that
+-- owner. The owner is never duplicated into class_collaborators - that
 -- table is only for non-owner teachers who were granted access.
 -- ============================================================
 
@@ -25,7 +25,7 @@ create table if not exists class_access_requests (
 );
 
 -- A teacher can't have two simultaneously-pending requests for the
--- same class (partial unique index — approved/rejected rows don't
+-- same class (partial unique index - approved/rejected rows don't
 -- count, so a teacher can re-request after a rejection).
 create unique index if not exists uniq_pending_class_access_request
   on class_access_requests(class_id, requesting_teacher_id)
@@ -47,7 +47,7 @@ create index if not exists idx_class_collaborators_teacher on class_collaborator
 -- ---------- ROW LEVEL SECURITY (this migration's tables only) ----------
 alter table class_access_requests enable row level security;
 alter table class_collaborators enable row level security;
--- No policies — service-role only, same posture as 0001.
+-- No policies - service-role only, same posture as 0001.
 
 -- NOTE (added after the fact, see 0004 in a future migration if this
 -- needs a real fix at the DB level): adding class_collaborators here
@@ -56,5 +56,5 @@ alter table class_collaborators enable row level security;
 -- query embedding `users` directly off `classes` without naming the
 -- FK explicitly (`users!classes_teacher_id_fkey(...)`) became
 -- ambiguous and fails with PGRST201. Fixed at the query level in
--- app/api/classes/browse/route.ts — see changelog.md's entry for the
+-- app/api/classes/browse/route.ts - see changelog.md's entry for the
 -- "teacher can't see other teachers' classes" bug.

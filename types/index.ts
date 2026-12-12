@@ -23,11 +23,11 @@ export interface AppUser {
   status: UserStatus;
   created_at: string;
   /** True when the current password was set by an admin (new account
-   * or a reset) and the user hasn't replaced it yet — middleware
+   * or a reset) and the user hasn't replaced it yet - middleware
    * redirects to /change-password until they do. */
   force_password_change: boolean;
   /** True once the student has dismissed/clicked the one-time
-   * "check out Interview Prep" welcome tip — see
+   * "check out Interview Prep" welcome tip - see
    * components/WelcomeInterviewPrepTip.tsx. Existing accounts were
    * backfilled to true (already seen) when this column was added;
    * only new signups start false. */
@@ -37,13 +37,13 @@ export interface AppUser {
 export interface Question {
   id: string;
   title: string;
-  /** Null only when `needs_link_curation` is true — a bulk-seeded
+  /** Null only when `needs_link_curation` is true - a bulk-seeded
    * title awaiting a teacher to add the real judge link. */
   url: string | null;
   platform: QuestionPlatform;
   difficulty: QuestionDifficulty;
   /** Denormalized display copy of the linked topic's name (or the
-   * legacy free-text value for a row that predates topics) — always
+   * legacy free-text value for a row that predates topics) - always
    * kept in sync with topic_id server-side. Every reader outside the
    * teacher bank page should keep using this, not topic_id. */
   topic: string | null;
@@ -59,9 +59,9 @@ export interface Question {
   /** Language of that walkthrough: "java", or "python" as a fallback. */
   solution_video_language: string | null;
   /** Companies this question has been asked by, each with its own
-   * asked-frequency (null if not set) — a question can have several. */
+   * asked-frequency (null if not set) - a question can have several. */
   companies: { id: string; name: string; frequency: number | null }[];
-  /** The real, many-to-many topic tagging (question_topics) — a
+  /** The real, many-to-many topic tagging (question_topics) - a
    * question can belong to several. Independent of topic/topic_id
    * above, which are the teacher bank page's single-folder model and
    * stay null for anything bulk-imported without them. */
@@ -69,9 +69,9 @@ export interface Question {
 }
 
 /** A recruiter tag for DSA questions ("asked by Adobe, TCS..."). Shared/
- * unscoped, same spirit as dsa_topics — any teacher/admin can create
+ * unscoped, same spirit as dsa_topics - any teacher/admin can create
  * one, any signed-in role can read the list. No created_by column
- * (unlike dsa_topics) — this table was seeded from a bulk import
+ * (unlike dsa_topics) - this table was seeded from a bulk import
  * rather than created per-teacher. */
 export interface Company {
   id: string;
@@ -79,7 +79,7 @@ export interface Company {
   created_at: string;
 }
 
-/** The shape the list endpoint actually returns — just enough for the
+/** The shape the list endpoint actually returns - just enough for the
  * picker/manager UI, not the full row (see Company for that). */
 export interface CompanyWithCount {
   id: string;
@@ -88,7 +88,7 @@ export interface CompanyWithCount {
 }
 
 /** A DSA question-bank "folder" (app/teacher/questions). Shared/
- * unscoped, same spirit as proctored_subjects — any teacher/admin can
+ * unscoped, same spirit as proctored_subjects - any teacher/admin can
  * create one, any signed-in role can read the list. */
 export interface DsaTopic {
   id: string;
@@ -163,12 +163,12 @@ export interface AptitudeQuestion {
   id: string;
   category: AptitudeCategory;
   /** Denormalized display copy of the linked topic's name, always kept
-   * in sync with topic_id server-side — every reader outside the
+   * in sync with topic_id server-side - every reader outside the
    * teacher bank page (practice, analytics, the random-test builder)
    * should keep using this, not topic_id. */
   topic: string;
   /** The folder this question lives in, for the teacher bank page's
-   * grouped view. Always set — a topic is required at creation, same
+   * grouped view. Always set - a topic is required at creation, same
    * as `topic` always has been. */
   topic_id: string | null;
   prompt: string;
@@ -181,7 +181,7 @@ export interface AptitudeQuestion {
 }
 
 /** An Aptitude question-bank "folder" (app/teacher/aptitude/questions),
- * scoped to one category — mirrors DsaTopic. */
+ * scoped to one category - mirrors DsaTopic. */
 export interface AptitudeTopic {
   id: string;
   category: AptitudeCategory;
@@ -221,7 +221,7 @@ export interface AptitudeTest {
 export interface AptitudeTestWithQuestions extends AptitudeTest {
   question_count: number;
   /** Only present when listed in the context of one class assignment
-   * (aptitude_tests itself has no class_id — see aptitude_assignments). */
+   * (aptitude_tests itself has no class_id - see aptitude_assignments). */
   due_date?: string | null;
   assignment_id?: string;
 }
@@ -239,7 +239,7 @@ export interface AptitudeTestAttempt {
   submitted_at: string | null;
 }
 
-/** Sanitized for the student while an attempt is in progress — never
+/** Sanitized for the student while an attempt is in progress - never
  * includes `correct_option`/`explanation` (only the review endpoint,
  * gated on results_released, ever sends those). */
 export interface AptitudeAttemptQuestion {
@@ -265,7 +265,7 @@ export interface AptitudeAttemptRollup {
 
 // ---------- Proctored Tests ----------
 // A separate, class-scoped exam type with its own MCQ question bank
-// (not shared with Aptitude or DSA). Schema/creation only for now —
+// (not shared with Aptitude or DSA). Schema/creation only for now -
 // the secure test-taking screen is a follow-up task.
 
 export type ProctoredAttemptStatus = "in_progress" | "submitted" | "auto_submitted_violation" | "expired";
@@ -293,13 +293,13 @@ export interface ProctoredQuestion {
   id: string;
   question_type: ProctoredQuestionType;
   prompt: string;
-  /** MCQ only — null for a theory question. */
+  /** MCQ only - null for a theory question. */
   options: string[] | null;
-  /** MCQ only — null for a theory question. */
+  /** MCQ only - null for a theory question. */
   correct_option: number | null;
-  /** Theory only — a guideline shown to the student, not enforced. */
+  /** Theory only - a guideline shown to the student, not enforced. */
   min_word_count: number | null;
-  /** Theory only — the marks a teacher can award for this answer;
+  /** Theory only - the marks a teacher can award for this answer;
    * an MCQ is always worth a fixed 1 point, so this stays null. */
   max_marks: number | null;
   explanation: string | null;
@@ -307,25 +307,25 @@ export interface ProctoredQuestion {
   created_by: string | null;
   created_by_name: string | null;
   created_at: string;
-  /** Optional — most questions won't have one. */
+  /** Optional - most questions won't have one. */
   image_url: string | null;
-  /** A question's optional, many-to-many exam-bundle memberships — a
+  /** A question's optional, many-to-many exam-bundle memberships - a
    * question can be in several Sets, or none, independent of its
    * Subject. */
   sets: { id: string; name: string }[];
   subject_id: string | null;
   subject_name: string | null;
   /** True when subject_id is null and this question is awaiting a
-   * teacher to assign it a subject — same pattern as DSA's
+   * teacher to assign it a subject - same pattern as DSA's
    * needs_link_curation. */
   needs_categorization: boolean;
 }
 
 // ---------- Proctored question bank: Subjects & Sets ----------
-// Shared bank, not class-scoped — any teacher/admin can create and
+// Shared bank, not class-scoped - any teacher/admin can create and
 // manage these, same spirit as the DSA/Aptitude banks. Subject is a
 // required content-category tag on each Question; a Set is an
-// independent, optional, many-to-many exam-bundle a teacher curates —
+// independent, optional, many-to-many exam-bundle a teacher curates -
 // it can mix questions from any Subjects or stick to one, freely.
 
 export interface ProctoredSubject {
@@ -375,9 +375,9 @@ export interface ProctoredTestWithQuestions extends ProctoredTest {
 
 // ---------- Proctored test sections ----------
 // A test is always one or more sections (every test, including
-// pre-restructure ones, has at least one — see migration 0013's
+// pre-restructure ones, has at least one - see migration 0013's
 // legacy-wrap backfill). A section's questions come from whichever
-// Sets are enabled for it (ProctoredTestSectionSets), resolved live —
+// Sets are enabled for it (ProctoredTestSectionSets), resolved live -
 // see lib/proctoredSections.ts.
 
 export interface ProctoredTestSection {
@@ -406,7 +406,7 @@ export interface ProctoredSectionAttempt {
   status: ProctoredSectionAttemptStatus;
 }
 
-/** Per-question `visited`/`marked_for_review` — the only two booleans
+/** Per-question `visited`/`marked_for_review` - the only two booleans
  * that don't already live somewhere else (`answered` is derived from
  * `answers[question_id] !== undefined`). Persisted so the take
  * screen's 6-state palette survives a resync, a resumed attempt, or a
@@ -426,7 +426,7 @@ export interface ProctoredTestAttempt {
   answers: Record<string, number | string>;
   question_status: Record<string, ProctoredQuestionStatus>;
   score: number | null;
-  /** Total possible marks (mcq count + sum of theory max_marks) — the
+  /** Total possible marks (mcq count + sum of theory max_marks) - the
    * denominator for `score`, distinct from `total_questions` once a
    * theory question is worth more than 1 point. */
   max_score: number | null;
@@ -440,7 +440,7 @@ export interface ProctoredTestAttempt {
   submitted_at: string | null;
 }
 
-/** A section's rules as the student needs them — resolved values (the
+/** A section's rules as the student needs them - resolved values (the
  * actual negative-marking number that applies, not "inherited"), for
  * the pre-test rules screen and the take screen's section tabs. */
 export interface ProctoredTestSectionSummary {
@@ -453,17 +453,17 @@ export interface ProctoredTestSectionSummary {
   question_count: number;
 }
 
-/** Sanitized for the student while an attempt is in progress — never
+/** Sanitized for the student while an attempt is in progress - never
  * includes `correct_option`/`explanation` (see the review endpoint,
  * which is the only place those are ever sent, and only post-release).
- * Flat across all sections (see lib/proctoredSections.ts) — each
+ * Flat across all sections (see lib/proctoredSections.ts) - each
  * question tags its own section so a section-aware take screen can
  * group them without another round trip. */
 export interface ProctoredAttemptQuestion {
   id: string;
   question_type: ProctoredQuestionType;
   prompt: string;
-  /** MCQ only — empty for a theory question. */
+  /** MCQ only - empty for a theory question. */
   options: string[];
   min_word_count: number | null;
   max_marks: number | null;
@@ -491,9 +491,9 @@ export interface ProctoredViolationBreakdown {
 
 // ---------- Proctored Tests: leaderboards ----------
 
-/** One ranked row — score DESC, submitted_at ASC tiebreak (see
+/** One ranked row - score DESC, submitted_at ASC tiebreak (see
  * lib/leaderboard.ts). Two rows share a `rank` only if both score AND
- * submitted_at are identical (competition ranking: 1, 1, 3 — not 1, 2, 3). */
+ * submitted_at are identical (competition ranking: 1, 1, 3 - not 1, 2, 3). */
 export interface ProctoredLeaderboardRow {
   rank: number;
   attempt_id: string;
@@ -507,7 +507,7 @@ export interface ProctoredLeaderboardRow {
   submitted_at: string;
 }
 
-/** One row of a student's own proctored-test history — rank/score are
+/** One row of a student's own proctored-test history - rank/score are
  * only ever non-null when the test's results_released is true; the
  * server never sends them otherwise (not just a UI hide). */
 export interface StudentProctoredTestRow {
@@ -529,7 +529,7 @@ export interface StudentProctoredTestRow {
 /** The student dashboard's "Top 5" widget for their most recently
  * completed AND released test. `test` is null when no such test exists
  * yet. `me` is null when the student's own row is already inside `top`
- * (no need to show it twice — see `me_in_top`); otherwise it's their
+ * (no need to show it twice - see `me_in_top`); otherwise it's their
  * row, always present once `test` is non-null. */
 export interface ProctoredLeaderboardWidget {
   test: { id: string; name: string; class_name: string } | null;
@@ -603,7 +603,7 @@ export interface ClassAccessRequest {
   email: string;
 }
 
-/** Same shape, with the class identified — used by the admin-wide view. */
+/** Same shape, with the class identified - used by the admin-wide view. */
 export interface AdminClassAccessRequest extends ClassAccessRequest {
   class_id: string;
   class_name: string;
@@ -617,7 +617,7 @@ export interface ClassCollaborator {
 }
 
 /** A teacher-uploaded reference document (PDF/Word) attached to a
- * class — visible to any student who's joined it, view/download only.
+ * class - visible to any student who's joined it, view/download only.
  * `file_path` (the storage object path) is only ever used server-side
  * to delete the object; the client only needs `file_url`. */
 export interface ClassMaterial {
@@ -685,7 +685,7 @@ export interface InterviewCategory {
   created_at: string;
 }
 
-/** Category row plus how many questions it currently holds — powers
+/** Category row plus how many questions it currently holds - powers
  * the student-facing category grid. */
 export interface InterviewCategoryWithCount extends InterviewCategory {
   question_count: number;

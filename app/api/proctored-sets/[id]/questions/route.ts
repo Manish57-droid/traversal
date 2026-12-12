@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 
 // PATCH /api/proctored-sets/[id]/questions { question_ids: string[] }
 // -> teacher/admin only. Replaces this Set's full question membership
-// with exactly the given list — the Set-side counterpart to PATCHing
+// with exactly the given list - the Set-side counterpart to PATCHing
 // a single question's set_ids from the question form, for picking
 // many existing bank questions into a Set at once.
 export async function PATCH(req: Request, { params }: { params: { id: string } }) {

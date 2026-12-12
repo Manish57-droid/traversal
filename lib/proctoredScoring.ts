@@ -4,7 +4,7 @@ import { getSectionsWithQuestions, type SectionWithQuestions } from "@/lib/proct
 import type { ProctoredAttemptStatus, ProctoredGradingStatus } from "@/types";
 
 // Re-exported so existing imports of `remainingSeconds` from this
-// module keep working unchanged — the actual timer math now lives in
+// module keep working unchanged - the actual timer math now lives in
 // lib/testTiming.ts, shared with Aptitude Test Mode.
 export { remainingSeconds };
 
@@ -23,7 +23,7 @@ interface TestRow {
   max_violations_before_autosubmit: number;
 }
 
-/** MCQ net score across every section — 1 point correct, -fraction
+/** MCQ net score across every section - 1 point correct, -fraction
  * wrong (that section's override, else the test's), 0 unanswered.
  * Theory questions never contribute here; their marks only ever come
  * from a teacher's grading (see recomputeTheoryScore below). */
@@ -58,14 +58,14 @@ function hasTheoryQuestions(sections: SectionWithQuestions[]) {
 /**
  * The single place an attempt is ever scored and closed out. Called
  * from three places (timer expiry, violation threshold, manual
- * submit) — the status is always derived from the attempt's own
+ * submit) - the status is always derived from the attempt's own
  * server-known state (violation_count vs threshold, elapsed time vs
  * limit), never from a client-supplied "reason". Idempotent: if the
  * attempt is already finalized, returns its existing result instead
  * of rescoring.
  *
  * When the test has theory questions, `score` at this point only
- * reflects the MCQ portion — theory marks are added later, once a
+ * reflects the MCQ portion - theory marks are added later, once a
  * teacher grades them (see recomputeTheoryScore), and `grading_status`
  * starts at 'pending' so callers know the score isn't final yet.
  */
@@ -82,7 +82,7 @@ export async function finalizeAttempt(attempt: AttemptRow, test: TestRow) {
     };
   }
 
-  // Sections are the unit of negative marking — each uses its own
+  // Sections are the unit of negative marking - each uses its own
   // override when set, else falls back to the test-level value, so a
   // section's questions are scored with that section's fraction
   // regardless of what other sections in the same test use.
@@ -123,11 +123,11 @@ export async function finalizeAttempt(attempt: AttemptRow, test: TestRow) {
 
 /**
  * Re-derives `score`/`grading_status` for a finished attempt after a
- * teacher awards (or changes) marks on a theory answer — the only
+ * teacher awards (or changes) marks on a theory answer - the only
  * place theory_grades ever gets folded into the attempt's real score.
  * `grading_status` becomes 'graded' only once every theory question in
  * the test has an entry in theory_grades (0 is a valid, deliberate
- * grade — presence in the map is what counts, not truthiness).
+ * grade - presence in the map is what counts, not truthiness).
  */
 export async function recomputeTheoryScore(attemptId: string, testId: string) {
   const supabase = supabaseAdmin();

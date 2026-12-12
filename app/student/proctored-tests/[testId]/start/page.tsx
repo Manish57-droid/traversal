@@ -66,12 +66,12 @@ export default function ProctoredTestStartPage() {
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        await videoRef.current.play().catch(() => {});
+        await videoRef.current.play().catch(() => { });
       }
       setMediaGranted(true);
     } catch (err: any) {
       setMediaGranted(false);
-      setMediaError("Camera/mic permission was denied — this test requires it to start. Allow access and try again.");
+      setMediaError("Camera/mic permission was denied - this test requires it to start. Allow access and try again.");
     }
   }
 
@@ -87,12 +87,12 @@ export default function ProctoredTestStartPage() {
 
     // Fullscreen must be requested directly inside this user-gesture
     // handler (not after an earlier await) or browsers silently
-    // refuse it — so it goes first, before the network call.
+    // refuse it - so it goes first, before the network call.
     try {
       await document.documentElement.requestFullscreen();
     } catch {
       // Some browsers/environments block fullscreen entirely (e.g. an
-      // iframe without the allow attribute) — proceed anyway rather
+      // iframe without the allow attribute) - proceed anyway rather
       // than blocking the test outright; the fullscreen-exit violation
       // listener on the take screen simply won't have anything to fire.
     }
@@ -154,7 +154,7 @@ export default function ProctoredTestStartPage() {
           {test.timer_mode === "combined" ? (
             <li>The test runs in fullscreen for {test.time_limit_minutes} minutes total, across all sections.</li>
           ) : (
-            <li>The test runs in fullscreen with a separate timer for each section — see the section breakdown below.</li>
+            <li>The test runs in fullscreen with a separate timer for each section - see the section breakdown below.</li>
           )}
           <li>Exiting fullscreen, switching tabs/windows, or attempting to copy question text is logged as a violation.</li>
           <li>
@@ -164,7 +164,7 @@ export default function ProctoredTestStartPage() {
           {test.require_camera && (
             <li>
               Your camera must stay on and visible for the whole test. It also checks for a phone in view, a second
-              person/face, sustained talking, and looking away from the screen — each is logged as a violation.
+              person/face, sustained talking, and looking away from the screen - each is logged as a violation.
             </li>
           )}
           {test.require_mic && <li>Your microphone must stay on for the whole test.</li>}
@@ -239,7 +239,7 @@ export default function ProctoredTestStartPage() {
               Grant camera/mic access
             </button>
           ) : (
-            <p className="text-xs text-success">Camera/mic looks good — live and ready.</p>
+            <p className="text-xs text-success">Camera/mic looks good - live and ready.</p>
           )}
           {mediaError && <p className="text-sm text-red-400">{mediaError}</p>}
         </div>

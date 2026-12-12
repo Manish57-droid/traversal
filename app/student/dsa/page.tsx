@@ -49,7 +49,7 @@ export default function StudentDsaPage() {
     });
   }
 
-  // Derived from whatever's already loaded — the full bank is fetched
+  // Derived from whatever's already loaded - the full bank is fetched
   // up front, so no extra round trip is needed just to populate these.
   const availableCompanies = useMemo(() => {
     const map = new Map<string, string>();
@@ -98,7 +98,7 @@ export default function StudentDsaPage() {
       <div>
         <h1 className="font-display text-2xl text-fg sm:text-3xl">Your DSA sheet</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          Every DSA question in the bank — solve it on the real platform, then come back and check it off.
+          Every DSA question in the bank - solve it on the real platform, then come back and check it off.
         </p>
       </div>
 
@@ -107,8 +107,8 @@ export default function StudentDsaPage() {
           <div>
             <p className="text-xs uppercase tracking-wide text-fg-subtle">Overall progress</p>
             <p className="mt-1 font-display text-3xl text-fg">
-              {loading ? "—" : totals.done}
-              <span className="text-lg text-fg-muted"> / {loading ? "—" : totals.total} solved</span>
+              {loading ? "-" : totals.done}
+              <span className="text-lg text-fg-muted"> / {loading ? "-" : totals.total} solved</span>
             </p>
           </div>
           <p className="font-display text-2xl text-accent">{loading ? "" : `${Math.round(totals.pct)}%`}</p>

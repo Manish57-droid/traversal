@@ -4,16 +4,16 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 import { getSectionsForTest } from "@/lib/proctoredSections";
 
 // PATCH /api/proctored-tests/[id]/attempts/[attemptId]/sections/[sectionId] { action: "enter" | "submit" }
-// The data-model/API half of section-locking and per-section timers —
+// The data-model/API half of section-locking and per-section timers -
 // the actual take-screen UI that calls this (palette, timer display,
 // lock enforcement in the UI itself) is a separate follow-up task.
 // "enter": sets started_at (first time only) and status='in_progress'.
 //   Under locked navigation (allow_free_section_navigation = false),
 //   a section can only be entered once every earlier-position section
-//   is already 'completed' — enforced here, not just in a future UI,
+//   is already 'completed' - enforced here, not just in a future UI,
 //   since a locked section must actually be unreachable via a direct
 //   API call too.
-// "submit": sets submitted_at and status='completed'. Idempotent — if
+// "submit": sets submitted_at and status='completed'. Idempotent - if
 //   the section is already completed, its state is returned unchanged.
 export async function PATCH(
   req: Request,

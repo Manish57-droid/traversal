@@ -36,7 +36,7 @@ async function refreshIfExpired(attempt: any, test: any) {
 // GET /api/proctored-tests/[id]/attempts
 //   Student: returns their own single in-progress/finished attempt,
 //     the server-computed remaining_seconds, and the sanitized
-//     question list (no correct_option/explanation) — used for the
+//     question list (no correct_option/explanation) - used for the
 //     take-test screen's initial load and its periodic timer resync.
 //   Teacher/admin: returns every attempt for the test plus a
 //     violation-type breakdown per attempt (the audit trail view).
@@ -141,7 +141,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
     violations_by_type: breakdownByAttempt[a.id] ?? {},
   }));
 
-  // A teacher can always see full rankings for their own test —
+  // A teacher can always see full rankings for their own test -
   // independent of results_released, which only gates what a *student*
   // sees (see the student-facing leaderboard endpoints, both of which
   // hard-gate on it before calling this same shared function).
@@ -152,7 +152,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
 
 // POST /api/proctored-tests/[id]/attempts -> start a new attempt, or
 // return the existing one (in progress or already finished) if the
-// student already has one — the unique (test_id, student_id)
+// student already has one - the unique (test_id, student_id)
 // constraint is the actual guarantee against double-attempts; this
 // just makes the "Start Test" click idempotent/resumable.
 export async function POST(req: Request, { params }: { params: { id: string } }) {
@@ -187,7 +187,7 @@ export async function POST(req: Request, { params }: { params: { id: string } })
   }
 
   // Every section gets a proctored_section_attempts row up front
-  // (status 'not_started'), regardless of timer_mode/navigation mode —
+  // (status 'not_started'), regardless of timer_mode/navigation mode -
   // one consistent code path for section-locking to build against,
   // rather than conditionally creating rows only for the first section
   // under locked navigation. Idempotent on resume.

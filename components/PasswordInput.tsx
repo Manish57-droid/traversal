@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
-// Reusable password field — an Eye/EyeOff toggle button flips between
+// Reusable password field - an Eye/EyeOff toggle button flips between
 // type="password" and type="text". Used everywhere a password is
 // typed (sign-in, sign-up, profile password change, OTP reset) so the
 // show/hide behavior stays identical instead of three ad-hoc copies.

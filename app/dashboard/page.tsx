@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getCurrentAppUser } from "@/lib/roles";
 
-// Single entry point after sign-in — routes each role to its home.
+// Single entry point after sign-in - routes each role to its home.
 export default async function DashboardRouter() {
   const user = await getCurrentAppUser();
 

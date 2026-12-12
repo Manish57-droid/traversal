@@ -30,12 +30,12 @@ function generateSteps(input: Record<string, string>): Step<HashingStepState>[] 
     steps.push({
       title: `Insert ${key}`,
       description: collision
-        ? "Collision — another key already hashed here, so this one is chained onto the same bucket."
+        ? "Collision - another key already hashed here, so this one is chained onto the same bucket."
         : "Compute the hash, then drop the key straight into that bucket.",
       state: {
         buckets: buckets.map((b) => [...b]),
         activeBucket: bucket,
-        note: `hash(${key}) = ${key} % ${HASH_TABLE_SIZE} = ${bucket}${collision ? ` — bucket ${bucket} already has [${buckets[bucket].slice(0, -1).join(", ")}], chaining.` : ` — bucket ${bucket}.`}`,
+        note: `hash(${key}) = ${key} % ${HASH_TABLE_SIZE} = ${bucket}${collision ? ` - bucket ${bucket} already has [${buckets[bucket].slice(0, -1).join(", ")}], chaining.` : ` - bucket ${bucket}.`}`,
       },
     });
   }
@@ -50,10 +50,10 @@ function generateSteps(input: Record<string, string>): Step<HashingStepState>[] 
 export const hashingTopic: ConceptTopic<HashingStepState> = withDefaultSteps({
   slug: "hashing",
   title: "Hashing",
-  summary: "A hash function maps keys to buckets — collisions get chained onto the same bucket.",
+  summary: "A hash function maps keys to buckets - collisions get chained onto the same bucket.",
   theory: {
     definition:
-      "A hash table stores key-value pairs in an array of buckets, using a hash function (here, key % table size) to decide which bucket a key belongs to. Two keys landing in the same bucket is a collision, resolved here by chaining — each bucket holds a small list.",
+      "A hash table stores key-value pairs in an array of buckets, using a hash function (here, key % table size) to decide which bucket a key belongs to. Two keys landing in the same bucket is a collision, resolved here by chaining - each bucket holds a small list.",
     operations: [
       { name: "Insert", complexity: "O(1) average, O(n) worst case" },
       { name: "Lookup", complexity: "O(1) average, O(n) worst case" },
@@ -61,8 +61,8 @@ export const hashingTopic: ConceptTopic<HashingStepState> = withDefaultSteps({
     ],
     useCases: [
       "Dictionaries / maps / objects in most languages",
-      "Caches — mapping a key straight to its cached value",
-      "Deduplication — has this value been seen before?",
+      "Caches - mapping a key straight to its cached value",
+      "Deduplication - has this value been seen before?",
       "Database indexing for exact-match lookups",
     ],
   },
@@ -85,7 +85,7 @@ export const hashingTopic: ConceptTopic<HashingStepState> = withDefaultSteps({
     {
       question: "Why is average-case lookup O(1) but worst-case O(n)?",
       options: [
-        "It's always O(1) — there is no worst case",
+        "It's always O(1) - there is no worst case",
         "A good hash function spreads keys evenly, but if many keys collide into one bucket, that bucket becomes a long chain to search",
         "Worst case only happens with negative numbers",
         "The table resizes itself to avoid this",

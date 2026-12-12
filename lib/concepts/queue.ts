@@ -25,7 +25,7 @@ function parseOps(raw: string | undefined): Op[] {
 function generateSteps(input: Record<string, string>): Step<QueueStepState>[] {
   const ops = parseOps(input.operations);
   const steps: Step<QueueStepState>[] = [
-    { title: "Empty queue", description: "A queue adds at the rear and removes from the front — first in, first out.", state: { queue: [], action: "idle", note: "Nothing in the queue yet." } },
+    { title: "Empty queue", description: "A queue adds at the rear and removes from the front - first in, first out.", state: { queue: [], action: "idle", note: "Nothing in the queue yet." } },
   ];
 
   let queue: number[] = [];
@@ -34,19 +34,19 @@ function generateSteps(input: Record<string, string>): Step<QueueStepState>[] {
       queue = [...queue, op.value];
       steps.push({
         title: `Enqueue ${op.value}`,
-        description: "Enqueuing adds a new element at the rear — O(1), the front is untouched.",
+        description: "Enqueuing adds a new element at the rear - O(1), the front is untouched.",
         state: { queue, action: "enqueue", note: `Queue: [${queue.join(", ")}] (front → rear)` },
       });
     } else {
       if (queue.length === 0) {
-        steps.push({ title: "Dequeue on empty queue", description: "There's nothing to dequeue.", state: { queue, action: "idle", note: "Queue is empty — dequeue has nothing to remove." } });
+        steps.push({ title: "Dequeue on empty queue", description: "There's nothing to dequeue.", state: { queue, action: "idle", note: "Queue is empty - dequeue has nothing to remove." } });
         continue;
       }
       const removed = queue[0];
       queue = queue.slice(1);
       steps.push({
         title: "Dequeue",
-        description: "Dequeuing removes and returns the front element — the one that's been waiting longest.",
+        description: "Dequeuing removes and returns the front element - the one that's been waiting longest.",
         state: { queue, action: "dequeue", note: `Dequeued ${removed}. Queue: [${queue.join(", ")}]` },
       });
     }
@@ -58,7 +58,7 @@ function generateSteps(input: Record<string, string>): Step<QueueStepState>[] {
 export const queueTopic: ConceptTopic<QueueStepState> = withDefaultSteps({
   slug: "queues",
   title: "Queue",
-  summary: "First in, first out — enqueue at the rear, dequeue from the front, both O(1).",
+  summary: "First in, first out - enqueue at the rear, dequeue from the front, both O(1).",
   theory: {
     definition:
       "A First-In-First-Out (FIFO) structure where new elements join at the rear and only the front element can be removed.",
@@ -71,7 +71,7 @@ export const queueTopic: ConceptTopic<QueueStepState> = withDefaultSteps({
     useCases: [
       "Task/job scheduling and print queues",
       "Breadth-first search (BFS) on graphs and trees",
-      "Buffering — request handling, message queues, I/O streams",
+      "Buffering - request handling, message queues, I/O streams",
       "Any \"first come, first served\" ordering",
     ],
   },

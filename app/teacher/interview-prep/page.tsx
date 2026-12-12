@@ -246,9 +246,8 @@ export default function TeacherInterviewPrepPage() {
               <div
                 key={c.id}
                 onClick={() => setSelectedCategory(c.id)}
-                className={`card cursor-pointer p-4 transition-colors ${
-                  selectedCategory === c.id ? "border-accent/60" : "hover:border-line"
-                }`}
+                className={`card cursor-pointer p-4 transition-colors ${selectedCategory === c.id ? "border-accent/60" : "hover:border-line"
+                  }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -274,7 +273,7 @@ export default function TeacherInterviewPrepPage() {
       {/* ---------- Questions ---------- */}
       <section className="space-y-4 border-t border-line/70 pt-8">
         <h2 className="text-sm font-medium text-fg">
-          Topics {selectedCategoryName && <span className="text-fg-muted">— {selectedCategoryName}</span>}
+          Topics {selectedCategoryName && <span className="text-fg-muted">- {selectedCategoryName}</span>}
         </h2>
 
         {!selectedCategory && <p className="text-sm text-fg-subtle">Pick a category above to manage its topics.</p>}
@@ -325,7 +324,7 @@ export default function TeacherInterviewPrepPage() {
                 {answerTab === "write" ? (
                   <textarea
                     className="input min-h-[180px] text-sm"
-                    placeholder={"Write a thorough, exam-ready explanation — at least 200 words covering what it is, why it matters, and a concrete example.\n\nSupports Markdown (**bold**, lists, tables) and diagrams via a fenced ```mermaid code block."}
+                    placeholder={"Write a thorough, exam-ready explanation - at least 200 words covering what it is, why it matters, and a concrete example.\n\nSupports Markdown (**bold**, lists, tables) and diagrams via a fenced ```mermaid code block."}
                     value={questionForm.answer}
                     onChange={(e) => setQuestionForm((f) => ({ ...f, answer: e.target.value }))}
                   />
@@ -334,7 +333,7 @@ export default function TeacherInterviewPrepPage() {
                     {questionForm.answer.trim() ? (
                       <AnswerContent content={questionForm.answer} />
                     ) : (
-                      <p className="text-sm text-fg-subtle">Nothing to preview yet — write something first.</p>
+                      <p className="text-sm text-fg-subtle">Nothing to preview yet - write something first.</p>
                     )}
                   </div>
                 )}
@@ -360,7 +359,7 @@ export default function TeacherInterviewPrepPage() {
 
             {loadingQuestions && <p className="text-sm text-fg-muted">Loading…</p>}
             {!loadingQuestions && questions.length === 0 && (
-              <p className="card p-6 text-center text-sm text-fg-muted">No topics yet — add one above.</p>
+              <p className="card p-6 text-center text-sm text-fg-muted">No topics yet - add one above.</p>
             )}
 
             <div className="space-y-3">

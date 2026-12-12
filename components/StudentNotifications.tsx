@@ -22,9 +22,9 @@ function timeAgo(iso: string) {
   return new Date(iso).toLocaleDateString();
 }
 
-// Pops up as a stack of toasts — fed by lib/notifications.ts fanning
+// Pops up as a stack of toasts - fed by lib/notifications.ts fanning
 // out a row per class member whenever a teacher uploads class material
-// or creates a proctored test — instead of a permanent dashboard card,
+// or creates a proctored test - instead of a permanent dashboard card,
 // so it takes no space at all when there's nothing new. Only ever
 // shows unread notifications; dismissing or opening one marks it read
 // and it's gone (still in the DB, just no longer surfaced here).
@@ -42,7 +42,7 @@ export default function StudentNotifications() {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ read: true }),
-    }).catch(() => {});
+    }).catch(() => { });
   }
 
   function handleOpen(n: StudentNotification) {

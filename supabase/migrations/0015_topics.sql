@@ -1,16 +1,16 @@
 -- ============================================================
--- 0015_topics — 2026-09-19
+-- 0015_topics - 2026-09-19
 -- Adds real, teacher-creatable "topic" folders to the DSA and
 -- Aptitude question banks (dsa_topics / aptitude_topics), mirroring
 -- 0012's Subject/Set structure for Proctored. Both banks' existing
--- `topic` text column stays exactly as-is — every non-teacher-bank
+-- `topic` text column stays exactly as-is - every non-teacher-bank
 -- reader (student practice routes, which even encode topic in a URL
 -- segment, analytics, CSV/bulk exports) keeps reading it unchanged.
 -- The new topic_id FK is purely an organizational layer for the
 -- teacher-facing bank pages: it's kept in sync with `topic` (the text
 -- always mirrors the linked topic's current name) by every write path
 -- in app/api/questions and app/api/aptitude/questions, not by a DB
--- trigger — matching this codebase's existing app-level (not
+-- trigger - matching this codebase's existing app-level (not
 -- RLS/trigger-level) enforcement posture for question writes.
 -- ============================================================
 
@@ -27,7 +27,7 @@ create index if not exists idx_questions_topic_id on questions(topic_id);
 
 -- Backfill: one dsa_topics row per distinct existing topic value,
 -- then point questions.topic_id at it. Rows with a null/blank topic
--- stay topic_id = null ("Uncategorized" in the folder UI) — same
+-- stay topic_id = null ("Uncategorized" in the folder UI) - same
 -- meaning `topic is null` already had.
 insert into dsa_topics (name)
 select distinct trim(topic) from questions
@@ -66,4 +66,4 @@ where q.topic_id is null and q.category = t.category and trim(q.topic) = t.name;
 -- ---------- ROW LEVEL SECURITY (this migration's tables only) ----------
 alter table dsa_topics enable row level security;
 alter table aptitude_topics enable row level security;
--- No policies — service-role only, same posture as every other table.
+-- No policies - service-role only, same posture as every other table.

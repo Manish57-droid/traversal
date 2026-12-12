@@ -3,7 +3,7 @@ import { requireRole } from "@/lib/roles";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
 // GET /api/student/classes -> every class the signed-in student has
-// joined, with the teacher's name and when they joined — powers the
+// joined, with the teacher's name and when they joined - powers the
 // "My Classes" page, which is also where a student can leave one
 // (DELETE /api/student/classes/[id]).
 export async function GET() {
@@ -13,7 +13,7 @@ export async function GET() {
   const supabase = supabaseAdmin();
 
   // `users!classes_teacher_id_fkey` disambiguates the same way
-  // GET /api/classes/browse does — PostgREST can otherwise reach
+  // GET /api/classes/browse does - PostgREST can otherwise reach
   // `users` from `classes` more than one way.
   const { data, error } = await supabase
     .from("class_members")

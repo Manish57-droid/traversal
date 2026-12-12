@@ -36,9 +36,8 @@ function NavItem({
       href={href}
       onClick={onClick}
       title={label}
-      className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors md:justify-center lg:justify-start ${
-        active ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg"
-      }`}
+      className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors md:justify-center lg:justify-start ${active ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg"
+        }`}
     >
       <Icon className="h-4 w-4 shrink-0" />
       <span className="md:hidden lg:inline">{label}</span>
@@ -67,7 +66,7 @@ export default function AdminSidebar({ user }: { user: { full_name: string | nul
 
   return (
     <>
-      {/* Desktop / tablet sidebar — icon rail on md, full width on lg+ */}
+      {/* Desktop / tablet sidebar - icon rail on md, full width on lg+ */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-16 flex-col border-r border-line/70 bg-bg py-4 md:flex lg:w-60">
         <Link href="/admin/dashboard" className="mb-4 flex items-center justify-center gap-2 px-3 lg:justify-start">
           <Image src="/logo-mark.png" alt="" width={28} height={28} className="rounded-full" priority />

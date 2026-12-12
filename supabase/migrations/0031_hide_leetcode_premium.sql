@@ -1,5 +1,5 @@
 -- ============================================================
--- 0031_hide_leetcode_premium — 2026-12-11
+-- 0031_hide_leetcode_premium - 2026-12-11
 -- Files known LeetCode Premium ("subscribe to unlock") problems into
 -- the teacher_only "LeetCode Premium" folder created in 0030, which
 -- hides them from the student DSA bank (/api/progress, /api/questions).

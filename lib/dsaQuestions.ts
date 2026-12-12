@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Question } from "@/types";
 
 // Both companies and topics are many-to-many on a question (a question
-// can be asked by several companies, and belong to several topics) —
+// can be asked by several companies, and belong to several topics) -
 // question_topics mirrors question_companies' junction-table shape,
 // just without a payload column.
 export const QUESTION_SELECT =
@@ -23,7 +23,7 @@ export function mapQuestion(q: any): Question {
 // Questions filed in a teacher_only folder (e.g. "LeetCode Premium")
 // never reach students. Returns a PostgREST `or` filter to apply to a
 // questions query, or null when no such folder exists. topic_id null
-// (uncategorized) must stay visible, so a bare `not.in` isn't enough —
+// (uncategorized) must stay visible, so a bare `not.in` isn't enough -
 // SQL's NOT IN drops NULLs.
 export async function studentVisibleFilter(supabase: SupabaseClient): Promise<string | null> {
   const { data, error } = await supabase.from("dsa_topics").select("id").eq("teacher_only", true);

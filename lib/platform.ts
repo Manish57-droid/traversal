@@ -3,7 +3,7 @@ import type { QuestionPlatform } from "@/types";
 /**
  * Detects the coding platform from a pasted question URL so we can
  * show the right badge/icon and route the "Solve" button correctly.
- * Falls back to "other" for anything we don't recognize — the link
+ * Falls back to "other" for anything we don't recognize - the link
  * still works, it just won't get a platform badge.
  */
 export function detectPlatform(rawUrl: string): QuestionPlatform {
@@ -22,7 +22,7 @@ export function detectPlatform(rawUrl: string): QuestionPlatform {
 }
 
 /** Best-effort guess at a human title from the URL slug, used only
- * as a placeholder until the user edits it — we don't scrape the
+ * as a placeholder until the user edits it - we don't scrape the
  * target site for a real title since most block server-side fetches
  * or require auth. */
 export function guessTitleFromUrl(rawUrl: string): string {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ChevronDown, Folder, FolderOpen } from "lucide-react";
 
 // Shared collapsible "folder" wrapper for the three teacher question
-// banks (DSA topics, Aptitude category/topic, Proctored subject/set) —
+// banks (DSA topics, Aptitude category/topic, Proctored subject/set) -
 // one visual language for "questions organized into folders" across
 // all of them instead of three bespoke implementations.
 export default function FolderSection({
@@ -20,7 +20,7 @@ export default function FolderSection({
 }: {
   label: string;
   count: number;
-  /** Singular noun for the count badge, e.g. "document" — pluralized
+  /** Singular noun for the count badge, e.g. "document" - pluralized
    * with a trailing "s". Defaults to "question" for the three question
    * banks this was originally built for. */
   unit?: string;
@@ -28,7 +28,7 @@ export default function FolderSection({
   /** "uncategorized" gets warn-colored styling so it reads as a place
    * that needs attention, not just another folder. */
   variant?: "default" | "uncategorized";
-  /** 1 = nested one level in (e.g. a Set folder inside a Subject) —
+  /** 1 = nested one level in (e.g. a Set folder inside a Subject) -
    * indents and uses a slightly smaller/muted heading. */
   depth?: number;
   actions?: React.ReactNode;

@@ -18,7 +18,7 @@ const VALID_TYPES: ProctoredViolationType[] = [
 
 // POST /api/proctored-tests/[id]/attempts/[attemptId]/violations { violation_type }
 // Logs one violation row and increments violation_count server-side
-// — the client only ever reports *that* something happened, never how
+// - the client only ever reports *that* something happened, never how
 // many violations exist in total; that count lives in the DB. If this
 // push crosses the test's max_violations_before_autosubmit, the
 // attempt is force-submitted in the same request and the response
@@ -62,7 +62,7 @@ export async function POST(req: Request, { params }: { params: { id: string; att
   if (insertError) return NextResponse.json({ error: insertError.message }, { status: 500 });
 
   // A single atomic UPDATE inside Postgres (see 0009_proctored_violation_increment.sql)
-  // — two violations arriving within the same request-response window
+  // - two violations arriving within the same request-response window
   // (e.g. a fullscreen exit immediately followed by a tab switch) must
   // never race on a read-then-write increment done in JS, or the count
   // under-reports and the auto-submit threshold below can be missed.

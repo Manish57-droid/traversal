@@ -15,7 +15,7 @@ import { getSectionsWithQuestions } from "@/lib/proctoredSections";
 // DELETE /api/proctored-tests/[id] -> teacher/admin only, same
 //   class-scoped authorization. Refused while any attempt is still
 //   in_progress (don't yank a test out from under a student mid-exam);
-//   otherwise a plain cascade delete — every child table (sections,
+//   otherwise a plain cascade delete - every child table (sections,
 //   section_sets, test_questions, attempts, violations,
 //   section_attempts) already cascades off proctored_tests.id.
 export async function GET(req: Request, { params }: { params: { id: string } }) {
@@ -32,7 +32,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
   const questionCount = sectionsWithQuestions.reduce((sum, s) => sum + s.questions.length, 0);
 
   // Resolved values (the actual number that applies, not "inherited")
-  // — what the rules screen and the take screen's section tabs need.
+  // - what the rules screen and the take screen's section tabs need.
   const sectionSummaries = sectionsWithQuestions
     .sort((a, b) => a.position - b.position)
     .map((s) => ({
@@ -135,7 +135,7 @@ export async function DELETE(req: Request, { params }: { params: { id: string } 
     .eq("test_id", params.id)
     .eq("status", "in_progress");
   if ((inProgressCount ?? 0) > 0) {
-    return NextResponse.json({ error: "A student is still taking this test — wait for them to finish first." }, { status: 409 });
+    return NextResponse.json({ error: "A student is still taking this test - wait for them to finish first." }, { status: 409 });
   }
 
   const { error } = await supabase.from("proctored_tests").delete().eq("id", params.id);

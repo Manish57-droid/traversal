@@ -1,4 +1,4 @@
-// Client-safe pieces of the guides module — kept apart from index.ts,
+// Client-safe pieces of the guides module - kept apart from index.ts,
 // which imports the .md content, so client components can use these
 // without pulling every guide's text into their bundle.
 
@@ -33,55 +33,55 @@ export const GUIDE_INFO: GuideInfo[] = [
   {
     slug: "c",
     name: "C Programming",
-    description: "C from the build pipeline to pointers, strings, structures and padding, bit manipulation, the preprocessor, files and dynamic memory — plus undefined behaviour and output puzzles, every example compiled and run.",
+    description: "C from the build pipeline to pointers, strings, structures and padding, bit manipulation, the preprocessor, files and dynamic memory - plus undefined behaviour and output puzzles, every example compiled and run.",
     icon: "Binary",
   },
   {
     slug: "cpp",
     name: "C++ Programming",
-    description: "C++ from the basics to advanced topics — pointers, memory, templates, exceptions and the STL, with worked examples.",
+    description: "C++ from the basics to advanced topics - pointers, memory, templates, exceptions and the STL, with worked examples.",
     icon: "Code2",
   },
   {
     slug: "oop",
     name: "OOP in C++",
-    description: "Classes, constructors, inheritance, virtual functions and polymorphism — object-oriented programming explained through C++ code.",
+    description: "Classes, constructors, inheritance, virtual functions and polymorphism - object-oriented programming explained through C++ code.",
     icon: "Boxes",
   },
   {
     slug: "python",
     name: "Python",
-    description: "Python 3 from strings and numbers to functions, data structures, comprehensions, OOP, exceptions, files, decorators and the GIL — every example run with its real output.",
+    description: "Python 3 from strings and numbers to functions, data structures, comprehensions, OOP, exceptions, files, decorators and the GIL - every example run with its real output.",
     icon: "Terminal",
   },
   {
     slug: "javascript",
     name: "JavaScript",
-    description: "Types and coercion, scope and closures, this, prototypes and classes, the event loop, promises and async/await, the DOM — plus the classic interview implementations, all run in Node.",
+    description: "Types and coercion, scope and closures, this, prototypes and classes, the event loop, promises and async/await, the DOM - plus the classic interview implementations, all run in Node.",
     icon: "FileCode",
   },
   {
     slug: "java",
     name: "Java",
-    description: "Core Java to advanced: OOP, strings, collections and HashMap internals, Java 8 streams, threads and concurrency, I/O, JDBC, RMI, servlets — every example compiled and run.",
+    description: "Core Java to advanced: OOP, strings, collections and HashMap internals, Java 8 streams, threads and concurrency, I/O, JDBC, RMI, servlets - every example compiled and run.",
     icon: "Coffee",
   },
   {
     slug: "networking",
     name: "Computer Networks",
-    description: "From topologies and the OSI model to routing, TCP congestion control, DNS and HTTP — with worked calculations.",
+    description: "From topologies and the OSI model to routing, TCP congestion control, DNS and HTTP - with worked calculations.",
     icon: "Network",
   },
   {
     slug: "os",
     name: "Operating Systems",
-    description: "Processes, threads, synchronization, CPU and real-time scheduling, deadlocks, memory and virtual memory, file systems, RAID, security and distributed systems — with worked numerical examples.",
+    description: "Processes, threads, synchronization, CPU and real-time scheduling, deadlocks, memory and virtual memory, file systems, RAID, security and distributed systems - with worked numerical examples.",
     icon: "Cpu",
   },
   {
     slug: "generative-ai",
     name: "Generative AI",
-    description: "How LLMs, transformers and diffusion models work, prompting, RAG and evaluation — plus business use cases, IP law and responsible AI from HBR's Generative AI.",
+    description: "How LLMs, transformers and diffusion models work, prompting, RAG and evaluation - plus business use cases, IP law and responsible AI from HBR's Generative AI.",
     icon: "Layers",
   },
   {
@@ -93,13 +93,13 @@ export const GUIDE_INFO: GuideInfo[] = [
   {
     slug: "sql",
     name: "SQL",
-    description: "SQL from CREATE TABLE to joins, subqueries and window functions, plus views, transactions and PL/SQL — every query shown with its real output.",
+    description: "SQL from CREATE TABLE to joins, subqueries and window functions, plus views, transactions and PL/SQL - every query shown with its real output.",
     icon: "FileCode",
   },
   {
     slug: "data-structures",
     name: "Data Structures",
-    description: "Arrays, stacks, queues, linked lists, trees (BST, AVL, B+), graphs, sorting, searching and hashing — the classic data structures course in C, with traced examples and every program run.",
+    description: "Arrays, stacks, queues, linked lists, trees (BST, AVL, B+), graphs, sorting, searching and hashing - the classic data structures course in C, with traced examples and every program run.",
     icon: "Workflow",
   },
 ];

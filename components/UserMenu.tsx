@@ -9,11 +9,11 @@ import RoleBadge from "@/components/RoleBadge";
 import { clearApiCache } from "@/lib/swr";
 import type { UserRole } from "@/types";
 
-// Avatar + name with a dropdown for signing out — shared by
+// Avatar + name with a dropdown for signing out - shared by
 // TeacherNavbar/StudentNavbar (top navbar, dropdown opens downward)
 // and AdminSidebar (bottom of a sidebar, dropdown opens upward via
 // `placement="top"` so it doesn't clip off the bottom of the viewport).
-// `role`, when passed, renders a small badge next to the name — the
+// `role`, when passed, renders a small badge next to the name - the
 // one shared place this shows up, rather than three separate navbar
 // implementations each adding their own. `compact` keeps the trigger
 // to just the avatar until 2xl, for navbars with many links (the
@@ -71,13 +71,12 @@ export default function UserMenu({
 
       {open && (
         <div
-          className={`card absolute right-0 z-50 w-56 overflow-hidden p-1 ${
-            placement === "top" ? "bottom-full left-0 right-auto mb-2" : "top-full mt-2"
-          }`}
+          className={`card absolute right-0 z-50 w-56 overflow-hidden p-1 ${placement === "top" ? "bottom-full left-0 right-auto mb-2" : "top-full mt-2"
+            }`}
         >
           <div className="px-3 py-2">
             <div className="flex items-center gap-2">
-              <p className="truncate text-sm font-medium text-fg">{name || "—"}</p>
+              <p className="truncate text-sm font-medium text-fg">{name || "-"}</p>
               {role && <RoleBadge role={role} />}
             </div>
             <p className="truncate text-xs text-fg-muted">{email}</p>

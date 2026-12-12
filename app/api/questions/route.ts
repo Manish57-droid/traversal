@@ -8,7 +8,7 @@ import { QUESTION_SELECT, mapQuestion, studentVisibleFilter } from "@/lib/dsaQue
 
 // Platforms bucketed as: LeetCode / HackerRank / CodeChef individually
 // (the three most-assigned judges), everything else (Codeforces,
-// GeeksforGeeks, and the catch-all "other") folded into "others" — the
+// GeeksforGeeks, and the catch-all "other") folded into "others" - the
 // enum only has 6 values total and three of them are already low-volume,
 // so a 4th filter bucket reads cleaner than 6 near-empty individual ones.
 const OTHERS_PLATFORMS = ["codeforces", "geeksforgeeks", "other"] as const;
@@ -32,10 +32,10 @@ async function replaceCompanies(questionId: string, companies: { company_id: str
 //   role can read (e.g. to see what's assigned).
 //   platform: "leetcode" | "hackerrank" | "codechef" | "others"
 //   difficulty: "easy" | "medium" | "hard" (the enum's "medium" is
-//     shown as "Intermediate" in the UI — the stored value never
+//     shown as "Intermediate" in the UI - the stored value never
 //     changes, only the label)
 // POST /api/questions  -> add a question to the shared bank. Teacher/admin
-//                          only — students only ever see questions via
+//                          only - students only ever see questions via
 //                          assignments, they don't add their own.
 export async function GET(req: Request) {
   const user = await getCurrentAppUser();
@@ -128,7 +128,7 @@ async function handlePost(req: Request) {
 // update. `url` fills in the real link for a bulk-seeded question
 // flagged `needs_link_curation` (or fixes a wrong one on any question)
 // and clears that flag. `topic_id` (a topic's id, or null) moves the
-// question into a different folder — omit the key entirely to leave
+// question into a different folder - omit the key entirely to leave
 // it untouched; pass it explicitly as null to uncategorize. `companies`
 // (an array, possibly empty), when present, REPLACES the question's
 // full company/frequency tagging.

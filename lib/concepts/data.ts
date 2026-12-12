@@ -1,4 +1,4 @@
-// Content for the "Topics" reading section — each topic pairs a short
+// Content for the "Topics" reading section - each topic pairs a short
 // theory write-up with an interactive, input-driven 3D walkthrough
 // (ConceptPlayer drives the animation; the actual algorithm logic and
 // content live in the per-topic files below) and a 3-question recap
