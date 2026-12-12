@@ -1,27 +1,98 @@
 import { OTP_TTL_SECS } from "./crypto";
 
-// Server-only. Resend is called over its REST API with fetch - no SDK
-// dependency, and the key never leaves the server.
+// Server-only. Resend (REST via fetch) is the primary transport; Nodemailer/SMTP
+// is the fallback. Credentials never leave the server.
 
 function esc(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 }
 
-async function sendEmail(opts: { to: string; subject: string; html: string; text: string }) {
+export class EmailSendError extends Error {
+  constructor(message: string, readonly status?: number, readonly code?: string) {
+    super(message);
+  }
+}
+
+type Mail = { to: string; subject: string; html: string; text: string };
+
+async function sendViaResend(opts: Mail) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
-  if (!key || !from) throw new Error("Email is not configured (RESEND_API_KEY / RESEND_FROM_EMAIL).");
+  const missing = [!key && "RESEND_API_KEY", !from && "RESEND_FROM_EMAIL"].filter(Boolean);
+  if (missing.length) throw new EmailSendError(`Resend not configured: missing ${missing.join(", ")}`);
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [opts.to], subject: opts.subject, html: opts.html, text: opts.text }),
-  });
-  if (!res.ok) {
-    // Log status only - never the key, never the OTP.
-    console.error("Resend error", res.status, await res.text().catch(() => ""));
-    throw new Error("Failed to send email.");
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [opts.to], subject: opts.subject, html: opts.html, text: opts.text }),
+    });
+  } catch {
+    throw new EmailSendError("Could not reach Resend (network error)");
   }
+  if (!res.ok) {
+    // Resend's error body is {name, message, statusCode}; keep only those.
+    // Recipient, subject, body (the OTP) and the key are never logged.
+    const body = await res.json().catch(() => ({} as { name?: string; message?: string }));
+    throw new EmailSendError(String(body.message ?? "Resend rejected the request"), res.status, body.name);
+  }
+}
+
+function smtpConfigured() {
+  return !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+}
+
+// Fallback transport (Nodemailer over SMTP, e.g. a Gmail app password).
+async function sendViaSmtp(opts: Mail) {
+  const missing = ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"].filter((k) => !process.env[k]);
+  if (missing.length) throw new EmailSendError(`SMTP not configured: missing ${missing.join(", ")}`);
+
+  const { default: nodemailer } = await import("nodemailer");
+  const port = Number(process.env.SMTP_PORT) || 465;
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port,
+    secure: port === 465,
+    // Google shows app passwords in groups separated by spaces.
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS!.replace(/\s+/g, "") },
+    connectionTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+  try {
+    await transport.sendMail({
+      from: process.env.SMTP_FROM || process.env.SMTP_USER,
+      to: opts.to,
+      subject: opts.subject,
+      html: opts.html,
+      text: opts.text,
+    });
+  } catch (e) {
+    // SMTP error code + response summary only - never credentials or message content.
+    const err = e as { code?: string; responseCode?: number; message?: string };
+    throw new EmailSendError(
+      String(err.message ?? "SMTP send failed").slice(0, 200),
+      err.responseCode,
+      err.code
+    );
+  }
+}
+
+// Resend is primary. If it fails (or is unconfigured) and SMTP is
+// configured, fall back to SMTP; if both fail, the SMTP error is thrown
+// after the Resend failure has been logged.
+async function sendEmail(opts: Mail) {
+  try {
+    await sendViaResend(opts);
+    return;
+  } catch (e) {
+    const err = e as EmailSendError;
+    if (!smtpConfigured()) throw err;
+    console.error(
+      `[auth] Resend failed (status=${err.status ?? "n/a"} code=${err.code ?? "n/a"}): ${err.message} - falling back to SMTP`
+    );
+  }
+  await sendViaSmtp(opts);
 }
 
 // Table-based layout + inline styles + fluid width: renders in Gmail/Outlook/mobile.

@@ -52,7 +52,12 @@ export async function issueOtp(
 
   try {
     await deliver(code);
-  } catch {
+  } catch (e) {
+    // Diagnosable without PII: purpose + Resend's status/code/message only.
+    const err = e as { message?: string; status?: number; code?: string };
+    console.error(
+      `[auth] ${purpose} OTP email failed: status=${err.status ?? "n/a"} code=${err.code ?? "n/a"} message=${err.message ?? "unknown"}`
+    );
     await admin
       .from("auth_otps")
       .update({ last_sent_at: new Date(0).toISOString() })
