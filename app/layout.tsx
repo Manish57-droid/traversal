@@ -26,7 +26,7 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   title: "Traversal - Placement Prep & Simulated Drives",
   description:
-    "Aptitude, technical, and DSA practice, off-campus opportunities, and simulated placement drives that mirror the real hiring process - one platform for students and the colleges training them.",
+   "Aptitude, technical, and DSA practice, along with structured placement preparation - one platform for students and colleges focused on building job-ready skills.",
 };
 
 export default function RootLayout({

@@ -20,12 +20,7 @@ const FEATURES: { icon: LucideIcon; title: string; description: string }[] = [
     description:
       "CS fundamentals and technical MCQs that get you interview-ready, not just quiz-ready.",
   },
-  {
-    icon: Briefcase,
-    title: "Off-Campus Opportunities",
-    description:
-      "Internships and jobs beyond your campus drive - filtered, tracked, and in one board instead of six browser tabs.",
-  },
+ 
   {
     icon: Flag,
     title: "Simulated Placement Drives",

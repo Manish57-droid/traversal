@@ -11,9 +11,9 @@ export default function Hero({ userId }: { userId?: string }) {
             Placement prep that <span className="italic text-accent">actually feels real.</span>
           </h1>
           <p className="mt-6 max-w-md text-base text-fg-muted sm:text-lg">
-            Aptitude, technical rounds, and DSA practice, plus a live board of off-campus roles
-            and simulated drives that mirror the real hiring process, round for round. Built for
-            solo grinders - and for colleges tracking a whole batch.
+            Aptitude preparation, technical assessments, and DSA practice designed to help 
+            students build confidence and prepare for placement opportunities. Built for individual learners 
+            and colleges looking to strengthen their students' placement readiness.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             {userId ? (
