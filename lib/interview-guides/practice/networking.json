@@ -1,1 +1,4034 @@
-{}
+{
+  "data-communication-basics-components-characteristics-and-data-flow": [
+    {
+      "question": "Which is NOT one of the five components of data communication?",
+      "options": [
+        "Protocol",
+        "Medium",
+        "Compiler",
+        "Message"
+      ],
+      "answer": 2,
+      "explanation": "The five are message, sender, receiver, medium and protocol."
+    },
+    {
+      "question": "Which data flow lets both sides send, but only one at a time?",
+      "options": [
+        "Half-duplex",
+        "Full-duplex",
+        "Simplex",
+        "Multiplex"
+      ],
+      "answer": 0,
+      "explanation": "Walkie-talkies are an example."
+    },
+    {
+      "question": "A keyboard sending data to a computer is…",
+      "options": [
+        "Simplex",
+        "Half-duplex",
+        "Broadcast",
+        "Full-duplex"
+      ],
+      "answer": 0,
+      "explanation": "Data flows one way only."
+    },
+    {
+      "question": "A telephone call is…",
+      "options": [
+        "None",
+        "Simplex",
+        "Half-duplex",
+        "Full-duplex"
+      ],
+      "answer": 3,
+      "explanation": "Both parties can talk at once."
+    },
+    {
+      "question": "What is jitter?",
+      "options": [
+        "Bandwidth",
+        "Noise",
+        "Packet loss",
+        "Variation in packet arrival delay"
+      ],
+      "answer": 3,
+      "explanation": "It harms real-time audio and video."
+    },
+    {
+      "question": "What is a protocol?",
+      "options": [
+        "A set of rules governing communication",
+        "A message",
+        "A cable",
+        "A device"
+      ],
+      "answer": 0,
+      "explanation": "It defines syntax, semantics and timing."
+    },
+    {
+      "question": "Which is a network performance criterion?",
+      "options": [
+        "Weight",
+        "Brand",
+        "Color",
+        "Throughput and delay"
+      ],
+      "answer": 3,
+      "explanation": "Reliability and security also count."
+    },
+    {
+      "question": "What is a point-to-point connection?",
+      "options": [
+        "A dedicated link between two devices",
+        "Broadcast",
+        "Wireless only",
+        "Shared by many devices"
+      ],
+      "answer": 0,
+      "explanation": "Multipoint links are shared."
+    },
+    {
+      "question": "Which characteristic means data must arrive in time to be useful?",
+      "options": [
+        "Delivery",
+        "Jitter",
+        "Accuracy",
+        "Timeliness"
+      ],
+      "answer": 3,
+      "explanation": "Important for real-time data."
+    },
+    {
+      "question": "What usually happens to delay as throughput nears capacity?",
+      "options": [
+        "Zero",
+        "It decreases",
+        "It increases",
+        "No relation"
+      ],
+      "answer": 2,
+      "explanation": "Queues build up."
+    }
+  ],
+  "network-topologies-mesh-star-bus-ring-and-hybrid": [
+    {
+      "question": "How many links does a full mesh of n devices need?",
+      "options": [
+        "n(n − 1)/2",
+        "2n",
+        "n",
+        "n − 1"
+      ],
+      "answer": 0,
+      "explanation": "Duplex links between every pair."
+    },
+    {
+      "question": "Which topology is most common in LANs?",
+      "options": [
+        "Star",
+        "Ring",
+        "Mesh",
+        "Bus"
+      ],
+      "answer": 0,
+      "explanation": "Devices connect to a central switch."
+    },
+    {
+      "question": "What is the main weakness of star topology?",
+      "options": [
+        "No weakness",
+        "Many cables to the hub",
+        "Collisions only",
+        "Failure of the central device"
+      ],
+      "answer": 3,
+      "explanation": "It is a single point of failure."
+    },
+    {
+      "question": "What does a bus topology need at both ends?",
+      "options": [
+        "Switches",
+        "Routers",
+        "Terminators",
+        "Repeaters"
+      ],
+      "answer": 2,
+      "explanation": "They prevent signal reflection."
+    },
+    {
+      "question": "What happens if the backbone of a bus breaks?",
+      "options": [
+        "Nothing",
+        "It is faster",
+        "The network fails",
+        "Only one host fails"
+      ],
+      "answer": 2,
+      "explanation": "One shared medium."
+    },
+    {
+      "question": "Which topology is most reliable and most expensive?",
+      "options": [
+        "Bus",
+        "Star",
+        "Ring",
+        "Full mesh"
+      ],
+      "answer": 3,
+      "explanation": "Redundant paths."
+    },
+    {
+      "question": "How does data travel in a ring?",
+      "options": [
+        "Randomly",
+        "Broadcast",
+        "Around the loop from device to device",
+        "Through a hub"
+      ],
+      "answer": 2,
+      "explanation": "Often uses a token."
+    },
+    {
+      "question": "What is a hybrid topology?",
+      "options": [
+        "Wireless only",
+        "A combination of two or more topologies",
+        "A single topology",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "e.g. star of buses."
+    },
+    {
+      "question": "How many I/O ports does each device need in a full mesh of n devices?",
+      "options": [
+        "n",
+        "2",
+        "1",
+        "n − 1"
+      ],
+      "answer": 3,
+      "explanation": "One per other device."
+    },
+    {
+      "question": "Adding a device to a star network is…",
+      "options": [
+        "Easy: connect it to the hub or switch",
+        "Impossible",
+        "Needs a reboot",
+        "Hard"
+      ],
+      "answer": 0,
+      "explanation": "Easy to install and reconfigure."
+    }
+  ],
+  "types-of-networks-lan-man-wan-and-the-internet": [
+    {
+      "question": "Which covers the smallest area?",
+      "options": [
+        "WAN",
+        "LAN",
+        "Internet",
+        "MAN"
+      ],
+      "answer": 1,
+      "explanation": "A building or campus."
+    },
+    {
+      "question": "A cable TV network across a city is a…",
+      "options": [
+        "MAN",
+        "PAN",
+        "SAN",
+        "LAN"
+      ],
+      "answer": 0,
+      "explanation": "Metropolitan Area Network."
+    },
+    {
+      "question": "Which network spans countries or continents?",
+      "options": [
+        "WAN",
+        "PAN",
+        "MAN",
+        "LAN"
+      ],
+      "answer": 0,
+      "explanation": "Wide Area Network."
+    },
+    {
+      "question": "Bluetooth devices around a person form a…",
+      "options": [
+        "PAN",
+        "LAN",
+        "WAN",
+        "MAN"
+      ],
+      "answer": 0,
+      "explanation": "Personal Area Network."
+    },
+    {
+      "question": "What is a SAN?",
+      "options": [
+        "Small Area Network",
+        "Storage Area Network",
+        "Secure Access Node",
+        "Server Area Node"
+      ],
+      "answer": 1,
+      "explanation": "Dedicated storage network."
+    },
+    {
+      "question": "What does \"the Internet\" (capital I) mean?",
+      "options": [
+        "A LAN",
+        "The global TCP/IP network of networks",
+        "Any internetwork",
+        "A WAN only"
+      ],
+      "answer": 1,
+      "explanation": "Lowercase internet means any interconnected network."
+    },
+    {
+      "question": "Which project led to TCP/IP?",
+      "options": [
+        "Ethernet",
+        "Bluetooth",
+        "Usenet",
+        "ARPANET"
+      ],
+      "answer": 3,
+      "explanation": "US DoD research."
+    },
+    {
+      "question": "How is the Internet organized?",
+      "options": [
+        "A hierarchy of ISPs (tier 1, regional, local)",
+        "Peer-to-peer only",
+        "A single network",
+        "Star"
+      ],
+      "answer": 0,
+      "explanation": "Networks of networks."
+    },
+    {
+      "question": "Which usually has the highest speed and lowest error rate?",
+      "options": [
+        "MAN",
+        "WAN",
+        "Internet",
+        "LAN"
+      ],
+      "answer": 3,
+      "explanation": "Short distances."
+    },
+    {
+      "question": "What is a WLAN?",
+      "options": [
+        "Wireless LAN (Wi-Fi)",
+        "Web LAN",
+        "Wide LAN",
+        "WAN link"
+      ],
+      "answer": 0,
+      "explanation": "IEEE 802.11."
+    }
+  ],
+  "transmission-media-guided-and-unguided": [
+    {
+      "question": "Which guided medium has the highest bandwidth?",
+      "options": [
+        "Twisted pair",
+        "Coaxial",
+        "Fiber optic",
+        "Radio"
+      ],
+      "answer": 2,
+      "explanation": "Light-based."
+    },
+    {
+      "question": "Why are the wires in twisted pair twisted?",
+      "options": [
+        "To cancel electromagnetic noise and crosstalk",
+        "Speed",
+        "Appearance",
+        "Strength"
+      ],
+      "answer": 0,
+      "explanation": "Interference affects both wires equally."
+    },
+    {
+      "question": "What principle does fiber optics use?",
+      "options": [
+        "Refraction only",
+        "Diffraction",
+        "Total internal reflection",
+        "Induction"
+      ],
+      "answer": 2,
+      "explanation": "Light bounces in the core."
+    },
+    {
+      "question": "Which fiber mode is best for long distances?",
+      "options": [
+        "Multimode graded",
+        "Coax",
+        "Multimode step-index",
+        "Single-mode"
+      ],
+      "answer": 3,
+      "explanation": "No modal dispersion."
+    },
+    {
+      "question": "Which wireless medium is omnidirectional?",
+      "options": [
+        "Radio waves",
+        "Infrared",
+        "Laser",
+        "Microwave"
+      ],
+      "answer": 0,
+      "explanation": "Microwaves are directional."
+    },
+    {
+      "question": "Which wireless medium needs line of sight over a short range, like TV remotes?",
+      "options": [
+        "Infrared",
+        "Microwave",
+        "Satellite",
+        "Radio"
+      ],
+      "answer": 0,
+      "explanation": "It cannot pass through walls."
+    },
+    {
+      "question": "What is the cheapest guided medium?",
+      "options": [
+        "Fiber",
+        "Satellite",
+        "Coax",
+        "Twisted pair"
+      ],
+      "answer": 3,
+      "explanation": "Used in LANs and telephone lines."
+    },
+    {
+      "question": "What does STP stand for in cabling?",
+      "options": [
+        "Shielded Twisted Pair",
+        "Simple Transfer Protocol",
+        "Spanning Tree Protocol",
+        "Standard Twisted Pair"
+      ],
+      "answer": 0,
+      "explanation": "Shielding blocks noise."
+    },
+    {
+      "question": "Is fiber immune to electromagnetic interference?",
+      "options": [
+        "Only short runs",
+        "No",
+        "Only multimode",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "It carries light, not electricity."
+    },
+    {
+      "question": "What are unguided media?",
+      "options": [
+        "Fiber",
+        "Cables",
+        "Coax",
+        "Wireless transmission through air or space"
+      ],
+      "answer": 3,
+      "explanation": "Radio, microwave, infrared."
+    }
+  ],
+  "switching-circuit-packet-datagram-and-virtual-circuit-and-message-switching": [
+    {
+      "question": "Which switching reserves resources for the whole session?",
+      "options": [
+        "Circuit",
+        "Datagram",
+        "Message",
+        "Packet"
+      ],
+      "answer": 0,
+      "explanation": "e.g. the telephone network."
+    },
+    {
+      "question": "What is a drawback of circuit switching?",
+      "options": [
+        "Variable delay",
+        "Out-of-order packets",
+        "Poor efficiency: reserved capacity sits idle",
+        "No setup"
+      ],
+      "answer": 2,
+      "explanation": "Silence wastes the circuit."
+    },
+    {
+      "question": "In datagram switching, packets…",
+      "options": [
+        "Are routed independently and may arrive out of order",
+        "Need setup",
+        "Follow one fixed path",
+        "Reserve bandwidth"
+      ],
+      "answer": 0,
+      "explanation": "The Internet's IP works this way."
+    },
+    {
+      "question": "What does a virtual-circuit network do first?",
+      "options": [
+        "Nothing",
+        "Sets up a path, then all packets follow it",
+        "Floods",
+        "Broadcasts"
+      ],
+      "answer": 1,
+      "explanation": "Setup, data transfer, teardown."
+    },
+    {
+      "question": "What is rewritten at each switch in virtual circuits?",
+      "options": [
+        "IP address",
+        "MAC",
+        "Port",
+        "The VCI (virtual circuit identifier)"
+      ],
+      "answer": 3,
+      "explanation": "VCIs have local significance."
+    },
+    {
+      "question": "Which uses store-and-forward of whole messages?",
+      "options": [
+        "Message switching",
+        "Datagram",
+        "Circuit",
+        "VC"
+      ],
+      "answer": 1,
+      "explanation": "Mostly historical."
+    },
+    {
+      "question": "Does a datagram switch keep per-connection state?",
+      "options": [
+        "No",
+        "Only for TCP",
+        "Yes",
+        "Only for UDP"
+      ],
+      "answer": 0,
+      "explanation": "Each packet carries the full destination."
+    },
+    {
+      "question": "Which switching type has constant delay during the call?",
+      "options": [
+        "None",
+        "Datagram",
+        "Message",
+        "Circuit switching"
+      ],
+      "answer": 3,
+      "explanation": "A dedicated path."
+    },
+    {
+      "question": "Which technology uses virtual circuits?",
+      "options": [
+        "ATM / Frame Relay / MPLS",
+        "IP",
+        "Wi-Fi",
+        "Ethernet hubs"
+      ],
+      "answer": 0,
+      "explanation": "Label switching."
+    },
+    {
+      "question": "In which phase of circuit switching is data actually transferred?",
+      "options": [
+        "Teardown",
+        "Data transfer",
+        "None",
+        "Setup"
+      ],
+      "answer": 1,
+      "explanation": "After setup."
+    }
+  ],
+  "the-osi-reference-model-seven-layers": [
+    {
+      "question": "What is the correct order of OSI layers from bottom to top?",
+      "options": [
+        "Data link, Physical…",
+        "Physical, Data link, Network, Transport, Session, Presentation, Application",
+        "Application first",
+        "Physical, Network, Data link, Transport…"
+      ],
+      "answer": 1,
+      "explanation": "Mnemonic: Please Do Not Throw Sausage Pizza Away."
+    },
+    {
+      "question": "Which layer handles routing between networks?",
+      "options": [
+        "Transport",
+        "Data link",
+        "Session",
+        "Network"
+      ],
+      "answer": 3,
+      "explanation": "IP addresses."
+    },
+    {
+      "question": "Which layer provides process-to-process delivery?",
+      "options": [
+        "Network",
+        "Physical",
+        "Transport",
+        "Data link"
+      ],
+      "answer": 2,
+      "explanation": "Port numbers."
+    },
+    {
+      "question": "What is the PDU at the data link layer?",
+      "options": [
+        "Packet",
+        "Frame",
+        "Segment",
+        "Bits"
+      ],
+      "answer": 1,
+      "explanation": "Network = packet, Transport = segment."
+    },
+    {
+      "question": "Which layer handles encryption, compression and translation?",
+      "options": [
+        "Transport",
+        "Application",
+        "Session",
+        "Presentation"
+      ],
+      "answer": 3,
+      "explanation": "Data representation."
+    },
+    {
+      "question": "Which layer manages dialog control and synchronization?",
+      "options": [
+        "Transport",
+        "Network",
+        "Presentation",
+        "Session"
+      ],
+      "answer": 3,
+      "explanation": "Checkpoints."
+    },
+    {
+      "question": "Which layer uses MAC addresses?",
+      "options": [
+        "Data link",
+        "Transport",
+        "Network",
+        "Physical"
+      ],
+      "answer": 0,
+      "explanation": "Hop-to-hop delivery."
+    },
+    {
+      "question": "What is encapsulation?",
+      "options": [
+        "Encryption",
+        "Compression",
+        "Routing",
+        "Each layer adding its header on the way down"
+      ],
+      "answer": 3,
+      "explanation": "Headers are removed on the way up."
+    },
+    {
+      "question": "Which layer deals with bits, voltages and connectors?",
+      "options": [
+        "Network",
+        "Physical",
+        "Data link",
+        "Session"
+      ],
+      "answer": 1,
+      "explanation": "Layer 1."
+    },
+    {
+      "question": "At which layer does HTTP operate?",
+      "options": [
+        "Transport",
+        "Network",
+        "Session",
+        "Application"
+      ],
+      "answer": 3,
+      "explanation": "Layer 7."
+    }
+  ],
+  "the-tcp-ip-model-and-osi-vs-tcp-ip": [
+    {
+      "question": "How many layers does the classic TCP/IP model have?",
+      "options": [
+        "7",
+        "4",
+        "3",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Application, Transport, Internet, Host-to-network."
+    },
+    {
+      "question": "TCP/IP's application layer combines which OSI layers?",
+      "options": [
+        "Data link and physical",
+        "Application, presentation and session",
+        "Only application",
+        "Transport and network"
+      ],
+      "answer": 1,
+      "explanation": "Three into one."
+    },
+    {
+      "question": "Which TCP/IP layer corresponds to OSI's network layer?",
+      "options": [
+        "Link",
+        "Transport",
+        "Internet",
+        "Application"
+      ],
+      "answer": 2,
+      "explanation": "IP lives there."
+    },
+    {
+      "question": "Which model does the Internet actually use?",
+      "options": [
+        "TCP/IP",
+        "OSI",
+        "Both equally",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "OSI is a reference model."
+    },
+    {
+      "question": "Which came first: the protocols or the model?",
+      "options": [
+        "OSI: model first, then protocols",
+        "Both: model first",
+        "Neither",
+        "TCP/IP: protocols first, then model"
+      ],
+      "answer": 3,
+      "explanation": "OSI was designed before its protocols."
+    },
+    {
+      "question": "Which address belongs to the transport level?",
+      "options": [
+        "IP",
+        "MAC",
+        "Port",
+        "URL"
+      ],
+      "answer": 2,
+      "explanation": "Identifies a process."
+    },
+    {
+      "question": "Which address belongs to the link level?",
+      "options": [
+        "MAC (physical)",
+        "Domain",
+        "Port",
+        "IP"
+      ],
+      "answer": 0,
+      "explanation": "Local delivery."
+    },
+    {
+      "question": "What is the OSI model mainly valued for?",
+      "options": [
+        "Teaching and design: a clear separation of concerns",
+        "Speed",
+        "Running the Internet",
+        "Security"
+      ],
+      "answer": 0,
+      "explanation": "A conceptual framework."
+    },
+    {
+      "question": "Which protocol is at TCP/IP's internet layer?",
+      "options": [
+        "TCP",
+        "IP",
+        "HTTP",
+        "Ethernet"
+      ],
+      "answer": 1,
+      "explanation": "Plus ICMP and ARP-ish helpers."
+    },
+    {
+      "question": "Which is NOT a TCP/IP model layer?",
+      "options": [
+        "Internet",
+        "Application",
+        "Presentation",
+        "Transport"
+      ],
+      "answer": 2,
+      "explanation": "Merged into application."
+    }
+  ],
+  "network-devices-repeater-hub-bridge-switch-router-and-gateway": [
+    {
+      "question": "At which layer does a hub operate?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "It repeats signals to all ports."
+    },
+    {
+      "question": "How does a switch forward frames?",
+      "options": [
+        "By port number",
+        "To all ports always",
+        "By MAC address to the correct port",
+        "By IP"
+      ],
+      "answer": 2,
+      "explanation": "Layer 2."
+    },
+    {
+      "question": "How does a router forward packets?",
+      "options": [
+        "MAC",
+        "IP address, between networks",
+        "Name",
+        "Port"
+      ],
+      "answer": 1,
+      "explanation": "Layer 3."
+    },
+    {
+      "question": "What do switches break up?",
+      "options": [
+        "Broadcast domains",
+        "Nothing",
+        "Collision domains",
+        "IP networks"
+      ],
+      "answer": 2,
+      "explanation": "Each port is its own collision domain."
+    },
+    {
+      "question": "What do routers break up?",
+      "options": [
+        "Only collision domains",
+        "Nothing",
+        "MAC tables",
+        "Broadcast domains"
+      ],
+      "answer": 3,
+      "explanation": "Broadcasts don't cross routers."
+    },
+    {
+      "question": "How does a learning switch build its table?",
+      "options": [
+        "From source MACs of incoming frames",
+        "From IP",
+        "Manually only",
+        "From destination MACs"
+      ],
+      "answer": 0,
+      "explanation": "Unknown destinations are flooded."
+    },
+    {
+      "question": "What does Spanning Tree Protocol (STP) prevent?",
+      "options": [
+        "Collisions",
+        "DNS errors",
+        "Routing",
+        "Loops in switched networks"
+      ],
+      "answer": 3,
+      "explanation": "It blocks redundant links."
+    },
+    {
+      "question": "What does a repeater do?",
+      "options": [
+        "Filters frames",
+        "Routes",
+        "Regenerates the signal to extend distance",
+        "Translates protocols"
+      ],
+      "answer": 2,
+      "explanation": "Layer 1."
+    },
+    {
+      "question": "What is a gateway?",
+      "options": [
+        "A cable",
+        "A device translating between different protocols (up to layer 7)",
+        "A hub",
+        "A switch"
+      ],
+      "answer": 1,
+      "explanation": "Connects dissimilar networks."
+    },
+    {
+      "question": "How does a bridge differ from a hub?",
+      "options": [
+        "A bridge filters frames by MAC; a hub repeats everything",
+        "A bridge routes IP",
+        "A hub filters",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Layer 2 vs layer 1."
+    }
+  ],
+  "data-link-layer-functions-and-framing-byte-and-bit-stuffing": [
+    {
+      "question": "Which is NOT a data link layer function?",
+      "options": [
+        "Framing",
+        "Error control",
+        "Flow control",
+        "Routing"
+      ],
+      "answer": 3,
+      "explanation": "Routing is network layer."
+    },
+    {
+      "question": "What is the standard HDLC flag pattern?",
+      "options": [
+        "10101010",
+        "00000000",
+        "11111111",
+        "01111110"
+      ],
+      "answer": 3,
+      "explanation": "Marks frame boundaries."
+    },
+    {
+      "question": "In bit stuffing, what is inserted after five consecutive 1s?",
+      "options": [
+        "Flag",
+        "1",
+        "0",
+        "ESC"
+      ],
+      "answer": 2,
+      "explanation": "So data never looks like a flag."
+    },
+    {
+      "question": "In byte stuffing, what is inserted before an accidental FLAG byte in data?",
+      "options": [
+        "0",
+        "Another FLAG",
+        "ESC",
+        "NULL"
+      ],
+      "answer": 2,
+      "explanation": "ESC itself is also escaped."
+    },
+    {
+      "question": "What is the problem with the character-count framing method?",
+      "options": [
+        "A corrupted count desynchronizes all following frames",
+        "Too much overhead",
+        "Too slow",
+        "No problem"
+      ],
+      "answer": 0,
+      "explanation": "The receiver loses track."
+    },
+    {
+      "question": "Data 0111111 (seven 1s) after bit stuffing becomes…",
+      "options": [
+        "0111110",
+        "01111101",
+        "0111111",
+        "011111011"
+      ],
+      "answer": 1,
+      "explanation": "A 0 after the fifth 1."
+    },
+    {
+      "question": "Why is framing needed?",
+      "options": [
+        "Compression",
+        "Routing",
+        "So the receiver can find where frames begin and end",
+        "Encryption"
+      ],
+      "answer": 2,
+      "explanation": "It splits the bit stream."
+    },
+    {
+      "question": "Which sublayer handles media access?",
+      "options": [
+        "LLC",
+        "MAC",
+        "TCP",
+        "IP"
+      ],
+      "answer": 1,
+      "explanation": "The data link layer is split into LLC and MAC."
+    },
+    {
+      "question": "What does the receiver do with stuffed bits?",
+      "options": [
+        "Keeps them",
+        "Flips them",
+        "Ignores the frame",
+        "Removes (destuffs) them"
+      ],
+      "answer": 3,
+      "explanation": "Restores the original data."
+    },
+    {
+      "question": "What do physical-layer coding violations use to mark frames?",
+      "options": [
+        "Parity",
+        "Invalid signal patterns that never occur in data",
+        "Flags in data",
+        "Counts"
+      ],
+      "answer": 1,
+      "explanation": "e.g. in 4B/5B encoding."
+    }
+  ],
+  "error-detection-parity-checksum-and-crc": [
+    {
+      "question": "What can simple parity detect?",
+      "options": [
+        "All errors",
+        "Burst errors always",
+        "Single-bit (odd number of) errors",
+        "Even-count errors"
+      ],
+      "answer": 2,
+      "explanation": "Two flipped bits go unnoticed."
+    },
+    {
+      "question": "What can 2-D parity do beyond 1-D?",
+      "options": [
+        "Detect more patterns and correct a single-bit error",
+        "Nothing",
+        "Encrypt",
+        "Correct all errors"
+      ],
+      "answer": 0,
+      "explanation": "The row and column intersection locates the bit."
+    },
+    {
+      "question": "How is the Internet checksum computed?",
+      "options": [
+        "Hash",
+        "CRC",
+        "One's complement sum, then complemented",
+        "XOR"
+      ],
+      "answer": 2,
+      "explanation": "Used by IP, TCP and UDP."
+    },
+    {
+      "question": "When is checksum data accepted at the receiver?",
+      "options": [
+        "Complemented sum is all 0s",
+        "Sum is even",
+        "Any value",
+        "Sum is all 1s"
+      ],
+      "answer": 0,
+      "explanation": "Means no detected error."
+    },
+    {
+      "question": "In CRC with a generator of degree n−1 (n bits), how many zeros are appended?",
+      "options": [
+        "n − 1",
+        "1",
+        "2n",
+        "n"
+      ],
+      "answer": 0,
+      "explanation": "Equal to the degree."
+    },
+    {
+      "question": "What arithmetic does CRC division use?",
+      "options": [
+        "Signed",
+        "Floating point",
+        "Decimal",
+        "Modulo-2 (XOR)"
+      ],
+      "answer": 3,
+      "explanation": "No carries."
+    },
+    {
+      "question": "Which is strongest at detecting burst errors?",
+      "options": [
+        "None",
+        "Parity",
+        "Checksum",
+        "CRC"
+      ],
+      "answer": 3,
+      "explanation": "Used in Ethernet (CRC-32)."
+    },
+    {
+      "question": "At the receiver, what does a zero CRC remainder mean?",
+      "options": [
+        "Corrupt",
+        "Retransmit",
+        "Error",
+        "No error detected"
+      ],
+      "answer": 3,
+      "explanation": "Accept the frame."
+    },
+    {
+      "question": "Even parity for 1011001 adds which bit?",
+      "options": [
+        "None",
+        "0",
+        "2",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "There are four 1s, already even."
+    },
+    {
+      "question": "Where is CRC typically checked?",
+      "options": [
+        "Session",
+        "Data link layer",
+        "DNS",
+        "Application"
+      ],
+      "answer": 1,
+      "explanation": "Per frame."
+    }
+  ],
+  "error-correction-hamming-code": [
+    {
+      "question": "What inequality gives the number of Hamming redundant bits r for d data bits?",
+      "options": [
+        "r = d",
+        "2ʳ ≥ d",
+        "r ≥ 2d",
+        "2ʳ ≥ d + r + 1"
+      ],
+      "answer": 3,
+      "explanation": "Covers every error position plus the no-error case."
+    },
+    {
+      "question": "How many parity bits does Hamming need for 4 data bits?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "Hamming(7,4)."
+    },
+    {
+      "question": "At which positions are Hamming parity bits placed?",
+      "options": [
+        "1, 2, 3, 4",
+        "Random",
+        "1, 2, 4, 8 …",
+        "Last positions"
+      ],
+      "answer": 2,
+      "explanation": "Powers of two."
+    },
+    {
+      "question": "What does the Hamming syndrome indicate?",
+      "options": [
+        "Number of errors",
+        "Data length",
+        "The position of the erroneous bit",
+        "Parity type"
+      ],
+      "answer": 2,
+      "explanation": "0 means no error."
+    },
+    {
+      "question": "Which positions does parity bit 1 check?",
+      "options": [
+        "All",
+        "1, 3, 5, 7…",
+        "1, 2, 3",
+        "1, 2, 4"
+      ],
+      "answer": 1,
+      "explanation": "Positions whose index has bit 0 set."
+    },
+    {
+      "question": "How many errors can basic Hamming code correct?",
+      "options": [
+        "2",
+        "Any",
+        "0",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "Single-error correcting."
+    },
+    {
+      "question": "What minimum Hamming distance is needed to correct t errors?",
+      "options": [
+        "2t + 1",
+        "t",
+        "2t",
+        "t + 1"
+      ],
+      "answer": 0,
+      "explanation": "Detect t errors: t + 1."
+    },
+    {
+      "question": "Which positions does parity bit 2 check?",
+      "options": [
+        "2 only",
+        "2, 3, 6, 7",
+        "2, 4, 6",
+        "1, 2, 3"
+      ],
+      "answer": 1,
+      "explanation": "Index bit 1 set."
+    },
+    {
+      "question": "Which is better for error correction on noisy links where retransmission is costly?",
+      "options": [
+        "No checks",
+        "Forward error correction like Hamming",
+        "Detection + retransmit",
+        "Parity"
+      ],
+      "answer": 1,
+      "explanation": "e.g. satellite, memory ECC."
+    },
+    {
+      "question": "In Hamming(7,4), what is the code rate?",
+      "options": [
+        "4/7",
+        "1",
+        "7/4",
+        "3/7"
+      ],
+      "answer": 0,
+      "explanation": "4 data bits out of 7."
+    }
+  ],
+  "flow-and-error-control-stop-and-wait-and-stop-and-wait-arq": [
+    {
+      "question": "What does Stop-and-Wait do?",
+      "options": [
+        "Sends continuously",
+        "Uses no ACKs",
+        "Sends windows",
+        "Sends one frame and waits for its ACK"
+      ],
+      "answer": 3,
+      "explanation": "Simple flow control."
+    },
+    {
+      "question": "What does Stop-and-Wait ARQ add for noisy channels?",
+      "options": [
+        "A timer, a stored copy and sequence numbers",
+        "Nothing",
+        "Encryption",
+        "Bigger frames"
+      ],
+      "answer": 0,
+      "explanation": "Retransmit on timeout."
+    },
+    {
+      "question": "What sequence numbering does Stop-and-Wait ARQ use?",
+      "options": [
+        "No numbers",
+        "Modulo 8",
+        "Modulo 128",
+        "Modulo 2 (0 and 1)"
+      ],
+      "answer": 3,
+      "explanation": "Distinguishes duplicates."
+    },
+    {
+      "question": "What does the ACK number indicate?",
+      "options": [
+        "Error count",
+        "Window size",
+        "The last frame received",
+        "The next frame expected"
+      ],
+      "answer": 3,
+      "explanation": "ACK 1 means send frame 1 next."
+    },
+    {
+      "question": "Why is Stop-and-Wait inefficient on long, fast links?",
+      "options": [
+        "Small frames",
+        "Large bandwidth-delay product leaves the link idle",
+        "Errors",
+        "Too many ACKs"
+      ],
+      "answer": 1,
+      "explanation": "Only one frame is in flight."
+    },
+    {
+      "question": "What is the bandwidth-delay product?",
+      "options": [
+        "Window count",
+        "Bits that can be in the pipe during a round trip",
+        "Errors per second",
+        "Bandwidth + delay"
+      ],
+      "answer": 1,
+      "explanation": "Ideal window size."
+    },
+    {
+      "question": "What is piggybacking?",
+      "options": [
+        "Extra headers",
+        "Flooding",
+        "Carrying ACKs inside data frames going the other way",
+        "Duplicate frames"
+      ],
+      "answer": 2,
+      "explanation": "Saves bandwidth."
+    },
+    {
+      "question": "Why are sequence numbers needed if ACKs can be lost?",
+      "options": [
+        "Routing",
+        "Encryption",
+        "So the receiver can detect duplicate retransmitted frames",
+        "Not needed"
+      ],
+      "answer": 2,
+      "explanation": "Discard duplicates."
+    },
+    {
+      "question": "What happens when the sender's timer expires?",
+      "options": [
+        "Closes",
+        "Sends the next frame",
+        "Gives up",
+        "Retransmits the frame"
+      ],
+      "answer": 3,
+      "explanation": "Assumes loss."
+    },
+    {
+      "question": "Bandwidth 1 Mbps, round trip 20 ms, frame 1000 bits. What is the utilization of Stop-and-Wait?",
+      "options": [
+        "5%",
+        "20%",
+        "50%",
+        "100%"
+      ],
+      "answer": 0,
+      "explanation": "BDP = 20000 bits, so 1000/20000 = 5%."
+    }
+  ],
+  "sliding-window-protocols-go-back-n-and-selective-repeat-arq": [
+    {
+      "question": "With m-bit sequence numbers, what is the maximum Go-Back-N send window?",
+      "options": [
+        "m",
+        "2ᵐ⁻¹",
+        "2ᵐ − 1",
+        "2ᵐ"
+      ],
+      "answer": 2,
+      "explanation": "One less than the sequence space."
+    },
+    {
+      "question": "What is the maximum Selective Repeat window size?",
+      "options": [
+        "2ᵐ − 1",
+        "1",
+        "2ᵐ⁻¹",
+        "2ᵐ"
+      ],
+      "answer": 2,
+      "explanation": "Half the sequence space."
+    },
+    {
+      "question": "What is the Go-Back-N receiver window size?",
+      "options": [
+        "1",
+        "2ᵐ",
+        "0",
+        "Same as sender"
+      ],
+      "answer": 0,
+      "explanation": "Accepts only in order."
+    },
+    {
+      "question": "On a loss, what does Go-Back-N resend?",
+      "options": [
+        "Random frames",
+        "The lost frame and all frames after it",
+        "Nothing",
+        "Only the lost frame"
+      ],
+      "answer": 1,
+      "explanation": "Simpler receiver, more retransmissions."
+    },
+    {
+      "question": "What does Selective Repeat resend?",
+      "options": [
+        "Nothing",
+        "All frames",
+        "Only the lost or damaged frames",
+        "The whole window"
+      ],
+      "answer": 2,
+      "explanation": "The receiver buffers out-of-order frames."
+    },
+    {
+      "question": "Which has a more complex receiver?",
+      "options": [
+        "Same",
+        "Go-Back-N",
+        "Selective Repeat",
+        "Stop-and-Wait"
+      ],
+      "answer": 2,
+      "explanation": "Buffering and reordering."
+    },
+    {
+      "question": "Stop-and-Wait is a sliding window with window size…",
+      "options": [
+        "2",
+        "1",
+        "8",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "A special case."
+    },
+    {
+      "question": "With 3-bit sequence numbers, sequence numbers range over…",
+      "options": [
+        "0–7",
+        "0–15",
+        "0–3",
+        "1–8"
+      ],
+      "answer": 0,
+      "explanation": "2³ = 8 values."
+    },
+    {
+      "question": "Why is the Selective Repeat window limited to half the space?",
+      "options": [
+        "Memory",
+        "Tradition",
+        "To avoid confusing new frames with retransmitted old ones",
+        "Speed"
+      ],
+      "answer": 2,
+      "explanation": "Window overlap ambiguity."
+    },
+    {
+      "question": "Which is better on high-error links?",
+      "options": [
+        "Same",
+        "Selective Repeat",
+        "Neither",
+        "Go-Back-N"
+      ],
+      "answer": 1,
+      "explanation": "Fewer unnecessary retransmissions."
+    }
+  ],
+  "multiple-access-pure-aloha-and-slotted-aloha": [
+    {
+      "question": "What is the maximum throughput of pure ALOHA?",
+      "options": [
+        "100%",
+        "18.4%",
+        "36.8%",
+        "50%"
+      ],
+      "answer": 1,
+      "explanation": "S = Ge^(−2G), max at G = 0.5."
+    },
+    {
+      "question": "What is the maximum throughput of slotted ALOHA?",
+      "options": [
+        "25%",
+        "36.8%",
+        "18.4%",
+        "75%"
+      ],
+      "answer": 1,
+      "explanation": "S = Ge^(−G), max at G = 1."
+    },
+    {
+      "question": "What is the vulnerable time of pure ALOHA?",
+      "options": [
+        "T_fr",
+        "0",
+        "2 × T_fr",
+        "T_fr / 2"
+      ],
+      "answer": 2,
+      "explanation": "Overlap with frames starting before or after."
+    },
+    {
+      "question": "What is the vulnerable time of slotted ALOHA?",
+      "options": [
+        "T_fr",
+        "0",
+        "2T_fr",
+        "3T_fr"
+      ],
+      "answer": 0,
+      "explanation": "Frames start only at slot boundaries."
+    },
+    {
+      "question": "What happens after a collision in ALOHA?",
+      "options": [
+        "Give up",
+        "Wait a random back-off time and retry",
+        "Resend immediately",
+        "Increase power"
+      ],
+      "answer": 1,
+      "explanation": "Binary exponential back-off."
+    },
+    {
+      "question": "What is random access?",
+      "options": [
+        "Stations transmit without coordination and handle collisions",
+        "Token passing",
+        "Scheduled access",
+        "Polling"
+      ],
+      "answer": 0,
+      "explanation": "Contention-based."
+    },
+    {
+      "question": "Why is slotted ALOHA better than pure ALOHA?",
+      "options": [
+        "Bigger frames",
+        "It is faster hardware",
+        "Synchronizing to slots halves the vulnerable time",
+        "No collisions"
+      ],
+      "answer": 2,
+      "explanation": "Throughput doubles."
+    },
+    {
+      "question": "For pure ALOHA at G = 0.5, what is S?",
+      "options": [
+        "0.5",
+        "0.184",
+        "0.368",
+        "0.25"
+      ],
+      "answer": 1,
+      "explanation": "0.5 × e⁻¹ ≈ 0.184."
+    },
+    {
+      "question": "Where was ALOHA first used?",
+      "options": [
+        "A University of Hawaii radio network",
+        "Ethernet",
+        "ARPANET",
+        "Wi-Fi"
+      ],
+      "answer": 0,
+      "explanation": "Early 1970s."
+    },
+    {
+      "question": "What does G represent?",
+      "options": [
+        "Bandwidth",
+        "Average number of frames generated per frame time",
+        "Delay",
+        "Throughput"
+      ],
+      "answer": 1,
+      "explanation": "Offered load."
+    }
+  ],
+  "csma-csma-cd-and-csma-ca": [
+    {
+      "question": "What does CSMA do before transmitting?",
+      "options": [
+        "Requests a token",
+        "Nothing",
+        "Senses the channel",
+        "Polls"
+      ],
+      "answer": 2,
+      "explanation": "Listen before talk."
+    },
+    {
+      "question": "What is CSMA's vulnerable time?",
+      "options": [
+        "Propagation time",
+        "Frame time",
+        "2 × frame time",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "Another station may not hear you yet."
+    },
+    {
+      "question": "Which persistence method transmits immediately when the channel becomes idle?",
+      "options": [
+        "1-persistent",
+        "p-persistent",
+        "Non-persistent",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "High collision chance."
+    },
+    {
+      "question": "What is the CSMA/CD condition for detecting collisions?",
+      "options": [
+        "T_fr ≤ T_p",
+        "None",
+        "T_fr ≥ 2 × T_p",
+        "T_fr = 0"
+      ],
+      "answer": 2,
+      "explanation": "Still transmitting when the collision returns."
+    },
+    {
+      "question": "What is the minimum Ethernet frame size?",
+      "options": [
+        "64 bytes",
+        "1518 bytes",
+        "1500 bytes",
+        "46 bytes"
+      ],
+      "answer": 0,
+      "explanation": "Needed for collision detection."
+    },
+    {
+      "question": "Why doesn't Wi-Fi use CSMA/CD?",
+      "options": [
+        "Patents",
+        "No need",
+        "Wireless stations can't reliably detect collisions while transmitting (hidden terminals)",
+        "It is too fast"
+      ],
+      "answer": 2,
+      "explanation": "It uses CSMA/CA instead."
+    },
+    {
+      "question": "Which mechanisms does CSMA/CA use?",
+      "options": [
+        "Polling",
+        "IFS, contention window and ACKs (optionally RTS/CTS)",
+        "Collision detection",
+        "Tokens"
+      ],
+      "answer": 1,
+      "explanation": "Avoid rather than detect."
+    },
+    {
+      "question": "What does p-persistent CSMA do when idle?",
+      "options": [
+        "Waits randomly always",
+        "Sends with probability p, otherwise waits a slot",
+        "Always sends",
+        "Never sends"
+      ],
+      "answer": 1,
+      "explanation": "Used with slotted channels."
+    },
+    {
+      "question": "What does non-persistent CSMA do when the channel is busy?",
+      "options": [
+        "Gives up",
+        "Keeps sensing",
+        "Sends anyway",
+        "Waits a random time, then senses again"
+      ],
+      "answer": 3,
+      "explanation": "Fewer collisions, more delay."
+    },
+    {
+      "question": "What is the hidden terminal problem?",
+      "options": [
+        "A slow network",
+        "A device is off",
+        "Encryption",
+        "Two stations can't hear each other but both reach the AP, so they collide"
+      ],
+      "answer": 3,
+      "explanation": "RTS/CTS helps."
+    }
+  ],
+  "controlled-access-and-channelization-reservation-polling-token-passing": [
+    {
+      "question": "What is the key property of controlled access?",
+      "options": [
+        "Only one station sends at a time, so there are no collisions",
+        "No rules",
+        "Collisions are common",
+        "Random"
+      ],
+      "answer": 0,
+      "explanation": "Coordinated access."
+    },
+    {
+      "question": "In polling, what is the single point of failure?",
+      "options": [
+        "Token",
+        "Secondary station",
+        "Primary station",
+        "Cable"
+      ],
+      "answer": 2,
+      "explanation": "It controls everyone."
+    },
+    {
+      "question": "In token passing, who may transmit?",
+      "options": [
+        "Anyone",
+        "The last sender",
+        "The primary",
+        "Only the station holding the token"
+      ],
+      "answer": 3,
+      "explanation": "Token management is needed."
+    },
+    {
+      "question": "What does the reservation method use?",
+      "options": [
+        "Random back-off",
+        "Tokens",
+        "Collisions",
+        "Mini-slots where stations announce intent to send"
+      ],
+      "answer": 3,
+      "explanation": "Reservation frame."
+    },
+    {
+      "question": "What does FDMA divide?",
+      "options": [
+        "Time",
+        "Codes",
+        "Space",
+        "Frequency bands"
+      ],
+      "answer": 3,
+      "explanation": "Each station has its own band."
+    },
+    {
+      "question": "What does TDMA divide?",
+      "options": [
+        "Frequency",
+        "Codes",
+        "Time slots",
+        "Power"
+      ],
+      "answer": 2,
+      "explanation": "Each station has its own slot."
+    },
+    {
+      "question": "What does CDMA use?",
+      "options": [
+        "Frequencies only",
+        "Time slots",
+        "Tokens",
+        "Unique orthogonal codes so stations share the same channel at once"
+      ],
+      "answer": 3,
+      "explanation": "Spread spectrum."
+    },
+    {
+      "question": "What are polling's two operations?",
+      "options": [
+        "Lock and unlock",
+        "Poll (ask secondaries to send) and select (tell a secondary to receive)",
+        "Push and pull",
+        "Send and drop"
+      ],
+      "answer": 1,
+      "explanation": "Controlled by the primary."
+    },
+    {
+      "question": "What happens if the token is lost?",
+      "options": [
+        "The network must regenerate it through token management",
+        "Nothing",
+        "Collisions",
+        "Faster"
+      ],
+      "answer": 0,
+      "explanation": "A monitor station handles it."
+    },
+    {
+      "question": "When does controlled access beat random access?",
+      "options": [
+        "Always",
+        "Heavy load: no collision waste",
+        "Light load",
+        "Never"
+      ],
+      "answer": 1,
+      "explanation": "Random access is better at light load."
+    }
+  ],
+  "ethernet-frame-format-mac-addresses-and-standards": [
+    {
+      "question": "How long is a MAC address?",
+      "options": [
+        "128 bits",
+        "48 bits",
+        "64 bits",
+        "32 bits"
+      ],
+      "answer": 1,
+      "explanation": "Six bytes in hex."
+    },
+    {
+      "question": "What is the Ethernet payload range?",
+      "options": [
+        "64–1518",
+        "0–1500",
+        "46–1500 bytes",
+        "1–9000"
+      ],
+      "answer": 2,
+      "explanation": "Padding is added below 46."
+    },
+    {
+      "question": "What is the maximum Ethernet frame size (without preamble)?",
+      "options": [
+        "9000",
+        "1518 bytes",
+        "1500",
+        "64"
+      ],
+      "answer": 1,
+      "explanation": "Header + 1500 + CRC."
+    },
+    {
+      "question": "What does Ethernet use for error detection?",
+      "options": [
+        "Checksum",
+        "Parity",
+        "CRC-32",
+        "Hamming"
+      ],
+      "answer": 2,
+      "explanation": "Frame Check Sequence."
+    },
+    {
+      "question": "What is the broadcast MAC address?",
+      "options": [
+        "127.0.0.1",
+        "FF:FF:FF:FF:FF:FF",
+        "00:00:00:00:00:00",
+        "01:00:5E:00:00:00"
+      ],
+      "answer": 1,
+      "explanation": "All ones."
+    },
+    {
+      "question": "The LSB of the first byte being 1 indicates…",
+      "options": [
+        "Unicast",
+        "Local",
+        "Multicast",
+        "Error"
+      ],
+      "answer": 2,
+      "explanation": "0 is unicast."
+    },
+    {
+      "question": "Which access method does classic Ethernet use?",
+      "options": [
+        "CSMA/CA",
+        "Token",
+        "1-persistent CSMA/CD",
+        "Polling"
+      ],
+      "answer": 2,
+      "explanation": "Wired, shared medium."
+    },
+    {
+      "question": "What encoding did 10 Mbps Ethernet use?",
+      "options": [
+        "Manchester",
+        "8B/10B",
+        "NRZ",
+        "4B/5B"
+      ],
+      "answer": 0,
+      "explanation": "Self-clocking."
+    },
+    {
+      "question": "What precedes the destination address in the frame?",
+      "options": [
+        "CRC",
+        "Length",
+        "Preamble and SFD",
+        "Data"
+      ],
+      "answer": 2,
+      "explanation": "For synchronization."
+    },
+    {
+      "question": "Does classic Ethernet use ACKs?",
+      "options": [
+        "Yes",
+        "Only on fiber",
+        "No, it relies on upper layers for reliability",
+        "Only for broadcasts"
+      ],
+      "answer": 2,
+      "explanation": "Connectionless and unacknowledged."
+    }
+  ],
+  "network-layer-design-issues-and-routing-basics": [
+    {
+      "question": "What is the network layer responsible for?",
+      "options": [
+        "Host-to-host delivery and routing",
+        "Encryption only",
+        "Framing",
+        "Process delivery"
+      ],
+      "answer": 0,
+      "explanation": "Across multiple networks."
+    },
+    {
+      "question": "What is the difference between forwarding and routing?",
+      "options": [
+        "Routing sends packets",
+        "Same",
+        "Forwarding uses the table to send a packet; routing builds the table",
+        "Forwarding builds tables"
+      ],
+      "answer": 2,
+      "explanation": "Data plane vs control plane."
+    },
+    {
+      "question": "IP provides which service?",
+      "options": [
+        "Connectionless (datagram)",
+        "Ordered",
+        "Reliable",
+        "Connection-oriented"
+      ],
+      "answer": 0,
+      "explanation": "Best effort."
+    },
+    {
+      "question": "Which is a connection-oriented network-layer technology?",
+      "options": [
+        "MPLS / virtual circuits",
+        "UDP",
+        "Ethernet",
+        "IP"
+      ],
+      "answer": 0,
+      "explanation": "Label switching."
+    },
+    {
+      "question": "What does store-and-forward mean?",
+      "options": [
+        "Caching",
+        "Packets stored forever",
+        "Broadcasting",
+        "A router receives the whole packet, checks it, then forwards it"
+      ],
+      "answer": 3,
+      "explanation": "Per hop."
+    },
+    {
+      "question": "What is static routing?",
+      "options": [
+        "Routes configured manually in advance",
+        "Adapts automatically",
+        "Flooding",
+        "BGP"
+      ],
+      "answer": 0,
+      "explanation": "Non-adaptive."
+    },
+    {
+      "question": "Which protocol routes between autonomous systems?",
+      "options": [
+        "RIP",
+        "OSPF",
+        "BGP",
+        "ARP"
+      ],
+      "answer": 2,
+      "explanation": "Exterior gateway protocol."
+    },
+    {
+      "question": "Which is an interior routing protocol?",
+      "options": [
+        "BGP",
+        "OSPF",
+        "HTTP",
+        "DNS"
+      ],
+      "answer": 1,
+      "explanation": "Also RIP."
+    },
+    {
+      "question": "Which is a desirable property of a routing algorithm?",
+      "options": [
+        "Randomness",
+        "Complexity",
+        "Slowness",
+        "Correctness, robustness, stability and fairness"
+      ],
+      "answer": 3,
+      "explanation": "Plus optimality and simplicity."
+    },
+    {
+      "question": "What is adaptive routing?",
+      "options": [
+        "Routes change according to topology and traffic",
+        "Default only",
+        "Fixed routes",
+        "Manual routes"
+      ],
+      "answer": 0,
+      "explanation": "Dynamic."
+    }
+  ],
+  "routing-algorithms-optimality-principle-dijkstra-s-shortest-path-and-flooding": [
+    {
+      "question": "What does the optimality principle state?",
+      "options": [
+        "Shortest path is unique",
+        "All paths equal",
+        "If J is on the optimal path from I to K, the J→K part is also optimal",
+        "Flooding is optimal"
+      ],
+      "answer": 2,
+      "explanation": "Optimal routes form a sink tree."
+    },
+    {
+      "question": "What is a sink tree?",
+      "options": [
+        "A B-tree",
+        "A routing loop",
+        "The set of optimal routes from all sources to one destination",
+        "A spanning tree for broadcast"
+      ],
+      "answer": 2,
+      "explanation": "Rooted at the destination."
+    },
+    {
+      "question": "What does Dijkstra's algorithm require?",
+      "options": [
+        "Unweighted graphs only",
+        "Cycles",
+        "Negative weights",
+        "Non-negative link costs"
+      ],
+      "answer": 3,
+      "explanation": "Bellman-Ford handles negatives."
+    },
+    {
+      "question": "Which node does Dijkstra make permanent each step?",
+      "options": [
+        "The newest",
+        "A random one",
+        "The tentative node with the smallest distance",
+        "The largest"
+      ],
+      "answer": 2,
+      "explanation": "Greedy choice."
+    },
+    {
+      "question": "Which routing approach uses Dijkstra?",
+      "options": [
+        "Static",
+        "Link state",
+        "Distance vector",
+        "Flooding"
+      ],
+      "answer": 1,
+      "explanation": "e.g. OSPF."
+    },
+    {
+      "question": "What is the main drawback of flooding?",
+      "options": [
+        "Unreliable",
+        "Complex",
+        "Slow",
+        "Huge numbers of duplicate packets"
+      ],
+      "answer": 3,
+      "explanation": "Use hop counts or sequence numbers."
+    },
+    {
+      "question": "Why is flooding robust?",
+      "options": [
+        "Encryption",
+        "It is fast",
+        "It tries every path, so a packet arrives if any path exists",
+        "No reason"
+      ],
+      "answer": 2,
+      "explanation": "Used in emergencies and for LSP distribution."
+    },
+    {
+      "question": "How can flooding be controlled?",
+      "options": [
+        "TCP",
+        "Encryption",
+        "A hop counter or tracking seen sequence numbers",
+        "Bigger buffers"
+      ],
+      "answer": 2,
+      "explanation": "Drop old or seen packets."
+    },
+    {
+      "question": "What does \"relaxing\" an edge mean in Dijkstra?",
+      "options": [
+        "Doubling its cost",
+        "Deleting it",
+        "Ignoring it",
+        "Updating a neighbour's distance if a shorter path via the current node is found"
+      ],
+      "answer": 3,
+      "explanation": "dist[v] = min(dist[v], dist[u] + w)."
+    },
+    {
+      "question": "What is the complexity of Dijkstra with a binary heap?",
+      "options": [
+        "O(V³)",
+        "O((V + E) log V)",
+        "O(1)",
+        "O(V)"
+      ],
+      "answer": 1,
+      "explanation": "Efficient for sparse graphs."
+    }
+  ],
+  "distance-vector-routing-and-the-count-to-infinity-problem": [
+    {
+      "question": "With whom does a distance vector router share its table?",
+      "options": [
+        "Only its direct neighbours",
+        "No one",
+        "The DNS server",
+        "All routers"
+      ],
+      "answer": 0,
+      "explanation": "Periodic exchanges."
+    },
+    {
+      "question": "What does a distance vector entry contain?",
+      "options": [
+        "Destination, distance and next hop",
+        "MAC only",
+        "The full topology",
+        "AS path"
+      ],
+      "answer": 0,
+      "explanation": "Per destination."
+    },
+    {
+      "question": "What is the update rule?",
+      "options": [
+        "New distance = neighbour's distance + link cost; keep it if cheaper",
+        "Average",
+        "Random",
+        "Take the max"
+      ],
+      "answer": 0,
+      "explanation": "Bellman-Ford equation."
+    },
+    {
+      "question": "What is the count-to-infinity problem?",
+      "options": [
+        "DNS loops",
+        "Too many routers",
+        "Bad news (a link failure) spreads slowly as routers keep incrementing distances",
+        "Overflow"
+      ],
+      "answer": 2,
+      "explanation": "Good news travels fast; bad news travels slowly."
+    },
+    {
+      "question": "What value does RIP use as infinity?",
+      "options": [
+        "100",
+        "1000",
+        "255",
+        "16"
+      ],
+      "answer": 3,
+      "explanation": "Max 15 hops."
+    },
+    {
+      "question": "What is split horizon?",
+      "options": [
+        "Not advertising a route back to the neighbour it was learned from",
+        "Two routing tables",
+        "Splitting networks",
+        "Splitting packets"
+      ],
+      "answer": 0,
+      "explanation": "Reduces loops."
+    },
+    {
+      "question": "What is poison reverse?",
+      "options": [
+        "Deleting routes",
+        "Flooding",
+        "Encryption",
+        "Advertising a route back to its source with an infinite metric"
+      ],
+      "answer": 3,
+      "explanation": "An explicit 'don't use me'."
+    },
+    {
+      "question": "Which protocol is distance vector?",
+      "options": [
+        "RIP",
+        "BGP",
+        "IS-IS",
+        "OSPF"
+      ],
+      "answer": 0,
+      "explanation": "Routing Information Protocol."
+    },
+    {
+      "question": "Why always accept updates from the current next hop, even if worse?",
+      "options": [
+        "Speed",
+        "No reason",
+        "Required by law",
+        "Its route really changed, so the old cost is invalid"
+      ],
+      "answer": 3,
+      "explanation": "Reflects reality."
+    },
+    {
+      "question": "How does distance vector compare with link state?",
+      "options": [
+        "DV uses Dijkstra",
+        "Same",
+        "DV knows only neighbours' vectors; LS knows the full topology",
+        "LS knows less"
+      ],
+      "answer": 2,
+      "explanation": "LS converges faster."
+    }
+  ],
+  "link-state-path-vector-and-hierarchical-routing": [
+    {
+      "question": "What is the first step in link state routing?",
+      "options": [
+        "Flood",
+        "Build the table",
+        "Run Dijkstra",
+        "Discover neighbours and measure link costs"
+      ],
+      "answer": 3,
+      "explanation": "Then build and flood an LSP."
+    },
+    {
+      "question": "How are link state packets distributed?",
+      "options": [
+        "Via DNS",
+        "Flooded to all routers, with sequence numbers and age",
+        "Not distributed",
+        "To neighbours only"
+      ],
+      "answer": 1,
+      "explanation": "Every router gets the full map."
+    },
+    {
+      "question": "Which algorithm computes routes in link state routing?",
+      "options": [
+        "Prim",
+        "Bellman-Ford",
+        "Kruskal",
+        "Dijkstra"
+      ],
+      "answer": 3,
+      "explanation": "Shortest-path tree."
+    },
+    {
+      "question": "Which protocol is link state?",
+      "options": [
+        "RIP",
+        "BGP",
+        "OSPF",
+        "EIGRP only"
+      ],
+      "answer": 2,
+      "explanation": "Open Shortest Path First."
+    },
+    {
+      "question": "Which routing approach does BGP use?",
+      "options": [
+        "Distance vector",
+        "Link state",
+        "Path vector",
+        "Flooding"
+      ],
+      "answer": 2,
+      "explanation": "It advertises full AS paths."
+    },
+    {
+      "question": "How does BGP detect loops?",
+      "options": [
+        "Rejecting paths that already contain its own AS number",
+        "TTL",
+        "Hop count 16",
+        "Timers"
+      ],
+      "answer": 0,
+      "explanation": "AS-path check."
+    },
+    {
+      "question": "What does BGP support that RIP and OSPF focus less on?",
+      "options": [
+        "Encryption",
+        "Speed",
+        "Policy-based routing between organizations",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explanation": "Business relationships."
+    },
+    {
+      "question": "What does hierarchical routing do?",
+      "options": [
+        "Removes routing",
+        "Groups routers into regions, shrinking routing tables",
+        "Increases table size",
+        "Uses flooding"
+      ],
+      "answer": 1,
+      "explanation": "Slightly longer paths."
+    },
+    {
+      "question": "Why does the LSP age field matter?",
+      "options": [
+        "Encryption",
+        "Size",
+        "Priority",
+        "Old or stale LSPs eventually expire"
+      ],
+      "answer": 3,
+      "explanation": "Recovers from corruption."
+    },
+    {
+      "question": "What does OSPF use to scale?",
+      "options": [
+        "Areas (hierarchy) with a backbone area 0",
+        "No hierarchy",
+        "Hop limit",
+        "Larger metrics"
+      ],
+      "answer": 0,
+      "explanation": "Hierarchical design."
+    }
+  ],
+  "ipv4-addressing-classes-subnetting-and-cidr": [
+    {
+      "question": "How long is an IPv4 address?",
+      "options": [
+        "16 bits",
+        "48 bits",
+        "128 bits",
+        "32 bits"
+      ],
+      "answer": 3,
+      "explanation": "Four octets."
+    },
+    {
+      "question": "How many usable hosts does a /24 network have?",
+      "options": [
+        "254",
+        "255",
+        "252",
+        "256"
+      ],
+      "answer": 0,
+      "explanation": "2⁸ − 2."
+    },
+    {
+      "question": "What is the network address of 192.168.10.77/26?",
+      "options": [
+        "192.168.10.77",
+        "192.168.10.127",
+        "192.168.10.64",
+        "192.168.10.0"
+      ],
+      "answer": 2,
+      "explanation": "The /26 block size is 64."
+    },
+    {
+      "question": "What is the broadcast address of 192.168.10.64/26?",
+      "options": [
+        "192.168.10.255",
+        "192.168.10.127",
+        "192.168.10.65",
+        "192.168.10.128"
+      ],
+      "answer": 1,
+      "explanation": "64 + 64 − 1."
+    },
+    {
+      "question": "What is the range of the first octet for Class A?",
+      "options": [
+        "0–127",
+        "128–191",
+        "192–223",
+        "224–239"
+      ],
+      "answer": 0,
+      "explanation": "Default mask /8."
+    },
+    {
+      "question": "Which class is used for multicast?",
+      "options": [
+        "D",
+        "B",
+        "A",
+        "E"
+      ],
+      "answer": 0,
+      "explanation": "224–239."
+    },
+    {
+      "question": "Which is a private address range?",
+      "options": [
+        "8.8.8.0/24",
+        "1.1.1.0/24",
+        "200.0.0.0/8",
+        "10.0.0.0/8"
+      ],
+      "answer": 3,
+      "explanation": "Also 172.16/12 and 192.168/16."
+    },
+    {
+      "question": "How is the network address found?",
+      "options": [
+        "IP AND mask",
+        "IP XOR mask",
+        "IP OR mask",
+        "IP + mask"
+      ],
+      "answer": 0,
+      "explanation": "Bitwise AND."
+    },
+    {
+      "question": "Which route does a router choose when several match?",
+      "options": [
+        "First entry",
+        "Shortest prefix",
+        "Random",
+        "Longest prefix match"
+      ],
+      "answer": 3,
+      "explanation": "Most specific route."
+    },
+    {
+      "question": "What does NAT do?",
+      "options": [
+        "Maps private addresses to a public address (and ports)",
+        "Resolves names",
+        "Encrypts",
+        "Assigns MACs"
+      ],
+      "answer": 0,
+      "explanation": "Saves IPv4 addresses."
+    }
+  ],
+  "ipv4-packets-fragmentation-ipv6-and-arp": [
+    {
+      "question": "What does the TTL field prevent?",
+      "options": [
+        "Fragmentation",
+        "Packets looping forever",
+        "Errors",
+        "Congestion"
+      ],
+      "answer": 1,
+      "explanation": "Decremented at each hop."
+    },
+    {
+      "question": "Which IP protocol number means TCP?",
+      "options": [
+        "6",
+        "4",
+        "1",
+        "17"
+      ],
+      "answer": 0,
+      "explanation": "17 = UDP, 1 = ICMP."
+    },
+    {
+      "question": "In what unit is the fragment offset measured?",
+      "options": [
+        "Bytes",
+        "Bits",
+        "8-byte units",
+        "Packets"
+      ],
+      "answer": 2,
+      "explanation": "So offsets are multiples of 8."
+    },
+    {
+      "question": "Who reassembles IPv4 fragments?",
+      "options": [
+        "The source",
+        "DNS",
+        "Each router",
+        "Only the final destination"
+      ],
+      "answer": 3,
+      "explanation": "Fragments may take different paths."
+    },
+    {
+      "question": "How long is an IPv6 address?",
+      "options": [
+        "64 bits",
+        "128 bits",
+        "48 bits",
+        "32 bits"
+      ],
+      "answer": 1,
+      "explanation": "Hex groups separated by colons."
+    },
+    {
+      "question": "Which feature does IPv6 drop?",
+      "options": [
+        "Broadcast",
+        "Unicast",
+        "Anycast",
+        "Multicast"
+      ],
+      "answer": 0,
+      "explanation": "Uses multicast instead."
+    },
+    {
+      "question": "What is the size of the IPv6 base header?",
+      "options": [
+        "20 bytes",
+        "Variable",
+        "60 bytes",
+        "40 bytes (fixed)"
+      ],
+      "answer": 3,
+      "explanation": "Extension headers are separate."
+    },
+    {
+      "question": "What does ARP do?",
+      "options": [
+        "IP → MAC on a local network",
+        "Name → IP",
+        "MAC → IP",
+        "Port → IP"
+      ],
+      "answer": 0,
+      "explanation": "Broadcast request, unicast reply."
+    },
+    {
+      "question": "Which protocol replaced RARP for address assignment?",
+      "options": [
+        "ICMP",
+        "ARP",
+        "DNS",
+        "DHCP"
+      ],
+      "answer": 3,
+      "explanation": "Dynamic Host Configuration Protocol."
+    },
+    {
+      "question": "Which flag means more fragments follow?",
+      "options": [
+        "SYN",
+        "DF",
+        "ACK",
+        "MF"
+      ],
+      "answer": 3,
+      "explanation": "DF = Don't Fragment."
+    }
+  ],
+  "congestion-control-leaky-bucket-token-bucket-red-and-choke-packets": [
+    {
+      "question": "How does congestion control differ from flow control?",
+      "options": [
+        "Congestion control protects the network; flow control protects the receiver",
+        "No difference",
+        "Flow is global",
+        "Same"
+      ],
+      "answer": 0,
+      "explanation": "Global vs end-to-end."
+    },
+    {
+      "question": "What does the leaky bucket produce?",
+      "options": [
+        "Bursty output",
+        "No output",
+        "A constant output rate, dropping overflow packets",
+        "Random output"
+      ],
+      "answer": 2,
+      "explanation": "Smooths traffic."
+    },
+    {
+      "question": "What does the token bucket allow?",
+      "options": [
+        "Bursts up to the saved tokens",
+        "Only constant rate",
+        "No bursts",
+        "Unlimited rate"
+      ],
+      "answer": 0,
+      "explanation": "When full, tokens are dropped, not packets."
+    },
+    {
+      "question": "What does RED do?",
+      "options": [
+        "Drops at random always",
+        "Drops packets early with rising probability as the average queue grows",
+        "Never drops",
+        "Only drops when full"
+      ],
+      "answer": 1,
+      "explanation": "Random Early Detection."
+    },
+    {
+      "question": "What is a choke packet?",
+      "options": [
+        "A data packet",
+        "A broadcast",
+        "An ACK",
+        "A message telling a source to slow down"
+      ],
+      "answer": 3,
+      "explanation": "Hop-by-hop variants also exist."
+    },
+    {
+      "question": "What is load shedding?",
+      "options": [
+        "Deliberately dropping packets when overloaded",
+        "Compression",
+        "Adding bandwidth",
+        "Routing"
+      ],
+      "answer": 0,
+      "explanation": "Last resort."
+    },
+    {
+      "question": "What does ECN do?",
+      "options": [
+        "Marks packets to signal congestion without dropping",
+        "Encrypts",
+        "Drops packets",
+        "Fragments"
+      ],
+      "answer": 0,
+      "explanation": "Explicit Congestion Notification."
+    },
+    {
+      "question": "What is traffic shaping?",
+      "options": [
+        "Compression",
+        "Encrypting traffic",
+        "Routing",
+        "Regulating the rate and burstiness of sent traffic"
+      ],
+      "answer": 3,
+      "explanation": "Leaky and token buckets."
+    },
+    {
+      "question": "In token bucket, what happens if no tokens are available?",
+      "options": [
+        "The packet waits (or is dropped)",
+        "The packet is sent anyway",
+        "The bucket expands",
+        "A token is created"
+      ],
+      "answer": 0,
+      "explanation": "Rate-limited."
+    },
+    {
+      "question": "Why does RED help TCP?",
+      "options": [
+        "It increases buffers",
+        "Early drops desynchronize TCP flows and keep queues short",
+        "No help",
+        "It prevents all loss"
+      ],
+      "answer": 1,
+      "explanation": "Avoids global synchronization."
+    }
+  ],
+  "transport-layer-services-ports-sockets-and-multiplexing": [
+    {
+      "question": "What does the transport layer deliver?",
+      "options": [
+        "Network to network",
+        "Process to process",
+        "Hop to hop",
+        "Host to host"
+      ],
+      "answer": 1,
+      "explanation": "Using ports."
+    },
+    {
+      "question": "What is the well-known port range?",
+      "options": [
+        "49152–65535",
+        "0–1023",
+        "0–65535",
+        "1024–49151"
+      ],
+      "answer": 1,
+      "explanation": "e.g. 80, 443, 22."
+    },
+    {
+      "question": "What are ephemeral ports used for?",
+      "options": [
+        "Servers",
+        "Routers",
+        "Temporary client-side ports",
+        "DNS only"
+      ],
+      "answer": 2,
+      "explanation": "49152–65535."
+    },
+    {
+      "question": "What is a socket?",
+      "options": [
+        "A MAC address",
+        "IP address + port number",
+        "A cable",
+        "A protocol"
+      ],
+      "answer": 1,
+      "explanation": "An endpoint."
+    },
+    {
+      "question": "What uniquely identifies a TCP connection?",
+      "options": [
+        "MAC pair",
+        "Source IP",
+        "Destination port",
+        "The 4-tuple: source IP, source port, destination IP, destination port"
+      ],
+      "answer": 3,
+      "explanation": "Many connections can share a server port."
+    },
+    {
+      "question": "What is demultiplexing?",
+      "options": [
+        "Combining data",
+        "Encryption",
+        "Routing",
+        "Delivering received segments to the correct process by port"
+      ],
+      "answer": 3,
+      "explanation": "Multiplexing happens at the sender."
+    },
+    {
+      "question": "Which port is used for HTTPS?",
+      "options": [
+        "443",
+        "21",
+        "80",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "HTTP is 80."
+    },
+    {
+      "question": "Why is the transport layer harder than the data link layer?",
+      "options": [
+        "It isn't",
+        "Fewer packets",
+        "No errors",
+        "It works over a network with variable delay, reordering and many connections"
+      ],
+      "answer": 3,
+      "explanation": "Not a single wire."
+    },
+    {
+      "question": "Which is a transport service primitive?",
+      "options": [
+        "FRAME",
+        "CONNECT / LISTEN / SEND / RECEIVE / DISCONNECT",
+        "ROUTE",
+        "ARP"
+      ],
+      "answer": 1,
+      "explanation": "Socket API style."
+    },
+    {
+      "question": "Which port does SSH use?",
+      "options": [
+        "22",
+        "53",
+        "25",
+        "23"
+      ],
+      "answer": 0,
+      "explanation": "TELNET is 23."
+    }
+  ],
+  "connection-establishment-and-release-three-way-handshake-and-the-two-army-problem": [
+    {
+      "question": "Why is connection setup tricky?",
+      "options": [
+        "Too fast",
+        "Delayed duplicate packets can create false connections",
+        "Encryption",
+        "No addresses"
+      ],
+      "answer": 1,
+      "explanation": "The network can store and duplicate packets."
+    },
+    {
+      "question": "What does the three-way handshake do with an old duplicate CR?",
+      "options": [
+        "Forwards it",
+        "Rejects it, because the ACK doesn't match the host's current state",
+        "Ignores everything",
+        "Accepts it"
+      ],
+      "answer": 1,
+      "explanation": "Sequence numbers catch stale requests."
+    },
+    {
+      "question": "Who proposed the three-way handshake?",
+      "options": [
+        "Kahn",
+        "Cerf",
+        "Tomlinson (1975)",
+        "Dijkstra"
+      ],
+      "answer": 2,
+      "explanation": "Ray Tomlinson."
+    },
+    {
+      "question": "What is the risk of asymmetric release?",
+      "options": [
+        "Data in transit can be lost when one side abruptly disconnects",
+        "None",
+        "Too slow",
+        "Duplicates"
+      ],
+      "answer": 0,
+      "explanation": "Abrupt release."
+    },
+    {
+      "question": "What does symmetric release do?",
+      "options": [
+        "Closes both directions at once",
+        "Never closes",
+        "Resets",
+        "Closes each direction independently"
+      ],
+      "answer": 3,
+      "explanation": "Each side says it is done sending."
+    },
+    {
+      "question": "What does the two-army problem show?",
+      "options": [
+        "Perfect agreement over an unreliable channel is impossible",
+        "Routing is hard",
+        "Encryption is weak",
+        "TCP is perfect"
+      ],
+      "answer": 0,
+      "explanation": "No finite protocol guarantees it."
+    },
+    {
+      "question": "How do real protocols handle release?",
+      "options": [
+        "Perfect agreement",
+        "Manual",
+        "Never close",
+        "Timers: close after a timeout if no reply"
+      ],
+      "answer": 3,
+      "explanation": "Practical compromise."
+    },
+    {
+      "question": "In the handshake, what does the second message acknowledge?",
+      "options": [
+        "The initiator's sequence number x and proposes its own y",
+        "Only data",
+        "Nothing",
+        "The close"
+      ],
+      "answer": 0,
+      "explanation": "ACK(y, x)."
+    },
+    {
+      "question": "Why use random initial sequence numbers?",
+      "options": [
+        "Speed",
+        "To avoid confusion with old connections (and for security)",
+        "Simplicity",
+        "Required by IP"
+      ],
+      "answer": 1,
+      "explanation": "Unpredictable ISNs."
+    },
+    {
+      "question": "What happens to a CR the host never sent when it receives the ACK?",
+      "options": [
+        "Times out silently",
+        "Connects",
+        "Retransmits",
+        "The host rejects it"
+      ],
+      "answer": 3,
+      "explanation": "Mismatch detected."
+    }
+  ],
+  "udp-user-datagram-protocol-and-tcp-vs-udp": [
+    {
+      "question": "How big is the UDP header?",
+      "options": [
+        "8 bytes",
+        "16 bytes",
+        "40 bytes",
+        "20 bytes"
+      ],
+      "answer": 0,
+      "explanation": "Source port, destination port, length, checksum."
+    },
+    {
+      "question": "Which does UDP provide?",
+      "options": [
+        "Flow control",
+        "Reliable delivery",
+        "Ports and an optional checksum",
+        "Ordering"
+      ],
+      "answer": 2,
+      "explanation": "Minimal service."
+    },
+    {
+      "question": "What does the UDP checksum include besides the header and data?",
+      "options": [
+        "Nothing",
+        "A pseudo-header with IPs, protocol (17) and length",
+        "TTL",
+        "MAC addresses"
+      ],
+      "answer": 1,
+      "explanation": "Catches misdelivered datagrams."
+    },
+    {
+      "question": "Which applications prefer UDP?",
+      "options": [
+        "File transfer",
+        "Web pages",
+        "Real-time voice/video, DNS and online games",
+        "Email"
+      ],
+      "answer": 2,
+      "explanation": "Low latency matters more than reliability."
+    },
+    {
+      "question": "Is UDP connection-oriented?",
+      "options": [
+        "Yes",
+        "Sometimes",
+        "Only for DNS",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "No handshake."
+    },
+    {
+      "question": "Which supports multicast and broadcast?",
+      "options": [
+        "UDP",
+        "Neither",
+        "Both",
+        "TCP"
+      ],
+      "answer": 0,
+      "explanation": "TCP is point-to-point."
+    },
+    {
+      "question": "Which protocol guarantees ordered delivery?",
+      "options": [
+        "UDP",
+        "ICMP",
+        "IP",
+        "TCP"
+      ],
+      "answer": 3,
+      "explanation": "Sequence numbers."
+    },
+    {
+      "question": "Is the UDP checksum mandatory in IPv4?",
+      "options": [
+        "Only for DNS",
+        "Yes",
+        "No, it is optional",
+        "Only for video"
+      ],
+      "answer": 2,
+      "explanation": "Mandatory in IPv6."
+    },
+    {
+      "question": "What does UDP do when a datagram is lost?",
+      "options": [
+        "Sends a NAK",
+        "Nothing; the application must handle it",
+        "Retransmits",
+        "Closes"
+      ],
+      "answer": 1,
+      "explanation": "No error control."
+    },
+    {
+      "question": "Which DNS transport is typical for queries?",
+      "options": [
+        "UDP port 53",
+        "ICMP",
+        "HTTP",
+        "TCP"
+      ],
+      "answer": 0,
+      "explanation": "TCP is used for zone transfers."
+    }
+  ],
+  "tcp-features-byte-numbering-and-segment-header": [
+    {
+      "question": "What does a TCP sequence number count?",
+      "options": [
+        "Segments",
+        "Bytes",
+        "Frames",
+        "Packets"
+      ],
+      "answer": 1,
+      "explanation": "Byte-oriented stream."
+    },
+    {
+      "question": "What does an ACK number mean in TCP?",
+      "options": [
+        "Window size",
+        "Segment count",
+        "The last byte received",
+        "The next byte expected (cumulative)"
+      ],
+      "answer": 3,
+      "explanation": "All bytes before it were received."
+    },
+    {
+      "question": "What is the TCP header size range?",
+      "options": [
+        "40 bytes fixed",
+        "8 bytes",
+        "20–60 bytes",
+        "4–8 bytes"
+      ],
+      "answer": 2,
+      "explanation": "Options add up to 40 bytes."
+    },
+    {
+      "question": "Which flag starts a connection?",
+      "options": [
+        "RST",
+        "FIN",
+        "SYN",
+        "PSH"
+      ],
+      "answer": 2,
+      "explanation": "Synchronizes sequence numbers."
+    },
+    {
+      "question": "Which flag abruptly resets a connection?",
+      "options": [
+        "RST",
+        "ACK",
+        "FIN",
+        "URG"
+      ],
+      "answer": 0,
+      "explanation": "An error or refusal."
+    },
+    {
+      "question": "What does the window field advertise?",
+      "options": [
+        "TTL",
+        "Receiver window (rwnd)",
+        "Congestion window",
+        "Segment size"
+      ],
+      "answer": 1,
+      "explanation": "Flow control."
+    },
+    {
+      "question": "Why does the ISN start at a random value?",
+      "options": [
+        "Required by UDP",
+        "Simplicity",
+        "To avoid confusion with old segments and resist spoofing",
+        "Speed"
+      ],
+      "answer": 2,
+      "explanation": "Security and correctness."
+    },
+    {
+      "question": "Is the TCP checksum mandatory?",
+      "options": [
+        "No",
+        "Yes",
+        "Only with options",
+        "Only in IPv6"
+      ],
+      "answer": 1,
+      "explanation": "It includes a pseudo-header."
+    },
+    {
+      "question": "What does PSH request?",
+      "options": [
+        "Urgent data",
+        "Close",
+        "Reset",
+        "Deliver data to the application immediately"
+      ],
+      "answer": 3,
+      "explanation": "Don't wait to buffer."
+    },
+    {
+      "question": "What kind of service does TCP provide?",
+      "options": [
+        "Broadcast",
+        "Reliable, ordered, full-duplex byte stream",
+        "Message-oriented, one-way",
+        "Unreliable datagrams"
+      ],
+      "answer": 1,
+      "explanation": "Connection-oriented."
+    }
+  ],
+  "tcp-connection-management-handshake-data-transfer-termination-and-syn-flooding": [
+    {
+      "question": "What is the correct three-way handshake?",
+      "options": [
+        "SYN → ACK → FIN",
+        "ACK → SYN → ACK",
+        "SYN → SYN+ACK → ACK",
+        "SYN → FIN → ACK"
+      ],
+      "answer": 2,
+      "explanation": "Exchange ISNs."
+    },
+    {
+      "question": "Client sends SYN with seq = 100. What ACK number does the server send back?",
+      "options": [
+        "101",
+        "100",
+        "200",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "SYN consumes one sequence number."
+    },
+    {
+      "question": "Does a pure ACK consume a sequence number?",
+      "options": [
+        "Only with FIN",
+        "Sometimes",
+        "No",
+        "Yes"
+      ],
+      "answer": 2,
+      "explanation": "SYN and FIN do."
+    },
+    {
+      "question": "What is a half-close?",
+      "options": [
+        "One side stops sending while still receiving",
+        "A timeout",
+        "A reset",
+        "A full close"
+      ],
+      "answer": 0,
+      "explanation": "After sending FIN."
+    },
+    {
+      "question": "What is a SYN flood?",
+      "options": [
+        "Many spoofed SYNs exhausting half-open connection resources",
+        "A DNS attack",
+        "Packet loss",
+        "Too many FINs"
+      ],
+      "answer": 0,
+      "explanation": "A denial-of-service attack."
+    },
+    {
+      "question": "What defends against SYN floods?",
+      "options": [
+        "UDP",
+        "Disabling TCP",
+        "Bigger windows",
+        "SYN cookies"
+      ],
+      "answer": 3,
+      "explanation": "No state until the final ACK."
+    },
+    {
+      "question": "How many messages does a typical termination take?",
+      "options": [
+        "6",
+        "2",
+        "3 or 4 (FIN, ACK, FIN, ACK, or a combined FIN+ACK)",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "Each direction closes."
+    },
+    {
+      "question": "What is the TIME_WAIT state for?",
+      "options": [
+        "Encryption",
+        "Speed",
+        "Nothing",
+        "Ensures the last ACK arrives and old duplicates die out (2 × MSL)"
+      ],
+      "answer": 3,
+      "explanation": "On the active closer."
+    },
+    {
+      "question": "What state is a server in after receiving SYN and sending SYN+ACK?",
+      "options": [
+        "LISTEN",
+        "ESTABLISHED",
+        "CLOSED",
+        "SYN-RECEIVED"
+      ],
+      "answer": 3,
+      "explanation": "Half-open."
+    },
+    {
+      "question": "What does RST do during setup?",
+      "options": [
+        "Nothing",
+        "Refuses the connection (e.g. closed port)",
+        "Retransmits",
+        "Accepts"
+      ],
+      "answer": 1,
+      "explanation": "Abort."
+    }
+  ],
+  "tcp-flow-control-sliding-window-nagle-s-algorithm-and-silly-window-syndrome": [
+    {
+      "question": "What is the TCP send window?",
+      "options": [
+        "cwnd only",
+        "rwnd only",
+        "Fixed",
+        "min(rwnd, cwnd)"
+      ],
+      "answer": 3,
+      "explanation": "Flow and congestion limits."
+    },
+    {
+      "question": "What happens when the receiver advertises WIN = 0?",
+      "options": [
+        "Sender stops, except for window probes and urgent data",
+        "Sender sends anyway",
+        "Connection closes",
+        "Reset"
+      ],
+      "answer": 0,
+      "explanation": "Wait for a window update."
+    },
+    {
+      "question": "What does Nagle's algorithm do?",
+      "options": [
+        "Sends every byte immediately",
+        "Detects loss",
+        "Buffers small writes while waiting for an ACK, then sends them together",
+        "Increases cwnd"
+      ],
+      "answer": 2,
+      "explanation": "Reduces tiny packets."
+    },
+    {
+      "question": "How do you disable Nagle?",
+      "options": [
+        "SO_KEEPALIVE",
+        "SO_REUSEADDR",
+        "TCP_NODELAY",
+        "TCP_FIN"
+      ],
+      "answer": 2,
+      "explanation": "For latency-sensitive apps."
+    },
+    {
+      "question": "What is silly window syndrome?",
+      "options": [
+        "A congested router",
+        "Exchanging tiny segments because of tiny window advertisements or writes",
+        "A huge window",
+        "Lost ACKs"
+      ],
+      "answer": 1,
+      "explanation": "Wasteful overhead."
+    },
+    {
+      "question": "What is Clark's solution?",
+      "options": [
+        "Drop data",
+        "Disable ACKs",
+        "Advertise any window",
+        "The receiver doesn't advertise until it can accept an MSS or half its buffer"
+      ],
+      "answer": 3,
+      "explanation": "Receiver-side fix."
+    },
+    {
+      "question": "What are delayed ACKs?",
+      "options": [
+        "Waiting briefly to combine ACKs or piggyback them on data",
+        "Lost ACKs",
+        "NAKs",
+        "Duplicate ACKs"
+      ],
+      "answer": 0,
+      "explanation": "Fewer pure ACKs."
+    },
+    {
+      "question": "Who controls the TCP flow-control window?",
+      "options": [
+        "DNS",
+        "Sender",
+        "Receiver",
+        "Router"
+      ],
+      "answer": 2,
+      "explanation": "Advertised rwnd."
+    },
+    {
+      "question": "Is TCP's window measured in segments or bytes?",
+      "options": [
+        "Packets",
+        "Bytes",
+        "Segments",
+        "Frames"
+      ],
+      "answer": 1,
+      "explanation": "Byte-based, variable."
+    },
+    {
+      "question": "What does a window probe do?",
+      "options": [
+        "Closes",
+        "Resets",
+        "Floods",
+        "Checks whether a zero window has reopened"
+      ],
+      "answer": 3,
+      "explanation": "Avoids deadlock from a lost update."
+    }
+  ],
+  "tcp-error-control-and-congestion-control-slow-start-aimd-and-fast-retransmit": [
+    {
+      "question": "What triggers fast retransmit?",
+      "options": [
+        "A timeout",
+        "SYN",
+        "One ACK",
+        "Three duplicate ACKs"
+      ],
+      "answer": 3,
+      "explanation": "Retransmit without waiting for the RTO."
+    },
+    {
+      "question": "How does cwnd grow during slow start?",
+      "options": [
+        "Doubles every RTT (exponential)",
+        "Linearly",
+        "Stays constant",
+        "Halves"
+      ],
+      "answer": 0,
+      "explanation": "Until ssthresh."
+    },
+    {
+      "question": "What happens after cwnd reaches ssthresh?",
+      "options": [
+        "Stops",
+        "Slow start again",
+        "Doubles",
+        "Congestion avoidance: +1 MSS per RTT"
+      ],
+      "answer": 3,
+      "explanation": "Additive increase."
+    },
+    {
+      "question": "What happens on a timeout (Tahoe and Reno)?",
+      "options": [
+        "Connection closes",
+        "No change",
+        "cwnd doubles",
+        "ssthresh = cwnd/2 and cwnd = 1 MSS"
+      ],
+      "answer": 3,
+      "explanation": "Severe congestion signal."
+    },
+    {
+      "question": "What does Reno's fast recovery do on 3 duplicate ACKs?",
+      "options": [
+        "Closes",
+        "Halves cwnd and continues in congestion avoidance",
+        "Doubles cwnd",
+        "cwnd = 1"
+      ],
+      "answer": 1,
+      "explanation": "Milder reaction."
+    },
+    {
+      "question": "What does AIMD stand for?",
+      "options": [
+        "None",
+        "Additive Increase, Multiplicative Decrease",
+        "Auto Increase Max Data",
+        "Add In, Multiply Down"
+      ],
+      "answer": 1,
+      "explanation": "Fair and stable."
+    },
+    {
+      "question": "What does TCP treat as a congestion signal?",
+      "options": [
+        "Large windows",
+        "SYN",
+        "Packet loss (or ECN marks)",
+        "Fast ACKs"
+      ],
+      "answer": 2,
+      "explanation": "Loss implies a queue overflow."
+    },
+    {
+      "question": "What does \"ACK clocking\" mean?",
+      "options": [
+        "Delayed ACKs",
+        "NTP",
+        "Arriving ACKs pace the sending of new segments",
+        "Timestamps"
+      ],
+      "answer": 2,
+      "explanation": "Self-clocking."
+    },
+    {
+      "question": "How is the RTO set?",
+      "options": [
+        "Hop count",
+        "Random",
+        "Fixed 1 s",
+        "Adaptively from smoothed RTT and its variance"
+      ],
+      "answer": 3,
+      "explanation": "Jacobson's algorithm."
+    },
+    {
+      "question": "Is slow start actually slow?",
+      "options": [
+        "No, growth is exponential; it only starts small",
+        "Halves",
+        "It never grows",
+        "Yes, linear"
+      ],
+      "answer": 0,
+      "explanation": "Starts at 1 MSS."
+    }
+  ],
+  "rpc-rtp-and-rtcp-remote-procedure-calls-and-real-time-transport": [
+    {
+      "question": "What does RPC do?",
+      "options": [
+        "File transfer",
+        "Encryption",
+        "Makes a remote procedure call look like a local call",
+        "Routing"
+      ],
+      "answer": 2,
+      "explanation": "Client and server stubs."
+    },
+    {
+      "question": "What is marshaling?",
+      "options": [
+        "Routing packets",
+        "Compressing",
+        "Packing parameters into a message",
+        "Encrypting"
+      ],
+      "answer": 2,
+      "explanation": "Unmarshaling unpacks."
+    },
+    {
+      "question": "Which is a limitation of RPC?",
+      "options": [
+        "None",
+        "Pointers and shared global variables don't work naturally",
+        "No parameters",
+        "Too fast"
+      ],
+      "answer": 1,
+      "explanation": "Separate address spaces."
+    },
+    {
+      "question": "Which transport does RTP usually run over?",
+      "options": [
+        "ARP",
+        "UDP",
+        "ICMP",
+        "TCP"
+      ],
+      "answer": 1,
+      "explanation": "Low latency."
+    },
+    {
+      "question": "Which fields does RTP add?",
+      "options": [
+        "Encryption",
+        "Retransmission",
+        "Sequence number, timestamp, payload type and SSRC",
+        "Routing"
+      ],
+      "answer": 2,
+      "explanation": "But no reliability."
+    },
+    {
+      "question": "What does RTCP provide?",
+      "options": [
+        "Encryption",
+        "Media data",
+        "Feedback (loss, jitter), synchronization and naming",
+        "Routing"
+      ],
+      "answer": 2,
+      "explanation": "Control for RTP."
+    },
+    {
+      "question": "How does a receiver hide jitter?",
+      "options": [
+        "Retransmits",
+        "Playout (jitter) buffer",
+        "Drops all packets",
+        "Ignores it"
+      ],
+      "answer": 1,
+      "explanation": "Delays playback slightly."
+    },
+    {
+      "question": "Does RTP guarantee delivery?",
+      "options": [
+        "No",
+        "Only on LANs",
+        "Yes",
+        "Only with RTCP"
+      ],
+      "answer": 0,
+      "explanation": "Real-time data prefers late-free over complete."
+    },
+    {
+      "question": "What does SSRC identify?",
+      "options": [
+        "Router",
+        "Codec",
+        "The synchronization source (stream)",
+        "Port"
+      ],
+      "answer": 2,
+      "explanation": "Distinguishes streams."
+    },
+    {
+      "question": "What is the client stub's job?",
+      "options": [
+        "Route",
+        "Marshal arguments and send the request",
+        "Store data",
+        "Execute the procedure"
+      ],
+      "answer": 1,
+      "explanation": "The server stub unmarshals."
+    }
+  ],
+  "the-world-wide-web-and-http": [
+    {
+      "question": "What is HTTP's default port?",
+      "options": [
+        "25",
+        "80",
+        "21",
+        "443"
+      ],
+      "answer": 1,
+      "explanation": "HTTPS uses 443."
+    },
+    {
+      "question": "Is HTTP stateful?",
+      "options": [
+        "Only HTTP/2",
+        "No, it is stateless; cookies add state",
+        "Yes",
+        "Only with TCP"
+      ],
+      "answer": 1,
+      "explanation": "Each request is independent."
+    },
+    {
+      "question": "Which status code means Not Found?",
+      "options": [
+        "200",
+        "500",
+        "301",
+        "404"
+      ],
+      "answer": 3,
+      "explanation": "Client error."
+    },
+    {
+      "question": "What is a persistent connection?",
+      "options": [
+        "Several requests reuse one TCP connection",
+        "Encrypted",
+        "One request per TCP connection",
+        "UDP"
+      ],
+      "answer": 0,
+      "explanation": "Default in HTTP/1.1."
+    },
+    {
+      "question": "Which method should be used to submit form data that changes server state?",
+      "options": [
+        "HEAD",
+        "POST",
+        "GET",
+        "TRACE"
+      ],
+      "answer": 1,
+      "explanation": "GET should be safe."
+    },
+    {
+      "question": "What is a dynamic document?",
+      "options": [
+        "Generated by the server per request",
+        "Runs in the browser",
+        "Fixed file",
+        "An image"
+      ],
+      "answer": 0,
+      "explanation": "Active documents run on the client."
+    },
+    {
+      "question": "What is the URL format?",
+      "options": [
+        "port/host",
+        "host://protocol",
+        "protocol://host:port/path",
+        "path@host"
+      ],
+      "answer": 2,
+      "explanation": "e.g. https://example.com/index.html."
+    },
+    {
+      "question": "What does status 301 mean?",
+      "options": [
+        "Server error",
+        "OK",
+        "Moved permanently",
+        "Unauthorized"
+      ],
+      "answer": 2,
+      "explanation": "Redirect."
+    },
+    {
+      "question": "What happens first when you type a URL?",
+      "options": [
+        "DNS resolves the hostname to an IP",
+        "TCP connect",
+        "HTML renders",
+        "TLS"
+      ],
+      "answer": 0,
+      "explanation": "Then TCP (and TLS), then the HTTP request."
+    },
+    {
+      "question": "Which status class means server errors?",
+      "options": [
+        "4xx",
+        "3xx",
+        "5xx",
+        "2xx"
+      ],
+      "answer": 2,
+      "explanation": "e.g. 500, 503."
+    }
+  ],
+  "dns-the-domain-name-system": [
+    {
+      "question": "What does DNS do?",
+      "options": [
+        "Routes packets",
+        "Assigns MACs",
+        "Maps domain names to IP addresses",
+        "Encrypts"
+      ],
+      "answer": 2,
+      "explanation": "And more record types."
+    },
+    {
+      "question": "Which port does DNS use?",
+      "options": [
+        "53",
+        "25",
+        "80",
+        "110"
+      ],
+      "answer": 0,
+      "explanation": "UDP mostly, TCP for zone transfers."
+    },
+    {
+      "question": "Which record maps a name to an IPv4 address?",
+      "options": [
+        "A",
+        "CNAME",
+        "MX",
+        "PTR"
+      ],
+      "answer": 0,
+      "explanation": "AAAA for IPv6."
+    },
+    {
+      "question": "Which record specifies mail servers?",
+      "options": [
+        "A",
+        "TXT",
+        "MX",
+        "NS"
+      ],
+      "answer": 2,
+      "explanation": "Mail exchanger."
+    },
+    {
+      "question": "What is a CNAME?",
+      "options": [
+        "An alias for another name",
+        "Name server",
+        "A reverse lookup",
+        "Mail record"
+      ],
+      "answer": 0,
+      "explanation": "Canonical name."
+    },
+    {
+      "question": "What is iterative resolution?",
+      "options": [
+        "Caching only",
+        "Broadcast",
+        "Each server refers the resolver to the next server to ask",
+        "The server does all the work"
+      ],
+      "answer": 2,
+      "explanation": "Recursive: the server resolves fully."
+    },
+    {
+      "question": "Which domain handles reverse lookups for IPv4?",
+      "options": [
+        "net",
+        "in-addr.arpa",
+        "rev.ip",
+        "com"
+      ],
+      "answer": 1,
+      "explanation": "PTR records."
+    },
+    {
+      "question": "What is a zone?",
+      "options": [
+        "A domain name",
+        "The part of the namespace a server is authoritative for",
+        "A country",
+        "A cache"
+      ],
+      "answer": 1,
+      "explanation": "Can be smaller than a domain."
+    },
+    {
+      "question": "What controls how long a DNS record is cached?",
+      "options": [
+        "Class",
+        "Size",
+        "Port",
+        "TTL"
+      ],
+      "answer": 3,
+      "explanation": "Time to live."
+    },
+    {
+      "question": "How is a domain name read?",
+      "options": [
+        "Randomly",
+        "Root first",
+        "By length",
+        "From the node up to the root (right to left is the hierarchy)"
+      ],
+      "answer": 3,
+      "explanation": "www.example.com. — the trailing dot is the root."
+    }
+  ],
+  "email-telnet-and-ftp": [
+    {
+      "question": "Which protocol sends (pushes) email?",
+      "options": [
+        "SMTP",
+        "FTP",
+        "POP3",
+        "IMAP"
+      ],
+      "answer": 0,
+      "explanation": "Port 25."
+    },
+    {
+      "question": "How does IMAP differ from POP3?",
+      "options": [
+        "POP3 is newer",
+        "Same",
+        "IMAP keeps mail on the server and syncs folders; POP3 usually downloads it",
+        "IMAP sends mail"
+      ],
+      "answer": 2,
+      "explanation": "IMAP port 143, POP3 port 110."
+    },
+    {
+      "question": "What does MIME allow?",
+      "options": [
+        "Encryption",
+        "Compression",
+        "Routing",
+        "Non-ASCII content and attachments in email"
+      ],
+      "answer": 3,
+      "explanation": "Multipurpose Internet Mail Extensions."
+    },
+    {
+      "question": "Which ports does FTP use?",
+      "options": [
+        "53",
+        "80",
+        "25",
+        "21 (control) and 20 (data)"
+      ],
+      "answer": 3,
+      "explanation": "Separate connections."
+    },
+    {
+      "question": "Why is TELNET insecure?",
+      "options": [
+        "Too slow",
+        "UDP",
+        "No login",
+        "It sends everything, including passwords, in plain text"
+      ],
+      "answer": 3,
+      "explanation": "SSH replaced it."
+    },
+    {
+      "question": "Which transport and port does TFTP use?",
+      "options": [
+        "TCP 21",
+        "TCP 23",
+        "UDP 69",
+        "UDP 53"
+      ],
+      "answer": 2,
+      "explanation": "Trivial FTP."
+    },
+    {
+      "question": "Which port does TELNET use?",
+      "options": [
+        "21",
+        "22",
+        "25",
+        "23"
+      ],
+      "answer": 3,
+      "explanation": "SSH is 22."
+    },
+    {
+      "question": "What is NVT in TELNET?",
+      "options": [
+        "A port",
+        "Network Virtual Terminal: a standard character set and interface",
+        "A virus",
+        "A router"
+      ],
+      "answer": 1,
+      "explanation": "Hides terminal differences."
+    },
+    {
+      "question": "What does FTP's control connection carry?",
+      "options": [
+        "Commands and replies",
+        "File data",
+        "Nothing",
+        "Encryption keys"
+      ],
+      "answer": 0,
+      "explanation": "Data goes on the other connection."
+    },
+    {
+      "question": "Which protocol retrieves mail by downloading it to the client?",
+      "options": [
+        "SNMP",
+        "POP3",
+        "SMTP",
+        "HTTP only"
+      ],
+      "answer": 1,
+      "explanation": "Post Office Protocol."
+    }
+  ],
+  "network-security-basics-and-the-rsa-algorithm": [
+    {
+      "question": "Which is NOT a core security goal?",
+      "options": [
+        "Latency",
+        "Integrity",
+        "Availability",
+        "Confidentiality"
+      ],
+      "answer": 0,
+      "explanation": "Also authentication and non-repudiation."
+    },
+    {
+      "question": "What is symmetric cryptography?",
+      "options": [
+        "No keys",
+        "Two keys",
+        "One shared secret key for encryption and decryption",
+        "Hashing"
+      ],
+      "answer": 2,
+      "explanation": "Fast, e.g. AES."
+    },
+    {
+      "question": "What problem does asymmetric cryptography solve?",
+      "options": [
+        "Routing",
+        "Key distribution",
+        "Speed",
+        "Compression"
+      ],
+      "answer": 1,
+      "explanation": "Public keys can be shared openly."
+    },
+    {
+      "question": "In RSA, what is n?",
+      "options": [
+        "p + q",
+        "e × d",
+        "p × q",
+        "φ"
+      ],
+      "answer": 2,
+      "explanation": "The product of two primes."
+    },
+    {
+      "question": "What is φ(n) for RSA?",
+      "options": [
+        "n − 1",
+        "(p − 1)(q − 1)",
+        "p × q",
+        "p + q − 1"
+      ],
+      "answer": 1,
+      "explanation": "Euler's totient."
+    },
+    {
+      "question": "To send a confidential message, encrypt with…",
+      "options": [
+        "Your private key",
+        "Your public key",
+        "The receiver's public key",
+        "The receiver's private key"
+      ],
+      "answer": 2,
+      "explanation": "Only the receiver can decrypt."
+    },
+    {
+      "question": "What do you use to create a digital signature?",
+      "options": [
+        "A shared key",
+        "The receiver's public key",
+        "Your own private key",
+        "No key"
+      ],
+      "answer": 2,
+      "explanation": "Anyone can verify with your public key."
+    },
+    {
+      "question": "How is d chosen in RSA?",
+      "options": [
+        "d = e⁻¹ mod φ(n)",
+        "Random",
+        "d = e",
+        "d = n − e"
+      ],
+      "answer": 0,
+      "explanation": "e × d ≡ 1 mod φ."
+    },
+    {
+      "question": "What is a man-in-the-middle attack?",
+      "options": [
+        "DoS",
+        "Phishing only",
+        "An attacker secretly intercepting and possibly altering communication",
+        "A virus"
+      ],
+      "answer": 2,
+      "explanation": "Defended by authentication and certificates."
+    },
+    {
+      "question": "What does non-repudiation ensure?",
+      "options": [
+        "Secrecy",
+        "Availability",
+        "A sender cannot deny having sent a message",
+        "Speed"
+      ],
+      "answer": 2,
+      "explanation": "Digital signatures."
+    }
+  ]
+}

@@ -558,5 +558,3253 @@
       "answer": 1,
       "explanation": "Due to `||` short-circuiting, `++b` is skipped in the `if` condition because `a` is non-zero (`b` remains `0`). In the ternary expression, `b == 0` is true, so `++a` is evaluated (`a` becomes `2`), and `c` receives `2`."
     }
+  ],
+  "decision-making-if-switch-and-the-conditional-operator": [
+    {
+      "question": "In nested if statements without braces, an `else` belongs to:",
+      "options": [
+        "The nearest unmatched if",
+        "The first if in the function",
+        "It is a compile error",
+        "The outermost if"
+      ],
+      "answer": 0,
+      "explanation": "C matches each else with the closest preceding if that has no else (the dangling-else rule)."
+    },
+    {
+      "question": "Which types can a `switch` expression have in C?",
+      "options": [
+        "Integer types (including char and enum)",
+        "Strings",
+        "Any type including float",
+        "Pointers only"
+      ],
+      "answer": 0,
+      "explanation": "switch works on integral values with constant integer case labels."
+    },
+    {
+      "question": "What happens if a case in a switch has no `break`?",
+      "options": [
+        "Execution falls through into the next case",
+        "The switch exits",
+        "The default case runs",
+        "Compile error"
+      ],
+      "answer": 0,
+      "explanation": "Without break, control continues into the following case labels."
+    },
+    {
+      "question": "What does this print?\n```c\nint x = 0;\nif (x = 5) printf(\"yes\"); else printf(\"no\");\n```",
+      "options": [
+        "Nothing",
+        "no",
+        "yes",
+        "Compile error"
+      ],
+      "answer": 2,
+      "explanation": "`x = 5` assigns 5, and the expression's value 5 is true."
+    },
+    {
+      "question": "What is the value of `y` after `int a = 7; int y = a > 5 ? 10 : 20;`?",
+      "options": [
+        "20",
+        "1",
+        "7",
+        "10"
+      ],
+      "answer": 3,
+      "explanation": "The condition is true, so the conditional operator yields 10."
+    },
+    {
+      "question": "In C, which values are considered false in a condition?",
+      "options": [
+        "Zero (0, 0.0, NULL)",
+        "Any odd number",
+        "Only the keyword false",
+        "Negative numbers"
+      ],
+      "answer": 0,
+      "explanation": "Any zero value is false; every non-zero value is true."
+    },
+    {
+      "question": "Which statement about the `default` label in a switch is true?",
+      "options": [
+        "It is required",
+        "It can appear twice",
+        "It must be the last label",
+        "It is optional and can appear anywhere"
+      ],
+      "answer": 3,
+      "explanation": "default is optional and may be placed anywhere among the cases."
+    },
+    {
+      "question": "Can two case labels in the same switch have the same value?",
+      "options": [
+        "No, it is a compile error",
+        "Only for char values",
+        "Only if one is default",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "Duplicate case values are not allowed."
+    },
+    {
+      "question": "What does `printf(\"%d\", 5 > 3 > 1);` print?",
+      "options": [
+        "Compile error",
+        "5",
+        "1",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "5 > 3 gives 1, then 1 > 1 gives 0."
+    },
+    {
+      "question": "What is the only ternary operator in C?",
+      "options": [
+        "`,`",
+        "`&&`",
+        "`?:`",
+        "`->`"
+      ],
+      "answer": 2,
+      "explanation": "The conditional operator takes three operands."
+    }
+  ],
+  "loops-for-while-do-while-break-and-continue": [
+    {
+      "question": "Which loop always executes its body at least once?",
+      "options": [
+        "do-while",
+        "None",
+        "for",
+        "while"
+      ],
+      "answer": 0,
+      "explanation": "do-while checks its condition after the body."
+    },
+    {
+      "question": "What does `for (;;)` create?",
+      "options": [
+        "A loop that runs once",
+        "An infinite loop",
+        "A loop that never runs",
+        "A compile error"
+      ],
+      "answer": 1,
+      "explanation": "An empty condition is treated as true."
+    },
+    {
+      "question": "In a `for` loop, what does `continue` do?",
+      "options": [
+        "Skips the next iteration",
+        "Exits the loop",
+        "Restarts the loop from initialization",
+        "Skips to the increment expression and then the condition"
+      ],
+      "answer": 3,
+      "explanation": "continue jumps to the end of the body, so the increment still runs."
+    },
+    {
+      "question": "What does `break` do inside nested loops?",
+      "options": [
+        "Exits all loops",
+        "Exits the function",
+        "Exits only the innermost enclosing loop (or switch)",
+        "Skips one iteration"
+      ],
+      "answer": 2,
+      "explanation": "break leaves the nearest enclosing loop or switch."
+    },
+    {
+      "question": "How many times does `for (int i = 0; i < 10; i += 3)` run its body?",
+      "options": [
+        "3",
+        "10",
+        "4",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "i takes 0, 3, 6, 9."
+    },
+    {
+      "question": "What happens here?\n```c\nint i = 0;\nwhile (i < 3); { i++; }\nprintf(\"%d\", i);\n```",
+      "options": [
+        "Prints 0",
+        "Prints 3",
+        "Nothing is printed: infinite loop",
+        "Prints 1"
+      ],
+      "answer": 2,
+      "explanation": "The semicolon after while makes an empty body; i never changes, so the loop never ends."
+    },
+    {
+      "question": "What does this print?\n```c\nint i = 5;\ndo { printf(\"%d \", i); } while (i < 5);\n```",
+      "options": [
+        "Compile error",
+        "Nothing",
+        "5",
+        "5 5 5 ..."
+      ],
+      "answer": 2,
+      "explanation": "The body runs once before the false condition is checked."
+    },
+    {
+      "question": "How many times does `count++` run?\n```c\nfor (i = 0; i < 4; i++)\n  for (j = 0; j < i; j++) count++;\n```",
+      "options": [
+        "10",
+        "6",
+        "16",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "0 + 1 + 2 + 3 = 6."
+    },
+    {
+      "question": "Which loop is best when the number of iterations is known in advance?",
+      "options": [
+        "goto",
+        "while(1)",
+        "for",
+        "do-while"
+      ],
+      "answer": 2,
+      "explanation": "for keeps initialization, condition and update together."
+    },
+    {
+      "question": "What is a risk of `for (float x = 0; x != 1.0; x += 0.1)`?",
+      "options": [
+        "Rounding error may mean x never equals 1.0, giving an infinite loop",
+        "floats cannot be incremented",
+        "Compile error",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "0.1 is not exact in binary, so equality tests on floats are unreliable."
+    }
+  ],
+  "arrays-one-dimensional-multidimensional-and-variable-length": [
+    {
+      "question": "What are the valid indices of `int a[10];`?",
+      "options": [
+        "1 to 10",
+        "0 to 10",
+        "-1 to 9",
+        "0 to 9"
+      ],
+      "answer": 3,
+      "explanation": "C arrays start at index 0."
+    },
+    {
+      "question": "What happens when you access `a[10]` for `int a[10]`?",
+      "options": [
+        "Undefined behaviour: C does no bounds checking",
+        "It returns 0",
+        "An exception is thrown",
+        "Compile error"
+      ],
+      "answer": 0,
+      "explanation": "Out-of-bounds access is not checked and is undefined behaviour."
+    },
+    {
+      "question": "What are the values of `int a[5] = {1, 2};`?",
+      "options": [
+        "1 2 1 2 1",
+        "Compile error",
+        "1 2 0 0 0",
+        "1 2 garbage garbage garbage"
+      ],
+      "answer": 2,
+      "explanation": "Elements without an initializer become 0."
+    },
+    {
+      "question": "`int a[3][4]` starts at address 1000 with 4-byte ints. What is the address of a[1][2]?",
+      "options": [
+        "1012",
+        "1024",
+        "1006",
+        "1028"
+      ],
+      "answer": 1,
+      "explanation": "Row-major: (1 × 4 + 2) × 4 = 24 → 1024."
+    },
+    {
+      "question": "When passing a 2-D array to a function, which dimension can be left out?",
+      "options": [
+        "The second",
+        "The first",
+        "Both",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanation": "The compiler needs every dimension except the first to compute offsets."
+    },
+    {
+      "question": "What does `sizeof(a) / sizeof(a[0])` give for `int a[8];` (in the same scope)?",
+      "options": [
+        "4",
+        "32",
+        "8",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "Total bytes divided by bytes per element gives the element count."
+    },
+    {
+      "question": "What is a Variable Length Array (VLA)?",
+      "options": [
+        "An array that grows automatically",
+        "A dynamically allocated array",
+        "An array of strings",
+        "An array whose size is a run-time value, e.g. `int a[n];` (C99)"
+      ],
+      "answer": 3,
+      "explanation": "VLAs get their size at run time and live on the stack."
+    },
+    {
+      "question": "How is a 2-D array stored in C?",
+      "options": [
+        "Row-major",
+        "As an array of pointers",
+        "Column-major",
+        "Randomly"
+      ],
+      "answer": 0,
+      "explanation": "Rows are stored one after another."
+    },
+    {
+      "question": "What does an array name usually become in an expression?",
+      "options": [
+        "The array's length",
+        "A copy of the array",
+        "The last element",
+        "A pointer to its first element"
+      ],
+      "answer": 3,
+      "explanation": "Arrays decay to a pointer to element 0 (except with sizeof and &)."
+    },
+    {
+      "question": "`char s[] = \"cat\";` What is `sizeof(s)`?",
+      "options": [
+        "4",
+        "1",
+        "3",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "Three characters plus the terminating '\\0'."
+    }
+  ],
+  "functions-definitions-prototypes-and-return-values": [
+    {
+      "question": "What is the purpose of a function prototype?",
+      "options": [
+        "To allocate memory for the function",
+        "To declare the function's return and parameter types before use, so calls can be type-checked",
+        "To define the body",
+        "To make the function inline"
+      ],
+      "answer": 1,
+      "explanation": "A prototype is a declaration the compiler uses to check calls."
+    },
+    {
+      "question": "What is the difference between parameters and arguments?",
+      "options": [
+        "Parameters are in the definition; arguments are the values passed in a call",
+        "Parameters are always pointers",
+        "Arguments are in the definition",
+        "No difference"
+      ],
+      "answer": 0,
+      "explanation": "Arguments are copied into parameters."
+    },
+    {
+      "question": "How many values can a C function return directly with `return`?",
+      "options": [
+        "Any number",
+        "Two",
+        "One",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "To return more, use pointers (output parameters) or a struct."
+    },
+    {
+      "question": "What does `void` as a return type mean?",
+      "options": [
+        "The function returns a pointer",
+        "The function cannot be called",
+        "The function returns 0",
+        "The function returns no value"
+      ],
+      "answer": 3,
+      "explanation": "void functions do not return a value."
+    },
+    {
+      "question": "Before C23, how does `int f(void);` differ from `int f();`?",
+      "options": [
+        "f(void) says f takes no arguments; f() leaves the parameters unspecified",
+        "f(void) returns void",
+        "f() is invalid",
+        "They are identical"
+      ],
+      "answer": 0,
+      "explanation": "Empty parentheses in older C mean unspecified parameters, so calls are not checked."
+    },
+    {
+      "question": "What happens to a parameter changed inside a function?",
+      "options": [
+        "Only the local copy changes",
+        "Compile error",
+        "It becomes global",
+        "The caller's variable changes"
+      ],
+      "answer": 0,
+      "explanation": "C passes arguments by value."
+    },
+    {
+      "question": "Which is a function definition, not just a declaration?",
+      "options": [
+        "`int sum(int, int);`",
+        "`int sum();`",
+        "`extern int sum(int a, int b);`",
+        "`int sum(int a, int b) { return a + b; }`"
+      ],
+      "answer": 3,
+      "explanation": "A definition includes the body."
+    },
+    {
+      "question": "What does `return 0;` from `int main(void)` mean?",
+      "options": [
+        "Successful termination",
+        "Restart the program",
+        "The program failed",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Returning 0 from main reports success to the operating system."
+    },
+    {
+      "question": "Can a function be called before its definition in the file?",
+      "options": [
+        "Only in C++",
+        "Never",
+        "Only if it returns void",
+        "Yes, if a prototype appears earlier"
+      ],
+      "answer": 3,
+      "explanation": "A prior declaration lets the compiler check the call."
+    },
+    {
+      "question": "What is wrong with a non-void function (other than main) that reaches its end without `return`?",
+      "options": [
+        "It returns 0 always",
+        "Nothing",
+        "It returns -1",
+        "Using its return value is undefined behaviour"
+      ],
+      "answer": 3,
+      "explanation": "The caller gets an indeterminate value."
+    }
+  ],
+  "call-by-value-and-passing-arrays-to-functions": [
+    {
+      "question": "C passes function arguments by:",
+      "options": [
+        "Value",
+        "Copy-restore",
+        "Name",
+        "Reference"
+      ],
+      "answer": 0,
+      "explanation": "C is always call by value; pointers simulate call by reference."
+    },
+    {
+      "question": "How can a function modify a caller's integer variable x?",
+      "options": [
+        "Pass x",
+        "Declare x as const",
+        "Pass &x and use *p inside",
+        "Return nothing"
+      ],
+      "answer": 2,
+      "explanation": "Passing the address lets the function write through the pointer."
+    },
+    {
+      "question": "What is actually passed when an array is passed to a function?",
+      "options": [
+        "A pointer to its first element",
+        "The array's size",
+        "A copy of all elements",
+        "A reference to the last element"
+      ],
+      "answer": 0,
+      "explanation": "Arrays decay to pointers when passed."
+    },
+    {
+      "question": "Inside `void f(int a[])`, what does `sizeof(a)` give on a 64-bit system?",
+      "options": [
+        "The array's total size",
+        "8, the size of a pointer",
+        "The number of elements",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "The parameter is really `int *a`."
+    },
+    {
+      "question": "Why do array-processing functions usually take a length parameter?",
+      "options": [
+        "Style only",
+        "To speed up the loop",
+        "C requires it",
+        "The function cannot learn the array's length from the pointer"
+      ],
+      "answer": 3,
+      "explanation": "The size information is lost when the array decays."
+    },
+    {
+      "question": "What does this print?\n```c\nvoid inc(int a[]) { a[0]++; }\nint main(void){ int x[1] = {5}; inc(x); printf(\"%d\", x[0]); }\n```",
+      "options": [
+        "6",
+        "0",
+        "5",
+        "Undefined"
+      ],
+      "answer": 0,
+      "explanation": "The function modifies the caller's array through the pointer."
+    },
+    {
+      "question": "What does this print?\n```c\nvoid swap(int a, int b){ int t=a; a=b; b=t; }\nint main(void){ int x=1,y=2; swap(x,y); printf(\"%d %d\",x,y); }\n```",
+      "options": [
+        "1 2",
+        "1 1",
+        "2 1",
+        "2 2"
+      ],
+      "answer": 0,
+      "explanation": "Only local copies are swapped."
+    },
+    {
+      "question": "When a struct is passed by value to a function:",
+      "options": [
+        "Compile error",
+        "Only its address is passed",
+        "It is passed by reference",
+        "The whole struct is copied"
+      ],
+      "answer": 3,
+      "explanation": "Structs are copied, which can be costly for large ones."
+    },
+    {
+      "question": "Which parameter declaration is valid for a 2-D array `int m[3][4]`?",
+      "options": [
+        "`int m[][4]`",
+        "`int m[][]`",
+        "`int m[3][]`",
+        "`int **m`"
+      ],
+      "answer": 0,
+      "explanation": "The column count must be known."
+    },
+    {
+      "question": "How can a function signal it will not modify an array passed to it?",
+      "options": [
+        "Use `register`",
+        "Declare the parameter `const int a[]`",
+        "Pass the size as 0",
+        "Use `static`"
+      ],
+      "answer": 1,
+      "explanation": "const in the parameter documents and enforces read-only access."
+    }
+  ],
+  "scope-lifetime-and-storage-classes-auto-static-extern-register": [
+    {
+      "question": "What is the default initial value of an uninitialized global variable?",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "Garbage"
+      ],
+      "answer": 1,
+      "explanation": "Globals and statics are zero-initialized."
+    },
+    {
+      "question": "What value does an uninitialized automatic (local) variable hold?",
+      "options": [
+        "-1",
+        "0",
+        "NULL",
+        "Indeterminate (garbage)"
+      ],
+      "answer": 3,
+      "explanation": "Automatic locals are not initialized."
+    },
+    {
+      "question": "What does a `static` local variable do?",
+      "options": [
+        "Becomes global",
+        "Is reset on every call",
+        "Keeps its value between function calls",
+        "Is stored in a register"
+      ],
+      "answer": 2,
+      "explanation": "Static locals have static storage duration but block scope."
+    },
+    {
+      "question": "What does calling `f()` three times print?\n```c\nvoid f(void){ static int c = 0; c++; printf(\"%d \", c); }\n```",
+      "options": [
+        "1 1 1",
+        "1 2 3",
+        "0 1 2",
+        "3 3 3"
+      ],
+      "answer": 1,
+      "explanation": "c is initialized once and retains its value."
+    },
+    {
+      "question": "What does `static` on a global variable or function mean?",
+      "options": [
+        "It is shared across all files",
+        "It is stored on the stack",
+        "It cannot change",
+        "It is visible only within its source file (internal linkage)"
+      ],
+      "answer": 3,
+      "explanation": "static at file scope limits linkage to that translation unit."
+    },
+    {
+      "question": "What does `extern int count;` do?",
+      "options": [
+        "Defines and allocates count",
+        "Deletes count",
+        "Makes count constant",
+        "Declares count, which is defined elsewhere"
+      ],
+      "answer": 3,
+      "explanation": "extern declares without allocating."
+    },
+    {
+      "question": "What is the default storage class of local variables?",
+      "options": [
+        "auto",
+        "extern",
+        "static",
+        "register"
+      ],
+      "answer": 0,
+      "explanation": "Locals are automatic by default."
+    },
+    {
+      "question": "Which operation is not allowed on a `register` variable?",
+      "options": [
+        "Assignment",
+        "Incrementing",
+        "Printing",
+        "Taking its address with &"
+      ],
+      "answer": 3,
+      "explanation": "A register variable may not have its address taken."
+    },
+    {
+      "question": "In which memory segment do initialized global variables live?",
+      "options": [
+        "Heap",
+        "Data segment",
+        "Stack",
+        "Text segment"
+      ],
+      "answer": 1,
+      "explanation": "Initialized globals/statics are in .data; zero or uninitialized ones in .bss."
+    },
+    {
+      "question": "When a local variable has the same name as a global one, inside the function:",
+      "options": [
+        "The global is used",
+        "Both are merged",
+        "Compile error",
+        "The local shadows the global"
+      ],
+      "answer": 3,
+      "explanation": "The inner declaration hides the outer one."
+    }
+  ],
+  "recursion": [
+    {
+      "question": "What must every recursive function have?",
+      "options": [
+        "A loop",
+        "A base case",
+        "Two parameters",
+        "A global variable"
+      ],
+      "answer": 1,
+      "explanation": "Without a base case recursion never stops."
+    },
+    {
+      "question": "What happens when recursion is too deep?",
+      "options": [
+        "Heap corruption only",
+        "Stack overflow",
+        "Compile error",
+        "The program speeds up"
+      ],
+      "answer": 1,
+      "explanation": "Each call uses a stack frame."
+    },
+    {
+      "question": "What does `fib(5)` return for `fib(n) = n < 2 ? n : fib(n-1) + fib(n-2)`?",
+      "options": [
+        "13",
+        "5",
+        "8",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "0, 1, 1, 2, 3, 5: fib(5) = 5."
+    },
+    {
+      "question": "What is the time complexity of the naive recursive Fibonacci?",
+      "options": [
+        "O(2ⁿ) (exponential)",
+        "O(n)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "answer": 0,
+      "explanation": "Each call branches into two, recomputing subproblems."
+    },
+    {
+      "question": "What does `f(3)` print?\n```c\nvoid f(int n){ if(n==0) return; f(n-1); printf(\"%d \", n); }\n```",
+      "options": [
+        "3 2 1",
+        "0 1 2 3",
+        "3 2 1 0",
+        "1 2 3"
+      ],
+      "answer": 3,
+      "explanation": "Printing happens after the recursive call returns, so smaller numbers print first."
+    },
+    {
+      "question": "What does `f(3)` print?\n```c\nvoid f(int n){ if(n==0) return; printf(\"%d \", n); f(n-1); }\n```",
+      "options": [
+        "3 2 1",
+        "1 2 3",
+        "3 2 1 0",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Printing happens before the call, so values print as recursion descends."
+    },
+    {
+      "question": "What is the space complexity of recursive factorial of n?",
+      "options": [
+        "O(1)",
+        "O(n²)",
+        "O(log n)",
+        "O(n)"
+      ],
+      "answer": 3,
+      "explanation": "n frames are on the stack at the deepest point."
+    },
+    {
+      "question": "Which problem is naturally recursive?",
+      "options": [
+        "Traversing a tree",
+        "Swapping two variables",
+        "Summing two numbers",
+        "Printing a constant"
+      ],
+      "answer": 0,
+      "explanation": "Trees are defined recursively."
+    },
+    {
+      "question": "What does `int sum(int n){ return n == 0 ? 0 : n + sum(n - 1); }` return for n = 4?",
+      "options": [
+        "4",
+        "10",
+        "24",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "4 + 3 + 2 + 1 + 0 = 10."
+    },
+    {
+      "question": "What technique avoids recomputing overlapping subproblems in recursion?",
+      "options": [
+        "Goto",
+        "Memoization",
+        "Inlining",
+        "Tail calls"
+      ],
+      "answer": 1,
+      "explanation": "Storing results of previous calls turns exponential Fibonacci into O(n)."
+    }
+  ],
+  "structures-definition-initialization-arrays-and-nesting": [
+    {
+      "question": "Which operator accesses a member through a structure pointer?",
+      "options": [
+        "`->`",
+        "`::`",
+        "`*`",
+        "`.`"
+      ],
+      "answer": 0,
+      "explanation": "p->x is shorthand for (*p).x."
+    },
+    {
+      "question": "Can two structure variables be compared with `==` in C?",
+      "options": [
+        "Only with -std=c11",
+        "Yes",
+        "No, compare members individually",
+        "Only if they have no pointers"
+      ],
+      "answer": 2,
+      "explanation": "C does not define == for structs."
+    },
+    {
+      "question": "What happens on `s2 = s1;` for two variables of the same struct type?",
+      "options": [
+        "Compile error",
+        "All members are copied",
+        "s2 points to s1",
+        "Only the first member is copied"
+      ],
+      "answer": 1,
+      "explanation": "Struct assignment copies every member (a shallow copy)."
+    },
+    {
+      "question": "Which is a valid designated initializer (C99)?",
+      "options": [
+        "`struct P p = {.y = 2, .x = 1};`",
+        "`struct P p = {y => 2};`",
+        "`struct P p = (y: 2);`",
+        "`struct P p = [y] 2;`"
+      ],
+      "answer": 0,
+      "explanation": "Designated initializers name the members to initialize."
+    },
+    {
+      "question": "What is a self-referential structure?",
+      "options": [
+        "A struct containing itself by value",
+        "A struct with no members",
+        "A recursive function",
+        "A struct containing a pointer to its own type"
+      ],
+      "answer": 3,
+      "explanation": "struct node { int d; struct node *next; } is used for linked lists."
+    },
+    {
+      "question": "Why can't a struct contain a member of its own type by value?",
+      "options": [
+        "C forbids nested structs",
+        "It can",
+        "It slows compilation",
+        "It would have infinite size"
+      ],
+      "answer": 3,
+      "explanation": "Its size would have to include itself."
+    },
+    {
+      "question": "Given `struct S { int a; } arr[3];`, how is the second element's member accessed?",
+      "options": [
+        "`arr.a[1]`",
+        "`a.arr[1]`",
+        "`arr->a[1]`",
+        "`arr[1].a`"
+      ],
+      "answer": 3,
+      "explanation": "Index the array, then select the member."
+    },
+    {
+      "question": "Why are large structs usually passed to functions by pointer?",
+      "options": [
+        "To make them const",
+        "Pointers are required by C",
+        "To avoid copying the whole struct",
+        "To align them"
+      ],
+      "answer": 2,
+      "explanation": "Passing by value copies every member."
+    },
+    {
+      "question": "What does `typedef struct { int x, y; } Point;` allow?",
+      "options": [
+        "Dynamic memory",
+        "Creating a class",
+        "Writing `Point p;` instead of repeating the struct definition",
+        "Inheritance"
+      ],
+      "answer": 2,
+      "explanation": "typedef creates an alias for the struct type."
+    },
+    {
+      "question": "Can a function return a struct in C?",
+      "options": [
+        "Yes, it is returned by value",
+        "Only if it has one member",
+        "Only by pointer",
+        "No"
+      ],
+      "answer": 0,
+      "explanation": "Structures can be returned by value."
+    }
+  ],
+  "structure-padding-alignment-and-bit-fields": [
+    {
+      "question": "Why does a compiler add padding inside structures?",
+      "options": [
+        "To waste space",
+        "To align members to addresses the CPU can access efficiently",
+        "For security",
+        "To store hidden type info"
+      ],
+      "answer": 1,
+      "explanation": "Misaligned accesses are slow or illegal on many CPUs."
+    },
+    {
+      "question": "With 4-byte, 4-aligned ints, what is `sizeof(struct { char c; int i; })`?",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "3 padding bytes follow c so i starts at offset 4."
+    },
+    {
+      "question": "On the same system, what is `sizeof(struct { char a; int i; char b; })`?",
+      "options": [
+        "8",
+        "6",
+        "12",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "1 + 3 pad + 4 + 1 + 3 trailing pad = 12."
+    },
+    {
+      "question": "How can you usually reduce a struct's padding?",
+      "options": [
+        "Add volatile",
+        "Order members from largest to smallest",
+        "Use more chars",
+        "Use typedef"
+      ],
+      "answer": 1,
+      "explanation": "Grouping larger members first minimises gaps."
+    },
+    {
+      "question": "Why is trailing padding added at the end of a struct?",
+      "options": [
+        "So every element of an array of that struct stays aligned",
+        "For debugging",
+        "To mark the end",
+        "It never is"
+      ],
+      "answer": 0,
+      "explanation": "The struct size is a multiple of its strictest member alignment."
+    },
+    {
+      "question": "What is a bit field?",
+      "options": [
+        "A macro",
+        "A struct member declared with a width in bits, e.g. `unsigned flag : 1;`",
+        "An array of bits",
+        "A pointer to a bit"
+      ],
+      "answer": 1,
+      "explanation": "Bit fields pack small values into fewer bits."
+    },
+    {
+      "question": "Which operation is NOT allowed on a bit field?",
+      "options": [
+        "Using it in an if",
+        "Reading it",
+        "Taking its address with &",
+        "Assignment"
+      ],
+      "answer": 2,
+      "explanation": "Bit fields are not addressable."
+    },
+    {
+      "question": "What does `#pragma pack(1)` typically do?",
+      "options": [
+        "Removes padding (packs members tightly)",
+        "Doubles alignment",
+        "Enables bit fields",
+        "Sorts members"
+      ],
+      "answer": 0,
+      "explanation": "Packing removes padding at the cost of possibly slower access."
+    },
+    {
+      "question": "Which statement about sizeof(struct) is always true?",
+      "options": [
+        "It equals the sum of member sizes",
+        "It is always a power of 2",
+        "It is less than the sum of member sizes",
+        "It is at least the sum of member sizes"
+      ],
+      "answer": 3,
+      "explanation": "Padding can only add bytes."
+    },
+    {
+      "question": "Why are bit fields considered non-portable?",
+      "options": [
+        "They use floats",
+        "Bit order and packing are implementation-defined",
+        "They do not compile on Linux",
+        "They need C++"
+      ],
+      "answer": 1,
+      "explanation": "Different compilers lay out bit fields differently."
+    }
+  ],
+  "character-strings-and-the-string-h-library": [
+    {
+      "question": "How is a string represented in C?",
+      "options": [
+        "A special string type",
+        "A linked list of chars",
+        "A char array terminated by '\\0'",
+        "An int array"
+      ],
+      "answer": 2,
+      "explanation": "The null character marks the end."
+    },
+    {
+      "question": "What does `strlen(\"hello\")` return?",
+      "options": [
+        "6",
+        "5",
+        "Undefined",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "strlen counts characters before '\\0'."
+    },
+    {
+      "question": "Why is `if (s1 == s2)` wrong for comparing string contents?",
+      "options": [
+        "It is correct",
+        "It compares lengths",
+        "== is not defined for char",
+        "It compares addresses, not characters"
+      ],
+      "answer": 3,
+      "explanation": "Use strcmp(s1, s2) == 0 to compare contents."
+    },
+    {
+      "question": "What does `strcmp(\"apple\", \"banana\")` return?",
+      "options": [
+        "A negative value",
+        "1 always",
+        "A positive value",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "'a' < 'b', so the first string is lexicographically smaller."
+    },
+    {
+      "question": "What is wrong with `char *p = \"hi\"; p[0] = 'H';`?",
+      "options": [
+        "Modifying a string literal is undefined behaviour",
+        "p must be an int",
+        "Compile error always",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "String literals may be stored in read-only memory."
+    },
+    {
+      "question": "Which can be modified safely: `char a[] = \"hi\";` or `char *p = \"hi\";`?",
+      "options": [
+        "Neither",
+        "Both",
+        "a",
+        "p"
+      ],
+      "answer": 2,
+      "explanation": "a is a writable array copy; p points to the literal."
+    },
+    {
+      "question": "Why should `gets` never be used?",
+      "options": [
+        "It needs a file",
+        "It is slow",
+        "It cannot limit input length, so it can overflow the buffer",
+        "It reads integers"
+      ],
+      "answer": 2,
+      "explanation": "gets was removed in C11; use fgets."
+    },
+    {
+      "question": "What does `strcpy(dest, src)` require?",
+      "options": [
+        "Nothing",
+        "dest must be a literal",
+        "dest must be large enough to hold src including '\\0'",
+        "src must be empty"
+      ],
+      "answer": 2,
+      "explanation": "strcpy does no bounds checking."
+    },
+    {
+      "question": "What does `strcat(a, b)` do?",
+      "options": [
+        "Copies a into b",
+        "Compares a and b",
+        "Reverses a",
+        "Appends b to the end of a"
+      ],
+      "answer": 3,
+      "explanation": "a must have room for both strings plus '\\0'."
+    },
+    {
+      "question": "How many bytes are needed to store the string \"code\"?",
+      "options": [
+        "3",
+        "5",
+        "8",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Four characters plus the null terminator."
+    }
+  ],
+  "character-operations-escape-sequences-and-string-conversions": [
+    {
+      "question": "What is the value of `'7' - '0'`?",
+      "options": [
+        "'7'",
+        "7",
+        "0",
+        "55"
+      ],
+      "answer": 1,
+      "explanation": "Digit characters are consecutive, so the difference is the digit's value."
+    },
+    {
+      "question": "Which function checks whether a character is a digit?",
+      "options": [
+        "isdigit",
+        "isalpha",
+        "isspace",
+        "isupper"
+      ],
+      "answer": 0,
+      "explanation": "isdigit from <ctype.h>."
+    },
+    {
+      "question": "What does `toupper('a')` return?",
+      "options": [
+        "'a'",
+        "'b'",
+        "'A'",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "It returns the uppercase equivalent."
+    },
+    {
+      "question": "What does the escape sequence `\\n` represent?",
+      "options": [
+        "Null",
+        "Tab",
+        "Newline",
+        "Backslash"
+      ],
+      "answer": 2,
+      "explanation": "\\n is the newline character."
+    },
+    {
+      "question": "What is the difference between `'\\0'` and `'0'`?",
+      "options": [
+        "Both are 48",
+        "'\\0' is the null character (value 0); '0' is the digit character (48 in ASCII)",
+        "None",
+        "'0' is null"
+      ],
+      "answer": 1,
+      "explanation": "They are different characters."
+    },
+    {
+      "question": "What is the advantage of `strtol` over `atoi`?",
+      "options": [
+        "It parses floats",
+        "It is always faster",
+        "It is shorter",
+        "It reports errors and where parsing stopped"
+      ],
+      "answer": 3,
+      "explanation": "atoi gives no way to detect invalid input."
+    },
+    {
+      "question": "What does `printf(\"%c\", 65);` print in ASCII?",
+      "options": [
+        "A",
+        "65",
+        "Error",
+        "a"
+      ],
+      "answer": 0,
+      "explanation": "Characters are small integers; 65 is 'A'."
+    },
+    {
+      "question": "Which escape sequence prints a single backslash?",
+      "options": [
+        "`\\s`",
+        "`\\b`",
+        "`\\\\`",
+        "`\\/`"
+      ],
+      "answer": 2,
+      "explanation": "A backslash must itself be escaped."
+    },
+    {
+      "question": "What does `atoi(\"12abc\")` return?",
+      "options": [
+        "Error",
+        "12",
+        "0",
+        "-1"
+      ],
+      "answer": 1,
+      "explanation": "It converts the leading digits and stops."
+    },
+    {
+      "question": "Why use `<ctype.h>` functions instead of checks like `c >= 'a' && c <= 'z'`?",
+      "options": [
+        "They are required",
+        "They work only on ints",
+        "They are slower",
+        "They are portable across character sets and locales"
+      ],
+      "answer": 3,
+      "explanation": "Hard-coded ranges assume ASCII."
+    }
+  ],
+  "pointers-addresses-indirection-and-null": [
+    {
+      "question": "What does the unary `&` operator give?",
+      "options": [
+        "The value at an address",
+        "The size of a variable",
+        "A bitwise AND",
+        "The address of a variable"
+      ],
+      "answer": 3,
+      "explanation": "Unary & returns an address."
+    },
+    {
+      "question": "What does `*p` mean when p is a pointer?",
+      "options": [
+        "The value stored at the address p holds",
+        "The address of p",
+        "p multiplied",
+        "A new pointer"
+      ],
+      "answer": 0,
+      "explanation": "Dereferencing follows the pointer."
+    },
+    {
+      "question": "What does `int *a, b;` declare?",
+      "options": [
+        "Two ints",
+        "Two pointers",
+        "Compile error",
+        "One pointer a and one int b"
+      ],
+      "answer": 3,
+      "explanation": "The * binds to a only."
+    },
+    {
+      "question": "What is a dangling pointer?",
+      "options": [
+        "A void pointer",
+        "An uninitialized pointer",
+        "A NULL pointer",
+        "A pointer to memory that has been freed or gone out of scope"
+      ],
+      "answer": 3,
+      "explanation": "Using it is undefined behaviour."
+    },
+    {
+      "question": "What is a wild pointer?",
+      "options": [
+        "A const pointer",
+        "A NULL pointer",
+        "A pointer to a function",
+        "An uninitialized pointer holding a garbage address"
+      ],
+      "answer": 3,
+      "explanation": "Always initialize pointers."
+    },
+    {
+      "question": "What must be done before dereferencing a `void *`?",
+      "options": [
+        "Increment it",
+        "Cast it to a specific pointer type",
+        "Free it",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "void * has no element type to read."
+    },
+    {
+      "question": "What does this print?\n```c\nint x = 10; int *p = &x; *p = 20; printf(\"%d\", x);\n```",
+      "options": [
+        "Address of x",
+        "Error",
+        "20",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "Writing through p changes x."
+    },
+    {
+      "question": "What is the size of a pointer on a typical 64-bit system?",
+      "options": [
+        "1 byte",
+        "Depends on the pointed type",
+        "8 bytes, whatever type it points to",
+        "4 bytes"
+      ],
+      "answer": 2,
+      "explanation": "Object pointers are typically 8 bytes on 64-bit systems."
+    },
+    {
+      "question": "What happens when you dereference a NULL pointer?",
+      "options": [
+        "The pointer is reset",
+        "Nothing",
+        "Returns 0",
+        "Undefined behaviour, typically a segmentation fault"
+      ],
+      "answer": 3,
+      "explanation": "NULL does not point to a valid object."
+    },
+    {
+      "question": "What is good practice after `free(p);`?",
+      "options": [
+        "Set p = NULL",
+        "Nothing",
+        "Dereference p",
+        "Call free(p) again"
+      ],
+      "answer": 0,
+      "explanation": "It prevents accidental use of a dangling pointer."
+    }
+  ],
+  "pointers-and-arrays-pointer-arithmetic": [
+    {
+      "question": "`a[i]` is equivalent to:",
+      "options": [
+        "`a * i`",
+        "`&a + i`",
+        "`*(a + i)`",
+        "`*a + i`"
+      ],
+      "answer": 2,
+      "explanation": "Array indexing is defined via pointer arithmetic."
+    },
+    {
+      "question": "If `int *p` holds address 1000 and ints are 4 bytes, what does `p + 2` hold?",
+      "options": [
+        "1002",
+        "2000",
+        "1008",
+        "1004"
+      ],
+      "answer": 2,
+      "explanation": "Pointer arithmetic is scaled by the element size."
+    },
+    {
+      "question": "What does subtracting two pointers into the same array give?",
+      "options": [
+        "A byte count",
+        "The number of elements between them",
+        "Always undefined",
+        "An address"
+      ],
+      "answer": 1,
+      "explanation": "The difference is in units of elements."
+    },
+    {
+      "question": "What is the difference between `*p++` and `(*p)++`?",
+      "options": [
+        "(*p)++ advances the pointer",
+        "*p++ advances the pointer; (*p)++ increments the pointed value",
+        "*p++ increments the value",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Postfix ++ binds tighter than *."
+    },
+    {
+      "question": "Can an array name be assigned to, as in `a = p;`?",
+      "options": [
+        "Only for char arrays",
+        "Yes",
+        "No, an array name is not a modifiable lvalue",
+        "Only in C99"
+      ],
+      "answer": 2,
+      "explanation": "Arrays are not pointers; they cannot be reassigned."
+    },
+    {
+      "question": "What does this print?\n```c\nint a[] = {10, 20, 30}; int *p = a;\nprintf(\"%d\", *(p + 2));\n```",
+      "options": [
+        "An address",
+        "10",
+        "20",
+        "30"
+      ],
+      "answer": 3,
+      "explanation": "p + 2 points to a[2]."
+    },
+    {
+      "question": "What is `int (*p)[4];`?",
+      "options": [
+        "A function pointer",
+        "A pointer to an array of 4 ints",
+        "A 4-byte int",
+        "An array of 4 pointers"
+      ],
+      "answer": 1,
+      "explanation": "Parentheses make p a pointer to the whole array."
+    },
+    {
+      "question": "What is `int *p[4];`?",
+      "options": [
+        "An array of 4 int pointers",
+        "Invalid",
+        "A pointer to an array of 4 ints",
+        "A 2-D array"
+      ],
+      "answer": 0,
+      "explanation": "[] binds tighter than *."
+    },
+    {
+      "question": "Is `2[a]` valid when a is an array?",
+      "options": [
+        "Only for chars",
+        "Only in C++",
+        "Yes, it equals a[2] because a[i] is *(a + i)",
+        "No"
+      ],
+      "answer": 2,
+      "explanation": "Addition is commutative, so 2[a] = *(2 + a)."
+    },
+    {
+      "question": "For `int a[5]` (4-byte ints) on a 64-bit system, what are `sizeof(a)` and `sizeof(&a[0])`?",
+      "options": [
+        "8 and 8",
+        "20 and 8",
+        "5 and 1",
+        "20 and 20"
+      ],
+      "answer": 1,
+      "explanation": "sizeof(a) is the whole array; &a[0] is a pointer."
+    }
+  ],
+  "pointers-and-functions-output-parameters-and-returning-pointers": [
+    {
+      "question": "How does a function modify a variable x of the caller?",
+      "options": [
+        "Declare x static",
+        "Receive &x as a pointer and write *p",
+        "Receive x by value",
+        "Use return only"
+      ],
+      "answer": 1,
+      "explanation": "Output parameters use pointers."
+    },
+    {
+      "question": "To let a function change where a caller's pointer `int *p` points, what should be passed?",
+      "options": [
+        "*p",
+        "&p, received as int **",
+        "p",
+        "p + 1"
+      ],
+      "answer": 1,
+      "explanation": "A pointer to the pointer lets the function modify it."
+    },
+    {
+      "question": "Why is returning the address of a non-static local variable wrong?",
+      "options": [
+        "It is slow",
+        "It is fine",
+        "The variable no longer exists after the function returns",
+        "Pointers cannot be returned"
+      ],
+      "answer": 2,
+      "explanation": "The returned pointer dangles."
+    },
+    {
+      "question": "Which of these can a function safely return a pointer to?",
+      "options": [
+        "A static local variable or malloc'd memory",
+        "A register variable",
+        "A local array",
+        "A parameter"
+      ],
+      "answer": 0,
+      "explanation": "Those objects outlive the call."
+    },
+    {
+      "question": "What does this print?\n```c\nvoid set(int *p){ *p = 7; }\nint main(void){ int x = 1; set(&x); printf(\"%d\", x); }\n```",
+      "options": [
+        "0",
+        "7",
+        "1",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "set writes 7 through the pointer."
+    },
+    {
+      "question": "What is wrong here?\n```c\nvoid alloc(int *p){ p = malloc(sizeof(int)); }\n```",
+      "options": [
+        "Only the local copy of p changes; the caller's pointer is unaffected and the memory leaks",
+        "malloc cannot be used in functions",
+        "Nothing",
+        "It frees memory"
+      ],
+      "answer": 0,
+      "explanation": "Pass int ** to change the caller's pointer."
+    },
+    {
+      "question": "What is the main benefit of passing a large struct by pointer?",
+      "options": [
+        "It becomes const",
+        "Type safety",
+        "No copy of the whole struct is made",
+        "Automatic freeing"
+      ],
+      "answer": 2,
+      "explanation": "Only an address is passed."
+    },
+    {
+      "question": "Which declaration is a pointer to a function returning int and taking two ints?",
+      "options": [
+        "`int f*(int, int);`",
+        "`int *f(int, int);`",
+        "`int (*f)(int, int);`",
+        "`*int f(int, int);`"
+      ],
+      "answer": 2,
+      "explanation": "Parentheses around *f make it a function pointer."
+    },
+    {
+      "question": "Who is responsible for freeing memory returned by a function that calls malloc?",
+      "options": [
+        "The caller, when finished with it",
+        "Nobody",
+        "The compiler",
+        "The OS immediately"
+      ],
+      "answer": 0,
+      "explanation": "Ownership must be documented, and the memory freed exactly once."
+    },
+    {
+      "question": "What does `scanf(\"%d\", &n);` demonstrate?",
+      "options": [
+        "Recursion",
+        "An output parameter: scanf writes into n through its address",
+        "Static storage",
+        "Return by value"
+      ],
+      "answer": 1,
+      "explanation": "scanf needs addresses to store input."
+    }
+  ],
+  "the-const-keyword-with-pointers": [
+    {
+      "question": "What does `const int *p` mean?",
+      "options": [
+        "Both are constant",
+        "p cannot be changed",
+        "The int pointed to cannot be changed through p",
+        "p is an int"
+      ],
+      "answer": 2,
+      "explanation": "Read right to left: p is a pointer to const int."
+    },
+    {
+      "question": "What does `int *const p` mean?",
+      "options": [
+        "The pointer p itself cannot be changed to point elsewhere",
+        "The pointed int is constant",
+        "Both are constant",
+        "Invalid syntax"
+      ],
+      "answer": 0,
+      "explanation": "p is a const pointer to int."
+    },
+    {
+      "question": "What does `const int *const p` mean?",
+      "options": [
+        "Only the data is const",
+        "Only the pointer is const",
+        "Neither the pointer nor the pointed data can be changed through p",
+        "Invalid"
+      ],
+      "answer": 2,
+      "explanation": "Both levels are const."
+    },
+    {
+      "question": "Is `int const *p` the same as `const int *p`?",
+      "options": [
+        "Yes",
+        "Only for arrays",
+        "No",
+        "Only in C++"
+      ],
+      "answer": 0,
+      "explanation": "const before or after the base type means the same thing."
+    },
+    {
+      "question": "Given `const int *p = &x;`, which statement is an error?",
+      "options": [
+        "`*p = 5;`",
+        "`p++;`",
+        "`int z = *p;`",
+        "`p = &y;`"
+      ],
+      "answer": 0,
+      "explanation": "The data cannot be modified through p."
+    },
+    {
+      "question": "Given `int *const p = &x;`, which statement is an error?",
+      "options": [
+        "`(*p)++;`",
+        "`int z = *p;`",
+        "`p = &y;`",
+        "`*p = 5;`"
+      ],
+      "answer": 2,
+      "explanation": "The pointer itself cannot be reassigned."
+    },
+    {
+      "question": "Why mark a pointer parameter `const`, as in `size_t strlen(const char *s)`?",
+      "options": [
+        "It is required by C",
+        "It documents and enforces that the function only reads the data",
+        "It prevents NULL",
+        "It always makes the function faster"
+      ],
+      "answer": 1,
+      "explanation": "Callers know their data will not be changed."
+    },
+    {
+      "question": "How does `const int N = 10;` differ from `#define N 10`?",
+      "options": [
+        "const is handled by the preprocessor",
+        "const has a type and scope checked by the compiler; #define is textual replacement by the preprocessor",
+        "No difference",
+        "#define uses memory"
+      ],
+      "answer": 1,
+      "explanation": "Macros have no type or scope."
+    },
+    {
+      "question": "Can a `const int` variable's value be changed by assignment?",
+      "options": [
+        "Only in main",
+        "Yes",
+        "Only once",
+        "No, it is a compile error"
+      ],
+      "answer": 3,
+      "explanation": "Assignment to a const object is rejected."
+    },
+    {
+      "question": "How should a declaration like `char *const *p` be read?",
+      "options": [
+        "Middle outwards",
+        "Left to right",
+        "It cannot be read",
+        "Right to left: p is a pointer to a const pointer to char"
+      ],
+      "answer": 3,
+      "explanation": "Reading right to left untangles const placement."
+    }
+  ],
+  "function-pointers-and-callbacks": [
+    {
+      "question": "Which declares `fp` as a pointer to a function taking an int and returning void?",
+      "options": [
+        "`void (*fp)(int);`",
+        "`void fp*(int);`",
+        "`(void *)fp(int);`",
+        "`void *fp(int);`"
+      ],
+      "answer": 0,
+      "explanation": "The parentheses around *fp are required; without them it declares a function returning void *."
+    },
+    {
+      "question": "Given `int add(int, int);`, which assignment is valid?",
+      "options": [
+        "`int *f(int, int) = add;`",
+        "`int f = add;`",
+        "`int (*f)(int, int) = add;`",
+        "`int (*f)() = &add(1, 2);`"
+      ],
+      "answer": 2,
+      "explanation": "A function name decays to its address; `&add` also works."
+    },
+    {
+      "question": "What is a callback function?",
+      "options": [
+        "A function passed (as a pointer) to another function, which calls it later",
+        "A function that returns a pointer",
+        "An inline function",
+        "A function that calls itself"
+      ],
+      "answer": 0,
+      "explanation": "qsort's comparison function is the classic callback."
+    },
+    {
+      "question": "What must the comparison function passed to `qsort` return when the first element should come first?",
+      "options": [
+        "1 always",
+        "0",
+        "A negative value",
+        "A positive value"
+      ],
+      "answer": 2,
+      "explanation": "Negative means a < b, zero equal, positive a > b."
+    },
+    {
+      "question": "What is the signature of qsort's comparison function?",
+      "options": [
+        "`void cmp(void *a)`",
+        "`bool cmp(int *a, int *b)`",
+        "`int cmp(int a, int b)`",
+        "`int cmp(const void *a, const void *b)`"
+      ],
+      "answer": 3,
+      "explanation": "qsort works on any type, so it passes void pointers."
+    },
+    {
+      "question": "If `f` is a function pointer, which calls are equivalent?",
+      "options": [
+        "`f(3)` and `(*f)(3)`",
+        "`&f(3)` and `f(3)`",
+        "Only `f(3)`",
+        "Only `(*f)(3)`"
+      ],
+      "answer": 0,
+      "explanation": "Both forms call the function."
+    },
+    {
+      "question": "What is a dispatch table?",
+      "options": [
+        "A hash table",
+        "A switch statement",
+        "A table of variables",
+        "An array of function pointers indexed by a command or opcode"
+      ],
+      "answer": 3,
+      "explanation": "Calling `table[op](args)` replaces long switch statements."
+    },
+    {
+      "question": "How does `typedef int (*BinOp)(int, int);` help?",
+      "options": [
+        "It names the function-pointer type, so `BinOp f = add;` is readable",
+        "It creates a macro",
+        "It makes add inline",
+        "It defines a function"
+      ],
+      "answer": 0,
+      "explanation": "typedefs make function-pointer declarations much easier to read."
+    },
+    {
+      "question": "What does `int (*arr[3])(int);` declare?",
+      "options": [
+        "A pointer to an array of 3 ints",
+        "Invalid",
+        "A function returning an array",
+        "An array of 3 pointers to functions taking int and returning int"
+      ],
+      "answer": 3,
+      "explanation": "Read from the name outwards: arr is an array of 3 pointers to functions."
+    },
+    {
+      "question": "Which standard library function takes a comparison callback for searching a sorted array?",
+      "options": [
+        "printf",
+        "strcmp",
+        "bsearch",
+        "memcpy"
+      ],
+      "answer": 2,
+      "explanation": "bsearch, like qsort, takes a comparator."
+    }
+  ],
+  "advanced-pointers-double-pointers-arrays-of-strings-and-common-bugs": [
+    {
+      "question": "Why does a linked-list insert function sometimes take `struct node **head`?",
+      "options": [
+        "Because lists need two pointers",
+        "To make it recursive",
+        "To save memory",
+        "So it can change the caller's head pointer"
+      ],
+      "answer": 3,
+      "explanation": "A pointer to the pointer lets the function update head itself."
+    },
+    {
+      "question": "Given `int x = 5; int *p = &x; int **q = &p;`, what is `**q`?",
+      "options": [
+        "5",
+        "The address of x",
+        "Undefined",
+        "The address of p"
+      ],
+      "answer": 0,
+      "explanation": "q → p → x."
+    },
+    {
+      "question": "How do `char names[3][10]` and `char *names[3]` differ?",
+      "options": [
+        "The first is an array of pointers",
+        "No difference",
+        "The second uses more memory always",
+        "The first stores fixed 10-byte rows; the second stores 3 pointers to strings of any length"
+      ],
+      "answer": 3,
+      "explanation": "An array of pointers is flexible; a 2-D char array reserves fixed storage."
+    },
+    {
+      "question": "Which bug is `int *p; *p = 5;`?",
+      "options": [
+        "Memory leak",
+        "Double free",
+        "Using an uninitialized (wild) pointer",
+        "Buffer underflow"
+      ],
+      "answer": 2,
+      "explanation": "p holds a garbage address."
+    },
+    {
+      "question": "What is a double free?",
+      "options": [
+        "Freeing two different blocks",
+        "Freeing NULL",
+        "Calling free twice on the same block, which is undefined behaviour",
+        "Allocating twice"
+      ],
+      "answer": 2,
+      "explanation": "Setting the pointer to NULL after free prevents it."
+    },
+    {
+      "question": "What is wrong with `char *s = malloc(5); strcpy(s, \"hello\");`?",
+      "options": [
+        "\"hello\" needs 6 bytes including '\\0', so it overflows the buffer",
+        "Nothing",
+        "strcpy cannot copy literals",
+        "malloc returns int"
+      ],
+      "answer": 0,
+      "explanation": "Always allocate length + 1 bytes for strings."
+    },
+    {
+      "question": "What is `argv` in `int main(int argc, char **argv)`?",
+      "options": [
+        "A string",
+        "An int",
+        "A pointer to an array of char pointers (the arguments)",
+        "A 2-D char array of fixed size"
+      ],
+      "answer": 2,
+      "explanation": "char **argv is equivalent to char *argv[] here."
+    },
+    {
+      "question": "Which is a memory leak?",
+      "options": [
+        "`free(NULL);`",
+        "`p = malloc(10); p = malloc(20);` without freeing the first block",
+        "`p = malloc(10); free(p);`",
+        "`int a[10];`"
+      ],
+      "answer": 1,
+      "explanation": "The first block becomes unreachable."
+    },
+    {
+      "question": "Using memory after `free()` is called:",
+      "options": [
+        "A compile error",
+        "Automatic reallocation",
+        "Fine if done quickly",
+        "Use-after-free: undefined behaviour"
+      ],
+      "answer": 3,
+      "explanation": "The block may be reused for something else."
+    },
+    {
+      "question": "Given `char *words[] = {\"hi\", \"there\"};`, what is `words[1][0]`?",
+      "options": [
+        "'t'",
+        "\"there\"",
+        "'i'",
+        "'h'"
+      ],
+      "answer": 0,
+      "explanation": "words[1] is \"there\" and its first character is 't'."
+    }
+  ],
+  "bitwise-operators-and-bit-manipulation": [
+    {
+      "question": "How do you test whether an integer x is odd using bits?",
+      "options": [
+        "`x | 1`",
+        "`x ^ 1`",
+        "`x >> 1`",
+        "`x & 1`"
+      ],
+      "answer": 3,
+      "explanation": "The lowest bit is 1 for odd numbers."
+    },
+    {
+      "question": "What does `x & (x - 1)` do?",
+      "options": [
+        "Clears the lowest set bit",
+        "Doubles x",
+        "Negates x",
+        "Sets the lowest bit"
+      ],
+      "answer": 0,
+      "explanation": "It is used to count set bits and test for powers of two."
+    },
+    {
+      "question": "How do you check whether a positive integer x is a power of 2?",
+      "options": [
+        "`(x | 1) == x`",
+        "`x >> 1 == 0`",
+        "`x % 2 == 0`",
+        "`(x & (x - 1)) == 0`"
+      ],
+      "answer": 3,
+      "explanation": "A power of 2 has exactly one set bit."
+    },
+    {
+      "question": "What is `5 ^ 3`?",
+      "options": [
+        "6",
+        "8",
+        "1",
+        "7"
+      ],
+      "answer": 0,
+      "explanation": "101 XOR 011 = 110 = 6."
+    },
+    {
+      "question": "What is `x ^ x` for any x?",
+      "options": [
+        "x",
+        "0",
+        "1",
+        "-x"
+      ],
+      "answer": 1,
+      "explanation": "XOR of a value with itself is 0, the basis of the find-the-unique-number trick."
+    },
+    {
+      "question": "How do you set bit n of x?",
+      "options": [
+        "`x ^ ~(1 << n)`",
+        "`x | (1 << n)`",
+        "`x & (1 << n)`",
+        "`x >> n`"
+      ],
+      "answer": 1,
+      "explanation": "OR with a mask that has only bit n set."
+    },
+    {
+      "question": "How do you clear bit n of x?",
+      "options": [
+        "`x | ~(1 << n)`",
+        "`x ^ (1 << n)`",
+        "`x << n`",
+        "`x & ~(1 << n)`"
+      ],
+      "answer": 3,
+      "explanation": "AND with a mask that has every bit except n set."
+    },
+    {
+      "question": "How do you toggle bit n of x?",
+      "options": [
+        "`x & (1 << n)`",
+        "`x | (1 << n)`",
+        "`x ^ (1 << n)`",
+        "`~x`"
+      ],
+      "answer": 2,
+      "explanation": "XOR flips the selected bit."
+    },
+    {
+      "question": "What is `1 << 4`?",
+      "options": [
+        "16",
+        "4",
+        "5",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "Shifting left by 4 multiplies by 2⁴."
+    },
+    {
+      "question": "Why are unsigned types preferred for bit shifting?",
+      "options": [
+        "Right-shifting negative signed values is implementation-defined, and left-shifting into the sign bit is undefined",
+        "They use less memory",
+        "They are faster",
+        "Signed types cannot be shifted"
+      ],
+      "answer": 0,
+      "explanation": "Unsigned shifts are fully defined."
+    }
+  ],
+  "the-preprocessor-define-macros-include-and-conditional-compilation": [
+    {
+      "question": "When is the preprocessor run?",
+      "options": [
+        "After linking",
+        "Before compilation proper",
+        "At run time",
+        "During assembly"
+      ],
+      "answer": 1,
+      "explanation": "It expands directives and macros before the compiler sees the code."
+    },
+    {
+      "question": "With `#define SQ(x) x * x`, what is `SQ(2 + 3)`?",
+      "options": [
+        "11",
+        "13",
+        "10",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "It expands to 2 + 3 * 2 + 3 = 11. Parenthesize: ((x) * (x))."
+    },
+    {
+      "question": "Why is `#define SQ(x) ((x) * (x))` still risky with `SQ(i++)`?",
+      "options": [
+        "It is not risky",
+        "Macros cannot take i++",
+        "The argument is evaluated twice, modifying i twice (undefined behaviour)",
+        "It causes a compile error"
+      ],
+      "answer": 2,
+      "explanation": "Macros substitute text, so side effects repeat."
+    },
+    {
+      "question": "What does the `#` operator do inside a macro?",
+      "options": [
+        "Pastes tokens",
+        "Includes a file",
+        "Comments",
+        "Turns a macro argument into a string literal"
+      ],
+      "answer": 3,
+      "explanation": "#x stringizes the argument."
+    },
+    {
+      "question": "What does the `##` operator do?",
+      "options": [
+        "Pastes two tokens together",
+        "Defines a macro",
+        "Concatenates strings at run time",
+        "Stringizes"
+      ],
+      "answer": 0,
+      "explanation": "a ## b forms a single token."
+    },
+    {
+      "question": "What is the purpose of an include guard (`#ifndef X_H / #define X_H / #endif`)?",
+      "options": [
+        "To prevent a header's contents from being included twice",
+        "To hide functions",
+        "To define main",
+        "To speed up execution"
+      ],
+      "answer": 0,
+      "explanation": "Multiple inclusion would cause redefinition errors."
+    },
+    {
+      "question": "What is the difference between `#include <stdio.h>` and `#include \"mine.h\"`?",
+      "options": [
+        "None",
+        "Angle brackets are for user headers",
+        "Quotes are only for C++",
+        "Angle brackets search system include paths; quotes search the current directory first"
+      ],
+      "answer": 3,
+      "explanation": "The search order differs."
+    },
+    {
+      "question": "Which directive is used for conditional compilation?",
+      "options": [
+        "#ifdef / #if",
+        "#line",
+        "#pragma",
+        "#error only"
+      ],
+      "answer": 0,
+      "explanation": "#if, #ifdef, #ifndef, #else and #endif select code at compile time."
+    },
+    {
+      "question": "What is an advantage of a function over a function-like macro?",
+      "options": [
+        "No advantage",
+        "Functions are always faster",
+        "Functions avoid stack usage",
+        "Type checking, single evaluation of arguments and easier debugging"
+      ],
+      "answer": 3,
+      "explanation": "Macros are untyped text replacement."
+    },
+    {
+      "question": "What does `gcc -E file.c` output?",
+      "options": [
+        "An object file",
+        "Assembly",
+        "An executable",
+        "The preprocessed source"
+      ],
+      "answer": 3,
+      "explanation": "-E stops after preprocessing."
+    }
+  ],
+  "enumerations-typedef-and-type-conversions": [
+    {
+      "question": "What are the values in `enum color { RED, GREEN, BLUE };`?",
+      "options": [
+        "0, 1, 2",
+        "'R', 'G', 'B'",
+        "Undefined",
+        "1, 2, 3"
+      ],
+      "answer": 0,
+      "explanation": "Enum constants start at 0 and count up."
+    },
+    {
+      "question": "In `enum { A = 5, B, C = 10, D };`, what is D?",
+      "options": [
+        "6",
+        "3",
+        "11",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "Each unassigned constant is the previous one + 1: B = 6, D = 11."
+    },
+    {
+      "question": "What is the type of an enum constant in C?",
+      "options": [
+        "int",
+        "float",
+        "char",
+        "A new built-in type"
+      ],
+      "answer": 0,
+      "explanation": "Enumeration constants have type int in C."
+    },
+    {
+      "question": "Why prefer `typedef` over `#define` for creating type names?",
+      "options": [
+        "typedef is processed by the preprocessor",
+        "typedef is understood by the compiler and handles pointer declarations correctly",
+        "#define cannot create names",
+        "No reason"
+      ],
+      "answer": 1,
+      "explanation": "With `#define PTR int *`, `PTR a, b;` makes b an int; a typedef makes both pointers."
+    },
+    {
+      "question": "What is `(int)3.9`?",
+      "options": [
+        "4",
+        "3.9",
+        "Error",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Casting a double to int truncates toward zero."
+    },
+    {
+      "question": "What is `(int)-3.9`?",
+      "options": [
+        "-3",
+        "3",
+        "-4",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "Truncation toward zero gives -3."
+    },
+    {
+      "question": "What is the value of `7 / 2` in C?",
+      "options": [
+        "3",
+        "4",
+        "3.5",
+        "3.0"
+      ],
+      "answer": 0,
+      "explanation": "Integer division discards the fraction."
+    },
+    {
+      "question": "What is the value of `7 / 2.0`?",
+      "options": [
+        "Error",
+        "3",
+        "4",
+        "3.5"
+      ],
+      "answer": 3,
+      "explanation": "The int is converted to double, so floating-point division is used."
+    },
+    {
+      "question": "In `int i = -1; unsigned u = 1;`, what is `i < u`?",
+      "options": [
+        "0 (false)",
+        "1 (true)",
+        "Undefined",
+        "Compile error"
+      ],
+      "answer": 0,
+      "explanation": "i is converted to unsigned, becoming a huge value, so the comparison is false."
+    },
+    {
+      "question": "What happens in `char c = 300;` on a system with 8-bit chars?",
+      "options": [
+        "Compile error",
+        "The value is converted and only the low 8 bits are kept (typically 44)",
+        "c is 0",
+        "c is 300"
+      ],
+      "answer": 1,
+      "explanation": "300 mod 256 = 44 for an unsigned or typical signed char."
+    }
+  ],
+  "working-with-larger-programs-multiple-files-headers-and-make": [
+    {
+      "question": "What belongs in a header file?",
+      "options": [
+        "Only comments",
+        "Declarations: prototypes, type definitions, macros, extern declarations",
+        "main()",
+        "Function definitions and global variable definitions"
+      ],
+      "answer": 1,
+      "explanation": "Definitions in headers cause duplicate-definition link errors."
+    },
+    {
+      "question": "How should a global variable shared between files be set up?",
+      "options": [
+        "Make it static",
+        "Define it in every file",
+        "Use #define",
+        "Define it once in one .c file and declare it `extern` in a header"
+      ],
+      "answer": 3,
+      "explanation": "One definition, many extern declarations."
+    },
+    {
+      "question": "What does `static` on a function at file scope do?",
+      "options": [
+        "Makes it faster",
+        "Keeps its locals between calls",
+        "Hides it from other files (internal linkage)",
+        "Makes it a constant"
+      ],
+      "answer": 2,
+      "explanation": "Other modules cannot call it."
+    },
+    {
+      "question": "What does `make` do?",
+      "options": [
+        "Writes code",
+        "Rebuilds only the files whose dependencies changed, using rules in a Makefile",
+        "Runs tests",
+        "Debugs programs"
+      ],
+      "answer": 1,
+      "explanation": "Separate compilation plus make keeps builds fast."
+    },
+    {
+      "question": "What is the output of `gcc -c file.c`?",
+      "options": [
+        "Preprocessed source",
+        "Assembly",
+        "An executable",
+        "An object file (file.o)"
+      ],
+      "answer": 3,
+      "explanation": "-c compiles without linking."
+    },
+    {
+      "question": "What error appears if a function is declared but never defined?",
+      "options": [
+        "Syntax error",
+        "No error",
+        "Runtime error",
+        "Link error: undefined reference"
+      ],
+      "answer": 3,
+      "explanation": "The linker cannot find the definition."
+    },
+    {
+      "question": "In a Makefile rule `main.o: main.c util.h`, what does `util.h` mean?",
+      "options": [
+        "main.o must be rebuilt when util.h changes",
+        "util.h is deleted",
+        "It is compiled into main.o",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Listed prerequisites trigger a rebuild when they change."
+    },
+    {
+      "question": "What is the benefit of splitting a program into modules?",
+      "options": [
+        "Slower builds",
+        "It removes the need for headers",
+        "It avoids linking",
+        "Separate compilation, encapsulation and reuse"
+      ],
+      "answer": 3,
+      "explanation": "Changing one module recompiles only that module."
+    },
+    {
+      "question": "Which tool finds memory leaks and invalid memory accesses at run time?",
+      "options": [
+        "gcc -E",
+        "Valgrind",
+        "make",
+        "ar"
+      ],
+      "answer": 1,
+      "explanation": "Valgrind (and sanitizers) detect memory errors."
+    },
+    {
+      "question": "Defining `int count = 0;` in a header included by two .c files causes:",
+      "options": [
+        "Nothing",
+        "A warning only, always",
+        "Two separate counts",
+        "A multiple-definition link error"
+      ],
+      "answer": 3,
+      "explanation": "Each file gets its own definition of the same external name."
+    }
+  ],
+  "input-and-output-getchar-putchar-printf-and-scanf": [
+    {
+      "question": "Why should the result of `getchar()` be stored in an int, not a char?",
+      "options": [
+        "Chars are too slow",
+        "EOF is a negative int distinct from every char value",
+        "It must be stored in a float",
+        "getchar returns a pointer"
+      ],
+      "answer": 1,
+      "explanation": "Storing it in a char may make EOF undetectable."
+    },
+    {
+      "question": "What does `scanf` return?",
+      "options": [
+        "The input string",
+        "The number of items successfully read (or EOF)",
+        "The number of characters read",
+        "Always 0"
+      ],
+      "answer": 1,
+      "explanation": "Check it to detect bad input."
+    },
+    {
+      "question": "Why does `scanf(\"%d\", n);` (without &) fail?",
+      "options": [
+        "It works",
+        "%d is wrong",
+        "scanf needs the address of n to store the value",
+        "n must be a float"
+      ],
+      "answer": 2,
+      "explanation": "Passing the value instead of the address is undefined behaviour."
+    },
+    {
+      "question": "What does `printf` return?",
+      "options": [
+        "The number of characters printed",
+        "void",
+        "0 always",
+        "The format string"
+      ],
+      "answer": 0,
+      "explanation": "printf returns the count of characters written."
+    },
+    {
+      "question": "What does this print?\n```c\nprintf(\"%d\", printf(\"hello\"));\n```",
+      "options": [
+        "hello",
+        "5hello",
+        "5",
+        "hello5"
+      ],
+      "answer": 3,
+      "explanation": "The inner printf prints hello and returns 5, which is printed next."
+    },
+    {
+      "question": "Why is `fgets` + `sscanf` preferred over raw `scanf` for user input?",
+      "options": [
+        "It reads a whole line safely and lets you validate it, avoiding leftover input in the buffer",
+        "It is shorter",
+        "scanf cannot read ints",
+        "sscanf is faster"
+      ],
+      "answer": 0,
+      "explanation": "scanf leaves unread characters (like newlines) behind on bad input."
+    },
+    {
+      "question": "Which format specifier prints a double with 2 decimal places?",
+      "options": [
+        "`%d`",
+        "`%lf2`",
+        "`%2d`",
+        "`%.2f`"
+      ],
+      "answer": 3,
+      "explanation": "%.2f rounds to two decimals."
+    },
+    {
+      "question": "Which specifier reads a double with scanf?",
+      "options": [
+        "%lf",
+        "%d",
+        "%f",
+        "%ld"
+      ],
+      "answer": 0,
+      "explanation": "scanf needs %lf for double (printf accepts %f for double)."
+    },
+    {
+      "question": "Why might output written with printf not appear before a crash?",
+      "options": [
+        "printf is asynchronous",
+        "stdout is buffered; the buffer may not be flushed",
+        "printf only works at exit",
+        "The terminal ignores it"
+      ],
+      "answer": 1,
+      "explanation": "Use fflush(stdout) or end lines with \\n on a terminal."
+    },
+    {
+      "question": "What does `putchar('A')` do?",
+      "options": [
+        "Prints \"A\\n\"",
+        "Reads A",
+        "Returns the ASCII code only",
+        "Writes the character A to stdout"
+      ],
+      "answer": 3,
+      "explanation": "putchar writes one character."
+    }
+  ],
+  "file-handling-in-c": [
+    {
+      "question": "What does `fopen` return on failure?",
+      "options": [
+        "NULL",
+        "-1",
+        "EOF",
+        "0 bytes"
+      ],
+      "answer": 0,
+      "explanation": "Always check the result before using the FILE *."
+    },
+    {
+      "question": "What does opening an existing file with mode \"w\" do?",
+      "options": [
+        "Fails",
+        "Appends to it",
+        "Erases (truncates) its contents",
+        "Opens it read-only"
+      ],
+      "answer": 2,
+      "explanation": "Use \"a\" to append instead."
+    },
+    {
+      "question": "Which mode opens a file for appending?",
+      "options": [
+        "\"r\"",
+        "\"w\"",
+        "\"x\"",
+        "\"a\""
+      ],
+      "answer": 3,
+      "explanation": "\"a\" writes at the end of the file."
+    },
+    {
+      "question": "Why is `while (!feof(fp))` a common bug?",
+      "options": [
+        "feof does not exist",
+        "It closes the file",
+        "feof becomes true only after a read fails, so the last item is processed twice",
+        "It is too slow"
+      ],
+      "answer": 2,
+      "explanation": "Loop on the return value of fgets/fscanf/fread instead."
+    },
+    {
+      "question": "Which functions read and write binary blocks?",
+      "options": [
+        "fprintf and fscanf",
+        "fgets and fputs",
+        "getc and putc",
+        "fread and fwrite"
+      ],
+      "answer": 3,
+      "explanation": "fread/fwrite copy raw bytes."
+    },
+    {
+      "question": "What does `fseek(fp, 0, SEEK_END)` followed by `ftell(fp)` give?",
+      "options": [
+        "The file size in bytes",
+        "EOF",
+        "The number of lines",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "ftell reports the current position, which is the end."
+    },
+    {
+      "question": "What does `rewind(fp)` do?",
+      "options": [
+        "Closes the file",
+        "Reverses the file",
+        "Deletes the file",
+        "Moves the position back to the start of the file"
+      ],
+      "answer": 3,
+      "explanation": "It is like fseek(fp, 0, SEEK_SET)."
+    },
+    {
+      "question": "Why use binary files with fixed-size records?",
+      "options": [
+        "They cannot be corrupted",
+        "They are human-readable",
+        "fseek allows O(1) access to record i at offset i × sizeof(record)",
+        "They need no fclose"
+      ],
+      "answer": 2,
+      "explanation": "Random access is easy when every record has the same size."
+    },
+    {
+      "question": "What happens if you forget `fclose`?",
+      "options": [
+        "The file is deleted",
+        "Buffered data may not be written and file handles leak",
+        "Nothing ever",
+        "Compile error"
+      ],
+      "answer": 1,
+      "explanation": "fclose flushes buffers and releases the handle."
+    },
+    {
+      "question": "Which function reads a line of text safely from a file?",
+      "options": [
+        "fgets",
+        "scanf(\"%s\")",
+        "fread with no size",
+        "gets"
+      ],
+      "answer": 0,
+      "explanation": "fgets takes a buffer size."
+    }
+  ],
+  "unions-the-comma-operator-type-qualifiers-and-goto": [
+    {
+      "question": "What is the size of a union?",
+      "options": [
+        "The sum of its members' sizes",
+        "At least the size of its largest member",
+        "Always 4",
+        "The size of its first member"
+      ],
+      "answer": 1,
+      "explanation": "Members overlap in the same memory (plus any padding)."
+    },
+    {
+      "question": "What happens if you write `u.i` and then read `u.f` in a union?",
+      "options": [
+        "Compile error",
+        "u.f is 0",
+        "You get the same number as a float",
+        "You reinterpret the same bytes as a float"
+      ],
+      "answer": 3,
+      "explanation": "All members share storage."
+    },
+    {
+      "question": "How do programs usually track which union member is valid?",
+      "options": [
+        "With sizeof",
+        "They cannot",
+        "With a separate tag (enum) field, forming a tagged union",
+        "With goto"
+      ],
+      "answer": 2,
+      "explanation": "A tag records which member was last stored."
+    },
+    {
+      "question": "What is the value of `x` after `int x = (1, 2, 3);`?",
+      "options": [
+        "6",
+        "1",
+        "3",
+        "Compile error"
+      ],
+      "answer": 2,
+      "explanation": "The comma operator evaluates left to right and yields the last value."
+    },
+    {
+      "question": "What does `volatile` tell the compiler?",
+      "options": [
+        "The value may change outside the program's control, so it must be re-read every time",
+        "Store it in a register",
+        "The variable is constant",
+        "It is thread-safe"
+      ],
+      "answer": 0,
+      "explanation": "Used for hardware registers and variables changed by signal handlers."
+    },
+    {
+      "question": "What does `restrict` on a pointer promise?",
+      "options": [
+        "The pointer is aligned",
+        "No other pointer is used to access the same object, allowing optimizations",
+        "The pointer is NULL",
+        "The data is constant"
+      ],
+      "answer": 1,
+      "explanation": "restrict (C99) enables more aggressive optimization."
+    },
+    {
+      "question": "When is `goto` considered acceptable in C?",
+      "options": [
+        "Only in main",
+        "Instead of all loops",
+        "For error cleanup and breaking out of nested loops",
+        "Never"
+      ],
+      "answer": 2,
+      "explanation": "Linux kernel code uses goto for centralized cleanup."
+    },
+    {
+      "question": "What is a null statement?",
+      "options": [
+        "A statement that sets a pointer to NULL",
+        "A lone semicolon that does nothing",
+        "return;",
+        "A comment"
+      ],
+      "answer": 1,
+      "explanation": "For example `while (*p++);` uses an empty body."
+    },
+    {
+      "question": "Can a variable be both `const` and `volatile`?",
+      "options": [
+        "No",
+        "Only globals",
+        "Only in C++",
+        "Yes, e.g. a read-only hardware status register"
+      ],
+      "answer": 3,
+      "explanation": "The program may not write it, but the hardware may change it."
+    },
+    {
+      "question": "In `for (i = 0, j = 10; i < j; i++, j--)`, what role do the commas play?",
+      "options": [
+        "They declare arrays",
+        "They are comma operators combining expressions",
+        "They separate function arguments",
+        "Syntax error"
+      ],
+      "answer": 1,
+      "explanation": "The comma operator allows several expressions in one place."
+    }
+  ],
+  "command-line-arguments": [
+    {
+      "question": "What does `argc` count?",
+      "options": [
+        "Only the user's arguments",
+        "The characters typed",
+        "The arguments including the program name",
+        "The environment variables"
+      ],
+      "answer": 2,
+      "explanation": "argv[0] is the program name, so argc ≥ 1."
+    },
+    {
+      "question": "Running `./prog a b`, what is argc?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "argv = {\"./prog\", \"a\", \"b\"}."
+    },
+    {
+      "question": "What is `argv[argc]`?",
+      "options": [
+        "The program name",
+        "Undefined",
+        "NULL",
+        "The last argument"
+      ],
+      "answer": 2,
+      "explanation": "The standard guarantees argv[argc] is a null pointer."
+    },
+    {
+      "question": "What type is each element of argv?",
+      "options": [
+        "char *",
+        "void *",
+        "char",
+        "int"
+      ],
+      "answer": 0,
+      "explanation": "Every argument arrives as a string."
+    },
+    {
+      "question": "How do you convert the argument \"42\" to an int safely?",
+      "options": [
+        "`strtol(argv[1], &end, 10)` and check end",
+        "`argv[1] - '0'`",
+        "`*argv[1]`",
+        "`(int)argv[1]`"
+      ],
+      "answer": 0,
+      "explanation": "Casting the pointer gives an address, not the number."
+    },
+    {
+      "question": "What is argv[0] usually?",
+      "options": [
+        "argc",
+        "NULL",
+        "The first user argument",
+        "The program's name or path"
+      ],
+      "answer": 3,
+      "explanation": "It holds how the program was invoked."
+    },
+    {
+      "question": "Which main signature accepts command-line arguments?",
+      "options": [
+        "`int main(char argc)`",
+        "`int main(void)`",
+        "`int main(int argc, char *argv[])`",
+        "`void main(char *argv)`"
+      ],
+      "answer": 2,
+      "explanation": "char **argv is an equivalent spelling."
+    },
+    {
+      "question": "What should a program do if it needs 2 arguments but argc is 1?",
+      "options": [
+        "Set argc = 3",
+        "Ignore it",
+        "Read argv[1] anyway",
+        "Print a usage message and exit with a non-zero status"
+      ],
+      "answer": 3,
+      "explanation": "Reading missing arguments would dereference NULL."
+    },
+    {
+      "question": "How does the shell pass `./prog \"hello world\"`?",
+      "options": [
+        "As three arguments",
+        "As two arguments",
+        "It fails",
+        "As one argument: hello world"
+      ],
+      "answer": 3,
+      "explanation": "Quotes group words into a single argument."
+    },
+    {
+      "question": "How would you print every argument after the program name?",
+      "options": [
+        "`for (i = 1; i <= argc; i++)`",
+        "`for (i = 1; i < argc; i++) puts(argv[i]);`",
+        "`while (argv)`",
+        "`for (i = 0; i < argc; i++)`"
+      ],
+      "answer": 1,
+      "explanation": "Start at 1 to skip the program name and stop before argc."
+    }
+  ],
+  "dynamic-memory-allocation-malloc-calloc-realloc-and-free": [
+    {
+      "question": "Which function returns zero-initialized memory?",
+      "options": [
+        "realloc",
+        "malloc",
+        "alloca",
+        "calloc"
+      ],
+      "answer": 3,
+      "explanation": "calloc(n, size) zeroes the block."
+    },
+    {
+      "question": "Why assign `realloc`'s result to a temporary pointer first?",
+      "options": [
+        "If realloc fails it returns NULL and the original block would be lost (leaked)",
+        "Style",
+        "realloc frees the pointer",
+        "It is faster"
+      ],
+      "answer": 0,
+      "explanation": "Only overwrite the original pointer after checking for NULL."
+    },
+    {
+      "question": "What is the idiomatic size expression for allocating n elements to `int *p`?",
+      "options": [
+        "`malloc(n)`",
+        "`malloc(4)`",
+        "`malloc(n * sizeof *p)`",
+        "`malloc(sizeof(p) * n)`"
+      ],
+      "answer": 2,
+      "explanation": "sizeof *p stays correct if p's type changes; sizeof(p) is the pointer size."
+    },
+    {
+      "question": "Is `free(NULL)` safe?",
+      "options": [
+        "It frees everything",
+        "No, it crashes",
+        "Yes, it does nothing",
+        "It is a compile error"
+      ],
+      "answer": 2,
+      "explanation": "The standard defines free(NULL) as a no-op."
+    },
+    {
+      "question": "Where does memory from malloc live?",
+      "options": [
+        "Code segment",
+        "Heap",
+        "Stack",
+        "Data segment"
+      ],
+      "answer": 1,
+      "explanation": "Dynamic allocations come from the heap."
+    },
+    {
+      "question": "Which is faster to allocate, and which can be larger?",
+      "options": [
+        "Both the same",
+        "Stack slower and larger",
+        "Heap faster, stack larger",
+        "Stack faster, heap larger and longer-lived"
+      ],
+      "answer": 3,
+      "explanation": "Stack allocation is just moving a pointer; the heap is bigger and outlives function calls."
+    },
+    {
+      "question": "What happens with `realloc(p, 0)`?",
+      "options": [
+        "Behaviour is implementation-defined (may free p); avoid relying on it",
+        "Always frees p and returns NULL",
+        "Compile error",
+        "Allocates 0 bytes always"
+      ],
+      "answer": 0,
+      "explanation": "Use free(p) explicitly instead."
+    },
+    {
+      "question": "What is the bug?\n```c\nint *p = malloc(10 * sizeof *p);\np[10] = 1;\n```",
+      "options": [
+        "Double free",
+        "None",
+        "Writing past the end of the block (heap buffer overflow)",
+        "malloc returns NULL always"
+      ],
+      "answer": 2,
+      "explanation": "Valid indices are 0 to 9."
+    },
+    {
+      "question": "What does malloc return if n is too large to allocate?",
+      "options": [
+        "-1",
+        "NULL",
+        "A partial block",
+        "It waits for memory"
+      ],
+      "answer": 1,
+      "explanation": "Always check for NULL."
+    },
+    {
+      "question": "How do you free a dynamically allocated 2-D array made of row pointers?",
+      "options": [
+        "`free(a);` only",
+        "It frees itself",
+        "Free only the first row",
+        "Free each row, then free the array of row pointers"
+      ],
+      "answer": 3,
+      "explanation": "Every malloc needs a matching free, in reverse order."
+    }
+  ],
+  "debugging-c-programs-assert-debug-macros-and-gdb": [
+    {
+      "question": "What does `assert(expr)` do when expr is false?",
+      "options": [
+        "Returns 0",
+        "Throws an exception",
+        "Ignores it",
+        "Prints a diagnostic and aborts the program"
+      ],
+      "answer": 3,
+      "explanation": "assert checks invariants during development."
+    },
+    {
+      "question": "How are asserts disabled in a release build?",
+      "options": [
+        "Compile with -DNDEBUG",
+        "Remove assert.h",
+        "Use -O0",
+        "They cannot be disabled"
+      ],
+      "answer": 0,
+      "explanation": "Defining NDEBUG makes assert expand to nothing."
+    },
+    {
+      "question": "Why should `assert(x++ > 0)` be avoided?",
+      "options": [
+        "It is slow",
+        "Syntax error",
+        "assert cannot take expressions",
+        "With NDEBUG defined the increment disappears, changing program behaviour"
+      ],
+      "answer": 3,
+      "explanation": "Never put side effects inside assert."
+    },
+    {
+      "question": "Which gcc flag adds debugging information for gdb?",
+      "options": [
+        "-c",
+        "-Wall",
+        "-O2",
+        "-g"
+      ],
+      "answer": 3,
+      "explanation": "-g keeps symbol and line information."
+    },
+    {
+      "question": "Which gdb command shows the call stack after a crash?",
+      "options": [
+        "list",
+        "bt (backtrace)",
+        "next",
+        "print"
+      ],
+      "answer": 1,
+      "explanation": "bt shows which functions were active and on which lines."
+    },
+    {
+      "question": "What is the difference between `next` and `step` in gdb?",
+      "options": [
+        "next restarts the program",
+        "next steps over function calls; step enters them",
+        "step skips lines",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "step descends into called functions."
+    },
+    {
+      "question": "What usually causes a segmentation fault?",
+      "options": [
+        "Division by a float",
+        "Too many printf calls",
+        "Accessing invalid memory, such as a NULL or dangling pointer or an out-of-bounds index",
+        "Integer overflow"
+      ],
+      "answer": 2,
+      "explanation": "Segfaults are mostly pointer and bounds errors."
+    },
+    {
+      "question": "Which gdb command sets a breakpoint at function `foo`?",
+      "options": [
+        "`watch foo`",
+        "`stop foo`",
+        "`break foo`",
+        "`run foo`"
+      ],
+      "answer": 2,
+      "explanation": "break (b) sets breakpoints."
+    },
+    {
+      "question": "What does `__LINE__` expand to?",
+      "options": [
+        "The date",
+        "The file size",
+        "The current line number",
+        "The function name"
+      ],
+      "answer": 2,
+      "explanation": "__FILE__ and __LINE__ are useful in debug macros."
+    },
+    {
+      "question": "Which compiler flag enables most useful warnings?",
+      "options": [
+        "-Wall (and -Wextra)",
+        "-S",
+        "-E",
+        "-w"
+      ],
+      "answer": 0,
+      "explanation": "Warnings catch many bugs before running the program."
+    }
+  ],
+  "object-oriented-ideas-in-c-and-c-vs-cpp": [
+    {
+      "question": "How can encapsulation be achieved in C?",
+      "options": [
+        "It is impossible",
+        "With templates",
+        "With opaque types: the header declares `struct T;` and only the .c file defines it",
+        "With classes"
+      ],
+      "answer": 2,
+      "explanation": "Users can only manipulate the object through the module's functions."
+    },
+    {
+      "question": "How is run-time polymorphism imitated in C?",
+      "options": [
+        "With macros",
+        "It cannot be",
+        "With function pointers stored in structs (like a vtable)",
+        "With unions only"
+      ],
+      "answer": 2,
+      "explanation": "Each object type supplies its own function pointers."
+    },
+    {
+      "question": "Which feature does C++ have that C does not?",
+      "options": [
+        "Pointers",
+        "Classes, function overloading and templates",
+        "Functions",
+        "Structures"
+      ],
+      "answer": 1,
+      "explanation": "C has no classes, overloading or templates."
+    },
+    {
+      "question": "Which is true about structs in C compared with C++?",
+      "options": [
+        "C has no structs",
+        "C structs hold only data; C++ structs can have member functions and access control",
+        "They are identical",
+        "C structs can have member functions"
+      ],
+      "answer": 1,
+      "explanation": "In C++ a struct is a class with public default access."
+    },
+    {
+      "question": "Which language supports exceptions natively?",
+      "options": [
+        "Both",
+        "C",
+        "C++",
+        "Neither"
+      ],
+      "answer": 2,
+      "explanation": "C uses return codes and errno."
+    },
+    {
+      "question": "Which memory functions are used in C versus C++?",
+      "options": [
+        "Only malloc in both",
+        "new/delete in C; malloc/free in C++",
+        "malloc/free in C; new/delete (and also malloc/free) in C++",
+        "Only new in both"
+      ],
+      "answer": 2,
+      "explanation": "new/delete call constructors and destructors."
+    },
+    {
+      "question": "Does C support function overloading?",
+      "options": [
+        "Only for main",
+        "No",
+        "Only with -std=c11",
+        "Yes"
+      ],
+      "answer": 1,
+      "explanation": "Each function name must be unique in C."
+    },
+    {
+      "question": "What is a common way to emulate a constructor in C?",
+      "options": [
+        "The keyword constructor",
+        "C has constructors",
+        "A function like `Fraction *fraction_new(int n, int d)` that allocates and initializes",
+        "A macro called new"
+      ],
+      "answer": 2,
+      "explanation": "Create and destroy functions play the role of constructors and destructors."
+    },
+    {
+      "question": "C is mainly a ____ language, while C++ is multi-paradigm.",
+      "options": [
+        "functional",
+        "logic",
+        "procedural",
+        "object-oriented"
+      ],
+      "answer": 2,
+      "explanation": "C organizes programs as functions operating on data."
+    },
+    {
+      "question": "Which header style belongs to C++ only?",
+      "options": [
+        "`<string.h>`",
+        "`<iostream>`",
+        "`<stdlib.h>`",
+        "`<stdio.h>`"
+      ],
+      "answer": 1,
+      "explanation": "iostream is the C++ stream library."
+    }
+  ],
+  "undefined-behaviour-and-classic-c-interview-puzzles": [
+    {
+      "question": "What does undefined behaviour mean?",
+      "options": [
+        "The result is implementation-defined",
+        "The C standard places no requirements: anything can happen",
+        "The program prints 0",
+        "A compile error"
+      ],
+      "answer": 1,
+      "explanation": "Results may differ between compilers, flags or runs."
+    },
+    {
+      "question": "Which expression has undefined behaviour?",
+      "options": [
+        "`j = i + 1;`",
+        "`i = i++ + 1;`",
+        "`i = i + 1;`",
+        "`i += 1;`"
+      ],
+      "answer": 1,
+      "explanation": "i is modified twice without sequencing."
+    },
+    {
+      "question": "Which is undefined behaviour for `int x = INT_MAX;`?",
+      "options": [
+        "`x - 1`",
+        "`x * 0`",
+        "`x + 1`",
+        "`x / 2`"
+      ],
+      "answer": 2,
+      "explanation": "Signed integer overflow is undefined."
+    },
+    {
+      "question": "Which is unspecified (not undefined) behaviour?",
+      "options": [
+        "The order in which function arguments are evaluated",
+        "Using an uninitialized pointer",
+        "Signed overflow",
+        "Dereferencing NULL"
+      ],
+      "answer": 0,
+      "explanation": "Unspecified: one of several valid outcomes, with no promise which."
+    },
+    {
+      "question": "Which is implementation-defined behaviour?",
+      "options": [
+        "Array out of bounds",
+        "Use after free",
+        "sizeof(int)",
+        "Double free"
+      ],
+      "answer": 2,
+      "explanation": "The implementation must document its choice."
+    },
+    {
+      "question": "What does this print?\n```c\nint a = 5;\nprintf(\"%d\", sizeof(a++));\nprintf(\" %d\", a);\n```",
+      "options": [
+        "4 5",
+        "5 5",
+        "4 6",
+        "8 6"
+      ],
+      "answer": 0,
+      "explanation": "sizeof does not evaluate its operand, so a stays 5 (with 4-byte ints)."
+    },
+    {
+      "question": "What is `5 / 2 * 2` in C?",
+      "options": [
+        "5.0",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "5 / 2 = 2 (integer division), then × 2 = 4."
+    },
+    {
+      "question": "What is `-7 % 3` in C99 and later?",
+      "options": [
+        "1",
+        "2",
+        "-1",
+        "-2"
+      ],
+      "answer": 2,
+      "explanation": "Division truncates toward zero, so the remainder has the sign of the dividend."
+    },
+    {
+      "question": "What does this print?\n```c\nunsigned int u = 0;\nu--;\nprintf(\"%u\", u > 0);\n```",
+      "options": [
+        "1",
+        "0",
+        "Undefined",
+        "-1"
+      ],
+      "answer": 0,
+      "explanation": "Unsigned arithmetic wraps around to UINT_MAX, which is greater than 0."
+    },
+    {
+      "question": "Reading an uninitialized local variable gives:",
+      "options": [
+        "The last value used",
+        "An indeterminate value; relying on it is a bug",
+        "A compile error",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "Automatic locals are not initialized."
+    }
   ]
 }

@@ -1,1 +1,3922 @@
-{}
+{
+  "introduction-to-java-history-features-jdk-jre-and-jvm": [
+    {
+      "question": "What does the Java compiler (javac) produce?",
+      "options": [
+        "Bytecode in .class files",
+        "Assembly",
+        "JavaScript",
+        "Machine code"
+      ],
+      "answer": 0,
+      "explanation": "The JVM runs the bytecode."
+    },
+    {
+      "question": "What does \"write once, run anywhere\" rely on?",
+      "options": [
+        "Platform-independent bytecode running on a platform-specific JVM",
+        "Interpreted source code",
+        "Native compilation",
+        "Browser plugins"
+      ],
+      "answer": 0,
+      "explanation": "Each OS has its own JVM."
+    },
+    {
+      "question": "What is the relationship between JDK, JRE and JVM?",
+      "options": [
+        "JDK ⊃ JRE ⊃ JVM",
+        "They are unrelated",
+        "JRE ⊃ JDK",
+        "JVM ⊃ JRE ⊃ JDK"
+      ],
+      "answer": 0,
+      "explanation": "The JDK adds development tools such as javac to the JRE."
+    },
+    {
+      "question": "Is the JVM platform-independent?",
+      "options": [
+        "Only the JRE is",
+        "Yes",
+        "No, the JVM is platform-specific; the bytecode is platform-independent",
+        "Only on Linux"
+      ],
+      "answer": 2,
+      "explanation": "Each OS needs its own JVM implementation."
+    },
+    {
+      "question": "What is the correct signature of main?",
+      "options": [
+        "static int main()",
+        "void main(String[] args)",
+        "public void main(String args)",
+        "public static void main(String[] args)"
+      ],
+      "answer": 3,
+      "explanation": "It must be public static void with a String array."
+    },
+    {
+      "question": "Which feature helps make Java robust?",
+      "options": [
+        "Garbage collection and strong type checking",
+        "Macros",
+        "Pointers",
+        "Manual memory management"
+      ],
+      "answer": 0,
+      "explanation": "No pointer arithmetic, plus automatic memory management."
+    },
+    {
+      "question": "Which company originally developed Java?",
+      "options": [
+        "IBM",
+        "Google",
+        "Microsoft",
+        "Sun Microsystems"
+      ],
+      "answer": 3,
+      "explanation": "James Gosling's team at Sun; Oracle acquired Sun in 2010."
+    },
+    {
+      "question": "Which tool runs a compiled Java program?",
+      "options": [
+        "java",
+        "jar",
+        "javadoc",
+        "javac"
+      ],
+      "answer": 0,
+      "explanation": "`java ClassName` launches the JVM."
+    },
+    {
+      "question": "Why does Java not support multiple inheritance of classes?",
+      "options": [
+        "The JVM cannot handle it",
+        "It does support it",
+        "Performance",
+        "To avoid ambiguity such as the diamond problem"
+      ],
+      "answer": 3,
+      "explanation": "Interfaces provide multiple inheritance of type."
+    },
+    {
+      "question": "Which package is imported automatically?",
+      "options": [
+        "java.net",
+        "java.util",
+        "java.lang",
+        "java.io"
+      ],
+      "answer": 2,
+      "explanation": "String, Math and System live in java.lang."
+    }
+  ],
+  "the-jvm-class-loading-memory-areas-jit-and-garbage-collection": [
+    {
+      "question": "Where are objects allocated in the JVM?",
+      "options": [
+        "Method area",
+        "Registers",
+        "Stack",
+        "Heap"
+      ],
+      "answer": 3,
+      "explanation": "The heap is shared and garbage-collected."
+    },
+    {
+      "question": "What is stored on a thread's stack?",
+      "options": [
+        "Class metadata",
+        "Frames with local variables and references",
+        "Static fields",
+        "Objects"
+      ],
+      "answer": 1,
+      "explanation": "Each thread has its own stack."
+    },
+    {
+      "question": "Which error occurs with infinite recursion?",
+      "options": [
+        "ClassNotFoundException",
+        "OutOfMemoryError",
+        "NullPointerException",
+        "StackOverflowError"
+      ],
+      "answer": 3,
+      "explanation": "Frames exhaust the stack."
+    },
+    {
+      "question": "What does the JIT compiler do?",
+      "options": [
+        "Compiles .java to .class",
+        "Collects garbage",
+        "Compiles frequently executed bytecode to native code at run time",
+        "Loads classes"
+      ],
+      "answer": 2,
+      "explanation": "Hot code runs much faster."
+    },
+    {
+      "question": "What is the parent-delegation model in class loading?",
+      "options": [
+        "Children load first",
+        "Classes load in parallel",
+        "A class loader first asks its parent to load a class",
+        "No delegation"
+      ],
+      "answer": 2,
+      "explanation": "This prevents core classes from being replaced."
+    },
+    {
+      "question": "What are the three phases of class loading?",
+      "options": [
+        "Loading, linking (verify, prepare, resolve), initialization",
+        "Compile, run, exit",
+        "Load, cache, free",
+        "Parse, execute, collect"
+      ],
+      "answer": 0,
+      "explanation": "Static initializers run during initialization."
+    },
+    {
+      "question": "Where are class metadata and static variables stored in Java 8+?",
+      "options": [
+        "Registers",
+        "PermGen",
+        "Metaspace / method area",
+        "Stack"
+      ],
+      "answer": 2,
+      "explanation": "Metaspace replaced PermGen."
+    },
+    {
+      "question": "When is an object eligible for garbage collection?",
+      "options": [
+        "When System.gc() is called",
+        "When it is no longer reachable from any live reference",
+        "After a fixed time",
+        "When it is set to 0"
+      ],
+      "answer": 1,
+      "explanation": "System.gc() is only a request."
+    },
+    {
+      "question": "Which component verifies bytecode for safety?",
+      "options": [
+        "javac only",
+        "The garbage collector",
+        "JIT",
+        "The bytecode verifier during linking"
+      ],
+      "answer": 3,
+      "explanation": "It checks type safety and stack usage."
+    },
+    {
+      "question": "Which tool disassembles .class files to show bytecode?",
+      "options": [
+        "javap -c",
+        "jar",
+        "javadoc",
+        "javac"
+      ],
+      "answer": 0,
+      "explanation": "javap shows the instructions."
+    }
+  ],
+  "data-types-variables-literals-and-wrapper-classes": [
+    {
+      "question": "How many primitive types does Java have?",
+      "options": [
+        "6",
+        "7",
+        "9",
+        "8"
+      ],
+      "answer": 3,
+      "explanation": "byte, short, int, long, float, double, char, boolean."
+    },
+    {
+      "question": "What is the size of an int in Java?",
+      "options": [
+        "32 bits",
+        "16 bits",
+        "64 bits",
+        "Platform-dependent"
+      ],
+      "answer": 0,
+      "explanation": "Sizes are fixed by the specification."
+    },
+    {
+      "question": "What is the size of a char in Java?",
+      "options": [
+        "32 bits",
+        "Platform-dependent",
+        "16 bits (UTF-16 code unit)",
+        "8 bits"
+      ],
+      "answer": 2,
+      "explanation": "Java chars are Unicode."
+    },
+    {
+      "question": "What is the default value of an int field?",
+      "options": [
+        "0",
+        "Garbage",
+        "null",
+        "-1"
+      ],
+      "answer": 0,
+      "explanation": "Fields get defaults; local variables must be initialized."
+    },
+    {
+      "question": "What happens when a local variable is used without being initialized?",
+      "options": [
+        "It is 0",
+        "Compile error",
+        "null",
+        "Garbage value"
+      ],
+      "answer": 1,
+      "explanation": "The compiler checks definite assignment."
+    },
+    {
+      "question": "What is `Integer.MAX_VALUE + 1`?",
+      "options": [
+        "Infinity",
+        "Integer.MIN_VALUE (it wraps)",
+        "An exception",
+        "Compile error"
+      ],
+      "answer": 1,
+      "explanation": "Integer overflow wraps silently."
+    },
+    {
+      "question": "Is String a primitive type?",
+      "options": [
+        "Yes",
+        "Only literals are",
+        "Only in Java 8+",
+        "No, it is a class"
+      ],
+      "answer": 3,
+      "explanation": "Strings are objects."
+    },
+    {
+      "question": "What does `Integer a = 127, b = 127; a == b` give?",
+      "options": [
+        "true",
+        "Compile error",
+        "false",
+        "Exception"
+      ],
+      "answer": 0,
+      "explanation": "Integers -128..127 are cached, so both refer to the same object."
+    },
+    {
+      "question": "What does `Integer a = 1000, b = 1000; a == b` typically give?",
+      "options": [
+        "Compile error",
+        "true",
+        "Exception",
+        "false"
+      ],
+      "answer": 3,
+      "explanation": "Outside the cache range they are different objects; use equals()."
+    },
+    {
+      "question": "What is autoboxing?",
+      "options": [
+        "Automatic conversion from a primitive to its wrapper (int → Integer)",
+        "Garbage collection",
+        "Converting objects to strings",
+        "Casting"
+      ],
+      "answer": 0,
+      "explanation": "Unboxing is the reverse."
+    }
+  ],
+  "type-conversion-casting-and-operators": [
+    {
+      "question": "Which conversion happens automatically?",
+      "options": [
+        "double → int",
+        "int → long (widening)",
+        "long → byte",
+        "float → short"
+      ],
+      "answer": 1,
+      "explanation": "Narrowing needs an explicit cast."
+    },
+    {
+      "question": "What is `(int) 3.99`?",
+      "options": [
+        "3",
+        "Compile error",
+        "3.99",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Casting truncates."
+    },
+    {
+      "question": "What is `(byte) 130`?",
+      "options": [
+        "130",
+        "127",
+        "-126",
+        "Compile error"
+      ],
+      "answer": 2,
+      "explanation": "130 − 256 = −126 (only the low 8 bits are kept)."
+    },
+    {
+      "question": "Why does `byte b = 10; b = b + 1;` fail to compile?",
+      "options": [
+        "Syntax error",
+        "It compiles",
+        "byte cannot hold 11",
+        "b + 1 is promoted to int, and int to byte needs a cast"
+      ],
+      "answer": 3,
+      "explanation": "b += 1 works because compound assignment casts implicitly."
+    },
+    {
+      "question": "What does `>>>` do?",
+      "options": [
+        "Unsigned right shift: fills with zeros",
+        "Left shift",
+        "Rotation",
+        "Signed right shift"
+      ],
+      "answer": 0,
+      "explanation": ">> preserves the sign bit."
+    },
+    {
+      "question": "What does `System.out.println(1 + 2 + \"3\");` print?",
+      "options": [
+        "33",
+        "6",
+        "15",
+        "123"
+      ],
+      "answer": 0,
+      "explanation": "Left to right: 1 + 2 = 3, then \"3\" + \"3\"."
+    },
+    {
+      "question": "What does `System.out.println(\"1\" + 2 + 3);` print?",
+      "options": [
+        "6",
+        "33",
+        "15",
+        "123"
+      ],
+      "answer": 3,
+      "explanation": "Once a String appears, + concatenates."
+    },
+    {
+      "question": "Does `&&` evaluate its right operand if the left is false?",
+      "options": [
+        "No, it short-circuits",
+        "Only for ints",
+        "Yes",
+        "Only in loops"
+      ],
+      "answer": 0,
+      "explanation": "& (non-short-circuit) evaluates both sides."
+    },
+    {
+      "question": "What is `10 % 3`?",
+      "options": [
+        "3.33",
+        "3",
+        "0",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "The remainder."
+    },
+    {
+      "question": "What is `5 / 2` in Java?",
+      "options": [
+        "3",
+        "2.5",
+        "2.0",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "Integer division truncates."
+    }
+  ],
+  "control-flow-if-switch-loops-break-and-continue": [
+    {
+      "question": "Which types can a classic Java switch use?",
+      "options": [
+        "int-like types, char, String and enums",
+        "Any object",
+        "boolean",
+        "double"
+      ],
+      "answer": 0,
+      "explanation": "String support arrived in Java 7."
+    },
+    {
+      "question": "What happens without `break` in a classic switch case?",
+      "options": [
+        "Compile error",
+        "The switch exits",
+        "Fall-through to the next case",
+        "default runs"
+      ],
+      "answer": 2,
+      "explanation": "Arrow-style switch (Java 14) has no fall-through."
+    },
+    {
+      "question": "Which loop runs at least once?",
+      "options": [
+        "while",
+        "do-while",
+        "for",
+        "for-each"
+      ],
+      "answer": 1,
+      "explanation": "The condition is checked after the body."
+    },
+    {
+      "question": "What does a labeled break do?",
+      "options": [
+        "Exits the current loop only",
+        "Exits the loop with that label, e.g. an outer loop",
+        "Restarts the loop",
+        "Jumps to a method"
+      ],
+      "answer": 1,
+      "explanation": "e.g. outer: for (...) { ... break outer; }"
+    },
+    {
+      "question": "Is `goto` usable in Java?",
+      "options": [
+        "Yes",
+        "Only in loops",
+        "Only with labels",
+        "No, it is reserved but unused"
+      ],
+      "answer": 3,
+      "explanation": "It is a reserved keyword."
+    },
+    {
+      "question": "What is the for-each syntax?",
+      "options": [
+        "for (int x : arr)",
+        "foreach (x as arr)",
+        "for (x in arr)",
+        "for x of arr"
+      ],
+      "answer": 0,
+      "explanation": "It works with arrays and Iterables."
+    },
+    {
+      "question": "Can a condition in Java be an int, as in `if (1)`?",
+      "options": [
+        "No, conditions must be boolean",
+        "Only in loops",
+        "Yes",
+        "Only with casting"
+      ],
+      "answer": 0,
+      "explanation": "Unlike C, ints are not booleans."
+    },
+    {
+      "question": "What does `continue` do?",
+      "options": [
+        "Throws",
+        "Exits the loop",
+        "Exits the method",
+        "Skips to the next iteration"
+      ],
+      "answer": 3,
+      "explanation": "The rest of the body is skipped."
+    },
+    {
+      "question": "How many times does `for (int i = 10; i > 0; i -= 3)` run?",
+      "options": [
+        "4",
+        "3",
+        "Infinite",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "i = 10, 7, 4, 1."
+    },
+    {
+      "question": "What does the arrow-style switch (Java 14+) allow?",
+      "options": [
+        "Float cases",
+        "Returning a value as an expression without break",
+        "Nothing new",
+        "Fall-through"
+      ],
+      "answer": 1,
+      "explanation": "int x = switch (d) { case 1 -> 10; default -> 0; };"
+    }
+  ],
+  "arrays-one-dimensional-multidimensional-and-jagged": [
+    {
+      "question": "How do you get the length of an array `arr`?",
+      "options": [
+        "len(arr)",
+        "arr.length",
+        "arr.size()",
+        "arr.length()"
+      ],
+      "answer": 1,
+      "explanation": "length is a field, not a method."
+    },
+    {
+      "question": "What happens on `arr[arr.length]`?",
+      "options": [
+        "Returns null",
+        "Returns 0",
+        "Compile error",
+        "ArrayIndexOutOfBoundsException"
+      ],
+      "answer": 3,
+      "explanation": "Java checks bounds at run time."
+    },
+    {
+      "question": "After `int[] b = a;`, what is b?",
+      "options": [
+        "A copy",
+        "null",
+        "A reference to the same array",
+        "Empty"
+      ],
+      "answer": 2,
+      "explanation": "Use Arrays.copyOf or clone() to copy."
+    },
+    {
+      "question": "What is a jagged array?",
+      "options": [
+        "An unsorted array",
+        "A 2-D array whose rows have different lengths",
+        "An array of strings",
+        "A broken array"
+      ],
+      "answer": 1,
+      "explanation": "Rows are separate arrays."
+    },
+    {
+      "question": "What is the default value of elements in `new String[3]`?",
+      "options": [
+        "Garbage",
+        "\"null\"",
+        "\"\"",
+        "null"
+      ],
+      "answer": 3,
+      "explanation": "Reference elements default to null."
+    },
+    {
+      "question": "Which method prints an array's contents readably?",
+      "options": [
+        "arr.toString()",
+        "arr.print()",
+        "System.print(arr)",
+        "Arrays.toString(arr)"
+      ],
+      "answer": 3,
+      "explanation": "arr.toString() prints a type and hash."
+    },
+    {
+      "question": "What does `Arrays.binarySearch` require?",
+      "options": [
+        "A sorted array",
+        "A list",
+        "Nothing",
+        "Unique values"
+      ],
+      "answer": 0,
+      "explanation": "Results on unsorted arrays are undefined."
+    },
+    {
+      "question": "How is a 2-D array declared and created?",
+      "options": [
+        "int a[][] = new int[2,3];",
+        "int a = new int[2][3];",
+        "int[2][3] a;",
+        "int[][] a = new int[2][3];"
+      ],
+      "answer": 3,
+      "explanation": "Java uses separate brackets."
+    },
+    {
+      "question": "Can an array's size change after creation?",
+      "options": [
+        "Only for ints",
+        "No, arrays are fixed-size",
+        "Yes",
+        "Only with resize()"
+      ],
+      "answer": 1,
+      "explanation": "Use ArrayList for a resizable list."
+    },
+    {
+      "question": "Which prints a 2-D array readably?",
+      "options": [
+        "Arrays.toString(a)",
+        "System.out.println(a)",
+        "a.print()",
+        "Arrays.deepToString(a)"
+      ],
+      "answer": 3,
+      "explanation": "deepToString handles nested arrays."
+    }
+  ],
+  "strings-immutability-the-string-pool-stringbuilder-and-stringbuffer": [
+    {
+      "question": "What does `\"abc\" == \"abc\"` give?",
+      "options": [
+        "false",
+        "true, because both literals refer to the same pooled object",
+        "Exception",
+        "Compile error"
+      ],
+      "answer": 1,
+      "explanation": "Literals are interned."
+    },
+    {
+      "question": "What does `new String(\"abc\") == \"abc\"` give?",
+      "options": [
+        "Compile error",
+        "false",
+        "null",
+        "true"
+      ],
+      "answer": 1,
+      "explanation": "new creates a separate object."
+    },
+    {
+      "question": "How should string contents be compared?",
+      "options": [
+        "hashCode()",
+        "==",
+        "equals()",
+        "compareTo() == 1"
+      ],
+      "answer": 2,
+      "explanation": "== compares references."
+    },
+    {
+      "question": "Why are Java strings immutable?",
+      "options": [
+        "Security, safe pooling, thread safety and cached hash codes",
+        "Speed of editing",
+        "Memory waste",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "They are safe to share."
+    },
+    {
+      "question": "Which is best for building a string in a loop on one thread?",
+      "options": [
+        "String +=",
+        "StringBuffer",
+        "char[] only",
+        "StringBuilder"
+      ],
+      "answer": 3,
+      "explanation": "StringBuilder avoids creating many intermediate strings."
+    },
+    {
+      "question": "What is the difference between StringBuffer and StringBuilder?",
+      "options": [
+        "StringBuffer is synchronized (thread-safe); StringBuilder is not, and is faster",
+        "None",
+        "StringBuilder is immutable",
+        "StringBuffer is newer"
+      ],
+      "answer": 0,
+      "explanation": "Prefer StringBuilder unless sharing across threads."
+    },
+    {
+      "question": "What does `s.concat(\"x\")` do to s?",
+      "options": [
+        "Modifies s",
+        "Returns void",
+        "Throws",
+        "Returns a new string; s is unchanged"
+      ],
+      "answer": 3,
+      "explanation": "Strings never change."
+    },
+    {
+      "question": "What does `\"Java\".charAt(2)` return?",
+      "options": [
+        "'v'",
+        "'a'",
+        "'J'",
+        "\"v\""
+      ],
+      "answer": 0,
+      "explanation": "Index 2 is 'v'."
+    },
+    {
+      "question": "What does `\"hello\".substring(1, 3)` return?",
+      "options": [
+        "\"hel\"",
+        "\"el\"",
+        "\"ell\"",
+        "\"lo\""
+      ],
+      "answer": 1,
+      "explanation": "The end index is excluded."
+    },
+    {
+      "question": "What does `intern()` do?",
+      "options": [
+        "Encrypts it",
+        "Deletes a string",
+        "Makes it mutable",
+        "Returns the pooled canonical copy of the string"
+      ],
+      "answer": 3,
+      "explanation": "After interning, == works for equal strings."
+    }
+  ],
+  "classes-objects-and-constructors": [
+    {
+      "question": "Where are objects created with `new` stored?",
+      "options": [
+        "Heap",
+        "Method area",
+        "Registers",
+        "Stack"
+      ],
+      "answer": 0,
+      "explanation": "References live on the stack or inside other objects."
+    },
+    {
+      "question": "What is the return type of a constructor?",
+      "options": [
+        "Object",
+        "void",
+        "None",
+        "The class"
+      ],
+      "answer": 2,
+      "explanation": "Constructors declare no return type."
+    },
+    {
+      "question": "When does Java provide a default constructor?",
+      "options": [
+        "Always",
+        "Only if no constructor is written",
+        "Only for abstract classes",
+        "Never"
+      ],
+      "answer": 1,
+      "explanation": "Writing any constructor removes the default."
+    },
+    {
+      "question": "What does `this(...)` do inside a constructor?",
+      "options": [
+        "Creates a new object",
+        "Returns the object",
+        "Calls another constructor of the same class (must be the first statement)",
+        "Calls the parent"
+      ],
+      "answer": 2,
+      "explanation": "Constructor chaining."
+    },
+    {
+      "question": "After `Car a = new Car(); Car b = a; b.speed = 5;`, what is a.speed?",
+      "options": [
+        "0",
+        "null",
+        "Error",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "a and b refer to the same object."
+    },
+    {
+      "question": "Can a constructor be final, static or abstract?",
+      "options": [
+        "No",
+        "Only static",
+        "Only final",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "None of these modifiers apply to constructors."
+    },
+    {
+      "question": "What happens if a method has the same name as the class and a return type?",
+      "options": [
+        "It is a constructor",
+        "It is static",
+        "Compile error",
+        "It is an ordinary method"
+      ],
+      "answer": 3,
+      "explanation": "Constructors have no return type."
+    },
+    {
+      "question": "What does `this` refer to?",
+      "options": [
+        "The parent object",
+        "The class",
+        "The current object",
+        "The main method"
+      ],
+      "answer": 2,
+      "explanation": "Used to distinguish fields from parameters."
+    },
+    {
+      "question": "Can a class have multiple constructors?",
+      "options": [
+        "Only two",
+        "Yes, through overloading",
+        "No",
+        "Only if abstract"
+      ],
+      "answer": 1,
+      "explanation": "With different parameter lists."
+    },
+    {
+      "question": "What is the value of an object reference field that was never assigned?",
+      "options": [
+        "null",
+        "Compile error",
+        "0",
+        "An empty object"
+      ],
+      "answer": 0,
+      "explanation": "Reference fields default to null."
+    }
+  ],
+  "methods-parameter-passing-overloading-static-and-final": [
+    {
+      "question": "How does Java pass arguments?",
+      "options": [
+        "By reference",
+        "Always by value; for objects, the value is a copy of the reference",
+        "By pointer",
+        "By name"
+      ],
+      "answer": 1,
+      "explanation": "Reassigning the parameter does not affect the caller."
+    },
+    {
+      "question": "Can a method change the contents of an object passed to it?",
+      "options": [
+        "Only for strings",
+        "Only for arrays",
+        "No",
+        "Yes, through the copied reference"
+      ],
+      "answer": 3,
+      "explanation": "It cannot make the caller's variable refer to a new object, though."
+    },
+    {
+      "question": "Which is valid overloading?",
+      "options": [
+        "Different names",
+        "Same parameters, different return type",
+        "Same name with different parameter lists",
+        "Different access modifiers only"
+      ],
+      "answer": 2,
+      "explanation": "The return type alone is not enough."
+    },
+    {
+      "question": "Can a static method use `this`?",
+      "options": [
+        "Only in constructors",
+        "Yes",
+        "No",
+        "Only if final"
+      ],
+      "answer": 2,
+      "explanation": "Static methods have no current object."
+    },
+    {
+      "question": "When does a static block run?",
+      "options": [
+        "Once, when the class is loaded",
+        "On every method call",
+        "Every object creation",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "Used for static initialization."
+    },
+    {
+      "question": "What does `final` on a method mean?",
+      "options": [
+        "It returns a constant",
+        "It cannot be overridden",
+        "It cannot be called",
+        "It is static"
+      ],
+      "answer": 1,
+      "explanation": "final classes cannot be subclassed."
+    },
+    {
+      "question": "What does `final` on a variable mean?",
+      "options": [
+        "It is volatile",
+        "It is private",
+        "It can be assigned only once",
+        "It is static"
+      ],
+      "answer": 2,
+      "explanation": "For objects, the reference is fixed but the object can still change."
+    },
+    {
+      "question": "Can a final class be extended?",
+      "options": [
+        "Yes",
+        "No",
+        "Only in the same package",
+        "Only by inner classes"
+      ],
+      "answer": 1,
+      "explanation": "String is a final class."
+    },
+    {
+      "question": "Is overloading resolved at compile time or run time?",
+      "options": [
+        "Run time",
+        "Link time",
+        "Class-load time",
+        "Compile time"
+      ],
+      "answer": 3,
+      "explanation": "It is static polymorphism."
+    },
+    {
+      "question": "Can static methods be called without creating an object?",
+      "options": [
+        "Only if final",
+        "Yes, using ClassName.method()",
+        "No",
+        "Only in main"
+      ],
+      "answer": 1,
+      "explanation": "Math.max is an example."
+    }
+  ],
+  "access-modifiers-encapsulation-and-packages": [
+    {
+      "question": "Which access modifier is most restrictive?",
+      "options": [
+        "public",
+        "default",
+        "protected",
+        "private"
+      ],
+      "answer": 3,
+      "explanation": "private: visible only within the class."
+    },
+    {
+      "question": "What access does a member with no modifier have?",
+      "options": [
+        "private",
+        "public",
+        "protected",
+        "Package-private (default)"
+      ],
+      "answer": 3,
+      "explanation": "Visible within the same package."
+    },
+    {
+      "question": "Who can access a protected member?",
+      "options": [
+        "Only subclasses in the same package",
+        "Everyone",
+        "The same package and subclasses (even in other packages)",
+        "Only the class"
+      ],
+      "answer": 2,
+      "explanation": "protected is wider than default."
+    },
+    {
+      "question": "What is encapsulation?",
+      "options": [
+        "Keeping fields private and exposing controlled access through methods",
+        "Polymorphism",
+        "Overloading",
+        "Inheritance"
+      ],
+      "answer": 0,
+      "explanation": "Setters can validate values."
+    },
+    {
+      "question": "What is a package?",
+      "options": [
+        "A namespace grouping related classes, mirrored by folders",
+        "A method",
+        "A library file only",
+        "A class"
+      ],
+      "answer": 0,
+      "explanation": "e.g. com.example.app."
+    },
+    {
+      "question": "Which statement must be the first line of a Java source file (apart from comments) if present?",
+      "options": [
+        "public",
+        "class",
+        "import",
+        "package"
+      ],
+      "answer": 3,
+      "explanation": "Imports come after the package statement."
+    },
+    {
+      "question": "How do you use two classes named Date from different packages in one file?",
+      "options": [
+        "Use both imports",
+        "Impossible",
+        "Import one and use the fully qualified name for the other",
+        "Rename one"
+      ],
+      "answer": 2,
+      "explanation": "e.g. java.sql.Date."
+    },
+    {
+      "question": "How many public top-level classes can a .java file contain?",
+      "options": [
+        "None",
+        "Two",
+        "Any number",
+        "At most one, and the file must be named after it"
+      ],
+      "answer": 3,
+      "explanation": "Other top-level classes must be non-public."
+    },
+    {
+      "question": "Does `import java.util.*;` import sub-packages such as java.util.concurrent?",
+      "options": [
+        "Only interfaces",
+        "Yes",
+        "Only in Java 9+",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Wildcards import only that package's classes."
+    },
+    {
+      "question": "Which modifiers can a top-level class have for access?",
+      "options": [
+        "Any of the four",
+        "public or default (package-private)",
+        "protected only",
+        "private and public"
+      ],
+      "answer": 1,
+      "explanation": "Top-level classes cannot be private or protected."
+    }
+  ],
+  "inheritance-extends-super-and-constructor-chaining": [
+    {
+      "question": "Which keyword creates inheritance between classes?",
+      "options": [
+        "inherits",
+        "implements",
+        "super",
+        "extends"
+      ],
+      "answer": 3,
+      "explanation": "class Dog extends Animal."
+    },
+    {
+      "question": "Where must `super(...)` appear in a constructor?",
+      "options": [
+        "As the first statement",
+        "Anywhere",
+        "As the last statement",
+        "Outside the constructor"
+      ],
+      "answer": 0,
+      "explanation": "Parent construction comes first."
+    },
+    {
+      "question": "What does the compiler insert if a constructor does not call super or this?",
+      "options": [
+        "Nothing",
+        "return",
+        "super()",
+        "this()"
+      ],
+      "answer": 2,
+      "explanation": "If the parent has no no-arg constructor, compilation fails."
+    },
+    {
+      "question": "In which order do constructors run for Dog extends Animal?",
+      "options": [
+        "Only Dog",
+        "Dog then Animal",
+        "Animal then Dog",
+        "Random"
+      ],
+      "answer": 2,
+      "explanation": "Parent first."
+    },
+    {
+      "question": "Does Java support multiple inheritance of classes?",
+      "options": [
+        "Only in Java 8+",
+        "No",
+        "Yes",
+        "Only with abstract classes"
+      ],
+      "answer": 1,
+      "explanation": "A class may implement many interfaces."
+    },
+    {
+      "question": "Which members are NOT inherited?",
+      "options": [
+        "Protected fields",
+        "Default methods",
+        "Public methods",
+        "Private members and constructors"
+      ],
+      "answer": 3,
+      "explanation": "Private members exist in the object but are not accessible."
+    },
+    {
+      "question": "What is the root class of every Java class?",
+      "options": [
+        "Object",
+        "Class",
+        "Main",
+        "Base"
+      ],
+      "answer": 0,
+      "explanation": "Every class implicitly extends Object."
+    },
+    {
+      "question": "What does `super.method()` do?",
+      "options": [
+        "Creates a parent object",
+        "Calls a static method",
+        "Calls the parent class's version of the method",
+        "Calls the constructor"
+      ],
+      "answer": 2,
+      "explanation": "Often used inside overrides."
+    },
+    {
+      "question": "Which inheritance type is NOT supported for classes in Java?",
+      "options": [
+        "Hierarchical",
+        "Multilevel",
+        "Single",
+        "Multiple"
+      ],
+      "answer": 3,
+      "explanation": "Use interfaces instead."
+    },
+    {
+      "question": "What relationship does inheritance model?",
+      "options": [
+        "has-a",
+        "part-of",
+        "uses-a",
+        "is-a"
+      ],
+      "answer": 3,
+      "explanation": "Composition models has-a."
+    }
+  ],
+  "polymorphism-overriding-dynamic-method-dispatch-and-overloading": [
+    {
+      "question": "Which is run-time polymorphism in Java?",
+      "options": [
+        "Overloading",
+        "Constructors",
+        "Static methods",
+        "Overriding with dynamic method dispatch"
+      ],
+      "answer": 3,
+      "explanation": "The object's actual class decides which method runs."
+    },
+    {
+      "question": "Given `Animal a = new Dog(); a.sound();`, which sound() runs if Dog overrides it?",
+      "options": [
+        "Dog's",
+        "Animal's",
+        "Both",
+        "Compile error"
+      ],
+      "answer": 0,
+      "explanation": "Dynamic dispatch uses the actual object."
+    },
+    {
+      "question": "Can an overriding method have weaker access (e.g. public → protected)?",
+      "options": [
+        "Only in the same package",
+        "Yes",
+        "Only for static methods",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Access can stay the same or become wider."
+    },
+    {
+      "question": "What is a covariant return type?",
+      "options": [
+        "Returning a primitive",
+        "Returning void",
+        "Any return type",
+        "An override may return a subtype of the original return type"
+      ],
+      "answer": 3,
+      "explanation": "e.g. Object clone() overridden to return Dog."
+    },
+    {
+      "question": "Are static methods overridden?",
+      "options": [
+        "Only in interfaces",
+        "No, they are hidden",
+        "Only if public",
+        "Yes"
+      ],
+      "answer": 1,
+      "explanation": "Static calls are resolved by the reference type."
+    },
+    {
+      "question": "Can private methods be overridden?",
+      "options": [
+        "Only with @Override",
+        "No",
+        "Only in inner classes",
+        "Yes"
+      ],
+      "answer": 1,
+      "explanation": "They are not visible to subclasses."
+    },
+    {
+      "question": "What does `@Override` do?",
+      "options": [
+        "Makes it final",
+        "Makes it static",
+        "Asks the compiler to check that the method really overrides",
+        "Makes a method virtual"
+      ],
+      "answer": 2,
+      "explanation": "It catches signature mistakes."
+    },
+    {
+      "question": "How do you safely downcast an Animal reference to Dog?",
+      "options": [
+        "It is impossible",
+        "Dog.cast(a)",
+        "Check `a instanceof Dog` first, then cast",
+        "(Dog) a always"
+      ],
+      "answer": 2,
+      "explanation": "A wrong cast throws ClassCastException."
+    },
+    {
+      "question": "Can an overriding method throw broader checked exceptions?",
+      "options": [
+        "Only if public",
+        "Only RuntimeException",
+        "Yes",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "It may throw the same, narrower or no checked exceptions."
+    },
+    {
+      "question": "Upcasting (Dog to Animal) is:",
+      "options": [
+        "Implicit and always safe",
+        "Unsafe",
+        "A compile error",
+        "Explicit only"
+      ],
+      "answer": 0,
+      "explanation": "A Dog is an Animal."
+    }
+  ],
+  "abstract-classes-and-interfaces": [
+    {
+      "question": "Can you instantiate an abstract class?",
+      "options": [
+        "Only if it has no abstract methods",
+        "Only with new",
+        "No",
+        "Yes"
+      ],
+      "answer": 2,
+      "explanation": "Abstract classes cannot be instantiated, even with no abstract methods."
+    },
+    {
+      "question": "Can an abstract class have constructors?",
+      "options": [
+        "No",
+        "Only default",
+        "Yes",
+        "Only private ones"
+      ],
+      "answer": 2,
+      "explanation": "They run when a subclass is created."
+    },
+    {
+      "question": "How many interfaces can a class implement?",
+      "options": [
+        "One",
+        "Many",
+        "None",
+        "Two"
+      ],
+      "answer": 1,
+      "explanation": "But it can extend only one class."
+    },
+    {
+      "question": "What are interface fields implicitly?",
+      "options": [
+        "instance variables",
+        "public static final",
+        "protected",
+        "private"
+      ],
+      "answer": 1,
+      "explanation": "Interfaces hold constants only."
+    },
+    {
+      "question": "What did Java 8 add to interfaces?",
+      "options": [
+        "Instance fields",
+        "Constructors",
+        "default and static methods",
+        "Private constructors"
+      ],
+      "answer": 2,
+      "explanation": "Java 9 added private methods."
+    },
+    {
+      "question": "What is a functional interface?",
+      "options": [
+        "An abstract class",
+        "An interface with no methods",
+        "An interface with exactly one abstract method",
+        "A final class"
+      ],
+      "answer": 2,
+      "explanation": "It can be the target of a lambda."
+    },
+    {
+      "question": "Which keyword does a class use for an interface?",
+      "options": [
+        "inherits",
+        "implements",
+        "uses",
+        "extends"
+      ],
+      "answer": 1,
+      "explanation": "An interface extends other interfaces."
+    },
+    {
+      "question": "Which can have instance state (non-constant fields)?",
+      "options": [
+        "Abstract classes",
+        "Neither",
+        "Interfaces",
+        "Both"
+      ],
+      "answer": 0,
+      "explanation": "Interfaces cannot hold instance fields."
+    },
+    {
+      "question": "Which annotation marks a functional interface?",
+      "options": [
+        "@Lambda",
+        "@Single",
+        "@FunctionalInterface",
+        "@Interface"
+      ],
+      "answer": 2,
+      "explanation": "The compiler then enforces one abstract method."
+    },
+    {
+      "question": "When should you prefer an interface over an abstract class?",
+      "options": [
+        "To provide constructors",
+        "To define a capability that unrelated classes can implement",
+        "Never",
+        "To share state"
+      ],
+      "answer": 1,
+      "explanation": "e.g. Comparable, Runnable."
+    }
+  ],
+  "the-object-class-tostring-equals-hashcode-and-clone": [
+    {
+      "question": "What does the equals–hashCode contract require?",
+      "options": [
+        "hashCode must be unique",
+        "If a.equals(b), then a.hashCode() == b.hashCode()",
+        "Nothing",
+        "Equal hash codes imply equal objects"
+      ],
+      "answer": 1,
+      "explanation": "Equal objects must have equal hash codes."
+    },
+    {
+      "question": "What happens if you override equals but not hashCode?",
+      "options": [
+        "Compile error",
+        "HashMap and HashSet may fail to find equal keys",
+        "Nothing",
+        "Faster lookups"
+      ],
+      "answer": 1,
+      "explanation": "Equal objects could land in different buckets."
+    },
+    {
+      "question": "What does Object's default toString print?",
+      "options": [
+        "The field values",
+        "An empty string",
+        "The class name plus @ and a hex hash code",
+        "null"
+      ],
+      "answer": 2,
+      "explanation": "Override it for readable output."
+    },
+    {
+      "question": "What does `==` compare for objects?",
+      "options": [
+        "References (identity)",
+        "Types",
+        "Contents",
+        "Hash codes"
+      ],
+      "answer": 0,
+      "explanation": "equals() compares meaning when overridden."
+    },
+    {
+      "question": "Is Object.clone() a shallow or deep copy?",
+      "options": [
+        "None",
+        "Shallow",
+        "Deep",
+        "Depends on the JVM"
+      ],
+      "answer": 1,
+      "explanation": "Referenced objects are shared."
+    },
+    {
+      "question": "What must a class implement for clone() to work without an exception?",
+      "options": [
+        "Cloneable",
+        "Comparable",
+        "Serializable",
+        "Runnable"
+      ],
+      "answer": 0,
+      "explanation": "Otherwise CloneNotSupportedException is thrown."
+    },
+    {
+      "question": "Can two different objects have the same hash code?",
+      "options": [
+        "Only after GC",
+        "No",
+        "Yes (a collision)",
+        "Only for Strings"
+      ],
+      "answer": 2,
+      "explanation": "Equal hash codes do not imply equality."
+    },
+    {
+      "question": "Which Object method supports thread waiting?",
+      "options": [
+        "join()",
+        "sleep()",
+        "wait()",
+        "yield()"
+      ],
+      "answer": 2,
+      "explanation": "wait, notify and notifyAll are defined in Object."
+    },
+    {
+      "question": "Which property must equals satisfy?",
+      "options": [
+        "Only reflexive",
+        "Reflexive, symmetric, transitive and consistent",
+        "Only symmetric",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "And x.equals(null) must be false."
+    },
+    {
+      "question": "Why should keys of a HashMap be immutable?",
+      "options": [
+        "Required by the compiler",
+        "If a key's hash changes after insertion, it can no longer be found",
+        "To save memory",
+        "Speed"
+      ],
+      "answer": 1,
+      "explanation": "Strings and wrappers are good keys."
+    }
+  ],
+  "nested-classes-inner-static-nested-local-and-anonymous": [
+    {
+      "question": "Does a static nested class need an instance of the outer class?",
+      "options": [
+        "Only to call methods",
+        "Yes",
+        "No",
+        "Only if private"
+      ],
+      "answer": 2,
+      "explanation": "It can access only static outer members directly."
+    },
+    {
+      "question": "How do you create an inner (non-static) class object?",
+      "options": [
+        "outer.new Inner()",
+        "new Inner()",
+        "Outer.Inner()",
+        "Inner.new()"
+      ],
+      "answer": 0,
+      "explanation": "It is tied to an outer instance."
+    },
+    {
+      "question": "Can an inner class access the outer class's private members?",
+      "options": [
+        "Yes",
+        "Only static ones",
+        "No",
+        "Only methods"
+      ],
+      "answer": 0,
+      "explanation": "Inner classes see all outer members."
+    },
+    {
+      "question": "What is an anonymous class?",
+      "options": [
+        "A class with no methods",
+        "A static class",
+        "A class without a name, declared and instantiated in one expression",
+        "An abstract class"
+      ],
+      "answer": 2,
+      "explanation": "Commonly used for listeners before lambdas."
+    },
+    {
+      "question": "What can local and anonymous classes capture from the enclosing method?",
+      "options": [
+        "Effectively final local variables",
+        "Nothing",
+        "Only static variables",
+        "Any local variable"
+      ],
+      "answer": 0,
+      "explanation": "Values must not change after capture."
+    },
+    {
+      "question": "What has largely replaced anonymous classes for functional interfaces?",
+      "options": [
+        "Enums",
+        "Static classes",
+        "Lambda expressions",
+        "Inner classes"
+      ],
+      "answer": 2,
+      "explanation": "e.g. () -> run()."
+    },
+    {
+      "question": "Where is a local class declared?",
+      "options": [
+        "Inside an interface only",
+        "Inside a method or block",
+        "In another file",
+        "At package level"
+      ],
+      "answer": 1,
+      "explanation": "It is visible only in that block."
+    },
+    {
+      "question": "Which nested class type is often used for builders and helper types?",
+      "options": [
+        "Inner",
+        "Static nested",
+        "Anonymous",
+        "Local"
+      ],
+      "answer": 1,
+      "explanation": "e.g. Map.Entry."
+    },
+    {
+      "question": "Does an inner class hold a reference to its outer object?",
+      "options": [
+        "Only for anonymous classes",
+        "No",
+        "Only if static",
+        "Yes, implicitly"
+      ],
+      "answer": 3,
+      "explanation": "This can cause memory leaks if the inner object outlives the outer one."
+    },
+    {
+      "question": "Can a static nested class have static members?",
+      "options": [
+        "Only final",
+        "No",
+        "Only methods",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "Inner classes could not before Java 16."
+    }
+  ],
+  "exception-handling-try-catch-finally-throw-and-throws": [
+    {
+      "question": "Which is a checked exception?",
+      "options": [
+        "IOException",
+        "ArrayIndexOutOfBoundsException",
+        "NullPointerException",
+        "ArithmeticException"
+      ],
+      "answer": 0,
+      "explanation": "Checked exceptions must be caught or declared."
+    },
+    {
+      "question": "What is the parent of all unchecked exceptions?",
+      "options": [
+        "Throwable",
+        "Exception",
+        "RuntimeException (plus Error)",
+        "IOException"
+      ],
+      "answer": 2,
+      "explanation": "They usually signal bugs."
+    },
+    {
+      "question": "What is the difference between throw and throws?",
+      "options": [
+        "None",
+        "throw declares",
+        "throws raises",
+        "throw raises an exception object; throws declares exceptions a method may raise"
+      ],
+      "answer": 3,
+      "explanation": "throw new X(); versus void f() throws X."
+    },
+    {
+      "question": "Does finally run if the try block returns?",
+      "options": [
+        "Only without catch",
+        "No",
+        "Only on exceptions",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "Except when the JVM exits, e.g. System.exit."
+    },
+    {
+      "question": "How should catch blocks be ordered?",
+      "options": [
+        "General first",
+        "Any order",
+        "Alphabetically",
+        "Specific (subclass) first, then general"
+      ],
+      "answer": 3,
+      "explanation": "Otherwise a compile error: the subclass handler is unreachable."
+    },
+    {
+      "question": "What does try-with-resources do?",
+      "options": [
+        "Retries on failure",
+        "Ignores exceptions",
+        "Closes AutoCloseable resources automatically",
+        "Runs in parallel"
+      ],
+      "answer": 2,
+      "explanation": "try (FileReader r = ...) { }."
+    },
+    {
+      "question": "What is Error (e.g. OutOfMemoryError) used for?",
+      "options": [
+        "Checked exceptions",
+        "Normal program errors",
+        "Warnings",
+        "Serious JVM problems that applications usually should not catch"
+      ],
+      "answer": 3,
+      "explanation": "Error is not a subclass of Exception."
+    },
+    {
+      "question": "What is the difference between final, finally and finalize?",
+      "options": [
+        "finalize is a block",
+        "final: constant/no override; finally: always-run block; finalize: deprecated GC hook",
+        "They are the same",
+        "All are keywords"
+      ],
+      "answer": 1,
+      "explanation": "A classic interview question."
+    },
+    {
+      "question": "How do you create a custom checked exception?",
+      "options": [
+        "extends Exception",
+        "extends RuntimeException",
+        "implements Throwable",
+        "extends Error"
+      ],
+      "answer": 0,
+      "explanation": "Extend RuntimeException for an unchecked one."
+    },
+    {
+      "question": "What does `int x = 10 / 0;` throw?",
+      "options": [
+        "Nothing",
+        "ArithmeticException",
+        "IOException",
+        "NumberFormatException"
+      ],
+      "answer": 1,
+      "explanation": "Integer division by zero."
+    }
+  ],
+  "the-collections-framework-list-set-map-and-queue": [
+    {
+      "question": "Which collection allows duplicates and keeps insertion order?",
+      "options": [
+        "TreeSet",
+        "List",
+        "Map",
+        "Set"
+      ],
+      "answer": 1,
+      "explanation": "e.g. ArrayList."
+    },
+    {
+      "question": "Is Map a subtype of Collection?",
+      "options": [
+        "Only HashMap",
+        "Yes",
+        "No",
+        "Only TreeMap"
+      ],
+      "answer": 2,
+      "explanation": "Map is a separate hierarchy."
+    },
+    {
+      "question": "Which list gives O(1) random access by index?",
+      "options": [
+        "Neither",
+        "ArrayList",
+        "LinkedList",
+        "Both"
+      ],
+      "answer": 1,
+      "explanation": "LinkedList needs O(n) to reach an index."
+    },
+    {
+      "question": "Which Set keeps elements sorted?",
+      "options": [
+        "LinkedHashSet",
+        "HashSet",
+        "TreeSet",
+        "EnumSet always"
+      ],
+      "answer": 2,
+      "explanation": "TreeSet is a red-black tree (O(log n))."
+    },
+    {
+      "question": "Which Set preserves insertion order?",
+      "options": [
+        "None",
+        "LinkedHashSet",
+        "HashSet",
+        "TreeSet"
+      ],
+      "answer": 1,
+      "explanation": "It keeps a linked list of entries."
+    },
+    {
+      "question": "What does a fail-fast iterator do if the collection is modified during iteration?",
+      "options": [
+        "Ignores it",
+        "Skips elements",
+        "Throws ConcurrentModificationException",
+        "Restarts"
+      ],
+      "answer": 2,
+      "explanation": "Use iterator.remove() or removeIf."
+    },
+    {
+      "question": "Which class is recommended for a stack or queue in modern Java?",
+      "options": [
+        "Vector",
+        "Stack",
+        "ArrayDeque",
+        "Hashtable"
+      ],
+      "answer": 2,
+      "explanation": "Stack and Vector are legacy synchronized classes."
+    },
+    {
+      "question": "Which collection removes elements in priority order?",
+      "options": [
+        "PriorityQueue",
+        "HashSet",
+        "ArrayDeque",
+        "LinkedList"
+      ],
+      "answer": 0,
+      "explanation": "A binary heap."
+    },
+    {
+      "question": "What is the average time of HashSet.contains?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(1)",
+        "O(log n)"
+      ],
+      "answer": 2,
+      "explanation": "Hash table lookup."
+    },
+    {
+      "question": "Which utility class provides sort, reverse and unmodifiableList?",
+      "options": [
+        "Arrays",
+        "System",
+        "Collections",
+        "Objects"
+      ],
+      "answer": 2,
+      "explanation": "Collections.sort(list)."
+    }
+  ],
+  "hashmap-internals-hashing-buckets-collisions-and-concurrenthashmap": [
+    {
+      "question": "What is HashMap's default initial capacity?",
+      "options": [
+        "16",
+        "8",
+        "32",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "Always a power of two."
+    },
+    {
+      "question": "What is HashMap's default load factor?",
+      "options": [
+        "1.0",
+        "0.5",
+        "0.75",
+        "0.9"
+      ],
+      "answer": 2,
+      "explanation": "It resizes when size exceeds capacity × 0.75."
+    },
+    {
+      "question": "How is the bucket index computed?",
+      "options": [
+        "spread(hashCode) & (capacity − 1)",
+        "Randomly",
+        "hashCode / capacity",
+        "hashCode % 10"
+      ],
+      "answer": 0,
+      "explanation": "Masking works because capacity is a power of two."
+    },
+    {
+      "question": "What happens to a bucket with more than 8 entries (and capacity ≥ 64) in Java 8+?",
+      "options": [
+        "The chain is converted into a red-black tree",
+        "It resizes the key",
+        "Entries are dropped",
+        "It throws"
+      ],
+      "answer": 0,
+      "explanation": "Worst-case lookup improves to O(log n)."
+    },
+    {
+      "question": "What does a resize do to the table?",
+      "options": [
+        "Sorts it",
+        "Halves it",
+        "Clears it",
+        "Doubles the capacity and redistributes the entries"
+      ],
+      "answer": 3,
+      "explanation": "Resizing is O(n)."
+    },
+    {
+      "question": "Which method finds the bucket, and which finds the key inside it?",
+      "options": [
+        "hashCode finds the bucket; equals finds the key",
+        "equals, hashCode",
+        "toString, equals",
+        "compareTo, hashCode"
+      ],
+      "answer": 0,
+      "explanation": "Both must be consistent."
+    },
+    {
+      "question": "Does HashMap allow a null key?",
+      "options": [
+        "No",
+        "Yes, one null key",
+        "Many null keys",
+        "Only in Java 8"
+      ],
+      "answer": 1,
+      "explanation": "Hashtable and ConcurrentHashMap do not."
+    },
+    {
+      "question": "Is HashMap thread-safe?",
+      "options": [
+        "Yes",
+        "No",
+        "Only with Java 8",
+        "Only for reads"
+      ],
+      "answer": 1,
+      "explanation": "Use ConcurrentHashMap for concurrent access."
+    },
+    {
+      "question": "How does ConcurrentHashMap achieve better concurrency than Hashtable?",
+      "options": [
+        "It does not",
+        "It copies the map on every write",
+        "It disables writes",
+        "Fine-grained locking/CAS per bin instead of locking the whole map"
+      ],
+      "answer": 3,
+      "explanation": "Reads are mostly lock-free."
+    },
+    {
+      "question": "Which map keeps keys in sorted order?",
+      "options": [
+        "TreeMap",
+        "ConcurrentHashMap",
+        "HashMap",
+        "LinkedHashMap"
+      ],
+      "answer": 0,
+      "explanation": "LinkedHashMap keeps insertion (or access) order."
+    }
+  ],
+  "generics-comparable-and-comparator": [
+    {
+      "question": "What is the main benefit of generics?",
+      "options": [
+        "Compile-time type safety without casts",
+        "Smaller bytecode",
+        "Multiple inheritance",
+        "Faster execution"
+      ],
+      "answer": 0,
+      "explanation": "List<String> catches wrong types at compile time."
+    },
+    {
+      "question": "How are Java generics implemented?",
+      "options": [
+        "Type erasure: type parameters are removed at run time",
+        "Reflection",
+        "Templates generating new classes",
+        "Macros"
+      ],
+      "answer": 0,
+      "explanation": "List<String> and List<Integer> share one class at run time."
+    },
+    {
+      "question": "Can you write `List<int>`?",
+      "options": [
+        "No, type arguments must be reference types; use List<Integer>",
+        "Only in Java 8",
+        "Only for arrays",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "Primitives are not allowed as type arguments."
+    },
+    {
+      "question": "What does PECS stand for?",
+      "options": [
+        "None",
+        "Public Extends Class Super",
+        "Producer Extends, Consumer Super",
+        "Parameter Equals Class Size"
+      ],
+      "answer": 2,
+      "explanation": "Use ? extends T to read and ? super T to write."
+    },
+    {
+      "question": "Which interface defines a class's natural ordering?",
+      "options": [
+        "Iterable",
+        "Ordered",
+        "Comparator",
+        "Comparable"
+      ],
+      "answer": 3,
+      "explanation": "It provides compareTo inside the class."
+    },
+    {
+      "question": "Which interface lets you define several external sort orders?",
+      "options": [
+        "Comparator",
+        "Collection",
+        "Comparable",
+        "Sortable"
+      ],
+      "answer": 0,
+      "explanation": "It provides compare(a, b)."
+    },
+    {
+      "question": "What should compareTo return when this is less than the other?",
+      "options": [
+        "A positive number",
+        "true",
+        "0",
+        "A negative number"
+      ],
+      "answer": 3,
+      "explanation": "Negative, zero or positive."
+    },
+    {
+      "question": "How do you sort people by age, then by name?",
+      "options": [
+        "Comparator.comparing(Person::getAge).thenComparing(Person::getName)",
+        "Arrays.sort(people)",
+        "people.sort(age, name)",
+        "Collections.sort twice"
+      ],
+      "answer": 0,
+      "explanation": "Comparators can be chained."
+    },
+    {
+      "question": "What does `<T extends Number>` mean?",
+      "options": [
+        "T is any type",
+        "T is final",
+        "T must be Number or a subclass",
+        "T must be a superclass of Number"
+      ],
+      "answer": 2,
+      "explanation": "A bounded type parameter."
+    },
+    {
+      "question": "Can you create a generic array like `new T[10]`?",
+      "options": [
+        "Only in static methods",
+        "Yes",
+        "No, because of type erasure",
+        "Only for Strings"
+      ],
+      "answer": 2,
+      "explanation": "The type T is unknown at run time."
+    }
+  ],
+  "java-8-features-lambdas-functional-interfaces-streams-and-optional": [
+    {
+      "question": "What is a lambda expression's target type?",
+      "options": [
+        "An abstract class",
+        "An enum",
+        "Any class",
+        "A functional interface"
+      ],
+      "answer": 3,
+      "explanation": "One abstract method to implement."
+    },
+    {
+      "question": "Which functional interface takes a T and returns a boolean?",
+      "options": [
+        "Supplier",
+        "Predicate",
+        "Consumer",
+        "Function"
+      ],
+      "answer": 1,
+      "explanation": "Predicate<T>.test(T)."
+    },
+    {
+      "question": "Which functional interface takes no arguments and returns a value?",
+      "options": [
+        "Runnable",
+        "Consumer",
+        "Function",
+        "Supplier"
+      ],
+      "answer": 3,
+      "explanation": "Supplier<T>.get()."
+    },
+    {
+      "question": "When are intermediate stream operations like filter and map executed?",
+      "options": [
+        "Immediately",
+        "Never",
+        "Lazily, when a terminal operation runs",
+        "At compile time"
+      ],
+      "answer": 2,
+      "explanation": "Streams are lazy."
+    },
+    {
+      "question": "Can a stream be reused after a terminal operation?",
+      "options": [
+        "Yes",
+        "Only parallel streams",
+        "No, it throws IllegalStateException",
+        "Only once more"
+      ],
+      "answer": 2,
+      "explanation": "Create a new stream."
+    },
+    {
+      "question": "What does flatMap do?",
+      "options": [
+        "Maps each element to a stream and flattens the results into one stream",
+        "Same as map",
+        "Sorts",
+        "Filters elements"
+      ],
+      "answer": 0,
+      "explanation": "e.g. a list of lists into one stream."
+    },
+    {
+      "question": "Which collector groups elements by a key?",
+      "options": [
+        "Collectors.counting() alone",
+        "Collectors.toList()",
+        "Collectors.groupingBy()",
+        "Collectors.joining()"
+      ],
+      "answer": 2,
+      "explanation": "It returns a Map<K, List<T>>."
+    },
+    {
+      "question": "What is Optional for?",
+      "options": [
+        "Threading",
+        "Representing a value that may be absent, avoiding null",
+        "Faster code",
+        "Serialization"
+      ],
+      "answer": 1,
+      "explanation": "Use orElse, map and ifPresent."
+    },
+    {
+      "question": "What does `String::length` represent?",
+      "options": [
+        "A static call",
+        "A lambda body",
+        "A field",
+        "A method reference"
+      ],
+      "answer": 3,
+      "explanation": "Shorthand for s -> s.length()."
+    },
+    {
+      "question": "Which new date-time API arrived in Java 8?",
+      "options": [
+        "java.time (LocalDate, LocalDateTime)",
+        "Calendar",
+        "java.sql.Date",
+        "java.util.Date"
+      ],
+      "answer": 0,
+      "explanation": "It is immutable and thread-safe."
+    }
+  ],
+  "multithreading-thread-lifecycle-thread-vs-runnable-start-vs-run": [
+    {
+      "question": "What is the difference between start() and run()?",
+      "options": [
+        "None",
+        "run() creates a thread",
+        "start() is deprecated",
+        "start() creates a new thread that calls run(); calling run() directly runs on the current thread"
+      ],
+      "answer": 3,
+      "explanation": "Always call start() to get concurrency."
+    },
+    {
+      "question": "Why is implementing Runnable usually preferred over extending Thread?",
+      "options": [
+        "Your class can still extend another class, and the task is separated from the thread",
+        "Thread is deprecated",
+        "Runnable has more methods",
+        "It is faster"
+      ],
+      "answer": 0,
+      "explanation": "Java has single class inheritance."
+    },
+    {
+      "question": "Which is NOT a Java thread state?",
+      "options": [
+        "SLEEPING",
+        "TERMINATED",
+        "RUNNABLE",
+        "NEW"
+      ],
+      "answer": 0,
+      "explanation": "Sleeping threads are TIMED_WAITING."
+    },
+    {
+      "question": "What happens if you call start() twice on the same thread?",
+      "options": [
+        "IllegalThreadStateException",
+        "It runs twice",
+        "Nothing",
+        "It restarts"
+      ],
+      "answer": 0,
+      "explanation": "A thread can be started only once."
+    },
+    {
+      "question": "What does `t.join()` do?",
+      "options": [
+        "Starts t",
+        "Makes the current thread wait until t finishes",
+        "Merges two threads",
+        "Kills t"
+      ],
+      "answer": 1,
+      "explanation": "join waits for completion."
+    },
+    {
+      "question": "What is a daemon thread?",
+      "options": [
+        "A thread that never ends",
+        "A background thread that does not keep the JVM alive",
+        "A high-priority thread",
+        "The main thread"
+      ],
+      "answer": 1,
+      "explanation": "GC threads are daemons."
+    },
+    {
+      "question": "Are thread priorities guaranteed to control scheduling?",
+      "options": [
+        "Yes",
+        "Only on Windows",
+        "Only for daemons",
+        "No, they are hints to the OS scheduler"
+      ],
+      "answer": 3,
+      "explanation": "Behaviour is platform-dependent."
+    },
+    {
+      "question": "What state is a thread in while waiting to acquire a synchronized lock?",
+      "options": [
+        "BLOCKED",
+        "NEW",
+        "WAITING",
+        "TERMINATED"
+      ],
+      "answer": 0,
+      "explanation": "WAITING is for wait()/join() without a timeout."
+    },
+    {
+      "question": "Which method pauses the current thread for a time?",
+      "options": [
+        "join()",
+        "wait(ms)",
+        "yield() always",
+        "Thread.sleep(ms)"
+      ],
+      "answer": 3,
+      "explanation": "sleep does not release locks."
+    },
+    {
+      "question": "How can a thread be created with a lambda?",
+      "options": [
+        "Thread.lambda(work)",
+        "Thread.run(work)",
+        "new Thread(() -> work()).start()",
+        "new Runnable(work)"
+      ],
+      "answer": 2,
+      "explanation": "Runnable is a functional interface."
+    }
+  ],
+  "thread-synchronization-synchronized-wait-notify-volatile-and-deadlock": [
+    {
+      "question": "Why is `count++` unsafe across threads?",
+      "options": [
+        "It is slow",
+        "It is a read-modify-write, not atomic, so updates can be lost",
+        "It throws",
+        "It is safe"
+      ],
+      "answer": 1,
+      "explanation": "This is a race condition."
+    },
+    {
+      "question": "What does a synchronized method lock on?",
+      "options": [
+        "The object (this) for instance methods; the Class object for static methods",
+        "A global lock",
+        "Nothing",
+        "The class always"
+      ],
+      "answer": 0,
+      "explanation": "Only one thread at a time can hold that monitor."
+    },
+    {
+      "question": "What does wait() do?",
+      "options": [
+        "Sleeps without releasing the lock",
+        "Kills the thread",
+        "Releases the lock and waits until notified",
+        "Busy-waits"
+      ],
+      "answer": 2,
+      "explanation": "It must be called while holding the lock."
+    },
+    {
+      "question": "What is the key difference between sleep() and wait()?",
+      "options": [
+        "sleep releases the lock",
+        "wait is static",
+        "None",
+        "wait releases the lock; sleep does not"
+      ],
+      "answer": 3,
+      "explanation": "sleep is a Thread method; wait is an Object method."
+    },
+    {
+      "question": "Why should wait() be called in a while loop?",
+      "options": [
+        "To recheck the condition after spurious wakeups or competing threads",
+        "It is faster",
+        "Required syntax",
+        "Style"
+      ],
+      "answer": 0,
+      "explanation": "while (!condition) wait();"
+    },
+    {
+      "question": "What does volatile guarantee?",
+      "options": [
+        "Visibility of writes to other threads (no stale cached values)",
+        "Mutual exclusion",
+        "Faster access",
+        "Atomicity"
+      ],
+      "answer": 0,
+      "explanation": "volatile count++ is still not atomic."
+    },
+    {
+      "question": "What is a deadlock?",
+      "options": [
+        "A slow thread",
+        "A daemon thread",
+        "A crashed thread",
+        "Threads waiting forever for locks held by each other"
+      ],
+      "answer": 3,
+      "explanation": "A circular wait."
+    },
+    {
+      "question": "What is a simple way to prevent deadlock?",
+      "options": [
+        "Always acquire locks in the same global order",
+        "Use sleep",
+        "More threads",
+        "Use volatile"
+      ],
+      "answer": 0,
+      "explanation": "This breaks the circular-wait condition."
+    },
+    {
+      "question": "Are Java's intrinsic locks reentrant?",
+      "options": [
+        "Only in Java 8",
+        "No",
+        "Only static locks",
+        "Yes, a thread can re-acquire a lock it already holds"
+      ],
+      "answer": 3,
+      "explanation": "Recursion in synchronized methods works."
+    },
+    {
+      "question": "What happens if notify() is called without holding the lock?",
+      "options": [
+        "Deadlock",
+        "Nothing",
+        "It works",
+        "IllegalMonitorStateException"
+      ],
+      "answer": 3,
+      "explanation": "wait/notify require owning the monitor."
+    }
+  ],
+  "concurrency-utilities-executors-callable-future-locks-and-atomics": [
+    {
+      "question": "What is the benefit of a thread pool (ExecutorService)?",
+      "options": [
+        "Reusing threads, avoiding the cost of creating one per task",
+        "Faster CPU",
+        "No synchronization needed",
+        "Unlimited threads"
+      ],
+      "answer": 0,
+      "explanation": "Executors.newFixedThreadPool(n)."
+    },
+    {
+      "question": "How does Callable differ from Runnable?",
+      "options": [
+        "No difference",
+        "Runnable returns a value",
+        "Callable returns a value and can throw checked exceptions",
+        "Callable cannot be submitted"
+      ],
+      "answer": 2,
+      "explanation": "call() versus run()."
+    },
+    {
+      "question": "What does `future.get()` do?",
+      "options": [
+        "Blocks until the result is available",
+        "Starts the task",
+        "Cancels the task",
+        "Returns immediately with null"
+      ],
+      "answer": 0,
+      "explanation": "There is also a timeout version."
+    },
+    {
+      "question": "What must you do when you are finished with an ExecutorService?",
+      "options": [
+        "Nothing",
+        "Call shutdown()",
+        "Call System.exit",
+        "Call join()"
+      ],
+      "answer": 1,
+      "explanation": "Otherwise non-daemon threads keep the JVM alive."
+    },
+    {
+      "question": "How do atomic classes like AtomicInteger work?",
+      "options": [
+        "With synchronized",
+        "With volatile only",
+        "With sleep",
+        "With lock-free compare-and-swap (CAS)"
+      ],
+      "answer": 3,
+      "explanation": "incrementAndGet is atomic."
+    },
+    {
+      "question": "What does ReentrantLock offer beyond synchronized?",
+      "options": [
+        "tryLock, timeouts, fairness and multiple conditions",
+        "Automatic unlocking",
+        "Nothing",
+        "Faster always"
+      ],
+      "answer": 0,
+      "explanation": "Unlock it in a finally block."
+    },
+    {
+      "question": "What is CompletableFuture used for?",
+      "options": [
+        "Composing asynchronous steps with thenApply, thenCombine and so on",
+        "Locking",
+        "Synchronous calls",
+        "Serialization"
+      ],
+      "answer": 0,
+      "explanation": "It is non-blocking."
+    },
+    {
+      "question": "Which structure is best for producer-consumer?",
+      "options": [
+        "TreeSet",
+        "ArrayList",
+        "HashMap",
+        "BlockingQueue"
+      ],
+      "answer": 3,
+      "explanation": "put blocks when full; take blocks when empty."
+    },
+    {
+      "question": "What does CountDownLatch do?",
+      "options": [
+        "Lets threads wait until a count reaches zero",
+        "Limits concurrent threads",
+        "Schedules tasks",
+        "Locks a map"
+      ],
+      "answer": 0,
+      "explanation": "Semaphore limits concurrent access."
+    },
+    {
+      "question": "Where should `lock.unlock()` go?",
+      "options": [
+        "In catch only",
+        "In a finally block",
+        "It is not needed",
+        "At the start"
+      ],
+      "answer": 1,
+      "explanation": "Ensures release even on exceptions."
+    }
+  ],
+  "java-i-o-byte-streams-character-streams-files-and-scanner": [
+    {
+      "question": "Which streams are used for binary data?",
+      "options": [
+        "PrintWriter",
+        "InputStream/OutputStream",
+        "Scanner",
+        "Reader/Writer"
+      ],
+      "answer": 1,
+      "explanation": "Character streams handle text."
+    },
+    {
+      "question": "What does BufferedReader.readLine() return at the end of the stream?",
+      "options": [
+        "-1",
+        "\"\"",
+        "EOFException",
+        "null"
+      ],
+      "answer": 3,
+      "explanation": "read() returns -1."
+    },
+    {
+      "question": "Why wrap a FileReader in a BufferedReader?",
+      "options": [
+        "Required",
+        "Compression",
+        "Buffering reduces system calls and adds readLine()",
+        "Encryption"
+      ],
+      "answer": 2,
+      "explanation": "It is the decorator pattern."
+    },
+    {
+      "question": "Which design pattern does stream chaining follow?",
+      "options": [
+        "Singleton",
+        "Decorator",
+        "Factory",
+        "Observer"
+      ],
+      "answer": 1,
+      "explanation": "Each wrapper adds behaviour."
+    },
+    {
+      "question": "Which class conveniently parses tokens such as ints from input?",
+      "options": [
+        "DataOutputStream",
+        "FileWriter",
+        "BufferedInputStream",
+        "Scanner"
+      ],
+      "answer": 3,
+      "explanation": "nextInt(), nextLine() and so on."
+    },
+    {
+      "question": "What is the recommended way to ensure streams are closed?",
+      "options": [
+        "Call close() at the end",
+        "System.exit",
+        "Let GC do it",
+        "try-with-resources"
+      ],
+      "answer": 3,
+      "explanation": "Resources close even if exceptions occur."
+    },
+    {
+      "question": "Which class converts a byte stream into a character stream?",
+      "options": [
+        "FileInputStream",
+        "BufferedWriter",
+        "InputStreamReader",
+        "PrintStream"
+      ],
+      "answer": 2,
+      "explanation": "It is a bridge with a charset."
+    },
+    {
+      "question": "What does `new FileWriter(\"a.txt\", true)` do?",
+      "options": [
+        "Overwrites the file",
+        "Reads it",
+        "Deletes it",
+        "Opens the file in append mode"
+      ],
+      "answer": 3,
+      "explanation": "The second argument means append."
+    },
+    {
+      "question": "Which NIO method reads all lines of a file into a List?",
+      "options": [
+        "Scanner.all()",
+        "File.lines()",
+        "Files.readAllLines(path)",
+        "Paths.read()"
+      ],
+      "answer": 2,
+      "explanation": "java.nio.file.Files."
+    },
+    {
+      "question": "What is System.in?",
+      "options": [
+        "A Reader",
+        "A file",
+        "A Scanner",
+        "An InputStream for standard input"
+      ],
+      "answer": 3,
+      "explanation": "Wrap it in Scanner or BufferedReader."
+    }
+  ],
+  "serialization-serializable-transient-and-serialversionuid": [
+    {
+      "question": "What is serialization?",
+      "options": [
+        "Encrypting objects",
+        "Converting an object into a byte stream",
+        "Copying objects in memory",
+        "Sorting objects"
+      ],
+      "answer": 1,
+      "explanation": "Deserialization reverses it."
+    },
+    {
+      "question": "Which interface makes a class serializable?",
+      "options": [
+        "Externalizable only",
+        "Serializable",
+        "Comparable",
+        "Cloneable"
+      ],
+      "answer": 1,
+      "explanation": "It is a marker interface with no methods."
+    },
+    {
+      "question": "Which fields are NOT serialized?",
+      "options": [
+        "public fields",
+        "private fields",
+        "transient and static fields",
+        "final fields"
+      ],
+      "answer": 2,
+      "explanation": "transient marks fields to skip."
+    },
+    {
+      "question": "What is serialVersionUID for?",
+      "options": [
+        "Version control: checking that sender and receiver classes are compatible",
+        "Encryption",
+        "Hash codes",
+        "Thread safety"
+      ],
+      "answer": 0,
+      "explanation": "A mismatch throws InvalidClassException."
+    },
+    {
+      "question": "Which class writes objects to a stream?",
+      "options": [
+        "ObjectInputStream",
+        "DataOutputStream",
+        "PrintWriter",
+        "ObjectOutputStream"
+      ],
+      "answer": 3,
+      "explanation": "writeObject(obj)."
+    },
+    {
+      "question": "Is the class constructor run during deserialization of a Serializable class?",
+      "options": [
+        "No (only the first non-serializable superclass's no-arg constructor runs)",
+        "Yes",
+        "Always the default one",
+        "Twice"
+      ],
+      "answer": 0,
+      "explanation": "Fields are restored from the stream."
+    },
+    {
+      "question": "What happens if a serializable object refers to a non-serializable object?",
+      "options": [
+        "It is skipped",
+        "Nothing",
+        "It is set to null",
+        "NotSerializableException"
+      ],
+      "answer": 3,
+      "explanation": "Mark the field transient or make the class serializable."
+    },
+    {
+      "question": "What value does a transient int field have after deserialization?",
+      "options": [
+        "0 (the default)",
+        "-1",
+        "Its old value",
+        "null"
+      ],
+      "answer": 0,
+      "explanation": "Skipped fields get default values."
+    },
+    {
+      "question": "What does Externalizable give you?",
+      "options": [
+        "Nothing",
+        "Full control over the serialized form through writeExternal and readExternal",
+        "Automatic encryption",
+        "Faster GC"
+      ],
+      "answer": 1,
+      "explanation": "It requires a public no-arg constructor."
+    },
+    {
+      "question": "Which methods can customize default serialization?",
+      "options": [
+        "finalize",
+        "toString",
+        "equals",
+        "Private writeObject and readObject methods"
+      ],
+      "answer": 3,
+      "explanation": "They are called by the serialization mechanism."
+    }
+  ],
+  "memory-management-and-garbage-collection": [
+    {
+      "question": "When is an object eligible for garbage collection?",
+      "options": [
+        "When it is unreachable from GC roots",
+        "After 1 second",
+        "When the method returns, always",
+        "When it is set to 0"
+      ],
+      "answer": 0,
+      "explanation": "Reachability is what matters."
+    },
+    {
+      "question": "What are \"islands of isolation\"?",
+      "options": [
+        "Static fields",
+        "Separate heaps",
+        "Groups of objects referring only to each other, unreachable from roots",
+        "Thread stacks"
+      ],
+      "answer": 2,
+      "explanation": "Java's GC collects them."
+    },
+    {
+      "question": "Where are new objects usually allocated?",
+      "options": [
+        "Old generation",
+        "Eden space in the young generation",
+        "Stack",
+        "Metaspace"
+      ],
+      "answer": 1,
+      "explanation": "Survivors are promoted over time."
+    },
+    {
+      "question": "What is a minor GC?",
+      "options": [
+        "GC of the old generation",
+        "Metaspace cleanup",
+        "GC of the young generation",
+        "Full GC"
+      ],
+      "answer": 2,
+      "explanation": "It is frequent and fast."
+    },
+    {
+      "question": "What does System.gc() do?",
+      "options": [
+        "Forces GC immediately",
+        "Clears the stack",
+        "Stops threads forever",
+        "Requests GC; the JVM may ignore it"
+      ],
+      "answer": 3,
+      "explanation": "There is no guarantee."
+    },
+    {
+      "question": "Which is the default garbage collector in modern Java (9+)?",
+      "options": [
+        "G1",
+        "Parallel only",
+        "CMS",
+        "Serial"
+      ],
+      "answer": 0,
+      "explanation": "Garbage-First."
+    },
+    {
+      "question": "How can a memory leak happen in Java despite GC?",
+      "options": [
+        "It cannot",
+        "Using final",
+        "Too many threads",
+        "Objects still referenced unnecessarily, e.g. growing static collections"
+      ],
+      "answer": 3,
+      "explanation": "GC only frees unreachable objects."
+    },
+    {
+      "question": "What is special about a WeakReference?",
+      "options": [
+        "It is faster",
+        "It prevents GC",
+        "Its referent can be collected when only weak references remain",
+        "It is a primitive"
+      ],
+      "answer": 2,
+      "explanation": "Used in WeakHashMap and caches."
+    },
+    {
+      "question": "Is finalize() recommended?",
+      "options": [
+        "Only for files",
+        "No, it is deprecated and unpredictable",
+        "Yes",
+        "Only in Java 8"
+      ],
+      "answer": 1,
+      "explanation": "Use try-with-resources or Cleaner."
+    },
+    {
+      "question": "Which error indicates the heap is exhausted?",
+      "options": [
+        "OutOfMemoryError",
+        "InternalError",
+        "NullPointerException",
+        "StackOverflowError"
+      ],
+      "answer": 0,
+      "explanation": "Raise -Xmx or fix the leak."
+    }
+  ],
+  "applets-life-cycle-and-applet-vs-application": [
+    {
+      "question": "What is the order of applet life-cycle methods?",
+      "options": [
+        "start, init, paint, destroy",
+        "init, start, paint, stop, destroy",
+        "paint, init, stop",
+        "main, init, run"
+      ],
+      "answer": 1,
+      "explanation": "init and destroy run once."
+    },
+    {
+      "question": "Does an applet have a main() method?",
+      "options": [
+        "Only for testing",
+        "Only signed applets",
+        "Yes",
+        "No, the browser or viewer drives it"
+      ],
+      "answer": 3,
+      "explanation": "Its life-cycle methods are called by the container."
+    },
+    {
+      "question": "How many times is init() called?",
+      "options": [
+        "Twice",
+        "Every time the page is visited",
+        "Once",
+        "On every repaint"
+      ],
+      "answer": 2,
+      "explanation": "start/stop may run many times."
+    },
+    {
+      "question": "What does repaint() do?",
+      "options": [
+        "Clears the screen permanently",
+        "Draws immediately",
+        "Requests a redraw, which leads to update() and paint()",
+        "Restarts the applet"
+      ],
+      "answer": 2,
+      "explanation": "Painting happens asynchronously."
+    },
+    {
+      "question": "Why do applets run in a sandbox?",
+      "options": [
+        "For security: untrusted code cannot access local files or the network freely",
+        "To save memory",
+        "Speed",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "Signed applets could get more permissions."
+    },
+    {
+      "question": "What is the status of applets in modern Java?",
+      "options": [
+        "Replaced by servlets",
+        "Deprecated since Java 9 and removed later",
+        "Recommended",
+        "Required for GUIs"
+      ],
+      "answer": 1,
+      "explanation": "Browsers dropped plugin support."
+    },
+    {
+      "question": "Which method draws on an applet?",
+      "options": [
+        "render()",
+        "show()",
+        "paint(Graphics g)",
+        "draw()"
+      ],
+      "answer": 2,
+      "explanation": "Inherited from Component."
+    },
+    {
+      "question": "When is stop() called?",
+      "options": [
+        "Never",
+        "When the user leaves the page or the applet is no longer visible",
+        "After paint",
+        "At init"
+      ],
+      "answer": 1,
+      "explanation": "Pause animations here."
+    },
+    {
+      "question": "Which HTML tag historically embedded applets?",
+      "options": [
+        "<script>",
+        "<java>",
+        "<embed-java>",
+        "<applet> (later <object>)"
+      ],
+      "answer": 3,
+      "explanation": "The applet tag is obsolete."
+    },
+    {
+      "question": "What is a key difference between an applet and an application?",
+      "options": [
+        "No difference",
+        "Applets run inside a browser/viewer with restrictions; applications run standalone with main()",
+        "Applications have no main",
+        "Applets are faster"
+      ],
+      "answer": 1,
+      "explanation": "Applications have full access to the system."
+    }
+  ],
+  "awt-components-containers-and-layout-managers": [
+    {
+      "question": "What is the default layout of a Frame?",
+      "options": [
+        "FlowLayout",
+        "GridLayout",
+        "BorderLayout",
+        "CardLayout"
+      ],
+      "answer": 2,
+      "explanation": "Five regions: North, South, East, West, Center."
+    },
+    {
+      "question": "What is the default layout of a Panel?",
+      "options": [
+        "FlowLayout",
+        "BorderLayout",
+        "null",
+        "GridLayout"
+      ],
+      "answer": 0,
+      "explanation": "Components are placed left to right."
+    },
+    {
+      "question": "Which layout arranges components in a grid of equal-sized cells?",
+      "options": [
+        "BoxLayout",
+        "BorderLayout",
+        "GridLayout",
+        "FlowLayout"
+      ],
+      "answer": 2,
+      "explanation": "new GridLayout(rows, cols)."
+    },
+    {
+      "question": "Which layout shows one component at a time, like a deck of cards?",
+      "options": [
+        "GridLayout",
+        "BorderLayout",
+        "FlowLayout",
+        "CardLayout"
+      ],
+      "answer": 3,
+      "explanation": "Useful for wizards."
+    },
+    {
+      "question": "What is the parent of Container in the AWT hierarchy?",
+      "options": [
+        "Component",
+        "Frame",
+        "Panel",
+        "Window"
+      ],
+      "answer": 0,
+      "explanation": "Component → Container → Panel/Window → Frame."
+    },
+    {
+      "question": "Why are AWT components called heavyweight?",
+      "options": [
+        "They are slow to load",
+        "They use more threads",
+        "They are large",
+        "They use native OS peer components"
+      ],
+      "answer": 3,
+      "explanation": "Swing components are lightweight (drawn in Java)."
+    },
+    {
+      "question": "Which method should be overridden to draw custom graphics?",
+      "options": [
+        "init()",
+        "draw()",
+        "paint(Graphics g)",
+        "show()"
+      ],
+      "answer": 2,
+      "explanation": "Request redraws with repaint()."
+    },
+    {
+      "question": "Which component provides a single-line text input?",
+      "options": [
+        "Canvas",
+        "Label",
+        "TextArea",
+        "TextField"
+      ],
+      "answer": 3,
+      "explanation": "TextArea is multi-line."
+    },
+    {
+      "question": "What is a Container?",
+      "options": [
+        "A layout",
+        "A component that cannot hold others",
+        "An event",
+        "A component that can hold other components"
+      ],
+      "answer": 3,
+      "explanation": "e.g. Panel, Frame."
+    },
+    {
+      "question": "What does Swing add over AWT?",
+      "options": [
+        "No events",
+        "Lightweight components and a pluggable look and feel",
+        "Native widgets only",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "JButton, JFrame and so on."
+    }
+  ],
+  "event-handling-the-delegation-event-model-listeners-and-adapters": [
+    {
+      "question": "What are the three parts of the delegation event model?",
+      "options": [
+        "Thread, lock, monitor",
+        "Class, object, method",
+        "Frame, panel, button",
+        "Event source, event object, listener"
+      ],
+      "answer": 3,
+      "explanation": "Sources notify registered listeners."
+    },
+    {
+      "question": "How does a listener register with a button?",
+      "options": [
+        "button.addActionListener(l)",
+        "button.listen(l)",
+        "button.register(l)",
+        "l.add(button)"
+      ],
+      "answer": 0,
+      "explanation": "addXxxListener methods."
+    },
+    {
+      "question": "Which event does clicking a Button generate?",
+      "options": [
+        "MouseEvent only",
+        "KeyEvent",
+        "ActionEvent",
+        "ItemEvent"
+      ],
+      "answer": 2,
+      "explanation": "ActionListener.actionPerformed."
+    },
+    {
+      "question": "What is an adapter class?",
+      "options": [
+        "A layout manager",
+        "A listener with all methods abstract",
+        "A class with empty implementations of a listener interface's methods",
+        "An event source"
+      ],
+      "answer": 2,
+      "explanation": "Override only what you need."
+    },
+    {
+      "question": "Why use MouseAdapter instead of MouseListener?",
+      "options": [
+        "More events",
+        "You avoid implementing all five MouseListener methods",
+        "Faster",
+        "Required"
+      ],
+      "answer": 1,
+      "explanation": "Extend it and override one method."
+    },
+    {
+      "question": "Which listener handles a window closing?",
+      "options": [
+        "ItemListener",
+        "KeyListener",
+        "ActionListener",
+        "WindowListener (or WindowAdapter)"
+      ],
+      "answer": 3,
+      "explanation": "windowClosing method."
+    },
+    {
+      "question": "Which event does selecting a checkbox generate?",
+      "options": [
+        "ItemEvent",
+        "ActionEvent",
+        "FocusEvent",
+        "TextEvent"
+      ],
+      "answer": 0,
+      "explanation": "ItemListener.itemStateChanged."
+    },
+    {
+      "question": "What was the main problem with the older Java 1.0 event model?",
+      "options": [
+        "It was thread-safe",
+        "No events",
+        "Events propagated up the containment hierarchy, which was inefficient",
+        "Too many listeners"
+      ],
+      "answer": 2,
+      "explanation": "The delegation model sends events only to registered listeners."
+    },
+    {
+      "question": "Which listener interface handles key presses?",
+      "options": [
+        "ActionListener",
+        "TextListener",
+        "KeyListener",
+        "InputListener"
+      ],
+      "answer": 2,
+      "explanation": "keyPressed, keyReleased, keyTyped."
+    },
+    {
+      "question": "Can a lambda be used as an ActionListener?",
+      "options": [
+        "No",
+        "Only for buttons",
+        "Only in applets",
+        "Yes, it is a functional interface"
+      ],
+      "answer": 3,
+      "explanation": "button.addActionListener(e -> ...)."
+    }
+  ],
+  "networking-in-java-inetaddress-url-tcp-sockets-and-udp-datagrams": [
+    {
+      "question": "Which class represents an IP address?",
+      "options": [
+        "URL",
+        "Port",
+        "Socket",
+        "InetAddress"
+      ],
+      "answer": 3,
+      "explanation": "InetAddress.getByName does DNS lookups."
+    },
+    {
+      "question": "What does `serverSocket.accept()` return?",
+      "options": [
+        "A Socket connected to the client",
+        "An InetAddress",
+        "A URL",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "It blocks until a client connects."
+    },
+    {
+      "question": "Which classes are used for UDP?",
+      "options": [
+        "URL and URLConnection",
+        "Socket and ServerSocket",
+        "HttpClient only",
+        "DatagramSocket and DatagramPacket"
+      ],
+      "answer": 3,
+      "explanation": "UDP is connectionless."
+    },
+    {
+      "question": "Which protocol guarantees ordered, reliable delivery?",
+      "options": [
+        "ICMP",
+        "IP",
+        "UDP",
+        "TCP"
+      ],
+      "answer": 3,
+      "explanation": "Java's Socket uses TCP."
+    },
+    {
+      "question": "How does a server handle multiple clients concurrently?",
+      "options": [
+        "UDP only",
+        "A new thread (or pool task) per accepted connection",
+        "Several ServerSockets on the same port",
+        "It cannot"
+      ],
+      "answer": 1,
+      "explanation": "accept() in a loop."
+    },
+    {
+      "question": "How are data exchanged over a TCP Socket?",
+      "options": [
+        "Through URLs",
+        "Through its input and output streams",
+        "Through files",
+        "Through packets manually"
+      ],
+      "answer": 1,
+      "explanation": "getInputStream / getOutputStream."
+    },
+    {
+      "question": "Which class reads the content of a web resource?",
+      "options": [
+        "DatagramPacket",
+        "ServerSocket",
+        "URL / URLConnection",
+        "InetAddress"
+      ],
+      "answer": 2,
+      "explanation": "url.openStream()."
+    },
+    {
+      "question": "What is the main advantage of UDP?",
+      "options": [
+        "Security",
+        "Ordering",
+        "Low overhead and latency",
+        "Reliability"
+      ],
+      "answer": 2,
+      "explanation": "Used for streaming and DNS."
+    },
+    {
+      "question": "What does a port number identify?",
+      "options": [
+        "A protocol",
+        "A network",
+        "A computer",
+        "A specific process or service on a host"
+      ],
+      "answer": 3,
+      "explanation": "e.g. 80 for HTTP."
+    },
+    {
+      "question": "What does a proxy server do?",
+      "options": [
+        "Acts as an intermediary between clients and other servers",
+        "Stores passwords",
+        "Compiles code",
+        "Speeds up the CPU"
+      ],
+      "answer": 0,
+      "explanation": "Used for caching, filtering and anonymity."
+    }
+  ],
+  "jdbc-drivers-connection-statement-preparedstatement-and-transactions": [
+    {
+      "question": "Which JDBC driver type is pure Java and talks directly to the database?",
+      "options": [
+        "Type 4",
+        "Type 3",
+        "Type 2",
+        "Type 1"
+      ],
+      "answer": 0,
+      "explanation": "The thin driver is the modern standard."
+    },
+    {
+      "question": "Which method obtains a database connection?",
+      "options": [
+        "Connection.open()",
+        "Database.connect()",
+        "DriverManager.getConnection(url, user, pass)",
+        "new Connection()"
+      ],
+      "answer": 2,
+      "explanation": "A DataSource is another option."
+    },
+    {
+      "question": "Why prefer PreparedStatement over Statement?",
+      "options": [
+        "It is shorter",
+        "Precompiled SQL, better performance and protection from SQL injection",
+        "It returns more rows",
+        "It works without a connection"
+      ],
+      "answer": 1,
+      "explanation": "Parameters are bound safely with ?."
+    },
+    {
+      "question": "Which method runs a SELECT query?",
+      "options": [
+        "runQuery()",
+        "executeQuery()",
+        "execute() only",
+        "executeUpdate()"
+      ],
+      "answer": 1,
+      "explanation": "It returns a ResultSet."
+    },
+    {
+      "question": "What does executeUpdate() return?",
+      "options": [
+        "true/false",
+        "A ResultSet",
+        "The number of affected rows",
+        "void"
+      ],
+      "answer": 2,
+      "explanation": "For INSERT, UPDATE, DELETE."
+    },
+    {
+      "question": "How do you start a manual transaction?",
+      "options": [
+        "Statement.begin()",
+        "begin()",
+        "conn.setAutoCommit(false)",
+        "conn.startTransaction()"
+      ],
+      "answer": 2,
+      "explanation": "Then commit() or rollback()."
+    },
+    {
+      "question": "Which interface calls stored procedures?",
+      "options": [
+        "PreparedStatement",
+        "CallableStatement",
+        "ResultSet",
+        "Statement"
+      ],
+      "answer": 1,
+      "explanation": "Uses the {call proc(?)} syntax."
+    },
+    {
+      "question": "How do you move to the next row of a ResultSet?",
+      "options": [
+        "rs.forward()",
+        "rs.row++",
+        "rs.next()",
+        "rs.move()"
+      ],
+      "answer": 2,
+      "explanation": "It returns false when there are no more rows."
+    },
+    {
+      "question": "Where do PreparedStatement parameter indices start?",
+      "options": [
+        "-1",
+        "Any",
+        "1",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "setString(1, value)."
+    },
+    {
+      "question": "What should be done with Connection, Statement and ResultSet after use?",
+      "options": [
+        "Set them to null only",
+        "Close them, ideally with try-with-resources",
+        "Serialize them",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "Connections are limited resources."
+    }
+  ],
+  "rmi-remote-method-invocation": [
+    {
+      "question": "What is RMI?",
+      "options": [
+        "A thread pool",
+        "Calling methods on objects in another JVM as if they were local",
+        "A database API",
+        "A GUI library"
+      ],
+      "answer": 1,
+      "explanation": "It is object-oriented RPC."
+    },
+    {
+      "question": "Which interface must a remote interface extend?",
+      "options": [
+        "Runnable",
+        "java.rmi.Remote",
+        "Serializable",
+        "Cloneable"
+      ],
+      "answer": 1,
+      "explanation": "It is a marker interface."
+    },
+    {
+      "question": "Which exception must remote methods declare?",
+      "options": [
+        "IOException",
+        "Exception only",
+        "RemoteException",
+        "SQLException"
+      ],
+      "answer": 2,
+      "explanation": "Network calls can fail."
+    },
+    {
+      "question": "What is a stub?",
+      "options": [
+        "A client-side proxy that marshals calls to the remote object",
+        "A thread",
+        "The server object",
+        "A database"
+      ],
+      "answer": 0,
+      "explanation": "The server side unmarshals them."
+    },
+    {
+      "question": "What is the default port of the RMI registry?",
+      "options": [
+        "8080",
+        "1099",
+        "80",
+        "443"
+      ],
+      "answer": 1,
+      "explanation": "Started with rmiregistry."
+    },
+    {
+      "question": "How are Serializable arguments passed in RMI?",
+      "options": [
+        "By copy (serialized)",
+        "Not at all",
+        "By reference",
+        "As stubs"
+      ],
+      "answer": 0,
+      "explanation": "Remote objects are passed as stubs instead."
+    },
+    {
+      "question": "Which class do remote implementations commonly extend?",
+      "options": [
+        "HttpServlet",
+        "Thread",
+        "UnicastRemoteObject",
+        "Applet"
+      ],
+      "answer": 2,
+      "explanation": "It exports the object."
+    },
+    {
+      "question": "What does the registry do?",
+      "options": [
+        "Stores data",
+        "Compiles stubs",
+        "Maps names to remote object references",
+        "Runs threads"
+      ],
+      "answer": 2,
+      "explanation": "Naming.rebind and Naming.lookup."
+    },
+    {
+      "question": "What is marshalling?",
+      "options": [
+        "Packaging method arguments for network transmission",
+        "Sorting",
+        "Encrypting",
+        "Loading classes"
+      ],
+      "answer": 0,
+      "explanation": "Unmarshalling unpacks them."
+    },
+    {
+      "question": "How does RMI differ from raw sockets?",
+      "options": [
+        "Sockets are higher level",
+        "RMI hides networking details behind method calls on objects",
+        "RMI uses UDP only",
+        "No difference"
+      ],
+      "answer": 1,
+      "explanation": "Sockets require manual protocols."
+    }
+  ],
+  "servlets-life-cycle-get-vs-post-and-httpservlet": [
+    {
+      "question": "What is the order of the servlet life cycle?",
+      "options": [
+        "start, run, stop",
+        "service, init, destroy",
+        "init (once), service (per request), destroy (once)",
+        "doGet, doPost, init"
+      ],
+      "answer": 2,
+      "explanation": "The container manages it."
+    },
+    {
+      "question": "How many instances of a servlet usually handle requests?",
+      "options": [
+        "One shared instance, with a thread per request",
+        "One per request",
+        "One per user",
+        "Two"
+      ],
+      "answer": 0,
+      "explanation": "So instance fields must be thread-safe."
+    },
+    {
+      "question": "Which method handles HTTP GET requests?",
+      "options": [
+        "doGet",
+        "doPost",
+        "service only",
+        "init"
+      ],
+      "answer": 0,
+      "explanation": "HttpServlet dispatches to doGet or doPost."
+    },
+    {
+      "question": "Where are GET parameters sent?",
+      "options": [
+        "In the request body",
+        "In headers only",
+        "In the URL query string",
+        "In cookies only"
+      ],
+      "answer": 2,
+      "explanation": "POST sends them in the body."
+    },
+    {
+      "question": "Which HTTP method should be idempotent?",
+      "options": [
+        "GET",
+        "Neither",
+        "Both",
+        "POST"
+      ],
+      "answer": 0,
+      "explanation": "GET should not change server state."
+    },
+    {
+      "question": "What is the difference between forward and sendRedirect?",
+      "options": [
+        "forward changes the URL",
+        "sendRedirect is server-side",
+        "forward happens on the server within the same request; sendRedirect makes the browser send a new request",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "The URL changes only with redirect."
+    },
+    {
+      "question": "Which container is commonly used to run servlets?",
+      "options": [
+        "Nginx alone",
+        "Apache Tomcat",
+        "MySQL",
+        "Node.js"
+      ],
+      "answer": 1,
+      "explanation": "Tomcat is a servlet container."
+    },
+    {
+      "question": "Why are servlets more efficient than CGI?",
+      "options": [
+        "They cache HTML",
+        "They stay loaded and use threads, rather than a new process per request",
+        "They are not",
+        "They use C"
+      ],
+      "answer": 1,
+      "explanation": "CGI forks a process each time."
+    },
+    {
+      "question": "Which object reads request parameters?",
+      "options": [
+        "Session",
+        "HttpServletResponse",
+        "ServletConfig",
+        "HttpServletRequest (getParameter)"
+      ],
+      "answer": 3,
+      "explanation": "request.getParameter(\"name\")."
+    },
+    {
+      "question": "When is destroy() called?",
+      "options": [
+        "Never",
+        "After each request",
+        "At init",
+        "When the container unloads the servlet"
+      ],
+      "answer": 3,
+      "explanation": "Release resources there."
+    }
+  ],
+  "session-tracking-cookies-httpsession-url-rewriting-and-hidden-fields": [
+    {
+      "question": "Why is session tracking needed?",
+      "options": [
+        "HTTP is stateless, so requests must be linked to the same user",
+        "For security only",
+        "HTTP is stateful",
+        "For speed"
+      ],
+      "answer": 0,
+      "explanation": "Each request is independent."
+    },
+    {
+      "question": "Where is cookie data stored?",
+      "options": [
+        "In the database",
+        "On the server",
+        "In the browser (client)",
+        "In the URL"
+      ],
+      "answer": 2,
+      "explanation": "It is sent back with each request."
+    },
+    {
+      "question": "Where is HttpSession data stored?",
+      "options": [
+        "In the browser",
+        "In the URL",
+        "In hidden fields",
+        "On the server"
+      ],
+      "answer": 3,
+      "explanation": "The client holds only a session ID."
+    },
+    {
+      "question": "What is the default session-ID cookie name in Java EE?",
+      "options": [
+        "SID",
+        "SESSIONID",
+        "PHPSESSID",
+        "JSESSIONID"
+      ],
+      "answer": 3,
+      "explanation": "Containers set it automatically."
+    },
+    {
+      "question": "What is URL rewriting?",
+      "options": [
+        "Changing domains",
+        "Encrypting URLs",
+        "Redirecting",
+        "Appending the session ID to URLs when cookies are disabled"
+      ],
+      "answer": 3,
+      "explanation": "response.encodeURL(url)."
+    },
+    {
+      "question": "What are hidden form fields?",
+      "options": [
+        "Invisible CSS",
+        "Cookies",
+        "<input type=\"hidden\"> values sent with form submissions",
+        "Headers"
+      ],
+      "answer": 2,
+      "explanation": "They work only with forms."
+    },
+    {
+      "question": "How do you obtain the current session?",
+      "options": [
+        "response.getSession()",
+        "new HttpSession()",
+        "Session.get()",
+        "request.getSession()"
+      ],
+      "answer": 3,
+      "explanation": "It creates one if needed."
+    },
+    {
+      "question": "How do you end a session explicitly?",
+      "options": [
+        "session.end()",
+        "session.invalidate()",
+        "session.close()",
+        "session = null"
+      ],
+      "answer": 1,
+      "explanation": "Sessions also time out after inactivity."
+    },
+    {
+      "question": "What is a drawback of cookies?",
+      "options": [
+        "Users can disable or tamper with them, and they have size limits",
+        "Unlimited size",
+        "They are server-side",
+        "They are slow"
+      ],
+      "answer": 0,
+      "explanation": "Never store secrets in plain cookies."
+    },
+    {
+      "question": "Which method stores an attribute in a session?",
+      "options": [
+        "session.store()",
+        "session.setAttribute(name, value)",
+        "session.put()",
+        "session.add()"
+      ],
+      "answer": 1,
+      "explanation": "getAttribute reads it back."
+    }
+  ],
+  "javabeans-properties-conventions-and-introspection": [
+    {
+      "question": "What constructor must a JavaBean have?",
+      "options": [
+        "None",
+        "A public no-argument constructor",
+        "A private constructor",
+        "A constructor with all fields"
+      ],
+      "answer": 1,
+      "explanation": "Tools must be able to instantiate it."
+    },
+    {
+      "question": "What is the getter name for a boolean property `active`?",
+      "options": [
+        "active()",
+        "getActive only",
+        "isActive (getActive is also allowed)",
+        "hasActive"
+      ],
+      "answer": 2,
+      "explanation": "is is the boolean convention."
+    },
+    {
+      "question": "Why do beans usually implement Serializable?",
+      "options": [
+        "Threading",
+        "So their state can be saved and restored",
+        "Speed",
+        "Required by the compiler"
+      ],
+      "answer": 1,
+      "explanation": "e.g. session storage."
+    },
+    {
+      "question": "How do builder tools discover bean properties?",
+      "options": [
+        "XML only",
+        "Comments",
+        "Introspection based on get/set naming conventions",
+        "Annotations only"
+      ],
+      "answer": 2,
+      "explanation": "java.beans.Introspector."
+    },
+    {
+      "question": "What is a bound property?",
+      "options": [
+        "An indexed array",
+        "A property that fires a PropertyChangeEvent when it changes",
+        "A final field",
+        "A private field"
+      ],
+      "answer": 1,
+      "explanation": "Listeners are notified."
+    },
+    {
+      "question": "What is a constrained property?",
+      "options": [
+        "A read-only property",
+        "A transient field",
+        "A property whose changes listeners can veto",
+        "A static property"
+      ],
+      "answer": 2,
+      "explanation": "They use VetoableChangeListener."
+    },
+    {
+      "question": "What is an indexed property?",
+      "options": [
+        "A map",
+        "A sorted property",
+        "An array-valued property with indexed getters and setters",
+        "A key"
+      ],
+      "answer": 2,
+      "explanation": "getItem(int i)."
+    },
+    {
+      "question": "Should bean fields be public?",
+      "options": [
+        "No, private with public getters and setters",
+        "It does not matter",
+        "Yes",
+        "Protected only"
+      ],
+      "answer": 0,
+      "explanation": "Encapsulation."
+    },
+    {
+      "question": "What was the BeanBox?",
+      "options": [
+        "A database",
+        "A compiler",
+        "A test container for JavaBeans in the BDK",
+        "A browser"
+      ],
+      "answer": 2,
+      "explanation": "Used to try beans visually."
+    },
+    {
+      "question": "Where do JavaBean conventions still matter today?",
+      "options": [
+        "Nowhere",
+        "Only AWT",
+        "JSP, Spring, JPA and JSON mapping libraries",
+        "Only applets"
+      ],
+      "answer": 2,
+      "explanation": "Frameworks rely on the naming."
+    }
+  ]
+}

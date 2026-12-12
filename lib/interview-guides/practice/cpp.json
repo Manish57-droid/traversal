@@ -558,5 +558,2581 @@
       "answer": 1,
       "explanation": "`a` stays 30 throughout. `p1` is reassigned to point to `b`. Then `*p2 = 50` updates `b` to 50. Since both `p1` and `p2` point to `b`, `*p1` and `*p2` both evaluate to 50."
     }
+  ],
+  "operators-increment-bitwise-ternary-sizeof-and-precedence": [
+    {
+      "question": "What is printed?\n```cpp\nint x = 5;\nint y = x++;\ncout << x << \" \" << y;\n```",
+      "options": [
+        "6 5",
+        "6 6",
+        "5 6",
+        "5 5"
+      ],
+      "answer": 0,
+      "explanation": "Postfix uses the old value (5) and then increments x to 6."
+    },
+    {
+      "question": "What is printed?\n```cpp\nint x = 5;\nint y = ++x;\ncout << x << \" \" << y;\n```",
+      "options": [
+        "6 6",
+        "6 5",
+        "5 6",
+        "5 5"
+      ],
+      "answer": 0,
+      "explanation": "Prefix increments first, then uses the new value."
+    },
+    {
+      "question": "Why is `i = i++ + ++i;` a bad idea?",
+      "options": [
+        "Modifying i twice without sequencing is undefined behaviour",
+        "It does not compile",
+        "It always gives 0",
+        "It is slow"
+      ],
+      "answer": 0,
+      "explanation": "Avoid modifying a variable more than once in an expression."
+    },
+    {
+      "question": "What does `(n & (n - 1)) == 0` test for positive n?",
+      "options": [
+        "n is zero",
+        "n is odd",
+        "n is a power of two",
+        "n is prime"
+      ],
+      "answer": 2,
+      "explanation": "A power of two has exactly one set bit."
+    },
+    {
+      "question": "Why are the outer parentheses needed in `(n & (n - 1)) == 0`?",
+      "options": [
+        "`&` is unary",
+        "To avoid overflow",
+        "Style only",
+        "`==` has higher precedence than `&`"
+      ],
+      "answer": 3,
+      "explanation": "Without them it parses as n & ((n - 1) == 0)."
+    },
+    {
+      "question": "When is `sizeof` evaluated for ordinary types?",
+      "options": [
+        "At compile time",
+        "Never",
+        "At run time",
+        "At link time"
+      ],
+      "answer": 0,
+      "explanation": "sizeof yields a compile-time constant (except for VLAs, which C++ lacks)."
+    },
+    {
+      "question": "What is `12 ^ 10`?",
+      "options": [
+        "14",
+        "22",
+        "2",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "1100 XOR 1010 = 0110 = 6."
+    },
+    {
+      "question": "What is `7 >> 1`?",
+      "options": [
+        "3",
+        "6",
+        "3.5",
+        "14"
+      ],
+      "answer": 0,
+      "explanation": "Right shift by 1 divides a non-negative integer by 2."
+    },
+    {
+      "question": "What does `int m = (a > b) ? a : b;` compute?",
+      "options": [
+        "a + b",
+        "Whether a equals b",
+        "The minimum",
+        "The maximum of a and b"
+      ],
+      "answer": 3,
+      "explanation": "The ternary operator chooses a when the condition is true."
+    },
+    {
+      "question": "What is the value of `x` after `int x = (3, 7);`?",
+      "options": [
+        "Compile error",
+        "3",
+        "7",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "The comma operator yields its right operand."
+    }
+  ],
+  "control-statements-if-switch-loops-break-continue-and-goto": [
+    {
+      "question": "What is the classic bug in `if (x = 0) { ... }`?",
+      "options": [
+        "It compares x to 0",
+        "Compile error",
+        "None",
+        "It assigns 0 to x and the condition is always false"
+      ],
+      "answer": 3,
+      "explanation": "Use == for comparison; many compilers warn about this."
+    },
+    {
+      "question": "Which types can a C++ switch expression have?",
+      "options": [
+        "double",
+        "std::string",
+        "Any class",
+        "Integral types and enums"
+      ],
+      "answer": 3,
+      "explanation": "case labels must be integral constant expressions."
+    },
+    {
+      "question": "What happens when a switch case has no break?",
+      "options": [
+        "default runs",
+        "Compile error",
+        "The switch restarts",
+        "Execution falls through to the next case"
+      ],
+      "answer": 3,
+      "explanation": "Use [[fallthrough]] to mark intentional fall-through."
+    },
+    {
+      "question": "How many times can a `while` loop body run?",
+      "options": [
+        "At least once",
+        "Exactly once",
+        "Zero or more times",
+        "At least twice"
+      ],
+      "answer": 2,
+      "explanation": "The condition is checked before the first iteration."
+    },
+    {
+      "question": "What does `continue` do in a while loop?",
+      "options": [
+        "Exits the loop",
+        "Restarts the program",
+        "Jumps to the condition check, skipping the rest of the body",
+        "Skips two iterations"
+      ],
+      "answer": 2,
+      "explanation": "The rest of the current iteration is skipped."
+    },
+    {
+      "question": "What is printed?\n```cpp\nfor (int i = 0; i < 5; i++) { if (i == 3) break; cout << i; }\n```",
+      "options": [
+        "012",
+        "01234",
+        "34",
+        "0123"
+      ],
+      "answer": 0,
+      "explanation": "The loop stops when i reaches 3."
+    },
+    {
+      "question": "What is printed?\n```cpp\nfor (int i = 0; i < 5; i++) { if (i % 2) continue; cout << i; }\n```",
+      "options": [
+        "0",
+        "13",
+        "024",
+        "01234"
+      ],
+      "answer": 2,
+      "explanation": "Odd values are skipped."
+    },
+    {
+      "question": "Which statement transfers control to a labeled statement?",
+      "options": [
+        "continue",
+        "goto",
+        "break",
+        "return"
+      ],
+      "answer": 1,
+      "explanation": "goto label; jumps within the same function."
+    },
+    {
+      "question": "Which value counts as false in a C++ condition?",
+      "options": [
+        "1",
+        "Any negative number",
+        "-1",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "Zero (and nullptr, false) is false; any non-zero value is true."
+    },
+    {
+      "question": "Which loop is guaranteed to execute its body at least once?",
+      "options": [
+        "while",
+        "do-while",
+        "Range-based for",
+        "for"
+      ],
+      "answer": 1,
+      "explanation": "do-while tests after the body."
+    }
+  ],
+  "arrays-and-null-terminated-strings": [
+    {
+      "question": "Does C++ check array bounds for built-in arrays?",
+      "options": [
+        "Yes, it throws",
+        "Only in debug mode always",
+        "Only for char arrays",
+        "No, out-of-bounds access is undefined behaviour"
+      ],
+      "answer": 3,
+      "explanation": "Use std::vector::at or std::array::at for checked access."
+    },
+    {
+      "question": "Inside `void f(int arr[])`, what does `sizeof(arr)` give?",
+      "options": [
+        "The size of a pointer",
+        "The element count",
+        "0",
+        "The array size in bytes"
+      ],
+      "answer": 0,
+      "explanation": "The parameter is a pointer; size information is lost."
+    },
+    {
+      "question": "How should two C-strings be compared for equality?",
+      "options": [
+        "`a.equals(b)`",
+        "`*a == *b`",
+        "`strcmp(a, b) == 0`",
+        "`a == b`"
+      ],
+      "answer": 2,
+      "explanation": "== compares addresses."
+    },
+    {
+      "question": "What terminates a C-string?",
+      "options": [
+        "The null character '\\0'",
+        "A newline",
+        "A space",
+        "The length stored in front"
+      ],
+      "answer": 0,
+      "explanation": "Library functions scan until '\\0'."
+    },
+    {
+      "question": "What does `char s[10] = \"hi\";` store in s[2]?",
+      "options": [
+        "'i'",
+        "'\\0'",
+        "Garbage",
+        "'h'"
+      ],
+      "answer": 1,
+      "explanation": "The terminator follows the characters, and remaining elements are zero."
+    },
+    {
+      "question": "How many elements does `int a[] = {1, 2, 3, 4};` have?",
+      "options": [
+        "Undefined",
+        "4",
+        "0",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "The size is deduced from the initializer list."
+    },
+    {
+      "question": "How is `int m[2][3]` laid out in memory?",
+      "options": [
+        "Column by column",
+        "As separate rows anywhere",
+        "Randomly",
+        "Row by row (row-major)"
+      ],
+      "answer": 3,
+      "explanation": "m[0][0..2] come first, then m[1][0..2]."
+    },
+    {
+      "question": "What does an array name decay to when passed to a function?",
+      "options": [
+        "A pointer to its first element",
+        "A reference to the array",
+        "A copy",
+        "An int"
+      ],
+      "answer": 0,
+      "explanation": "Arrays are not copied when passed."
+    },
+    {
+      "question": "Which function returns the length of a C-string?",
+      "options": [
+        "length",
+        "sizeof",
+        "size",
+        "strlen"
+      ],
+      "answer": 3,
+      "explanation": "strlen counts characters before '\\0'."
+    },
+    {
+      "question": "Why is `std::string` usually preferred over C-strings in C++?",
+      "options": [
+        "It manages memory, knows its length and supports safe operations",
+        "It is always faster",
+        "It is shorter to type",
+        "C-strings are not allowed"
+      ],
+      "answer": 0,
+      "explanation": "It avoids buffer overflows and manual memory management."
+    }
+  ],
+  "pointers-and-pointer-arithmetic": [
+    {
+      "question": "What does `&x` give?",
+      "options": [
+        "The value of x",
+        "The address of x",
+        "A reference to x always",
+        "x squared"
+      ],
+      "answer": 1,
+      "explanation": "Unary & is the address-of operator."
+    },
+    {
+      "question": "If `double *p` holds 2000 and doubles are 8 bytes, what is `p + 1`?",
+      "options": [
+        "2008",
+        "2016",
+        "2004",
+        "2001"
+      ],
+      "answer": 0,
+      "explanation": "Arithmetic scales by sizeof(double)."
+    },
+    {
+      "question": "`arr[i]` is defined as:",
+      "options": [
+        "`*arr + i`",
+        "`&arr[i]`",
+        "`*(arr + i)`",
+        "`arr + i`"
+      ],
+      "answer": 2,
+      "explanation": "Indexing is pointer arithmetic plus dereference."
+    },
+    {
+      "question": "What should a pointer be set to after `delete p;`?",
+      "options": [
+        "Nothing",
+        "Its old value",
+        "0xFFFF",
+        "nullptr"
+      ],
+      "answer": 3,
+      "explanation": "This prevents dangling-pointer use."
+    },
+    {
+      "question": "What must be done before dereferencing a `void *`?",
+      "options": [
+        "Cast it to a concrete pointer type",
+        "Increment it",
+        "Delete it",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "void * has no pointed-to type."
+    },
+    {
+      "question": "What is the problem with `int *p; *p = 10;`?",
+      "options": [
+        "p is uninitialized, so writing through it is undefined behaviour",
+        "10 is not an int",
+        "Compile error",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Always initialize pointers."
+    },
+    {
+      "question": "What is a dangling pointer?",
+      "options": [
+        "A null pointer",
+        "A pointer to a function",
+        "A void pointer",
+        "A pointer to memory that was freed or went out of scope"
+      ],
+      "answer": 3,
+      "explanation": "Using it is undefined behaviour."
+    },
+    {
+      "question": "Which declaration is a pointer to a function returning void with no parameters?",
+      "options": [
+        "`void (*f)();`",
+        "`void f*();`",
+        "`void *f();`",
+        "`*void f();`"
+      ],
+      "answer": 0,
+      "explanation": "Parentheses are needed around *f."
+    },
+    {
+      "question": "Subtracting two pointers into the same array gives:",
+      "options": [
+        "Always 0",
+        "A byte count",
+        "An address",
+        "The number of elements between them"
+      ],
+      "answer": 3,
+      "explanation": "The result has type ptrdiff_t, in elements."
+    },
+    {
+      "question": "What does `nullptr` replace from older C++?",
+      "options": [
+        "new",
+        "void",
+        "delete",
+        "NULL / 0 as a null pointer constant"
+      ],
+      "answer": 3,
+      "explanation": "nullptr has its own type and avoids overload ambiguity with int."
+    }
+  ],
+  "call-by-value-vs-call-by-reference": [
+    {
+      "question": "What happens in call by value?",
+      "options": [
+        "The argument is copied; changes stay local",
+        "The variable becomes global",
+        "A pointer is always passed",
+        "The function works on the caller's variable"
+      ],
+      "answer": 0,
+      "explanation": "The parameter is a separate copy."
+    },
+    {
+      "question": "What is printed?\n```cpp\nvoid f(int &x) { x = 10; }\nint main() { int a = 1; f(a); cout << a; }\n```",
+      "options": [
+        "1",
+        "0",
+        "10",
+        "Compile error"
+      ],
+      "answer": 2,
+      "explanation": "x is a reference to a."
+    },
+    {
+      "question": "What is printed?\n```cpp\nvoid f(int x) { x = 10; }\nint main() { int a = 1; f(a); cout << a; }\n```",
+      "options": [
+        "10",
+        "0",
+        "1",
+        "Compile error"
+      ],
+      "answer": 2,
+      "explanation": "Only the copy changes."
+    },
+    {
+      "question": "Why prefer `const T&` for large read-only parameters?",
+      "options": [
+        "It allows modification",
+        "It avoids copying while preventing modification",
+        "It is required",
+        "It makes the function inline"
+      ],
+      "answer": 1,
+      "explanation": "Copying large objects is expensive."
+    },
+    {
+      "question": "Which can be null: a pointer or a reference?",
+      "options": [
+        "A reference",
+        "Both",
+        "Neither",
+        "A pointer"
+      ],
+      "answer": 3,
+      "explanation": "References must be bound to a valid object."
+    },
+    {
+      "question": "How is an array passed to a function?",
+      "options": [
+        "As a pointer to its first element",
+        "As a reference always",
+        "By value (full copy)",
+        "It cannot be passed"
+      ],
+      "answer": 0,
+      "explanation": "Arrays decay to pointers, so the function can modify the elements."
+    },
+    {
+      "question": "How do you swap two ints using references?",
+      "options": [
+        "`void swap(int &a, int &b)`",
+        "`void swap(int a[])`",
+        "`void swap(int a, int b)`",
+        "`void swap(const int &a, const int &b)`"
+      ],
+      "answer": 0,
+      "explanation": "Reference parameters let the function modify the caller's variables."
+    },
+    {
+      "question": "Can a reference be reseated to refer to another object after initialization?",
+      "options": [
+        "Only in C++20",
+        "Yes",
+        "Only const references",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Assignment through a reference changes the referred object, not the binding."
+    },
+    {
+      "question": "To modify the caller's variable through a pointer, the call looks like:",
+      "options": [
+        "`f(&x);`",
+        "`f(x);`",
+        "`f(x&);`",
+        "`f(*x);`"
+      ],
+      "answer": 0,
+      "explanation": "Pass the address and dereference inside."
+    },
+    {
+      "question": "Passing a 1 KB struct by value to a frequently called function mainly costs:",
+      "options": [
+        "A memory leak",
+        "Copying 1 KB on every call",
+        "A compile error",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "Pass by const reference instead."
+    }
+  ],
+  "functions-prototypes-recursion-and-command-line-arguments": [
+    {
+      "question": "Must a function be declared before it is called in C++?",
+      "options": [
+        "Only if it returns a value",
+        "Yes, with a prototype or the definition",
+        "Only member functions",
+        "No"
+      ],
+      "answer": 1,
+      "explanation": "C++ has no implicit function declarations."
+    },
+    {
+      "question": "What is required in every recursive function?",
+      "options": [
+        "A static variable",
+        "A loop",
+        "Two parameters",
+        "A base case"
+      ],
+      "answer": 3,
+      "explanation": "Without it recursion never terminates."
+    },
+    {
+      "question": "What problem can very deep recursion cause?",
+      "options": [
+        "Heap overflow",
+        "Compile error",
+        "Stack overflow",
+        "Integer overflow always"
+      ],
+      "answer": 2,
+      "explanation": "Each call uses a stack frame."
+    },
+    {
+      "question": "For `./app x y z`, what is argc?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "The program name counts as an argument."
+    },
+    {
+      "question": "What does main return to indicate success?",
+      "options": [
+        "true",
+        "-1",
+        "1",
+        "0"
+      ],
+      "answer": 3,
+      "explanation": "0 (or EXIT_SUCCESS) means success."
+    },
+    {
+      "question": "What happens if `int main()` reaches its end without a return statement?",
+      "options": [
+        "Undefined behaviour",
+        "It returns 1",
+        "Compile error",
+        "It implicitly returns 0"
+      ],
+      "answer": 3,
+      "explanation": "main is the only function with this special rule."
+    },
+    {
+      "question": "What is the type of argv?",
+      "options": [
+        "`char *argv[]` (char**)",
+        "`string`",
+        "`int*`",
+        "`char`"
+      ],
+      "answer": 0,
+      "explanation": "Each argument is a C-string."
+    },
+    {
+      "question": "What does `int fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }` return for 5?",
+      "options": [
+        "15",
+        "24",
+        "5",
+        "120"
+      ],
+      "answer": 3,
+      "explanation": "5 × 4 × 3 × 2 × 1 = 120."
+    },
+    {
+      "question": "Which uses constant stack space: an iterative loop or naive recursion?",
+      "options": [
+        "Both equally",
+        "Iteration",
+        "Recursion",
+        "Neither"
+      ],
+      "answer": 1,
+      "explanation": "Each recursive call adds a frame."
+    },
+    {
+      "question": "Variables declared inside a function have:",
+      "options": [
+        "Global scope",
+        "Namespace scope",
+        "File scope",
+        "Local (block) scope"
+      ],
+      "answer": 3,
+      "explanation": "They exist only during the function's execution (unless static)."
+    }
+  ],
+  "references-in-cpp-reference-vs-pointer": [
+    {
+      "question": "What is a reference?",
+      "options": [
+        "A copy of a variable",
+        "An alias for an existing object",
+        "A new type of integer",
+        "A pointer that can be null"
+      ],
+      "answer": 1,
+      "explanation": "Operations on the reference act on the original."
+    },
+    {
+      "question": "Which declaration is invalid?",
+      "options": [
+        "`const int &r = 5;`",
+        "`int &r;`",
+        "`int &r = arr[0];`",
+        "`int &r = x;`"
+      ],
+      "answer": 1,
+      "explanation": "A reference must be initialized when declared."
+    },
+    {
+      "question": "Why is returning a reference to a local variable a bug?",
+      "options": [
+        "It copies the variable",
+        "It is slow",
+        "The local is destroyed when the function returns, leaving a dangling reference",
+        "References cannot be returned"
+      ],
+      "answer": 2,
+      "explanation": "Return references only to objects that outlive the call."
+    },
+    {
+      "question": "What does returning a reference allow?",
+      "options": [
+        "Using the call on the left of `=`, e.g. `get(i) = 5;`",
+        "Nothing special",
+        "Returning several values",
+        "Recursion"
+      ],
+      "answer": 0,
+      "explanation": "operator[] returns a reference for this reason."
+    },
+    {
+      "question": "Can a const reference bind to a temporary like `5`?",
+      "options": [
+        "No",
+        "Only in C",
+        "Only for strings",
+        "Yes, and the temporary's lifetime is extended"
+      ],
+      "answer": 3,
+      "explanation": "`const int &r = 5;` is valid."
+    },
+    {
+      "question": "Which can be reassigned to refer to another object?",
+      "options": [
+        "A pointer",
+        "A reference",
+        "Both",
+        "Neither"
+      ],
+      "answer": 0,
+      "explanation": "Pointers can be re-pointed; references cannot be reseated."
+    },
+    {
+      "question": "Can you have an array of references?",
+      "options": [
+        "Yes",
+        "Only in templates",
+        "Only of const references",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "References are not objects with their own storage, so arrays of them are not allowed."
+    },
+    {
+      "question": "When should you use a pointer instead of a reference?",
+      "options": [
+        "When \"no object\" (null) is a valid value or you need to re-point",
+        "Never",
+        "Always",
+        "Only for ints"
+      ],
+      "answer": 0,
+      "explanation": "References always refer to an object."
+    },
+    {
+      "question": "What is printed?\n```cpp\nint a = 1; int &r = a; r = 5; cout << a;\n```",
+      "options": [
+        "1",
+        "5",
+        "0",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "Assigning through r changes a."
+    },
+    {
+      "question": "Does taking the address of a reference (`&r`) give the address of the referred object?",
+      "options": [
+        "It gives nullptr",
+        "No, it gives the reference's own address",
+        "It is a compile error",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "The reference is just another name for the object."
+    }
+  ],
+  "inline-functions-vs-macros": [
+    {
+      "question": "What is the purpose of `inline`?",
+      "options": [
+        "To suggest replacing a call with the function body, avoiding call overhead",
+        "To make a function private",
+        "To make it virtual",
+        "To force recursion"
+      ],
+      "answer": 0,
+      "explanation": "It is most useful for small, frequently called functions."
+    },
+    {
+      "question": "Is the compiler required to inline a function marked `inline`?",
+      "options": [
+        "Only if it is a member",
+        "Yes",
+        "No, it is only a hint",
+        "Only in release mode"
+      ],
+      "answer": 2,
+      "explanation": "The compiler decides."
+    },
+    {
+      "question": "Functions defined inside a class body are:",
+      "options": [
+        "Virtual",
+        "Implicitly inline",
+        "Private",
+        "Static"
+      ],
+      "answer": 1,
+      "explanation": "In-class definitions are implicitly inline."
+    },
+    {
+      "question": "With `#define SQ(x) x*x`, what is `SQ(1+2)`?",
+      "options": [
+        "9",
+        "6",
+        "5",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "It expands to 1+2*1+2 = 5."
+    },
+    {
+      "question": "Why is an inline function safer than a function-like macro?",
+      "options": [
+        "It is faster",
+        "It uses no memory",
+        "It runs at compile time",
+        "It is type-checked and evaluates each argument exactly once"
+      ],
+      "answer": 3,
+      "explanation": "Macros are blind text substitution."
+    },
+    {
+      "question": "With `#define MAX(a,b) ((a)>(b)?(a):(b))`, what is the problem with `MAX(i++, j)`?",
+      "options": [
+        "i++ may be evaluated twice",
+        "It returns j always",
+        "Compile error",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "The macro repeats its arguments."
+    },
+    {
+      "question": "What is a downside of inlining large functions?",
+      "options": [
+        "Faster code",
+        "Stack overflow",
+        "Compile errors",
+        "Code bloat (larger executable)"
+      ],
+      "answer": 3,
+      "explanation": "Each call site gets a copy of the body."
+    },
+    {
+      "question": "What should replace `#define PI 3.14159` in modern C++?",
+      "options": [
+        "`#undef PI`",
+        "`inline PI`",
+        "`constexpr double PI = 3.14159;`",
+        "`virtual PI`"
+      ],
+      "answer": 2,
+      "explanation": "constexpr constants are typed and scoped."
+    },
+    {
+      "question": "Can a recursive function always be inlined?",
+      "options": [
+        "Only if it is virtual",
+        "Not fully: the recursion depth is generally unknown at compile time",
+        "Yes",
+        "Only with macros"
+      ],
+      "answer": 1,
+      "explanation": "Compilers may inline a few levels at most."
+    },
+    {
+      "question": "Which is processed by the preprocessor rather than the compiler?",
+      "options": [
+        "Macros",
+        "constexpr",
+        "Templates",
+        "Inline functions"
+      ],
+      "answer": 0,
+      "explanation": "Macros are expanded before compilation."
+    }
+  ],
+  "structures-unions-enumerations-and-typedef": [
+    {
+      "question": "What is the only difference between `struct` and `class` in C++?",
+      "options": [
+        "Structs cannot have functions",
+        "Default access: public for struct, private for class",
+        "Classes cannot have data",
+        "Structs cannot inherit"
+      ],
+      "answer": 1,
+      "explanation": "Otherwise they are equivalent."
+    },
+    {
+      "question": "What is the size of a union?",
+      "options": [
+        "Its first member's size",
+        "Always 8",
+        "The sum of its members",
+        "At least the size of its largest member"
+      ],
+      "answer": 3,
+      "explanation": "All members share the same memory."
+    },
+    {
+      "question": "Which operator accesses a member through a pointer to a struct?",
+      "options": [
+        "`::`",
+        "`.`",
+        "`->`",
+        "`.*`"
+      ],
+      "answer": 2,
+      "explanation": "p->m is (*p).m."
+    },
+    {
+      "question": "What does `using Byte = unsigned char;` do?",
+      "options": [
+        "Defines a variable",
+        "Creates a new type",
+        "Creates an alias for unsigned char",
+        "Defines a macro"
+      ],
+      "answer": 2,
+      "explanation": "using and typedef only create aliases."
+    },
+    {
+      "question": "In `enum Color { RED, GREEN = 5, BLUE };`, what is BLUE?",
+      "options": [
+        "6",
+        "5",
+        "2",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "BLUE = GREEN + 1."
+    },
+    {
+      "question": "What is an advantage of `enum class` over a plain enum?",
+      "options": [
+        "It is faster",
+        "Scoped names and no implicit conversion to int",
+        "It uses less memory",
+        "It allows strings"
+      ],
+      "answer": 1,
+      "explanation": "Color::Red does not leak into the surrounding scope."
+    },
+    {
+      "question": "What is a bit-field?",
+      "options": [
+        "A union",
+        "A bitset",
+        "A member with a specified width in bits, e.g. `unsigned flag : 1;`",
+        "A bool array"
+      ],
+      "answer": 2,
+      "explanation": "It packs small values into fewer bits."
+    },
+    {
+      "question": "Writing one union member and reading a different one is:",
+      "options": [
+        "Always well-defined in C++",
+        "Generally undefined behaviour in C++ (type punning)",
+        "The same as a struct",
+        "A compile error"
+      ],
+      "answer": 1,
+      "explanation": "Use std::variant or memcpy for safe alternatives."
+    },
+    {
+      "question": "Can a C++ struct have constructors and member functions?",
+      "options": [
+        "No",
+        "Only constructors",
+        "Only static functions",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "struct is a full class type."
+    },
+    {
+      "question": "Why use typedef or using for types?",
+      "options": [
+        "Required by STL",
+        "Readability and portability (one place to change a type)",
+        "Speed",
+        "Memory safety"
+      ],
+      "answer": 1,
+      "explanation": "Aliases simplify long type names."
+    }
+  ],
+  "the-preprocessor-define-macros-include-and-conditional-compilation": [
+    {
+      "question": "Does the preprocessor understand C++ types and scope?",
+      "options": [
+        "Yes",
+        "Only for classes",
+        "No, it performs text substitution",
+        "Only in templates"
+      ],
+      "answer": 2,
+      "explanation": "It runs before the compiler."
+    },
+    {
+      "question": "Where does `#include \"file.h\"` look first?",
+      "options": [
+        "The directory of the current file, then system paths",
+        "System directories only",
+        "Nowhere",
+        "The internet"
+      ],
+      "answer": 0,
+      "explanation": "Angle brackets search system paths."
+    },
+    {
+      "question": "What do include guards prevent?",
+      "options": [
+        "Macros",
+        "Linking",
+        "Multiple inclusion of the same header in one translation unit",
+        "Compilation"
+      ],
+      "answer": 2,
+      "explanation": "They avoid redefinition errors."
+    },
+    {
+      "question": "What does `#pragma once` do?",
+      "options": [
+        "A common non-standard alternative to include guards",
+        "Disables warnings",
+        "Defines a constant",
+        "Runs the code once"
+      ],
+      "answer": 0,
+      "explanation": "Most compilers support it."
+    },
+    {
+      "question": "What does `__FILE__` expand to?",
+      "options": [
+        "The current source file name",
+        "The time",
+        "The line number",
+        "The current function"
+      ],
+      "answer": 0,
+      "explanation": "__LINE__ gives the line number."
+    },
+    {
+      "question": "What does `#error` do?",
+      "options": [
+        "Logs a warning",
+        "Throws an exception",
+        "Prints at run time",
+        "Stops compilation with a message"
+      ],
+      "answer": 3,
+      "explanation": "Useful for unsupported configurations."
+    },
+    {
+      "question": "With `#define STR(x) #x`, what is `STR(hello)`?",
+      "options": [
+        "Compile error",
+        "hello",
+        "\"hello\"",
+        "'h'"
+      ],
+      "answer": 2,
+      "explanation": "# stringizes the argument."
+    },
+    {
+      "question": "What does `#undef NAME` do?",
+      "options": [
+        "Ignores NAME's file",
+        "Deletes a variable",
+        "Defines NAME",
+        "Removes the macro definition of NAME"
+      ],
+      "answer": 3,
+      "explanation": "Later code no longer sees the macro."
+    },
+    {
+      "question": "Which C++ features should usually replace macros?",
+      "options": [
+        "Unions",
+        "goto",
+        "volatile",
+        "constexpr, inline functions and templates"
+      ],
+      "answer": 3,
+      "explanation": "They are type-safe and scoped."
+    },
+    {
+      "question": "What happens with `#if 0 ... #endif`?",
+      "options": [
+        "Infinite loop",
+        "The enclosed code is removed before compilation",
+        "Compile error",
+        "The block runs once"
+      ],
+      "answer": 1,
+      "explanation": "A quick way to disable code."
+    }
+  ],
+  "dynamic-memory-allocation-new-and-delete-vs-malloc-and-free": [
+    {
+      "question": "What does `new` do that `malloc` does not?",
+      "options": [
+        "Return void *",
+        "Allocate memory",
+        "Return NULL on failure",
+        "Call the constructor"
+      ],
+      "answer": 3,
+      "explanation": "new allocates and constructs; delete destructs and frees."
+    },
+    {
+      "question": "How should memory from `new int[10]` be released?",
+      "options": [
+        "`delete[] p;`",
+        "`delete p;`",
+        "`free(p);`",
+        "Automatically"
+      ],
+      "answer": 0,
+      "explanation": "Mismatched delete forms are undefined behaviour."
+    },
+    {
+      "question": "What does plain `new` do when allocation fails?",
+      "options": [
+        "Returns nullptr",
+        "Waits",
+        "Throws std::bad_alloc",
+        "Returns garbage"
+      ],
+      "answer": 2,
+      "explanation": "new (std::nothrow) returns nullptr instead."
+    },
+    {
+      "question": "Can memory from `malloc` be released with `delete`?",
+      "options": [
+        "Only for ints",
+        "Yes",
+        "No, it is undefined behaviour",
+        "Only in C++17"
+      ],
+      "answer": 2,
+      "explanation": "Pair malloc/free and new/delete."
+    },
+    {
+      "question": "What is placement new?",
+      "options": [
+        "Allocating on the stack",
+        "Constructing an object in memory you already have",
+        "new without memory",
+        "A faster new"
+      ],
+      "answer": 1,
+      "explanation": "`new (buf) T(args)` constructs at address buf."
+    },
+    {
+      "question": "What is a memory leak?",
+      "options": [
+        "Allocating too little",
+        "A stack overflow",
+        "Using freed memory",
+        "Allocated memory that is never released"
+      ],
+      "answer": 3,
+      "explanation": "Smart pointers prevent most leaks."
+    },
+    {
+      "question": "What does `delete` call before freeing memory?",
+      "options": [
+        "The destructor",
+        "The constructor",
+        "malloc",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Destructors release resources owned by the object."
+    },
+    {
+      "question": "What is the return type of `new int`?",
+      "options": [
+        "size_t",
+        "void *",
+        "int *",
+        "int"
+      ],
+      "answer": 2,
+      "explanation": "new returns a typed pointer, so no cast is needed."
+    },
+    {
+      "question": "Which smart pointer owns an object exclusively and deletes it automatically?",
+      "options": [
+        "std::weak_ptr",
+        "std::unique_ptr",
+        "std::shared_ptr",
+        "auto_ptr in modern C++"
+      ],
+      "answer": 1,
+      "explanation": "unique_ptr has single ownership."
+    },
+    {
+      "question": "What happens if you `delete` the same pointer twice?",
+      "options": [
+        "Nothing",
+        "Compile error",
+        "It frees twice as much",
+        "Undefined behaviour (double free)"
+      ],
+      "answer": 3,
+      "explanation": "Set the pointer to nullptr after delete."
+    }
+  ],
+  "function-overloading-default-arguments-and-ambiguity": [
+    {
+      "question": "Overloaded functions must differ in:",
+      "options": [
+        "Return type only",
+        "Access specifier",
+        "Name",
+        "Number or types of parameters"
+      ],
+      "answer": 3,
+      "explanation": "The return type alone is not enough."
+    },
+    {
+      "question": "When is the overloaded function to call chosen?",
+      "options": [
+        "At compile time",
+        "At run time",
+        "At link time randomly",
+        "Never"
+      ],
+      "answer": 0,
+      "explanation": "Overload resolution is static polymorphism."
+    },
+    {
+      "question": "How does the linker tell overloaded functions apart?",
+      "options": [
+        "By return type",
+        "By line number",
+        "It cannot",
+        "Name mangling encodes the parameter types in the symbol name"
+      ],
+      "answer": 3,
+      "explanation": "Each overload gets a distinct symbol."
+    },
+    {
+      "question": "Where must default arguments appear?",
+      "options": [
+        "Only in definitions",
+        "Anywhere",
+        "At the start of the list",
+        "At the right end of the parameter list"
+      ],
+      "answer": 3,
+      "explanation": "`void f(int a, int b = 2);` is valid; `void f(int a = 1, int b);` is not."
+    },
+    {
+      "question": "Given `void f(int a, int b = 10);`, what does `f(3)` pass as b?",
+      "options": [
+        "Compile error",
+        "10",
+        "3",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "Omitted trailing arguments use their defaults."
+    },
+    {
+      "question": "Given `void f(float); void f(double);`, why is `f(5)` ambiguous?",
+      "options": [
+        "It is not ambiguous",
+        "int converts equally well to float and double",
+        "f is undefined",
+        "5 is a string"
+      ],
+      "answer": 1,
+      "explanation": "Both are standard conversions of the same rank."
+    },
+    {
+      "question": "Why do `void f(int x = 0);` and `void f();` cause ambiguity?",
+      "options": [
+        "Default arguments are not allowed",
+        "Different return types",
+        "A call f() matches both",
+        "They do not"
+      ],
+      "answer": 2,
+      "explanation": "Overlapping defaults create ambiguous calls."
+    },
+    {
+      "question": "Can constructors be overloaded?",
+      "options": [
+        "Only default constructors",
+        "Only copy constructors",
+        "Yes",
+        "No"
+      ],
+      "answer": 2,
+      "explanation": "Classes often have several constructors."
+    },
+    {
+      "question": "Can two functions differ only in return type?",
+      "options": [
+        "Only in templates",
+        "Only if one is const",
+        "Yes",
+        "No, it is a compile error"
+      ],
+      "answer": 3,
+      "explanation": "Calls could not be resolved from the arguments."
+    },
+    {
+      "question": "Where should default arguments be specified when there is a separate declaration?",
+      "options": [
+        "Once, usually in the declaration",
+        "Nowhere",
+        "Only in the definition always",
+        "In both declaration and definition"
+      ],
+      "answer": 0,
+      "explanation": "Repeating them is an error."
+    }
+  ],
+  "operator-overloading": [
+    {
+      "question": "What is an overloaded operator in C++?",
+      "options": [
+        "A function named operatorX, e.g. operator+",
+        "A built-in keyword",
+        "A template",
+        "A macro"
+      ],
+      "answer": 0,
+      "explanation": "Operators on user types are implemented as functions."
+    },
+    {
+      "question": "How many explicit parameters does a member binary `operator+` take?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "The left operand is *this."
+    },
+    {
+      "question": "Why is `operator<<` for `cout << obj` usually a non-member (friend) function?",
+      "options": [
+        "The left operand is an ostream, not your class",
+        "It must be static",
+        "It cannot access data",
+        "Members are slower"
+      ],
+      "answer": 0,
+      "explanation": "A member operator requires your class as the left operand."
+    },
+    {
+      "question": "How is postfix `++` distinguished from prefix `++` when overloading?",
+      "options": [
+        "They cannot both be overloaded",
+        "Different name",
+        "Postfix takes a dummy int parameter",
+        "Prefix takes an int"
+      ],
+      "answer": 2,
+      "explanation": "operator++(int) is postfix."
+    },
+    {
+      "question": "What should `operator[]` usually return so `obj[i] = x` works?",
+      "options": [
+        "void",
+        "A pointer always",
+        "A copy",
+        "A reference"
+      ],
+      "answer": 3,
+      "explanation": "Returning a reference allows assignment."
+    },
+    {
+      "question": "Which operator cannot be overloaded?",
+      "options": [
+        "[]",
+        "<<",
+        "+",
+        "::"
+      ],
+      "answer": 3,
+      "explanation": "`.`, `::`, `.*`, `?:` and sizeof cannot be overloaded."
+    },
+    {
+      "question": "Can operator overloading change an operator's precedence?",
+      "options": [
+        "Only for unary operators",
+        "Only with friend",
+        "Yes",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Precedence, associativity and arity stay fixed."
+    },
+    {
+      "question": "What does overloading `operator()` create?",
+      "options": [
+        "A function object (functor)",
+        "A template",
+        "A destructor",
+        "A conversion"
+      ],
+      "answer": 0,
+      "explanation": "Objects can then be called like functions."
+    },
+    {
+      "question": "Can you overload operators for built-in types only, e.g. `int + int`?",
+      "options": [
+        "Only in namespaces",
+        "Only with templates",
+        "Yes",
+        "No, at least one operand must be a user-defined type"
+      ],
+      "answer": 3,
+      "explanation": "Built-in operator meanings cannot be changed."
+    },
+    {
+      "question": "What should `operator<<(ostream &os, const T &t)` return?",
+      "options": [
+        "bool",
+        "void",
+        "os (by reference) so calls can be chained",
+        "t"
+      ],
+      "answer": 2,
+      "explanation": "Returning the stream enables `cout << a << b;`."
+    }
+  ],
+  "function-templates-generic-functions": [
+    {
+      "question": "What does `template <typename T>` declare?",
+      "options": [
+        "A class",
+        "A macro",
+        "A variable",
+        "A type parameter T"
+      ],
+      "answer": 3,
+      "explanation": "class and typename are interchangeable here."
+    },
+    {
+      "question": "When are template functions instantiated?",
+      "options": [
+        "At link time only",
+        "At compile time, for each set of template arguments used",
+        "Never",
+        "At run time"
+      ],
+      "answer": 1,
+      "explanation": "Templates are compile-time polymorphism."
+    },
+    {
+      "question": "Given `template <class T> T maxOf(T a, T b);`, why does `maxOf(3, 4.5)` fail?",
+      "options": [
+        "It works",
+        "Templates cannot take numbers",
+        "maxOf is undefined",
+        "T cannot be deduced as both int and double"
+      ],
+      "answer": 3,
+      "explanation": "Use maxOf<double>(3, 4.5) to specify T explicitly."
+    },
+    {
+      "question": "What is explicit specialization?",
+      "options": [
+        "Calling a template with <>",
+        "Overloading main",
+        "Providing custom code for one type with `template <>`",
+        "Using auto"
+      ],
+      "answer": 2,
+      "explanation": "Example: a special version for const char* comparison."
+    },
+    {
+      "question": "How do you specify template arguments explicitly?",
+      "options": [
+        "`f(int)(3)`",
+        "`f[int](3)`",
+        "`f<int>(3)`",
+        "`template f(3)`"
+      ],
+      "answer": 2,
+      "explanation": "Angle brackets after the name."
+    },
+    {
+      "question": "What is an advantage of templates over macros?",
+      "options": [
+        "Type safety and normal function semantics",
+        "They are faster to write",
+        "Smaller binaries always",
+        "No compilation needed"
+      ],
+      "answer": 0,
+      "explanation": "Templates are checked by the compiler."
+    },
+    {
+      "question": "Which library is built almost entirely from templates?",
+      "options": [
+        "POSIX",
+        "stdio",
+        "The STL",
+        "The C runtime"
+      ],
+      "answer": 2,
+      "explanation": "Containers and algorithms are templates."
+    },
+    {
+      "question": "Can a function template have more than one type parameter?",
+      "options": [
+        "Only two",
+        "Yes, e.g. `template <class T, class U>`",
+        "No",
+        "Only with classes"
+      ],
+      "answer": 1,
+      "explanation": "Any number of parameters is allowed."
+    },
+    {
+      "question": "What happens if a template is used with a type that lacks a required operation (e.g. `<`)?",
+      "options": [
+        "A runtime exception",
+        "It returns 0",
+        "It works anyway",
+        "A compile error at instantiation"
+      ],
+      "answer": 3,
+      "explanation": "Errors appear when the template is instantiated."
+    },
+    {
+      "question": "What is the main difference between overloading and templates?",
+      "options": [
+        "Overloading writes separate functions; templates generate them from one definition",
+        "Templates run at run time",
+        "Overloading is generic",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Templates avoid repeating identical logic for each type."
+    }
+  ],
+  "class-templates-generic-classes": [
+    {
+      "question": "Are `Stack<int>` and `Stack<char>` the same type?",
+      "options": [
+        "Yes",
+        "Only if Stack is empty",
+        "Only at run time",
+        "No, they are distinct types"
+      ],
+      "answer": 3,
+      "explanation": "Each instantiation is a separate class."
+    },
+    {
+      "question": "How is a member function of `template <class T> class Box` defined outside the class?",
+      "options": [
+        "`template <class T> void Box<T>::set(T v)`",
+        "`void Box<T>::set(T v)` with no template line",
+        "It cannot be",
+        "`void Box::set(T v)`"
+      ],
+      "answer": 0,
+      "explanation": "The template header and Box<T>:: are both required."
+    },
+    {
+      "question": "What is a non-type template parameter?",
+      "options": [
+        "A variable",
+        "A pointer only",
+        "A compile-time value, e.g. `template <int N>`",
+        "A type"
+      ],
+      "answer": 2,
+      "explanation": "std::array<int, 5> uses one."
+    },
+    {
+      "question": "Can template parameters have defaults?",
+      "options": [
+        "Yes, e.g. `template <class T = int>`",
+        "No",
+        "Only for functions",
+        "Only in C++98"
+      ],
+      "answer": 0,
+      "explanation": "Defaults work like default function arguments."
+    },
+    {
+      "question": "Why is template code usually placed in header files?",
+      "options": [
+        "Style",
+        "The compiler needs the full definition to instantiate it in each translation unit",
+        "Headers are faster",
+        "It is required for classes"
+      ],
+      "answer": 1,
+      "explanation": "Otherwise you get undefined-reference link errors."
+    },
+    {
+      "question": "What is explicit class specialization?",
+      "options": [
+        "A friend class",
+        "A custom implementation of the template for one specific type",
+        "A derived class",
+        "An abstract class"
+      ],
+      "answer": 1,
+      "explanation": "Example: `template <> class Box<bool> { ... };`."
+    },
+    {
+      "question": "Why is `typename` needed in `typename T::value_type x;`?",
+      "options": [
+        "Style",
+        "To create a variable",
+        "To specialize",
+        "To tell the compiler that a dependent name is a type"
+      ],
+      "answer": 3,
+      "explanation": "Dependent names are assumed to be values otherwise."
+    },
+    {
+      "question": "Which standard class template takes a type and a size?",
+      "options": [
+        "std::array",
+        "std::list",
+        "std::vector",
+        "std::map"
+      ],
+      "answer": 0,
+      "explanation": "std::array<T, N>."
+    },
+    {
+      "question": "Can a class template have two type parameters?",
+      "options": [
+        "Only with typedef",
+        "No",
+        "Only for functions",
+        "Yes, e.g. `template <class K, class V> class Pair`"
+      ],
+      "answer": 3,
+      "explanation": "std::map<K, V> is an example."
+    },
+    {
+      "question": "What does `Stack<double> s;` do?",
+      "options": [
+        "Instantiates Stack with T = double and creates an object",
+        "Errors",
+        "Declares a template",
+        "Specializes Stack"
+      ],
+      "answer": 0,
+      "explanation": "The compiler generates the class for double."
+    }
+  ],
+  "exception-handling-try-catch-and-throw": [
+    {
+      "question": "Which keyword signals an exception?",
+      "options": [
+        "try",
+        "catch",
+        "throw",
+        "except"
+      ],
+      "answer": 2,
+      "explanation": "throw raises an exception that a catch handles."
+    },
+    {
+      "question": "After a catch block finishes, where does execution continue?",
+      "options": [
+        "After the try/catch construct",
+        "The program ends",
+        "At the start of main",
+        "At the throw statement"
+      ],
+      "answer": 0,
+      "explanation": "C++ exceptions do not resume at the throw point."
+    },
+    {
+      "question": "What is stack unwinding?",
+      "options": [
+        "Deleting the heap",
+        "Reversing the stack",
+        "Destroying local objects of exited scopes while searching for a handler",
+        "Recursion"
+      ],
+      "answer": 2,
+      "explanation": "Destructors run for each unwound frame."
+    },
+    {
+      "question": "Why should derived-class handlers come before base-class handlers?",
+      "options": [
+        "Compile error otherwise always",
+        "Speed",
+        "Style",
+        "A base-class handler would catch derived exceptions first"
+      ],
+      "answer": 3,
+      "explanation": "Handlers are tried in order."
+    },
+    {
+      "question": "Where should `catch (...)` be placed?",
+      "options": [
+        "Last",
+        "Anywhere",
+        "It is invalid",
+        "First"
+      ],
+      "answer": 0,
+      "explanation": "It catches everything, so later handlers would never run."
+    },
+    {
+      "question": "How should exceptions be caught?",
+      "options": [
+        "By reference (usually const &)",
+        "By pointer",
+        "By macro",
+        "By value"
+      ],
+      "answer": 0,
+      "explanation": "Catching by reference avoids slicing and copies."
+    },
+    {
+      "question": "What does `throw;` inside a catch block do?",
+      "options": [
+        "Throws nothing",
+        "Compile error",
+        "Exits the program",
+        "Rethrows the current exception"
+      ],
+      "answer": 3,
+      "explanation": "It passes the same exception further up."
+    },
+    {
+      "question": "Why should destructors not throw?",
+      "options": [
+        "A throw during stack unwinding calls std::terminate",
+        "It is slow",
+        "They cannot",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "Destructors are noexcept by default."
+    },
+    {
+      "question": "What does `noexcept` mean on a function?",
+      "options": [
+        "It is inline",
+        "It cannot be called",
+        "It catches all exceptions",
+        "It promises not to throw; if it does, std::terminate is called"
+      ],
+      "answer": 3,
+      "explanation": "It also enables optimizations, e.g. in vector moves."
+    },
+    {
+      "question": "What happens if an exception is never caught?",
+      "options": [
+        "It returns 0",
+        "It is ignored",
+        "It loops forever",
+        "std::terminate is called and the program aborts"
+      ],
+      "answer": 3,
+      "explanation": "Uncaught exceptions end the program."
+    }
+  ],
+  "namespaces-and-the-std-namespace": [
+    {
+      "question": "What problem do namespaces solve?",
+      "options": [
+        "Name collisions between libraries",
+        "Exceptions",
+        "Memory leaks",
+        "Speed"
+      ],
+      "answer": 0,
+      "explanation": "Names are grouped into named regions."
+    },
+    {
+      "question": "How do you access `sort` from the standard library without a using directive?",
+      "options": [
+        "sort()",
+        "std.sort()",
+        "std::sort()",
+        "::sort() only"
+      ],
+      "answer": 2,
+      "explanation": "The scope resolution operator names the namespace."
+    },
+    {
+      "question": "Why should `using namespace std;` be avoided in headers?",
+      "options": [
+        "It pollutes every file that includes the header, risking name clashes",
+        "It is slow",
+        "It does not compile",
+        "std is empty"
+      ],
+      "answer": 0,
+      "explanation": "Prefer explicit std:: or local using declarations."
+    },
+    {
+      "question": "What does `using std::cout;` do?",
+      "options": [
+        "Imports the whole std namespace",
+        "Brings only the name cout into scope",
+        "Defines cout",
+        "Removes cout"
+      ],
+      "answer": 1,
+      "explanation": "A using declaration imports one name."
+    },
+    {
+      "question": "Can a namespace be split across multiple files or blocks?",
+      "options": [
+        "No",
+        "Only std",
+        "Only in C++20",
+        "Yes, namespaces are open and can be extended"
+      ],
+      "answer": 3,
+      "explanation": "Each namespace block adds members."
+    },
+    {
+      "question": "What does an unnamed (anonymous) namespace provide?",
+      "options": [
+        "Names visible only in the current translation unit",
+        "Thread safety",
+        "Global names",
+        "Inheritance"
+      ],
+      "answer": 0,
+      "explanation": "It replaces file-scope static."
+    },
+    {
+      "question": "What does `namespace fs = std::filesystem;` create?",
+      "options": [
+        "A namespace alias",
+        "A class",
+        "A new namespace copy",
+        "A variable"
+      ],
+      "answer": 0,
+      "explanation": "Aliases shorten long names."
+    },
+    {
+      "question": "What does `::x` refer to?",
+      "options": [
+        "Invalid",
+        "A member of std",
+        "A local x",
+        "The global x"
+      ],
+      "answer": 3,
+      "explanation": "A leading :: means the global namespace."
+    },
+    {
+      "question": "How are nested namespaces written in C++17?",
+      "options": [
+        "`namespace a::b {}`",
+        "`namespace a.b {}`",
+        "Not allowed",
+        "`namespace a/b {}`"
+      ],
+      "answer": 0,
+      "explanation": "C++17 allows the compact nested form."
+    },
+    {
+      "question": "Where does the C++ standard library live?",
+      "options": [
+        "Namespace stl",
+        "Namespace std",
+        "Namespace cpp",
+        "The global namespace"
+      ],
+      "answer": 1,
+      "explanation": "Everything from <iostream>, <vector> and so on is in std."
+    }
+  ],
+  "type-casting-operators-and-rtti-static-cast-dynamic-cast-typeid": [
+    {
+      "question": "Which cast is used for ordinary compile-time conversions like double to int?",
+      "options": [
+        "reinterpret_cast",
+        "static_cast",
+        "const_cast",
+        "dynamic_cast"
+      ],
+      "answer": 1,
+      "explanation": "static_cast handles well-defined conversions."
+    },
+    {
+      "question": "What does `dynamic_cast` require of the base class?",
+      "options": [
+        "A template",
+        "Nothing",
+        "No constructors",
+        "At least one virtual function (polymorphic)"
+      ],
+      "answer": 3,
+      "explanation": "It uses run-time type information."
+    },
+    {
+      "question": "What does a failed `dynamic_cast` to a pointer type return?",
+      "options": [
+        "Throws bad_cast",
+        "Garbage",
+        "nullptr",
+        "The original pointer"
+      ],
+      "answer": 2,
+      "explanation": "With references it throws std::bad_cast."
+    },
+    {
+      "question": "Which cast is the only way to remove `const`?",
+      "options": [
+        "static_cast",
+        "const_cast",
+        "dynamic_cast",
+        "reinterpret_cast"
+      ],
+      "answer": 1,
+      "explanation": "Writing to an object that is truly const is still undefined behaviour."
+    },
+    {
+      "question": "Which cast reinterprets bits, e.g. pointer to integer?",
+      "options": [
+        "dynamic_cast",
+        "const_cast",
+        "static_cast",
+        "reinterpret_cast"
+      ],
+      "answer": 3,
+      "explanation": "It is low-level and unsafe."
+    },
+    {
+      "question": "Why prefer named casts over C-style casts?",
+      "options": [
+        "They are shorter",
+        "They are faster",
+        "C-style casts do not compile",
+        "They state intent and are easier to search for and check"
+      ],
+      "answer": 3,
+      "explanation": "C-style casts can silently do any conversion."
+    },
+    {
+      "question": "What does `typeid(*p).name()` give for a polymorphic object?",
+      "options": [
+        "The dynamic (actual) type name, implementation-specific",
+        "The size",
+        "The static type of p",
+        "The address"
+      ],
+      "answer": 0,
+      "explanation": "For polymorphic types typeid looks at the actual object."
+    },
+    {
+      "question": "Which header is needed for typeid?",
+      "options": [
+        "<cast>",
+        "<rtti>",
+        "<type>",
+        "<typeinfo>"
+      ],
+      "answer": 3,
+      "explanation": "typeid returns a std::type_info reference."
+    },
+    {
+      "question": "Downcasting Base* to Derived* safely when unsure of the actual type uses:",
+      "options": [
+        "reinterpret_cast",
+        "dynamic_cast",
+        "static_cast",
+        "const_cast"
+      ],
+      "answer": 1,
+      "explanation": "dynamic_cast checks at run time."
+    },
+    {
+      "question": "What does RTTI stand for?",
+      "options": [
+        "Real-Time Type Interface",
+        "Reference To Type Info",
+        "Runtime Template Instantiation",
+        "Run-Time Type Information"
+      ],
+      "answer": 3,
+      "explanation": "It lets programs query an object's type at run time."
+    }
+  ],
+  "const-member-functions-mutable-explicit-constructors-and-conversion-functions": [
+    {
+      "question": "What does a `const` member function promise?",
+      "options": [
+        "It returns a const",
+        "It does not modify the object's (non-mutable) data members",
+        "It is inline",
+        "It is static"
+      ],
+      "answer": 1,
+      "explanation": "Written as `int get() const;`."
+    },
+    {
+      "question": "Which member functions can be called on a const object?",
+      "options": [
+        "Only static functions",
+        "Only const member functions",
+        "None",
+        "All"
+      ],
+      "answer": 1,
+      "explanation": "Non-const functions might modify the object."
+    },
+    {
+      "question": "What does `mutable` allow?",
+      "options": [
+        "Inheritance",
+        "Changing const variables globally",
+        "Modifying a member inside const member functions",
+        "Virtual functions"
+      ],
+      "answer": 2,
+      "explanation": "Used for caches, counters and mutexes."
+    },
+    {
+      "question": "What does `explicit` on a single-argument constructor prevent?",
+      "options": [
+        "Implicit conversions from the argument type",
+        "Construction",
+        "Copying",
+        "Inheritance"
+      ],
+      "answer": 0,
+      "explanation": "Without it, `Meter m = 5;` compiles silently."
+    },
+    {
+      "question": "Given `class A { public: A(int); };`, which is allowed without explicit?",
+      "options": [
+        "`A a = 5;`",
+        "Only `A a(5);`",
+        "Only A()",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "The constructor acts as an implicit conversion from int."
+    },
+    {
+      "question": "What is a conversion function?",
+      "options": [
+        "A member `operator T()` that converts the object to type T",
+        "A constructor",
+        "A cast keyword",
+        "A friend function"
+      ],
+      "answer": 0,
+      "explanation": "Example: operator double() const."
+    },
+    {
+      "question": "Can conversion functions be marked explicit (C++11)?",
+      "options": [
+        "No",
+        "Only for pointers",
+        "Only for bool",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "explicit operator bool() is common to avoid surprises."
+    },
+    {
+      "question": "Inside a const member function, `this` has type:",
+      "options": [
+        "`const T*`",
+        "`T&`",
+        "`T*`",
+        "`void*`"
+      ],
+      "answer": 0,
+      "explanation": "Members are therefore read-only."
+    },
+    {
+      "question": "Why mark getter functions const?",
+      "options": [
+        "Speed",
+        "So they can be called on const objects and references",
+        "Required by the compiler",
+        "To make them static"
+      ],
+      "answer": 1,
+      "explanation": "const-correctness lets const objects use them."
+    },
+    {
+      "question": "Can a const and a non-const member function be overloaded on constness alone?",
+      "options": [
+        "Only with templates",
+        "No",
+        "Only for operators",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "Example: const and non-const versions of operator[]."
+    }
+  ],
+  "stl-overview-containers-iterators-and-algorithms": [
+    {
+      "question": "What are the three main components of the STL?",
+      "options": [
+        "Containers, iterators, algorithms",
+        "Streams, files, buffers",
+        "Templates, macros, functions",
+        "Classes, objects, methods"
+      ],
+      "answer": 0,
+      "explanation": "Algorithms work on containers through iterators."
+    },
+    {
+      "question": "Where does `end()` point?",
+      "options": [
+        "nullptr",
+        "The last element",
+        "One past the last element",
+        "The first element"
+      ],
+      "answer": 2,
+      "explanation": "Ranges are half-open: [begin, end)."
+    },
+    {
+      "question": "Why can one `std::sort` work for many containers?",
+      "options": [
+        "It is a macro",
+        "Algorithms operate on iterator ranges, not specific containers",
+        "It cannot",
+        "Containers inherit from sort"
+      ],
+      "answer": 1,
+      "explanation": "Any container with random-access iterators works."
+    },
+    {
+      "question": "What is the default container choice in C++?",
+      "options": [
+        "list",
+        "map",
+        "vector",
+        "deque"
+      ],
+      "answer": 2,
+      "explanation": "Contiguous memory makes it fast and cache-friendly."
+    },
+    {
+      "question": "Which container gives O(log n) sorted key lookup?",
+      "options": [
+        "unordered_map",
+        "vector",
+        "stack",
+        "map"
+      ],
+      "answer": 3,
+      "explanation": "map is typically a red-black tree."
+    },
+    {
+      "question": "Which container gives average O(1) key lookup?",
+      "options": [
+        "unordered_map",
+        "list",
+        "set",
+        "map"
+      ],
+      "answer": 0,
+      "explanation": "It is a hash table."
+    },
+    {
+      "question": "What is a predicate in the STL?",
+      "options": [
+        "A container",
+        "A header",
+        "An iterator",
+        "A function or functor returning bool, used by algorithms like find_if"
+      ],
+      "answer": 3,
+      "explanation": "Predicates customize algorithm behaviour."
+    },
+    {
+      "question": "What does `std::find` return when the value is not found?",
+      "options": [
+        "nullptr",
+        "-1",
+        "The end iterator",
+        "Throws"
+      ],
+      "answer": 2,
+      "explanation": "Compare the result with end()."
+    },
+    {
+      "question": "Which iterator category does std::list provide?",
+      "options": [
+        "Input only",
+        "Bidirectional",
+        "Random access",
+        "Output only"
+      ],
+      "answer": 1,
+      "explanation": "Lists cannot jump directly to the i-th element."
+    },
+    {
+      "question": "Which container adapter provides LIFO access?",
+      "options": [
+        "stack",
+        "deque",
+        "priority_queue",
+        "queue"
+      ],
+      "answer": 0,
+      "explanation": "std::stack wraps another container."
+    }
+  ],
+  "stl-vector-list-and-map-in-depth": [
+    {
+      "question": "What is the amortized cost of `vector::push_back`?",
+      "options": [
+        "O(n)",
+        "O(1)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "answer": 1,
+      "explanation": "Capacity grows geometrically, so reallocations are rare."
+    },
+    {
+      "question": "What happens to iterators when a vector reallocates?",
+      "options": [
+        "They point to the new elements automatically",
+        "They become const",
+        "They stay valid",
+        "They are invalidated"
+      ],
+      "answer": 3,
+      "explanation": "Elements move to new memory."
+    },
+    {
+      "question": "What does `reserve(n)` do?",
+      "options": [
+        "Shrinks the vector",
+        "Adds n elements",
+        "Allocates capacity for n elements without changing size",
+        "Sorts it"
+      ],
+      "answer": 2,
+      "explanation": "It avoids repeated reallocations."
+    },
+    {
+      "question": "Which supports O(1) insertion in the middle given an iterator?",
+      "options": [
+        "array",
+        "vector",
+        "list",
+        "string"
+      ],
+      "answer": 2,
+      "explanation": "A doubly linked list only relinks pointers."
+    },
+    {
+      "question": "Does std::list support `operator[]`?",
+      "options": [
+        "No",
+        "Only for ints",
+        "Yes",
+        "Only in C++20"
+      ],
+      "answer": 0,
+      "explanation": "Lists have no random access."
+    },
+    {
+      "question": "What does `m[key]` do on a std::map when key is missing?",
+      "options": [
+        "Returns nullptr",
+        "Inserts key with a value-initialized value",
+        "Throws",
+        "Returns end()"
+      ],
+      "answer": 1,
+      "explanation": "Use find() or at() to avoid accidental inserts."
+    },
+    {
+      "question": "In what order does iterating a std::map visit keys?",
+      "options": [
+        "Reverse insertion order",
+        "Random order",
+        "Sorted (ascending) order",
+        "Insertion order"
+      ],
+      "answer": 2,
+      "explanation": "map keeps keys sorted."
+    },
+    {
+      "question": "What is the complexity of map insert and find?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n log n)",
+        "O(n)"
+      ],
+      "answer": 1,
+      "explanation": "Balanced tree operations."
+    },
+    {
+      "question": "What is the difference between `size()` and `capacity()` for a vector?",
+      "options": [
+        "None",
+        "capacity is always smaller",
+        "size counts bytes",
+        "size is the number of elements; capacity is allocated space"
+      ],
+      "answer": 3,
+      "explanation": "capacity ≥ size."
+    },
+    {
+      "question": "What does `vector::at(i)` do that `operator[]` does not?",
+      "options": [
+        "Sorts",
+        "Bounds checking, throwing std::out_of_range",
+        "Nothing",
+        "Returns a copy"
+      ],
+      "answer": 1,
+      "explanation": "operator[] is unchecked."
+    }
+  ],
+  "the-string-class": [
+    {
+      "question": "What does `s.find(\"x\")` return when not found?",
+      "options": [
+        "-1 as int",
+        "0",
+        "std::string::npos",
+        "Throws"
+      ],
+      "answer": 2,
+      "explanation": "npos is the largest size_t value."
+    },
+    {
+      "question": "Which function reads a full line including spaces?",
+      "options": [
+        "getline(cin, s)",
+        "cin >> s",
+        "cin.get()",
+        "scanf"
+      ],
+      "answer": 0,
+      "explanation": "cin >> stops at whitespace."
+    },
+    {
+      "question": "Why can `getline` return an empty string right after `cin >> n`?",
+      "options": [
+        "getline needs a file",
+        "n is too large",
+        "The newline left in the buffer by >> is read as an empty line",
+        "Bug in getline"
+      ],
+      "answer": 2,
+      "explanation": "Use cin.ignore() before getline."
+    },
+    {
+      "question": "How do you get a C-string from a std::string?",
+      "options": [
+        "s.c_str()",
+        "s.toC()",
+        "(char*)s",
+        "s.data_c()"
+      ],
+      "answer": 0,
+      "explanation": "c_str() returns a const char*."
+    },
+    {
+      "question": "What does `s1 + s2` do for std::string?",
+      "options": [
+        "Concatenates the strings",
+        "Compiles only for chars",
+        "Compares them",
+        "Adds lengths"
+      ],
+      "answer": 0,
+      "explanation": "operator+ is overloaded."
+    },
+    {
+      "question": "How are two std::strings compared for equality?",
+      "options": [
+        "Pointer comparison",
+        "s1.equals(s2)",
+        "strcmp",
+        "`s1 == s2`"
+      ],
+      "answer": 3,
+      "explanation": "operator== compares contents."
+    },
+    {
+      "question": "What does `s.substr(2, 3)` return for s = \"abcdefg\"?",
+      "options": [
+        "\"de\"",
+        "\"cde\"",
+        "\"bcd\"",
+        "\"cdefg\""
+      ],
+      "answer": 1,
+      "explanation": "Start at index 2, take 3 characters."
+    },
+    {
+      "question": "What does `s.size()` return?",
+      "options": [
+        "Number of words",
+        "Bytes including '\\0'",
+        "Capacity",
+        "Number of characters"
+      ],
+      "answer": 3,
+      "explanation": "size() and length() are the same."
+    },
+    {
+      "question": "Can STL algorithms like std::sort be used on a std::string?",
+      "options": [
+        "Only reverse",
+        "No",
+        "Only find",
+        "Yes, strings are containers with iterators"
+      ],
+      "answer": 3,
+      "explanation": "sort(s.begin(), s.end()) works."
+    },
+    {
+      "question": "Which header provides std::string?",
+      "options": [
+        "<text>",
+        "<string>",
+        "<str>",
+        "<cstring>"
+      ],
+      "answer": 1,
+      "explanation": "<cstring> is the C library (strlen, strcpy)."
+    }
+  ],
+  "cpp-i-o-streams-and-file-handling": [
+    {
+      "question": "Which stream is unbuffered and used for errors?",
+      "options": [
+        "clog",
+        "cout",
+        "cin",
+        "cerr"
+      ],
+      "answer": 3,
+      "explanation": "cerr writes immediately; clog is buffered."
+    },
+    {
+      "question": "Which class writes to files?",
+      "options": [
+        "ofstream",
+        "ifstream",
+        "istringstream",
+        "cin"
+      ],
+      "answer": 0,
+      "explanation": "ofstream = output file stream."
+    },
+    {
+      "question": "How should you check that a file opened successfully?",
+      "options": [
+        "Ignore it",
+        "Check file.size()",
+        "if (!file) or file.is_open()",
+        "Catch an exception always"
+      ],
+      "answer": 2,
+      "explanation": "Opening failures set the stream's fail state."
+    },
+    {
+      "question": "Why is `while (!in.eof())` a common bug?",
+      "options": [
+        "It closes the file",
+        "eof does not exist",
+        "eof becomes true only after a read fails, so the last value is processed twice",
+        "It is too slow"
+      ],
+      "answer": 2,
+      "explanation": "Loop on the read: while (in >> x)."
+    },
+    {
+      "question": "What manipulator sets the number of digits after the decimal point together with fixed?",
+      "options": [
+        "hex",
+        "setprecision",
+        "setw",
+        "endl"
+      ],
+      "answer": 1,
+      "explanation": "Use fixed with setprecision(n)."
+    },
+    {
+      "question": "How should `operator<<` be declared for a class?",
+      "options": [
+        "As static",
+        "As virtual",
+        "As a member returning void",
+        "As a (friend) non-member returning ostream&"
+      ],
+      "answer": 3,
+      "explanation": "Returning the stream allows chaining."
+    },
+    {
+      "question": "What does `ios::app` do when opening a file?",
+      "options": [
+        "Appends output to the end",
+        "Truncates it",
+        "Opens in binary",
+        "Opens read-only"
+      ],
+      "answer": 0,
+      "explanation": "Writes go to the end of the file."
+    },
+    {
+      "question": "Which functions perform binary I/O on streams?",
+      "options": [
+        "printf",
+        "<< and >>",
+        "read() and write()",
+        "getline"
+      ],
+      "answer": 2,
+      "explanation": "They copy raw bytes."
+    },
+    {
+      "question": "Which functions move the read and write positions?",
+      "options": [
+        "jump",
+        "move",
+        "seekg and seekp",
+        "rewind only"
+      ],
+      "answer": 2,
+      "explanation": "seekg sets the get position; seekp the put position."
+    },
+    {
+      "question": "Does `endl` do anything besides inserting a newline?",
+      "options": [
+        "No",
+        "It closes the stream",
+        "It clears the stream",
+        "Yes, it also flushes the stream"
+      ],
+      "answer": 3,
+      "explanation": "Use '\\n' when flushing is not needed."
+    }
   ]
 }

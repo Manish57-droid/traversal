@@ -1,1 +1,2242 @@
-{}
+{
+  "what-is-generative-ai-ai-vs-machine-learning-vs-deep-learning": [
+    {
+      "question": "What does generative AI do?",
+      "options": [
+        "Creates new content such as text, images or code",
+        "Only stores data",
+        "Only sorts data",
+        "Only classifies data"
+      ],
+      "answer": 0,
+      "explanation": "Discriminative models predict labels."
+    },
+    {
+      "question": "Which nesting is correct?",
+      "options": [
+        "AI ⊃ ML ⊃ Deep learning ⊃ Generative AI",
+        "Deep learning ⊃ AI",
+        "ML ⊃ AI",
+        "Generative AI ⊃ ML"
+      ],
+      "answer": 0,
+      "explanation": "LLMs and diffusion models sit inside generative AI."
+    },
+    {
+      "question": "A spam filter that labels email as spam or not is…",
+      "options": [
+        "Discriminative",
+        "Reinforcement",
+        "Unsupervised",
+        "Generative"
+      ],
+      "answer": 0,
+      "explanation": "It predicts a label."
+    },
+    {
+      "question": "Which is an example of a generative model?",
+      "options": [
+        "k-NN classifier",
+        "Logistic regression classifier",
+        "A large language model like GPT",
+        "A decision tree classifier"
+      ],
+      "answer": 2,
+      "explanation": "It produces new text."
+    },
+    {
+      "question": "Why did generative AI take off so quickly?",
+      "options": [
+        "New programming languages",
+        "Faster internet only",
+        "Cheaper hard drives",
+        "Natural-language interfaces made powerful models usable by everyone"
+      ],
+      "answer": 3,
+      "explanation": "ChatGPT reached 100M users in about 2 months."
+    },
+    {
+      "question": "What is a major risk of generative AI?",
+      "options": [
+        "Hallucinations: confident but false outputs",
+        "It cannot write code",
+        "It never makes errors",
+        "It is too slow"
+      ],
+      "answer": 0,
+      "explanation": "Always verify facts."
+    },
+    {
+      "question": "What is deep learning?",
+      "options": [
+        "Database querying",
+        "Manual feature engineering only",
+        "Rule-based AI",
+        "ML using neural networks with many layers"
+      ],
+      "answer": 3,
+      "explanation": "It underpins modern generative AI."
+    },
+    {
+      "question": "Generative AI is especially good at…",
+      "options": [
+        "First drafts, brainstorming and code assistance",
+        "Replacing all experts",
+        "Legal decisions without review",
+        "Guaranteed factual accuracy"
+      ],
+      "answer": 0,
+      "explanation": "Humans should review the output."
+    },
+    {
+      "question": "What does \"opacity\" mean as a weakness of generative AI?",
+      "options": [
+        "It is slow",
+        "It is expensive",
+        "Images are dark",
+        "It is hard to explain why a model gave a particular output"
+      ],
+      "answer": 3,
+      "explanation": "It is a black box."
+    },
+    {
+      "question": "Which of these is a diffusion-model use case?",
+      "options": [
+        "Sorting",
+        "Text classification",
+        "Image generation from text prompts",
+        "SQL queries"
+      ],
+      "answer": 2,
+      "explanation": "e.g. Stable Diffusion."
+    }
+  ],
+  "machine-learning-foundations-training-inference-and-learning-types": [
+    {
+      "question": "Which learning type uses labeled examples?",
+      "options": [
+        "Reinforcement",
+        "Self-supervised",
+        "Unsupervised",
+        "Supervised"
+      ],
+      "answer": 3,
+      "explanation": "Input-label pairs."
+    },
+    {
+      "question": "How are LLMs pretrained?",
+      "options": [
+        "Reinforcement only",
+        "Self-supervised: predicting the next token from raw text",
+        "Unsupervised clustering",
+        "Supervised with human labels"
+      ],
+      "answer": 1,
+      "explanation": "The labels come from the data itself."
+    },
+    {
+      "question": "Which type learns from rewards and penalties?",
+      "options": [
+        "Clustering",
+        "Supervised",
+        "Unsupervised",
+        "Reinforcement learning"
+      ],
+      "answer": 3,
+      "explanation": "An agent interacts with an environment."
+    },
+    {
+      "question": "Clustering customers without labels is…",
+      "options": [
+        "Supervised",
+        "Reinforcement",
+        "Unsupervised",
+        "Regression"
+      ],
+      "answer": 2,
+      "explanation": "It finds structure."
+    },
+    {
+      "question": "What is inference?",
+      "options": [
+        "Training a model",
+        "Collecting data",
+        "Using a trained model to make predictions",
+        "Labeling data"
+      ],
+      "answer": 2,
+      "explanation": "It happens at serving time."
+    },
+    {
+      "question": "What is overfitting?",
+      "options": [
+        "The model memorizes training data and generalizes poorly",
+        "The model is too simple",
+        "There is too much test data",
+        "Training is too short"
+      ],
+      "answer": 0,
+      "explanation": "Detect it with held-out data."
+    },
+    {
+      "question": "What does gradient descent do?",
+      "options": [
+        "Splits data",
+        "Increases the loss",
+        "Adjusts parameters step by step to reduce the loss",
+        "Labels data"
+      ],
+      "answer": 2,
+      "explanation": "It follows the negative gradient."
+    },
+    {
+      "question": "Why keep a separate test set?",
+      "options": [
+        "To label data",
+        "To estimate performance on unseen data",
+        "To train faster",
+        "It is not needed"
+      ],
+      "answer": 1,
+      "explanation": "Never train on it."
+    },
+    {
+      "question": "What is a loss function?",
+      "options": [
+        "The learning rate",
+        "A dataset",
+        "Accuracy",
+        "A measure of how wrong the predictions are"
+      ],
+      "answer": 3,
+      "explanation": "Training minimizes it."
+    },
+    {
+      "question": "Most business value from ML comes from…",
+      "options": [
+        "Acting on predictions to improve operations",
+        "Robots",
+        "Replacing all staff",
+        "AGI"
+      ],
+      "answer": 0,
+      "explanation": "Machine learning is prediction."
+    }
+  ],
+  "neural-networks-and-transformers-how-llms-work": [
+    {
+      "question": "What does an artificial neuron compute?",
+      "options": [
+        "A sort",
+        "A database lookup",
+        "A random number",
+        "A weighted sum of inputs passed through an activation function"
+      ],
+      "answer": 3,
+      "explanation": "e.g. ReLU or sigmoid."
+    },
+    {
+      "question": "How do neural networks learn?",
+      "options": [
+        "Backpropagation with gradient descent",
+        "Random search only",
+        "Copying data",
+        "Hand-written rules"
+      ],
+      "answer": 0,
+      "explanation": "Gradients flow backward."
+    },
+    {
+      "question": "What is an LLM trained to do at its core?",
+      "options": [
+        "Sort words",
+        "Translate only",
+        "Predict the next token",
+        "Classify images"
+      ],
+      "answer": 2,
+      "explanation": "It generates autoregressively, one token at a time."
+    },
+    {
+      "question": "What is the key mechanism of transformers?",
+      "options": [
+        "Self-attention",
+        "Recurrence",
+        "Convolution only",
+        "Decision trees"
+      ],
+      "answer": 0,
+      "explanation": "Each token weighs every other token."
+    },
+    {
+      "question": "How does self-attention compute its weights?",
+      "options": [
+        "Random",
+        "Softmax of query·key scores, used to weight the values",
+        "Averaging",
+        "Sorting"
+      ],
+      "answer": 1,
+      "explanation": "Q, K and V vectors."
+    },
+    {
+      "question": "What advantage did transformers have over RNNs?",
+      "options": [
+        "No training needed",
+        "Parallel processing of sequences and better long-range context",
+        "Less data",
+        "Smaller models"
+      ],
+      "answer": 1,
+      "explanation": "No sequential bottleneck."
+    },
+    {
+      "question": "GPT models are which type?",
+      "options": [
+        "Encoder-only",
+        "Encoder-decoder only",
+        "CNN",
+        "Decoder-only"
+      ],
+      "answer": 3,
+      "explanation": "Generators."
+    },
+    {
+      "question": "BERT is which type, and what is it used for?",
+      "options": [
+        "Encoder-only for understanding tasks such as classification",
+        "A GAN",
+        "Decoder-only for generation",
+        "A diffusion model"
+      ],
+      "answer": 0,
+      "explanation": "Bidirectional context."
+    },
+    {
+      "question": "What does \"large\" in LLM mainly refer to?",
+      "options": [
+        "Screen size",
+        "File size of prompts",
+        "Number of users",
+        "Billions of parameters and huge training data"
+      ],
+      "answer": 3,
+      "explanation": "Scale brings emergent abilities."
+    },
+    {
+      "question": "Which paper introduced the transformer?",
+      "options": [
+        "\"Attention Is All You Need\" (2017)",
+        "Deep Blue",
+        "ImageNet",
+        "AlexNet"
+      ],
+      "answer": 0,
+      "explanation": "Vaswani et al."
+    }
+  ],
+  "tokens-embeddings-context-windows-and-sampling-temperature-top-p": [
+    {
+      "question": "Roughly how much of an English word is a token, on average?",
+      "options": [
+        "10 words",
+        "About ¾ of a word",
+        "One letter always",
+        "One sentence"
+      ],
+      "answer": 1,
+      "explanation": "Tokens are word pieces."
+    },
+    {
+      "question": "How are LLM costs and limits usually measured?",
+      "options": [
+        "Tokens",
+        "Seconds",
+        "Pages",
+        "Characters"
+      ],
+      "answer": 0,
+      "explanation": "Both input and output tokens."
+    },
+    {
+      "question": "What is an embedding?",
+      "options": [
+        "A compressed file",
+        "An image",
+        "A vector representing meaning",
+        "A prompt"
+      ],
+      "answer": 2,
+      "explanation": "Similar meanings give nearby vectors."
+    },
+    {
+      "question": "Which measure is common for embedding similarity?",
+      "options": [
+        "File size",
+        "Word count",
+        "Edit distance",
+        "Cosine similarity"
+      ],
+      "answer": 3,
+      "explanation": "Angle between vectors."
+    },
+    {
+      "question": "What is the context window?",
+      "options": [
+        "The maximum number of tokens the model can consider at once",
+        "Training time",
+        "The model size",
+        "The UI window"
+      ],
+      "answer": 0,
+      "explanation": "It includes the prompt and the output."
+    },
+    {
+      "question": "What does a low temperature (e.g. 0) do?",
+      "options": [
+        "More deterministic, focused outputs",
+        "Longer outputs",
+        "Faster",
+        "More random"
+      ],
+      "answer": 0,
+      "explanation": "Good for facts and code."
+    },
+    {
+      "question": "What does top-p (nucleus) sampling do?",
+      "options": [
+        "Picks the top token always",
+        "Sorts output",
+        "Removes tokens",
+        "Samples from the smallest set of tokens whose cumulative probability ≥ p"
+      ],
+      "answer": 3,
+      "explanation": "Controls diversity."
+    },
+    {
+      "question": "Why can the same question give different answers?",
+      "options": [
+        "Sampling randomness (temperature/top-p > 0)",
+        "Network errors",
+        "Bugs",
+        "Caching"
+      ],
+      "answer": 0,
+      "explanation": "Generation is probabilistic."
+    },
+    {
+      "question": "Which application relies heavily on embeddings?",
+      "options": [
+        "Compression",
+        "Spell check only",
+        "Image resizing",
+        "Semantic search and RAG"
+      ],
+      "answer": 3,
+      "explanation": "Retrieve by meaning."
+    },
+    {
+      "question": "What happens if input exceeds the context window?",
+      "options": [
+        "The model grows",
+        "It is processed fully",
+        "Nothing",
+        "It must be truncated, summarized or chunked"
+      ],
+      "answer": 3,
+      "explanation": "Older content gets dropped."
+    }
+  ],
+  "training-llms-pretraining-fine-tuning-rlhf-and-the-data-behind-them": [
+    {
+      "question": "What is the typical order of training stages for a chat model?",
+      "options": [
+        "Pretraining → supervised fine-tuning → RLHF",
+        "RLHF only",
+        "SFT → pretraining",
+        "RLHF → pretraining → SFT"
+      ],
+      "answer": 0,
+      "explanation": "Base model, then instructions, then preferences."
+    },
+    {
+      "question": "What does RLHF stand for?",
+      "options": [
+        "Recurrent Learning with High Frequency",
+        "Random Layer Hyper Fitting",
+        "Reinforcement Learning from Human Feedback",
+        "Real-time Language Fine-tuning"
+      ],
+      "answer": 2,
+      "explanation": "It aligns outputs with human preferences."
+    },
+    {
+      "question": "What should a company try first to customize an LLM?",
+      "options": [
+        "Prompting, then RAG, then fine-tuning if needed",
+        "Fine-tuning always",
+        "Train from scratch",
+        "Buy GPUs"
+      ],
+      "answer": 0,
+      "explanation": "Cheapest and fastest first."
+    },
+    {
+      "question": "When is fine-tuning most appropriate?",
+      "options": [
+        "Adding fresh facts daily",
+        "Changing behaviour, style or format consistently",
+        "Never",
+        "Replacing pretraining"
+      ],
+      "answer": 1,
+      "explanation": "RAG is better for knowledge."
+    },
+    {
+      "question": "Which is a problem with training data?",
+      "options": [
+        "Too clean",
+        "Too small always",
+        "None",
+        "Bias, copyright issues and staleness"
+      ],
+      "answer": 3,
+      "explanation": "Curate and document it."
+    },
+    {
+      "question": "What does supervised fine-tuning use?",
+      "options": [
+        "Curated instruction-response examples",
+        "Rewards only",
+        "Raw web text",
+        "Images only"
+      ],
+      "answer": 0,
+      "explanation": "It teaches the model to follow instructions."
+    },
+    {
+      "question": "What is a knowledge cutoff?",
+      "options": [
+        "The date after which the model has no training data",
+        "A safety filter",
+        "A token limit",
+        "A UI setting"
+      ],
+      "answer": 0,
+      "explanation": "Use RAG for fresher information."
+    },
+    {
+      "question": "What is an environmental concern of LLM training?",
+      "options": [
+        "Noise",
+        "None",
+        "Paper waste",
+        "High energy and water consumption"
+      ],
+      "answer": 3,
+      "explanation": "Right-size models."
+    },
+    {
+      "question": "What is LoRA?",
+      "options": [
+        "A parameter-efficient fine-tuning method using low-rank adapters",
+        "A dataset",
+        "A GPU",
+        "A tokenizer"
+      ],
+      "answer": 0,
+      "explanation": "Few trainable parameters."
+    },
+    {
+      "question": "In RLHF, what does the reward model learn?",
+      "options": [
+        "Tokenization",
+        "To score outputs the way human raters prefer",
+        "Translation",
+        "Grammar"
+      ],
+      "answer": 1,
+      "explanation": "It guides policy optimization."
+    }
+  ],
+  "image-and-multimodal-generation-diffusion-gans-and-vaes": [
+    {
+      "question": "How do diffusion models generate images?",
+      "options": [
+        "With a single forward pass of a GAN",
+        "By iteratively removing noise from random noise, guided by a prompt",
+        "With decision trees",
+        "By copying images"
+      ],
+      "answer": 1,
+      "explanation": "They learn the reverse of a noising process."
+    },
+    {
+      "question": "What are the two networks in a GAN?",
+      "options": [
+        "Query and key",
+        "Encoder and decoder",
+        "Teacher and student",
+        "Generator and discriminator"
+      ],
+      "answer": 3,
+      "explanation": "They compete adversarially."
+    },
+    {
+      "question": "What is a VAE known for?",
+      "options": [
+        "Adversarial training",
+        "Reinforcement",
+        "A smooth, continuous latent space",
+        "Attention"
+      ],
+      "answer": 2,
+      "explanation": "Encode, sample, decode."
+    },
+    {
+      "question": "Which approach dominates today's image generators?",
+      "options": [
+        "GANs",
+        "Diffusion models",
+        "Rule-based",
+        "VAEs only"
+      ],
+      "answer": 1,
+      "explanation": "Stable Diffusion, DALL·E, Midjourney."
+    },
+    {
+      "question": "What is a common GAN training issue?",
+      "options": [
+        "Too slow inference",
+        "No output",
+        "Too stable",
+        "Mode collapse and unstable training"
+      ],
+      "answer": 3,
+      "explanation": "The generator produces limited variety."
+    },
+    {
+      "question": "What is a multimodal model?",
+      "options": [
+        "A text-only model",
+        "A GAN only",
+        "A database",
+        "One that handles several data types: text, image, audio, video"
+      ],
+      "answer": 3,
+      "explanation": "e.g. describing an image."
+    },
+    {
+      "question": "What guides a text-to-image model toward the prompt?",
+      "options": [
+        "Text embeddings conditioning the denoising",
+        "File names",
+        "Random seeds only",
+        "Image size"
+      ],
+      "answer": 0,
+      "explanation": "e.g. CLIP embeddings."
+    },
+    {
+      "question": "How can image generators help product design?",
+      "options": [
+        "They can't",
+        "Manufacturing",
+        "Accounting",
+        "Rapid concept generation and visualization"
+      ],
+      "answer": 3,
+      "explanation": "Explore many concepts quickly."
+    },
+    {
+      "question": "What does the discriminator in a GAN do?",
+      "options": [
+        "Adds noise",
+        "Distinguishes real samples from generated ones",
+        "Generates images",
+        "Tokenizes"
+      ],
+      "answer": 1,
+      "explanation": "Its feedback trains the generator."
+    },
+    {
+      "question": "What is latent diffusion?",
+      "options": [
+        "Diffusion on raw pixels only",
+        "A tokenizer",
+        "A GAN",
+        "Diffusion performed in a compressed latent space for efficiency"
+      ],
+      "answer": 3,
+      "explanation": "Stable Diffusion uses it."
+    }
+  ],
+  "hallucinations-grounding-and-retrieval-augmented-generation-rag": [
+    {
+      "question": "What is a hallucination?",
+      "options": [
+        "A slow response",
+        "Confident output that is false or unsupported",
+        "A refusal",
+        "A crash"
+      ],
+      "answer": 1,
+      "explanation": "Plausible but wrong."
+    },
+    {
+      "question": "Why do LLMs hallucinate?",
+      "options": [
+        "Too much RAM",
+        "They generate plausible text and may lack the needed knowledge",
+        "Network issues",
+        "Bugs in the UI"
+      ],
+      "answer": 1,
+      "explanation": "They optimize for likelihood, not truth."
+    },
+    {
+      "question": "What are the RAG steps?",
+      "options": [
+        "Fine-tune → test",
+        "Generate → retrieve",
+        "Embed the query → retrieve relevant documents → add them to the prompt → generate",
+        "Train → deploy"
+      ],
+      "answer": 2,
+      "explanation": "Grounded generation."
+    },
+    {
+      "question": "What is RAG best for?",
+      "options": [
+        "Adding up-to-date or private knowledge with citations",
+        "Changing writing style",
+        "Making models smaller",
+        "Faster training"
+      ],
+      "answer": 0,
+      "explanation": "Fine-tuning is for behaviour."
+    },
+    {
+      "question": "Which setting reduces hallucination risk for factual tasks?",
+      "options": [
+        "High temperature",
+        "Longer outputs",
+        "No prompt",
+        "Low temperature"
+      ],
+      "answer": 3,
+      "explanation": "Less randomness."
+    },
+    {
+      "question": "What is grounding?",
+      "options": [
+        "Tying model outputs to trusted source data",
+        "Electrical safety",
+        "Training from scratch",
+        "Tokenization"
+      ],
+      "answer": 0,
+      "explanation": "Ask for citations."
+    },
+    {
+      "question": "Where are document embeddings typically stored for RAG?",
+      "options": [
+        "Spreadsheet",
+        "Log files",
+        "Image folder",
+        "A vector database"
+      ],
+      "answer": 3,
+      "explanation": "e.g. pgvector, Pinecone."
+    },
+    {
+      "question": "Why split documents into chunks for RAG?",
+      "options": [
+        "So relevant passages fit in the context window and retrieve precisely",
+        "Encryption",
+        "Style",
+        "Faster typing"
+      ],
+      "answer": 0,
+      "explanation": "Chunk size matters."
+    },
+    {
+      "question": "Which is a mitigation besides RAG?",
+      "options": [
+        "Removing review",
+        "Human review and guardrails",
+        "Higher temperature",
+        "Ignoring sources"
+      ],
+      "answer": 1,
+      "explanation": "Layered defences."
+    },
+    {
+      "question": "What should a model do if the retrieved context lacks the answer?",
+      "options": [
+        "Crash",
+        "Make one up",
+        "Repeat the question",
+        "Say it doesn't know"
+      ],
+      "answer": 3,
+      "explanation": "Instruct this explicitly."
+    }
+  ],
+  "prompting-techniques-and-why-problem-formulation-matters-more": [
+    {
+      "question": "What is few-shot prompting?",
+      "options": [
+        "Including a few examples of the desired input and output in the prompt",
+        "Fine-tuning",
+        "Training from scratch",
+        "No examples"
+      ],
+      "answer": 0,
+      "explanation": "It shows the pattern."
+    },
+    {
+      "question": "What does chain-of-thought prompting encourage?",
+      "options": [
+        "Image output",
+        "Short answers",
+        "Step-by-step reasoning",
+        "Random output"
+      ],
+      "answer": 2,
+      "explanation": "Improves multi-step problems."
+    },
+    {
+      "question": "Which is an element of a good prompt?",
+      "options": [
+        "Vagueness",
+        "Clear instruction, context and output format",
+        "No context",
+        "Maximum length always"
+      ],
+      "answer": 1,
+      "explanation": "Specific beats vague."
+    },
+    {
+      "question": "Why might prompt engineering fade as a skill (Acar's argument)?",
+      "options": [
+        "Models are getting worse",
+        "No reason",
+        "Models better understand intent, and prompt tricks are model-specific",
+        "Prompts are illegal"
+      ],
+      "answer": 2,
+      "explanation": "Problem formulation lasts."
+    },
+    {
+      "question": "Which is NOT one of the four components of problem formulation?",
+      "options": [
+        "Diagnosis",
+        "Reframing",
+        "Tokenization",
+        "Decomposition"
+      ],
+      "answer": 2,
+      "explanation": "The fourth is constraint design."
+    },
+    {
+      "question": "What does problem decomposition mean?",
+      "options": [
+        "Breaking a complex problem into smaller subproblems",
+        "Ignoring constraints",
+        "Rewording",
+        "Deleting the problem"
+      ],
+      "answer": 0,
+      "explanation": "Easier to solve each part."
+    },
+    {
+      "question": "What does reframing involve?",
+      "options": [
+        "Repeating the problem",
+        "Lowering temperature",
+        "Adding examples",
+        "Viewing the problem from different perspectives"
+      ],
+      "answer": 3,
+      "explanation": "It unlocks new solutions."
+    },
+    {
+      "question": "For creative output, constraints should usually be…",
+      "options": [
+        "Removed entirely always",
+        "Strict",
+        "Loosened or unusual",
+        "Hidden"
+      ],
+      "answer": 2,
+      "explanation": "Strict constraints suit productivity."
+    },
+    {
+      "question": "What does role prompting look like?",
+      "options": [
+        "Adding examples",
+        "\"You are an experienced tax advisor…\"",
+        "Asking for JSON",
+        "Setting temperature"
+      ],
+      "answer": 1,
+      "explanation": "It sets perspective and tone."
+    },
+    {
+      "question": "What is prompt iteration?",
+      "options": [
+        "Refining a prompt based on the outputs",
+        "Training",
+        "Copying prompts",
+        "One-shot only"
+      ],
+      "answer": 0,
+      "explanation": "Treat it like debugging."
+    }
+  ],
+  "evaluating-generative-ai-precision-recall-benchmarks-and-red-teaming": [
+    {
+      "question": "What is precision?",
+      "options": [
+        "TP / (TP + FN)",
+        "TP / (TP + FP)",
+        "FP / total",
+        "(TP + TN) / total"
+      ],
+      "answer": 1,
+      "explanation": "Of what was flagged, how much was correct."
+    },
+    {
+      "question": "What is recall?",
+      "options": [
+        "TN / total",
+        "FP / FN",
+        "TP / (TP + FP)",
+        "TP / (TP + FN)"
+      ],
+      "answer": 3,
+      "explanation": "Of what should be flagged, how much was found."
+    },
+    {
+      "question": "Why is accuracy misleading on imbalanced data?",
+      "options": [
+        "It cannot be computed",
+        "It is always low",
+        "Predicting the majority class gives high accuracy while missing the rare class",
+        "It ignores the majority"
+      ],
+      "answer": 2,
+      "explanation": "e.g. fraud at 1%."
+    },
+    {
+      "question": "Which metric family compares generated text with reference text by n-gram overlap?",
+      "options": [
+        "F1 only",
+        "Precision only",
+        "BLEU / ROUGE",
+        "AUC"
+      ],
+      "answer": 2,
+      "explanation": "BLEU for translation, ROUGE for summaries."
+    },
+    {
+      "question": "What is LLM-as-judge?",
+      "options": [
+        "Using an LLM to grade the outputs of another model",
+        "Human rating",
+        "A legal AI",
+        "A benchmark"
+      ],
+      "answer": 0,
+      "explanation": "Scalable but needs calibration."
+    },
+    {
+      "question": "What is red-teaming?",
+      "options": [
+        "Benchmarking speed",
+        "Adversarially probing a system for harmful or unsafe behaviour",
+        "Marketing",
+        "Fine-tuning"
+      ],
+      "answer": 1,
+      "explanation": "e.g. jailbreak attempts."
+    },
+    {
+      "question": "What is prompt injection?",
+      "options": [
+        "A tokenizer bug",
+        "Adding examples",
+        "Malicious instructions in input that override the system's intent",
+        "Fast prompting"
+      ],
+      "answer": 2,
+      "explanation": "Especially risky with RAG and tools."
+    },
+    {
+      "question": "What does groundedness measure?",
+      "options": [
+        "Speed",
+        "Whether output claims are supported by the provided sources",
+        "Grammar",
+        "Length"
+      ],
+      "answer": 1,
+      "explanation": "Important for RAG."
+    },
+    {
+      "question": "Why monitor GenAI after deployment?",
+      "options": [
+        "Not needed",
+        "Legal requirement only",
+        "Speed",
+        "Behaviour, data and risks change over time"
+      ],
+      "answer": 3,
+      "explanation": "It is not set-and-forget."
+    },
+    {
+      "question": "What is the F1 score?",
+      "options": [
+        "Recall minus precision",
+        "The harmonic mean of precision and recall",
+        "The average of TP and TN",
+        "Accuracy squared"
+      ],
+      "answer": 1,
+      "explanation": "It balances both."
+    }
+  ],
+  "how-generative-ai-changes-business-and-software": [
+    {
+      "question": "How does generative AI change software interfaces?",
+      "options": [
+        "More menus",
+        "Command lines only",
+        "Toward conversational, goal-driven interfaces",
+        "No change"
+      ],
+      "answer": 2,
+      "explanation": "Users state goals in natural language."
+    },
+    {
+      "question": "What can generative AI do with a natural-language data request?",
+      "options": [
+        "Generate code or queries to fetch the data and act",
+        "Nothing",
+        "Only summarize",
+        "Only translate"
+      ],
+      "answer": 0,
+      "explanation": "From commands to actions."
+    },
+    {
+      "question": "What is a prerequisite for business success with GenAI?",
+      "options": [
+        "More menus",
+        "Only a chatbot",
+        "Integrated, clean data",
+        "No data"
+      ],
+      "answer": 2,
+      "explanation": "Garbage in, garbage out."
+    },
+    {
+      "question": "Why is a strong rules layer needed?",
+      "options": [
+        "To enforce policies, permissions and constraints on AI actions",
+        "UI",
+        "Speed",
+        "Decoration"
+      ],
+      "answer": 0,
+      "explanation": "Safety and compliance."
+    },
+    {
+      "question": "What are end-to-end journeys?",
+      "options": [
+        "Complete customer tasks handled seamlessly across systems",
+        "Travel apps",
+        "Login screens",
+        "Single features"
+      ],
+      "answer": 0,
+      "explanation": "Not isolated features."
+    },
+    {
+      "question": "Why are trust factors (safety, privacy, fairness) a brand issue?",
+      "options": [
+        "Marketing only",
+        "Legal only",
+        "They aren't",
+        "AI failures directly damage customer trust"
+      ],
+      "answer": 3,
+      "explanation": "Trust is part of the product."
+    },
+    {
+      "question": "What is the trade-off in moving to conversational AI?",
+      "options": [
+        "Slower always",
+        "None",
+        "More flexibility but less predictability and control",
+        "Cheaper always"
+      ],
+      "answer": 2,
+      "explanation": "Guardrails are needed."
+    },
+    {
+      "question": "Which role does a partner ecosystem play?",
+      "options": [
+        "Only hiring",
+        "Only sales",
+        "None",
+        "Provides integrations and capabilities no single company has"
+      ],
+      "answer": 3,
+      "explanation": "Trusted partners."
+    },
+    {
+      "question": "What does an AI agent do beyond answering?",
+      "options": [
+        "Only draws",
+        "Nothing",
+        "Only translates",
+        "Takes actions with tools, such as booking or updating records"
+      ],
+      "answer": 3,
+      "explanation": "Tool use."
+    },
+    {
+      "question": "An AI copilot in software is best described as…",
+      "options": [
+        "An OS",
+        "An assistant that helps users complete tasks faster",
+        "A database",
+        "A full replacement for users"
+      ],
+      "answer": 1,
+      "explanation": "The human stays in control."
+    }
+  ],
+  "data-network-effects-why-ai-gets-smarter-with-more-users": [
+    {
+      "question": "What is a data network effect?",
+      "options": [
+        "More usage produces more data, which improves predictions and attracts more users",
+        "Network speed rises",
+        "Peers connect directly",
+        "More users make the product cheaper"
+      ],
+      "answer": 0,
+      "explanation": "A feedback loop."
+    },
+    {
+      "question": "What is a direct network effect?",
+      "options": [
+        "Value rises as more peers use the same network (e.g. phones)",
+        "Two-sided markets",
+        "Data improves the model",
+        "No effect"
+      ],
+      "answer": 0,
+      "explanation": "Users benefit from other users directly."
+    },
+    {
+      "question": "What is an indirect network effect?",
+      "options": [
+        "Value flows between two sides of a platform, such as buyers and sellers",
+        "Data only",
+        "None",
+        "Peers only"
+      ],
+      "answer": 0,
+      "explanation": "Two-sided platforms."
+    },
+    {
+      "question": "What is essential for AI to improve through use?",
+      "options": [
+        "Fewer users",
+        "More ads",
+        "Feedback on predictions",
+        "Bigger screens"
+      ],
+      "answer": 2,
+      "explanation": "Prediction → outcome → learning."
+    },
+    {
+      "question": "What does the OpenAI–Microsoft example illustrate?",
+      "options": [
+        "Office software only",
+        "Cloud pricing",
+        "Hardware sales",
+        "Usage data from products feeding model improvement"
+      ],
+      "answer": 3,
+      "explanation": "Usage scales learning."
+    },
+    {
+      "question": "What caution applies when sharing your data with an AI vendor?",
+      "options": [
+        "Your data may improve someone else's AI, including competitors'",
+        "It is illegal",
+        "None",
+        "It is always deleted"
+      ],
+      "answer": 0,
+      "explanation": "Check the terms."
+    },
+    {
+      "question": "Who do data network effects favour?",
+      "options": [
+        "Small datasets",
+        "No one",
+        "Late entrants",
+        "Early movers who accumulate data and feedback"
+      ],
+      "answer": 3,
+      "explanation": "Advantage compounds."
+    },
+    {
+      "question": "Why collect data systematically?",
+      "options": [
+        "Structured, labeled feedback is what drives improvement",
+        "No reason",
+        "Legal requirement",
+        "Storage is free"
+      ],
+      "answer": 0,
+      "explanation": "Plan the data loop."
+    },
+    {
+      "question": "Do data network effects last forever?",
+      "options": [
+        "Always increase",
+        "Only for search",
+        "Yes",
+        "No, value can plateau when additional data adds little"
+      ],
+      "answer": 3,
+      "explanation": "Diminishing returns."
+    },
+    {
+      "question": "Which is an example of a data network effect?",
+      "options": [
+        "A shopping mall",
+        "A phone network",
+        "Search results improving from user clicks",
+        "A fax machine"
+      ],
+      "answer": 2,
+      "explanation": "Click data refines ranking."
+    }
+  ],
+  "picking-the-right-generative-ai-project-the-risk-demand-matrix": [
+    {
+      "question": "What are the two axes of the risk–demand matrix?",
+      "options": [
+        "Users and revenue",
+        "Data and compute",
+        "Cost and speed",
+        "Risk of inaccuracy and demand (real need)"
+      ],
+      "answer": 3,
+      "explanation": "Score each use case."
+    },
+    {
+      "question": "Which quadrant should companies start with?",
+      "options": [
+        "High risk, high demand",
+        "Low risk, high demand",
+        "Low risk, low demand",
+        "High risk, low demand"
+      ],
+      "answer": 1,
+      "explanation": "Quick wins with limited downside."
+    },
+    {
+      "question": "Which is a typical low-risk, high-demand use?",
+      "options": [
+        "Autonomous surgery",
+        "Medical diagnosis",
+        "Legal rulings",
+        "Marketing copy drafts and ideation"
+      ],
+      "answer": 3,
+      "explanation": "Errors are easy to catch."
+    },
+    {
+      "question": "What slows high-risk uses?",
+      "options": [
+        "Low demand",
+        "Lack of GPUs",
+        "Regulation and potential for serious damage",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explanation": "e.g. healthcare, finance."
+    },
+    {
+      "question": "Low-demand uses tend to be…",
+      "options": [
+        "Core business",
+        "Mandatory",
+        "Novelties",
+        "Regulated"
+      ],
+      "answer": 2,
+      "explanation": "Fun but not lasting."
+    },
+    {
+      "question": "What does \"low risk is still risk\" mean?",
+      "options": [
+        "Still review and edit AI output",
+        "Ignore errors",
+        "Avoid AI",
+        "No testing needed"
+      ],
+      "answer": 0,
+      "explanation": "Small errors still matter."
+    },
+    {
+      "question": "How is risk defined in this framework?",
+      "options": [
+        "Model size",
+        "Cost of GPUs",
+        "Damage from inaccurate output",
+        "Number of users"
+      ],
+      "answer": 2,
+      "explanation": "What is at stake."
+    },
+    {
+      "question": "Code review assistance is generally…",
+      "options": [
+        "Novelty",
+        "Lower risk, high demand",
+        "High risk, low demand",
+        "Illegal"
+      ],
+      "answer": 1,
+      "explanation": "A human checks the code anyway."
+    },
+    {
+      "question": "What does \"demand\" capture?",
+      "options": [
+        "Media coverage",
+        "Model accuracy",
+        "Hype",
+        "Real, lasting need for the use case"
+      ],
+      "answer": 3,
+      "explanation": "Not just curiosity."
+    },
+    {
+      "question": "What is the main purpose of the matrix?",
+      "options": [
+        "Prioritizing which GenAI projects to pursue first",
+        "Hiring",
+        "Model training",
+        "Pricing"
+      ],
+      "answer": 0,
+      "explanation": "Strategic selection."
+    }
+  ],
+  "how-generative-ai-could-disrupt-creative-work-three-scenarios": [
+    {
+      "question": "Which is one of the three scenarios?",
+      "options": [
+        "AI disappears",
+        "No change",
+        "AI banned",
+        "AI-assisted innovation"
+      ],
+      "answer": 3,
+      "explanation": "Plus machine monopoly and a human-made premium."
+    },
+    {
+      "question": "What does the \"human-made premium\" scenario mean?",
+      "options": [
+        "Authentic human-created work becomes more valuable",
+        "AI art costs more",
+        "Nothing",
+        "Humans are paid less"
+      ],
+      "answer": 0,
+      "explanation": "Like handmade goods."
+    },
+    {
+      "question": "What does \"machines monopolize creativity\" mean?",
+      "options": [
+        "AI is banned",
+        "Joint work",
+        "AI produces most creative output, displacing humans",
+        "Humans dominate"
+      ],
+      "answer": 2,
+      "explanation": "The most disruptive scenario."
+    },
+    {
+      "question": "Which risk relates to content floods?",
+      "options": [
+        "Masses of AI content drowning out quality work",
+        "Too little content",
+        "Higher prices",
+        "Slow internet"
+      ],
+      "answer": 0,
+      "explanation": "Discoverability suffers."
+    },
+    {
+      "question": "What is a filter bubble?",
+      "options": [
+        "A coffee filter",
+        "Personalized content that narrows exposure to diverse ideas",
+        "A spam filter",
+        "A firewall"
+      ],
+      "answer": 1,
+      "explanation": "Loss of shared experience."
+    },
+    {
+      "question": "Are the three scenarios mutually exclusive?",
+      "options": [
+        "Only two",
+        "No, they can coexist",
+        "Yes",
+        "Only one happens"
+      ],
+      "answer": 1,
+      "explanation": "Different sectors may differ."
+    },
+    {
+      "question": "What is a recommended way to prepare?",
+      "options": [
+        "Ignore AI",
+        "Ban AI",
+        "Wait",
+        "Structure your knowledge (ontology) and practise working with AI"
+      ],
+      "answer": 3,
+      "explanation": "Be ready for disruption."
+    },
+    {
+      "question": "Which concern involves market concentration?",
+      "options": [
+        "A few AI companies controlling creative tools and output",
+        "Lower prices",
+        "Many small firms",
+        "More competition"
+      ],
+      "answer": 0,
+      "explanation": "Power concentrates."
+    },
+    {
+      "question": "Which conflict arises from training on artists' work?",
+      "options": [
+        "Labour law only",
+        "Tax",
+        "None",
+        "Copyright"
+      ],
+      "answer": 3,
+      "explanation": "Ongoing lawsuits."
+    },
+    {
+      "question": "In AI-assisted innovation, AI mainly…",
+      "options": [
+        "Augments human creators' productivity and ideas",
+        "Only edits",
+        "Replaces creators",
+        "Is unused"
+      ],
+      "answer": 0,
+      "explanation": "Humans plus AI."
+    }
+  ],
+  "how-generative-ai-can-augment-human-creativity": [
+    {
+      "question": "Which problem of democratized innovation can AI help with?",
+      "options": [
+        "Too few ideas",
+        "Evaluation overload from too many ideas",
+        "No users",
+        "Low cost"
+      ],
+      "answer": 1,
+      "explanation": "AI can help screen ideas."
+    },
+    {
+      "question": "What is divergent thinking?",
+      "options": [
+        "Generating many different ideas",
+        "Repeating ideas",
+        "Rejecting ideas",
+        "Choosing one answer"
+      ],
+      "answer": 0,
+      "explanation": "AI can prompt wide exploration."
+    },
+    {
+      "question": "What is trisociation?",
+      "options": [
+        "Three users",
+        "Three models",
+        "Combining three unrelated concepts to spark novel ideas",
+        "A metric"
+      ],
+      "answer": 2,
+      "explanation": "It extends bisociation."
+    },
+    {
+      "question": "How can AI challenge expertise bias?",
+      "options": [
+        "By deleting ideas",
+        "By ranking experts",
+        "By agreeing",
+        "By offering unexpected perspectives that break fixation"
+      ],
+      "answer": 3,
+      "explanation": "Experts can get stuck."
+    },
+    {
+      "question": "Which is a listed idea-evaluation criterion?",
+      "options": [
+        "Novelty",
+        "Length",
+        "Price only",
+        "Color"
+      ],
+      "answer": 0,
+      "explanation": "Plus feasibility, specificity, impact, workability."
+    },
+    {
+      "question": "How can AI support idea refinement?",
+      "options": [
+        "Add detail and merge complementary ideas",
+        "Shorten ideas",
+        "Ignore feedback",
+        "Delete details"
+      ],
+      "answer": 0,
+      "explanation": "From rough to concrete."
+    },
+    {
+      "question": "How can text and image models be chained?",
+      "options": [
+        "They can't",
+        "Only sequentially by humans",
+        "Images to text only",
+        "An LLM writes descriptions; a diffusion model visualizes them"
+      ],
+      "answer": 3,
+      "explanation": "e.g. ChatGPT → Stable Diffusion."
+    },
+    {
+      "question": "What does \"lack of a big picture\" mean in crowdsourcing?",
+      "options": [
+        "Individual contributors see only fragments",
+        "Too expensive",
+        "Too many images",
+        "Too slow"
+      ],
+      "answer": 0,
+      "explanation": "AI can synthesize."
+    },
+    {
+      "question": "How can AI help collaboration with users?",
+      "options": [
+        "Hide ideas",
+        "Exclude users",
+        "Replace users",
+        "Help users articulate and visualize ideas for co-creation"
+      ],
+      "answer": 3,
+      "explanation": "Users become co-creators."
+    },
+    {
+      "question": "What is the overall stance on AI and creativity?",
+      "options": [
+        "AI has no role",
+        "AI replaces creativity",
+        "AI only harms",
+        "AI augments human creativity when used well"
+      ],
+      "answer": 3,
+      "explanation": "Augmentation, not substitution."
+    }
+  ],
+  "generative-ai-in-sales-and-business-functions": [
+    {
+      "question": "Why is sales a good fit for GenAI?",
+      "options": [
+        "Lots of unstructured interaction data (emails, calls)",
+        "No customers",
+        "Purely numeric work",
+        "No data"
+      ],
+      "answer": 0,
+      "explanation": "Language-heavy."
+    },
+    {
+      "question": "Which is a sales use case?",
+      "options": [
+        "Chip design",
+        "Payroll only",
+        "Reducing admin work like call summaries and CRM updates",
+        "Warehouse robotics"
+      ],
+      "answer": 2,
+      "explanation": "More time for selling."
+    },
+    {
+      "question": "How should inaccuracy be managed?",
+      "options": [
+        "Training, fine-tuning and human review",
+        "Removing salespeople",
+        "Ignore it",
+        "Hiding outputs"
+      ],
+      "answer": 0,
+      "explanation": "Keep a human in the loop."
+    },
+    {
+      "question": "What is the general build-vs-buy advice?",
+      "options": [
+        "Always build",
+        "Buy (or use existing tools) before building",
+        "Never use AI",
+        "Build from scratch"
+      ],
+      "answer": 1,
+      "explanation": "Faster and cheaper to start."
+    },
+    {
+      "question": "What are boundary spanners?",
+      "options": [
+        "Firewalls",
+        "Network cables",
+        "Sales targets",
+        "People who bridge business and technical teams"
+      ],
+      "answer": 3,
+      "explanation": "They drive adoption."
+    },
+    {
+      "question": "Why integrate AI into existing tools?",
+      "options": [
+        "Adoption is higher when AI sits inside the workflow (e.g. CRM)",
+        "Required by law",
+        "It's cheaper only",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "Avoid context switching."
+    },
+    {
+      "question": "Is GenAI a substitute for salespeople in complex sales?",
+      "options": [
+        "No, it assists; humans remain essential",
+        "Only for B2B",
+        "Yes, fully",
+        "Only for retail"
+      ],
+      "answer": 0,
+      "explanation": "Relationships and judgment."
+    },
+    {
+      "question": "How can AI empower sales managers?",
+      "options": [
+        "Hide data",
+        "Replace them",
+        "Fewer reports",
+        "Insights from conversations for coaching and forecasting"
+      ],
+      "answer": 3,
+      "explanation": "Analytics on interactions."
+    },
+    {
+      "question": "What does sentiment analysis do?",
+      "options": [
+        "Detects emotional tone in customer communication",
+        "Counts words",
+        "Encrypts",
+        "Translates"
+      ],
+      "answer": 0,
+      "explanation": "Enriches interactions."
+    },
+    {
+      "question": "What is a recommended way to roll out GenAI?",
+      "options": [
+        "No testing",
+        "Agile pilots that scale what works",
+        "Company-wide day one",
+        "Big bang"
+      ],
+      "answer": 1,
+      "explanation": "Learn fast."
+    }
+  ],
+  "intellectual-property-and-legal-risks-of-generative-ai": [
+    {
+      "question": "Which is a major legal issue for GenAI?",
+      "options": [
+        "Domain names",
+        "Training on unlicensed copyrighted data",
+        "Font licensing only",
+        "Electricity bills"
+      ],
+      "answer": 1,
+      "explanation": "Many lawsuits."
+    },
+    {
+      "question": "Which doctrine is central to these cases in the US?",
+      "options": [
+        "Contract law only",
+        "Patent law",
+        "Tax law",
+        "Fair use and transformative use"
+      ],
+      "answer": 3,
+      "explanation": "e.g. Warhol v. Goldsmith."
+    },
+    {
+      "question": "Which case involved stock images and AI training?",
+      "options": [
+        "Apple v. Samsung",
+        "Roe v. Wade",
+        "Getty Images v. Stability AI",
+        "Oracle v. Google"
+      ],
+      "answer": 2,
+      "explanation": "Watermarks in outputs."
+    },
+    {
+      "question": "What can willful copyright infringement cost (US statutory damages)?",
+      "options": [
+        "$10",
+        "Up to $150,000 per work",
+        "$1 million per word",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "Significant exposure."
+    },
+    {
+      "question": "What should AI developers do?",
+      "options": [
+        "Delete logs",
+        "Hide training data",
+        "Ignore licenses",
+        "License data, offer opt-in and keep provenance/audit trails"
+      ],
+      "answer": 3,
+      "explanation": "Reduce legal risk."
+    },
+    {
+      "question": "What should businesses using AI do?",
+      "options": [
+        "Use any tool",
+        "Avoid contracts",
+        "Ignore IP",
+        "Use licensed vendors, seek indemnities and add contract clauses"
+      ],
+      "answer": 3,
+      "explanation": "Shift and manage risk."
+    },
+    {
+      "question": "What is a confidentiality risk?",
+      "options": [
+        "Employees pasting secrets into public AI tools",
+        "Slow responses",
+        "None",
+        "Bad UI"
+      ],
+      "answer": 0,
+      "explanation": "e.g. leaked source code."
+    },
+    {
+      "question": "What is a derivative work issue?",
+      "options": [
+        "Original work",
+        "Public domain",
+        "Licensed content",
+        "AI output too similar to a copyrighted source"
+      ],
+      "answer": 3,
+      "explanation": "It may infringe."
+    },
+    {
+      "question": "Can mimicking an artist's style raise legal concerns?",
+      "options": [
+        "Only in China",
+        "Yes, especially combined with trademarks or names",
+        "Never",
+        "Only for music"
+      ],
+      "answer": 1,
+      "explanation": "Style mimicry is debated."
+    },
+    {
+      "question": "What should creators and brands do?",
+      "options": [
+        "Nothing",
+        "Give up rights",
+        "Stop creating",
+        "Monitor for misuse and enforce their rights"
+      ],
+      "answer": 3,
+      "explanation": "Active protection."
+    }
+  ],
+  "using-ai-responsibly-eight-questions-answered": [
+    {
+      "question": "How should organizations treat AI when introducing it?",
+      "options": [
+        "As a replacement for everyone",
+        "As a collaborator",
+        "As a threat only",
+        "As a toy"
+      ],
+      "answer": 1,
+      "explanation": "Augment people."
+    },
+    {
+      "question": "What is a digital mindset?",
+      "options": [
+        "Coding skills only",
+        "Attitudes and behaviours to use digital tools well, starting from basic fluency (~30%)",
+        "Social media use",
+        "Owning devices"
+      ],
+      "answer": 1,
+      "explanation": "You don't need to be an expert."
+    },
+    {
+      "question": "Why is transparency hard with AI?",
+      "options": [
+        "It has no outputs",
+        "It is easy",
+        "AI can be invisible and inscrutable",
+        "It is open source"
+      ],
+      "answer": 2,
+      "explanation": "Document its use and design for explanation."
+    },
+    {
+      "question": "Which is a listed LLM risk?",
+      "options": [
+        "Bias and misinformation",
+        "Too accurate",
+        "Too slow",
+        "Too cheap"
+      ],
+      "answer": 0,
+      "explanation": "Plus privacy, security, environment."
+    },
+    {
+      "question": "How can training data be made more representative?",
+      "options": [
+        "Ignore it",
+        "Use one source",
+        "Remove all data",
+        "Curate diverse data and document it"
+      ],
+      "answer": 3,
+      "explanation": "Datasheets for datasets."
+    },
+    {
+      "question": "What is Privacy by Design?",
+      "options": [
+        "Building privacy into systems from the start (seven principles)",
+        "Adding privacy later",
+        "No privacy",
+        "Encryption only"
+      ],
+      "answer": 0,
+      "explanation": "Proactive, not reactive."
+    },
+    {
+      "question": "How can productive use be encouraged rather than shortcuts?",
+      "options": [
+        "Ban AI",
+        "Punish use",
+        "Ignore it",
+        "Redesign tasks and assessment around AI-assisted work"
+      ],
+      "answer": 3,
+      "explanation": "Focus on learning outcomes."
+    },
+    {
+      "question": "What is the balanced view on AI and jobs?",
+      "options": [
+        "Some tasks automated; upskilling and new roles matter",
+        "All jobs lost",
+        "No impact",
+        "Only CEOs lose jobs"
+      ],
+      "answer": 0,
+      "explanation": "Reskilling."
+    },
+    {
+      "question": "Which regulation is a major example?",
+      "options": [
+        "GDPR only",
+        "The EU AI Act",
+        "HIPAA only",
+        "SOX"
+      ],
+      "answer": 1,
+      "explanation": "A risk-based approach."
+    },
+    {
+      "question": "Why keep humans in oversight roles?",
+      "options": [
+        "Cost",
+        "Tradition",
+        "Speed",
+        "To catch errors and ensure accountability for impactful decisions"
+      ],
+      "answer": 3,
+      "explanation": "Human oversight."
+    }
+  ],
+  "managing-the-risks-of-generative-ai-guidelines-for-trusted-ai": [
+    {
+      "question": "Which is NOT one of the five guidelines?",
+      "options": [
+        "Safety",
+        "Honesty",
+        "Virality",
+        "Accuracy"
+      ],
+      "answer": 2,
+      "explanation": "The other two are empowerment and sustainability."
+    },
+    {
+      "question": "What were leaders' top worries?",
+      "options": [
+        "Speed",
+        "Cost",
+        "Security and bias",
+        "Fonts"
+      ],
+      "answer": 2,
+      "explanation": "79% security, 73% bias."
+    },
+    {
+      "question": "What does \"honesty\" mean as a guideline?",
+      "options": [
+        "Hide AI use",
+        "Respect data provenance and disclose when content is AI-generated",
+        "Avoid citations",
+        "Always agree"
+      ],
+      "answer": 1,
+      "explanation": "Transparency with users."
+    },
+    {
+      "question": "What does \"empowerment\" mean?",
+      "options": [
+        "Full automation",
+        "Restrict access",
+        "AI supports people, with humans in the loop where needed",
+        "Remove humans"
+      ],
+      "answer": 2,
+      "explanation": "Augment people."
+    },
+    {
+      "question": "What does \"sustainability\" refer to?",
+      "options": [
+        "Profit only",
+        "Long contracts",
+        "Office plants",
+        "Minimizing environmental impact, e.g. right-sized models"
+      ],
+      "answer": 3,
+      "explanation": "Smaller models where possible."
+    },
+    {
+      "question": "What is zero-party data?",
+      "options": [
+        "Data customers share intentionally",
+        "Public web data",
+        "Synthetic data",
+        "Stolen data"
+      ],
+      "answer": 0,
+      "explanation": "First-party is data you collect directly."
+    },
+    {
+      "question": "Why are principles alone insufficient?",
+      "options": [
+        "They are",
+        "They slow things down",
+        "They are illegal",
+        "They must be operationalized through practice and processes"
+      ],
+      "answer": 3,
+      "explanation": "Principles vs practice."
+    },
+    {
+      "question": "Why is continuous testing needed?",
+      "options": [
+        "Legal only",
+        "Models never change",
+        "Outputs and risks shift with data, prompts and updates",
+        "Not needed"
+      ],
+      "answer": 2,
+      "explanation": "Ongoing evaluation."
+    },
+    {
+      "question": "Why provide feedback channels?",
+      "options": [
+        "Spam",
+        "So users can flag problems to improve the system",
+        "Marketing",
+        "Not needed"
+      ],
+      "answer": 1,
+      "explanation": "Close the loop."
+    },
+    {
+      "question": "What does \"accuracy\" mean as a guideline?",
+      "options": [
+        "Verifiable results, communicating uncertainty",
+        "Creative answers",
+        "Long answers",
+        "Fast answers"
+      ],
+      "answer": 0,
+      "explanation": "Ground responses in data."
+    }
+  ],
+  "cutting-through-the-hype-machine-learning-vs-agi": [
+    {
+      "question": "What is narrow AI?",
+      "options": [
+        "Human-level general intelligence",
+        "AI focused on specific tasks",
+        "Science fiction",
+        "Robots only"
+      ],
+      "answer": 1,
+      "explanation": "e.g. spam filters, recommenders."
+    },
+    {
+      "question": "What is AGI?",
+      "options": [
+        "A database",
+        "A chatbot",
+        "A specific product",
+        "AI able to perform any intellectual task a human can"
+      ],
+      "answer": 3,
+      "explanation": "It does not exist today."
+    },
+    {
+      "question": "What is \"the AI effect\"?",
+      "options": [
+        "AI helps everyone",
+        "AI speeds up",
+        "Once a machine can do something, it's no longer called AI",
+        "AI costs more"
+      ],
+      "answer": 2,
+      "explanation": "AI is whatever hasn't been done yet."
+    },
+    {
+      "question": "Why is the term \"AI\" problematic in business?",
+      "options": [
+        "It is trademarked",
+        "It is too precise",
+        "It implies AGI and oversells capabilities",
+        "No issue"
+      ],
+      "answer": 2,
+      "explanation": "Leads to unrealistic expectations."
+    },
+    {
+      "question": "What does hype often cause?",
+      "options": [
+        "Unfocused, failing projects and AI winters",
+        "Better ROI",
+        "Focused projects",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Set concrete goals."
+    },
+    {
+      "question": "What is a criticism of the Turing test?",
+      "options": [
+        "No criticism",
+        "Fooling humans doesn't prove understanding",
+        "Too hard",
+        "Too expensive"
+      ],
+      "answer": 1,
+      "explanation": "Deception ≠ intelligence."
+    },
+    {
+      "question": "What is an AI winter?",
+      "options": [
+        "A season",
+        "A product launch",
+        "A period of reduced funding and interest after hype collapses",
+        "Cold data centers"
+      ],
+      "answer": 2,
+      "explanation": "There were winters in the 1970s and 1980s."
+    },
+    {
+      "question": "How should companies frame ML projects?",
+      "options": [
+        "As AGI",
+        "With concrete value that can be named and measured",
+        "Vaguely",
+        "As magic"
+      ],
+      "answer": 1,
+      "explanation": "Measure outcomes."
+    },
+    {
+      "question": "Most valuable business ML today is…",
+      "options": [
+        "AGI",
+        "Sentient robots",
+        "Consciousness",
+        "Predictive models improving existing operations"
+      ],
+      "answer": 3,
+      "explanation": "Practical prediction."
+    },
+    {
+      "question": "What does \"the AI shuffle\" refer to?",
+      "options": [
+        "A random algorithm",
+        "Shifting definitions of AI used to dodge criticism or inflate claims",
+        "A dance",
+        "Data shuffling"
+      ],
+      "answer": 1,
+      "explanation": "AI resists definition."
+    }
+  ],
+  "generative-ai-interview-questions-quick-answers": [
+    {
+      "question": "RAG or fine-tuning for answering questions from frequently updated company docs?",
+      "options": [
+        "Fine-tuning",
+        "Neither",
+        "RAG",
+        "Pretraining"
+      ],
+      "answer": 2,
+      "explanation": "RAG keeps knowledge fresh without retraining."
+    },
+    {
+      "question": "What does temperature control?",
+      "options": [
+        "Randomness of sampling",
+        "Model size",
+        "Training speed",
+        "Context length"
+      ],
+      "answer": 0,
+      "explanation": "Low is focused; high is creative."
+    },
+    {
+      "question": "What is a token?",
+      "options": [
+        "A dataset",
+        "A GPU",
+        "A word piece the model processes",
+        "A password"
+      ],
+      "answer": 2,
+      "explanation": "Limits and costs are in tokens."
+    },
+    {
+      "question": "What is the core architecture of modern LLMs?",
+      "options": [
+        "Transformer",
+        "SVM",
+        "Decision tree",
+        "CNN"
+      ],
+      "answer": 0,
+      "explanation": "Self-attention."
+    },
+    {
+      "question": "How can you defend against prompt injection?",
+      "options": [
+        "Separate instructions from untrusted data, restrict tool permissions and validate outputs",
+        "Raise temperature",
+        "Use longer prompts",
+        "Ignore it"
+      ],
+      "answer": 0,
+      "explanation": "Defence in depth."
+    },
+    {
+      "question": "What is an embedding used for in RAG?",
+      "options": [
+        "Compressing models",
+        "Encrypting data",
+        "Generating images",
+        "Finding semantically similar documents"
+      ],
+      "answer": 3,
+      "explanation": "Vector search."
+    },
+    {
+      "question": "Why is RLHF used?",
+      "options": [
+        "To tokenize",
+        "Faster inference",
+        "To align model outputs with human preferences",
+        "To compress"
+      ],
+      "answer": 2,
+      "explanation": "Helpful and harmless."
+    },
+    {
+      "question": "What is the first thing to evaluate when choosing a GenAI use case?",
+      "options": [
+        "Number of GPUs",
+        "Logo",
+        "Model size",
+        "Risk of errors versus real demand"
+      ],
+      "answer": 3,
+      "explanation": "Risk–demand matrix."
+    },
+    {
+      "question": "Which is a responsible AI practice?",
+      "options": [
+        "Hiding AI use",
+        "No review",
+        "Training on any data",
+        "Human oversight and transparent disclosure"
+      ],
+      "answer": 3,
+      "explanation": "Trust."
+    },
+    {
+      "question": "How do diffusion models generate?",
+      "options": [
+        "Copying",
+        "Iterative denoising from noise",
+        "Rules",
+        "Next-token prediction"
+      ],
+      "answer": 1,
+      "explanation": "Image generation."
+    }
+  ]
+}

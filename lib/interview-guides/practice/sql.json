@@ -1,1 +1,3250 @@
-{}
+{
+  "sql-overview-command-categories-and-the-sample-database": [
+    {
+      "question": "What kind of language is SQL?",
+      "options": [
+        "Declarative",
+        "Object-oriented",
+        "Assembly",
+        "Procedural"
+      ],
+      "answer": 0,
+      "explanation": "You describe what you want, not how to get it."
+    },
+    {
+      "question": "CREATE, ALTER and DROP belong to…",
+      "options": [
+        "DDL",
+        "DCL",
+        "DML",
+        "TCL"
+      ],
+      "answer": 0,
+      "explanation": "Data Definition Language."
+    },
+    {
+      "question": "INSERT, UPDATE and DELETE belong to…",
+      "options": [
+        "DML",
+        "DCL",
+        "DQL",
+        "DDL"
+      ],
+      "answer": 0,
+      "explanation": "Data Manipulation Language."
+    },
+    {
+      "question": "COMMIT and ROLLBACK belong to…",
+      "options": [
+        "DDL",
+        "DML",
+        "TCL",
+        "DCL"
+      ],
+      "answer": 2,
+      "explanation": "Transaction Control Language."
+    },
+    {
+      "question": "GRANT and REVOKE belong to…",
+      "options": [
+        "TCL",
+        "DQL",
+        "DDL",
+        "DCL"
+      ],
+      "answer": 3,
+      "explanation": "Data Control Language."
+    },
+    {
+      "question": "Are SQL keywords case-sensitive?",
+      "options": [
+        "No",
+        "Only SELECT",
+        "Yes",
+        "Only in Oracle"
+      ],
+      "answer": 0,
+      "explanation": "String comparisons usually are case-sensitive (DB-dependent)."
+    },
+    {
+      "question": "What is PL/SQL?",
+      "options": [
+        "Microsoft's SQL",
+        "A NoSQL DB",
+        "A standard SQL",
+        "Oracle's procedural extension to SQL"
+      ],
+      "answer": 3,
+      "explanation": "T-SQL is SQL Server's."
+    },
+    {
+      "question": "SELECT belongs to which category?",
+      "options": [
+        "DQL (often grouped with DML)",
+        "TCL",
+        "DCL",
+        "DDL"
+      ],
+      "answer": 0,
+      "explanation": "Data Query Language."
+    },
+    {
+      "question": "Which statement ends a SQL statement in most tools?",
+      "options": [
+        ".",
+        "#",
+        ":",
+        ";"
+      ],
+      "answer": 3,
+      "explanation": "A semicolon."
+    },
+    {
+      "question": "Who standardizes SQL?",
+      "options": [
+        "Oracle only",
+        "W3C",
+        "ANSI / ISO",
+        "IEEE"
+      ],
+      "answer": 2,
+      "explanation": "Vendors add their own extensions."
+    }
+  ],
+  "data-types-and-create-table-with-constraints": [
+    {
+      "question": "What is the difference between CHAR(10) and VARCHAR2(10)?",
+      "options": [
+        "VARCHAR2 is fixed",
+        "CHAR stores numbers",
+        "None",
+        "CHAR is fixed-length and space-padded; VARCHAR2 is variable-length"
+      ],
+      "answer": 3,
+      "explanation": "Use VARCHAR2 for most text."
+    },
+    {
+      "question": "What does NUMBER(7,2) allow?",
+      "options": [
+        "7 integer digits plus 2 decimals",
+        "Up to 7 digits in total, 2 after the decimal point",
+        "Any number",
+        "7 decimals"
+      ],
+      "answer": 1,
+      "explanation": "Max 99999.99."
+    },
+    {
+      "question": "Does Oracle's DATE type include a time component?",
+      "options": [
+        "Only with TIMESTAMP",
+        "No",
+        "Only in 12c",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "Down to seconds."
+    },
+    {
+      "question": "Which constraint ensures a column is never empty?",
+      "options": [
+        "UNIQUE",
+        "CHECK",
+        "NOT NULL",
+        "DEFAULT"
+      ],
+      "answer": 2,
+      "explanation": "It is a column-level constraint."
+    },
+    {
+      "question": "Why name constraints (CONSTRAINT emp_pk PRIMARY KEY)?",
+      "options": [
+        "Required",
+        "Faster queries",
+        "Clearer error messages and easier management",
+        "Smaller storage"
+      ],
+      "answer": 2,
+      "explanation": "Otherwise you get SYS_C names."
+    },
+    {
+      "question": "What does CREATE TABLE ... AS SELECT copy?",
+      "options": [
+        "Data and NOT NULL constraints, but not PK/FK/indexes",
+        "Everything including keys",
+        "Only indexes",
+        "Only structure"
+      ],
+      "answer": 0,
+      "explanation": "Add constraints afterwards."
+    },
+    {
+      "question": "How do you copy only the structure with CTAS?",
+      "options": [
+        "It cannot be done",
+        "Add LIMIT 0",
+        "Use WHERE 1 = 0",
+        "Use DISTINCT"
+      ],
+      "answer": 2,
+      "explanation": "A false condition."
+    },
+    {
+      "question": "Which constraint enforces salary > 0?",
+      "options": [
+        "PRIMARY KEY",
+        "CHECK (salary > 0)",
+        "UNIQUE",
+        "FOREIGN KEY"
+      ],
+      "answer": 1,
+      "explanation": "Domain rule."
+    },
+    {
+      "question": "What happens when inserting a duplicate primary key?",
+      "options": [
+        "The row is updated",
+        "NULL",
+        "It succeeds",
+        "Unique constraint violation (ORA-00001)"
+      ],
+      "answer": 3,
+      "explanation": "PK implies UNIQUE + NOT NULL."
+    },
+    {
+      "question": "What does DEFAULT SYSDATE do?",
+      "options": [
+        "Fills in the current date if no value is given",
+        "Makes the column unique",
+        "Nothing",
+        "Requires a date"
+      ],
+      "answer": 0,
+      "explanation": "Default values."
+    }
+  ],
+  "alter-drop-truncate-delete-vs-truncate-vs-drop": [
+    {
+      "question": "Which command removes all rows but keeps the table structure, quickly?",
+      "options": [
+        "DELETE",
+        "DROP",
+        "ALTER",
+        "TRUNCATE"
+      ],
+      "answer": 3,
+      "explanation": "It is DDL."
+    },
+    {
+      "question": "Which can be rolled back in Oracle?",
+      "options": [
+        "DELETE",
+        "DROP PURGE",
+        "All",
+        "TRUNCATE"
+      ],
+      "answer": 0,
+      "explanation": "DELETE is DML."
+    },
+    {
+      "question": "Which command allows a WHERE clause?",
+      "options": [
+        "DROP",
+        "None",
+        "DELETE",
+        "TRUNCATE"
+      ],
+      "answer": 2,
+      "explanation": "Delete specific rows."
+    },
+    {
+      "question": "Which removes the table definition itself?",
+      "options": [
+        "TRUNCATE",
+        "DELETE",
+        "DROP",
+        "UPDATE"
+      ],
+      "answer": 2,
+      "explanation": "Data and structure."
+    },
+    {
+      "question": "Which fires DELETE triggers?",
+      "options": [
+        "TRUNCATE",
+        "DELETE",
+        "DROP",
+        "None"
+      ],
+      "answer": 1,
+      "explanation": "Row-by-row DML."
+    },
+    {
+      "question": "How do you add a column?",
+      "options": [
+        "MODIFY t ADD",
+        "ALTER TABLE t ADD (col TYPE)",
+        "ADD COLUMN TO t",
+        "UPDATE t ADD"
+      ],
+      "answer": 1,
+      "explanation": "Oracle syntax."
+    },
+    {
+      "question": "Where does a dropped table go in Oracle by default?",
+      "options": [
+        "Deleted forever",
+        "A backup",
+        "The archive log",
+        "The recycle bin (unless PURGE)"
+      ],
+      "answer": 3,
+      "explanation": "FLASHBACK TABLE can restore it."
+    },
+    {
+      "question": "Which is generally fastest for emptying a large table?",
+      "options": [
+        "TRUNCATE",
+        "UPDATE",
+        "DELETE",
+        "SELECT"
+      ],
+      "answer": 0,
+      "explanation": "Minimal logging."
+    },
+    {
+      "question": "Does TRUNCATE reset the high-water mark?",
+      "options": [
+        "Only with WHERE",
+        "No",
+        "Only in MySQL",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "Space is reclaimed."
+    },
+    {
+      "question": "How do you rename a column?",
+      "options": [
+        "RENAME a TO b",
+        "MODIFY a b",
+        "ALTER TABLE t RENAME COLUMN a TO b",
+        "UPDATE t SET name"
+      ],
+      "answer": 2,
+      "explanation": "ALTER TABLE ... RENAME COLUMN."
+    }
+  ],
+  "dml-insert-update-delete-and-merge": [
+    {
+      "question": "What happens with UPDATE emp SET sal = 0; (no WHERE)?",
+      "options": [
+        "Error",
+        "Every row is updated",
+        "No rows",
+        "The first row only"
+      ],
+      "answer": 1,
+      "explanation": "Always check the WHERE clause."
+    },
+    {
+      "question": "Why name columns in INSERT?",
+      "options": [
+        "Robust against column order or table changes",
+        "No reason",
+        "Faster",
+        "Required"
+      ],
+      "answer": 0,
+      "explanation": "INSERT INTO t (a, b) VALUES (...)."
+    },
+    {
+      "question": "How do you copy rows from another table?",
+      "options": [
+        "COPY",
+        "MOVE",
+        "INSERT INTO t SELECT ... FROM s",
+        "MERGE only"
+      ],
+      "answer": 2,
+      "explanation": "INSERT ... SELECT."
+    },
+    {
+      "question": "What does MERGE do?",
+      "options": [
+        "Deletes duplicates",
+        "Combines DBs",
+        "Joins tables",
+        "Updates matching rows and inserts non-matching ones (upsert)"
+      ],
+      "answer": 3,
+      "explanation": "WHEN MATCHED / WHEN NOT MATCHED."
+    },
+    {
+      "question": "Can UPDATE use a subquery for the new value?",
+      "options": [
+        "Yes, including correlated subqueries",
+        "Only in MySQL",
+        "Only constants",
+        "No"
+      ],
+      "answer": 0,
+      "explanation": "SET sal = (SELECT ...)."
+    },
+    {
+      "question": "What does DELETE FROM emp; do?",
+      "options": [
+        "Deletes all rows (can roll back)",
+        "Error",
+        "Nothing",
+        "Drops the table"
+      ],
+      "answer": 0,
+      "explanation": "The structure remains."
+    },
+    {
+      "question": "How many rows does INSERT ... VALUES insert?",
+      "options": [
+        "Many",
+        "All",
+        "Zero",
+        "One (standard form)"
+      ],
+      "answer": 3,
+      "explanation": "Multi-row VALUES exists in some DBs."
+    },
+    {
+      "question": "Which keyword is used in MERGE to specify the source?",
+      "options": [
+        "USING",
+        "WITH",
+        "FROM",
+        "SOURCE"
+      ],
+      "answer": 0,
+      "explanation": "MERGE INTO t USING s ON (...)."
+    },
+    {
+      "question": "Are DML changes visible to other sessions before COMMIT?",
+      "options": [
+        "Only SELECTs",
+        "Yes",
+        "Only to DBAs",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Read consistency."
+    },
+    {
+      "question": "What does `UPDATE emp SET sal = sal * 1.1 WHERE deptno = 10` do?",
+      "options": [
+        "Deletes department 10",
+        "Sets sal to 1.1",
+        "Error",
+        "Gives a 10% raise to department 10"
+      ],
+      "answer": 3,
+      "explanation": "Expressions can use current values."
+    }
+  ],
+  "select-basics-columns-aliases-distinct-and-expressions": [
+    {
+      "question": "How do you include a space in a column alias?",
+      "options": [
+        "Enclose it in double quotes",
+        "Not allowed",
+        "Single quotes",
+        "Use underscores"
+      ],
+      "answer": 0,
+      "explanation": "AS \"Annual Salary\"."
+    },
+    {
+      "question": "Can a column alias be used in WHERE?",
+      "options": [
+        "Yes",
+        "Only in Oracle",
+        "No, WHERE is evaluated before SELECT",
+        "Only with AS"
+      ],
+      "answer": 2,
+      "explanation": "It can be used in ORDER BY."
+    },
+    {
+      "question": "What does `sal + NULL` evaluate to?",
+      "options": [
+        "0",
+        "NULL",
+        "sal",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "Use NVL/COALESCE."
+    },
+    {
+      "question": "Which operator concatenates strings in Oracle?",
+      "options": [
+        "+",
+        "||",
+        "&",
+        "."
+      ],
+      "answer": 1,
+      "explanation": "CONCAT() also works for two arguments."
+    },
+    {
+      "question": "What is DUAL?",
+      "options": [
+        "A join",
+        "A data type",
+        "A user",
+        "A one-row dummy table for table-less SELECTs in Oracle"
+      ],
+      "answer": 3,
+      "explanation": "SELECT SYSDATE FROM dual."
+    },
+    {
+      "question": "DISTINCT applies to…",
+      "options": [
+        "The whole selected row combination",
+        "Numbers only",
+        "The first column only",
+        "Aggregates"
+      ],
+      "answer": 0,
+      "explanation": "Unique combinations."
+    },
+    {
+      "question": "Why avoid SELECT * in production?",
+      "options": [
+        "It fetches unneeded columns and breaks when the schema changes",
+        "It is slower to type",
+        "Syntax error",
+        "No reason"
+      ],
+      "answer": 0,
+      "explanation": "List the columns you need."
+    },
+    {
+      "question": "What does `SELECT ename, sal*12 AS annual FROM emp` compute?",
+      "options": [
+        "Error",
+        "Monthly salary",
+        "Total",
+        "Annual salary as a derived column"
+      ],
+      "answer": 3,
+      "explanation": "Expressions in SELECT."
+    },
+    {
+      "question": "Which function replaces NULL with a value in Oracle?",
+      "options": [
+        "NVL",
+        "ISNULL",
+        "NULLIF",
+        "IFNULL"
+      ],
+      "answer": 0,
+      "explanation": "COALESCE is standard."
+    },
+    {
+      "question": "What does `SELECT DISTINCT deptno, job FROM emp` return?",
+      "options": [
+        "All rows",
+        "Unique (deptno, job) pairs",
+        "Error",
+        "Unique deptno only"
+      ],
+      "answer": 1,
+      "explanation": "Whole row combination."
+    }
+  ],
+  "filtering-and-sorting-where-between-in-like-and-order-by": [
+    {
+      "question": "Is BETWEEN 1000 AND 2000 inclusive?",
+      "options": [
+        "Upper only",
+        "Inclusive of both ends",
+        "Lower only",
+        "Exclusive"
+      ],
+      "answer": 1,
+      "explanation": ">= 1000 AND <= 2000."
+    },
+    {
+      "question": "What does `%` in LIKE match?",
+      "options": [
+        "Digits",
+        "Exactly one character",
+        "Spaces",
+        "Zero or more characters"
+      ],
+      "answer": 3,
+      "explanation": "_ matches exactly one."
+    },
+    {
+      "question": "Names whose second letter is 'A' use…",
+      "options": [
+        "LIKE 'A%'",
+        "LIKE 'A_'",
+        "LIKE '_A%'",
+        "LIKE '%A'"
+      ],
+      "answer": 2,
+      "explanation": "_ is one character."
+    },
+    {
+      "question": "What is the precedence of logical operators?",
+      "options": [
+        "OR > AND > NOT",
+        "NOT > AND > OR",
+        "AND > OR > NOT",
+        "All equal"
+      ],
+      "answer": 1,
+      "explanation": "Use parentheses."
+    },
+    {
+      "question": "What does IN (10, 20) replace?",
+      "options": [
+        "BETWEEN",
+        "LIKE",
+        "AND chains",
+        "OR chains: deptno = 10 OR deptno = 20"
+      ],
+      "answer": 3,
+      "explanation": "Shorter and clearer."
+    },
+    {
+      "question": "What is the default sort order of ORDER BY?",
+      "options": [
+        "DESC",
+        "Insertion order",
+        "Random",
+        "ASC"
+      ],
+      "answer": 3,
+      "explanation": "Add DESC for descending."
+    },
+    {
+      "question": "Where do NULLs appear in ascending order in Oracle?",
+      "options": [
+        "Last",
+        "Excluded",
+        "First",
+        "Random"
+      ],
+      "answer": 0,
+      "explanation": "NULLS FIRST changes it."
+    },
+    {
+      "question": "What does ORDER BY 2 mean?",
+      "options": [
+        "Sort by the value 2",
+        "Limit 2 rows",
+        "Error",
+        "Sort by the second column in the SELECT list"
+      ],
+      "answer": 3,
+      "explanation": "Positional notation."
+    },
+    {
+      "question": "How do you search for a literal '%' with LIKE?",
+      "options": [
+        "Not possible",
+        "Use ESCAPE: LIKE '%\\%%' ESCAPE '\\'",
+        "'%%'",
+        "'[%]' in Oracle"
+      ],
+      "answer": 1,
+      "explanation": "Define an escape character."
+    },
+    {
+      "question": "What does `WHERE NOT deptno = 10 AND sal > 1000` mean?",
+      "options": [
+        "NOT (deptno = 10 AND sal > 1000)",
+        "deptno = 10",
+        "Error",
+        "(NOT deptno = 10) AND sal > 1000"
+      ],
+      "answer": 3,
+      "explanation": "NOT binds tightest."
+    }
+  ],
+  "handling-null-three-valued-logic-nvl-coalesce-nullif": [
+    {
+      "question": "What does `WHERE comm = NULL` return?",
+      "options": [
+        "Rows with NULL comm",
+        "No rows (comparison is UNKNOWN)",
+        "Error",
+        "All rows"
+      ],
+      "answer": 1,
+      "explanation": "Use IS NULL."
+    },
+    {
+      "question": "What are the three values of SQL logic?",
+      "options": [
+        "YES, NO, MAYBE",
+        "TRUE, FALSE, UNKNOWN",
+        "NULL, EMPTY, ZERO",
+        "0, 1, 2"
+      ],
+      "answer": 1,
+      "explanation": "WHERE keeps only TRUE."
+    },
+    {
+      "question": "What does COALESCE(a, b, c) return?",
+      "options": [
+        "NULL always",
+        "The last value",
+        "The first non-NULL argument",
+        "The sum"
+      ],
+      "answer": 2,
+      "explanation": "Standard SQL."
+    },
+    {
+      "question": "What does NULLIF(a, b) return?",
+      "options": [
+        "NULL if a = b, otherwise a",
+        "a if equal",
+        "b always",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "Useful to avoid division by zero."
+    },
+    {
+      "question": "What does NVL2(comm, 'Y', 'N') return when comm is NULL?",
+      "options": [
+        "'Y'",
+        "NULL",
+        "Error",
+        "'N'"
+      ],
+      "answer": 3,
+      "explanation": "NVL2(expr, if_not_null, if_null)."
+    },
+    {
+      "question": "How do aggregates like AVG treat NULLs?",
+      "options": [
+        "They ignore them",
+        "As 0",
+        "As errors",
+        "As 1"
+      ],
+      "answer": 0,
+      "explanation": "AVG(comm) ≠ AVG(NVL(comm, 0))."
+    },
+    {
+      "question": "What does COUNT(comm) count?",
+      "options": [
+        "All rows",
+        "Distinct values",
+        "NULL rows",
+        "Rows where comm is not NULL"
+      ],
+      "answer": 3,
+      "explanation": "COUNT(*) counts all rows."
+    },
+    {
+      "question": "How are NULLs grouped in GROUP BY?",
+      "options": [
+        "All NULLs form one group",
+        "They are excluded",
+        "Each in its own group",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "Treated as one group."
+    },
+    {
+      "question": "What is `NULL AND FALSE`?",
+      "options": [
+        "NULL/UNKNOWN",
+        "FALSE",
+        "TRUE",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "FALSE dominates AND."
+    },
+    {
+      "question": "What is `NULL OR TRUE`?",
+      "options": [
+        "Error",
+        "UNKNOWN",
+        "FALSE",
+        "TRUE"
+      ],
+      "answer": 3,
+      "explanation": "TRUE dominates OR."
+    }
+  ],
+  "single-row-functions-string-number-date-conversion-and-case": [
+    {
+      "question": "What does ROUND(45.926, 2) return?",
+      "options": [
+        "45.93",
+        "46",
+        "45.9",
+        "45.92"
+      ],
+      "answer": 0,
+      "explanation": "Rounds to 2 decimals."
+    },
+    {
+      "question": "What does TRUNC(45.926, 2) return?",
+      "options": [
+        "46",
+        "45.93",
+        "45.92",
+        "45"
+      ],
+      "answer": 2,
+      "explanation": "Cuts without rounding."
+    },
+    {
+      "question": "What does ROUND(1250, -2) return?",
+      "options": [
+        "1250",
+        "1300",
+        "1000",
+        "1200"
+      ],
+      "answer": 1,
+      "explanation": "Rounds to hundreds."
+    },
+    {
+      "question": "What does SUBSTR('ORACLE', 2, 3) return?",
+      "options": [
+        "ORA",
+        "CLE",
+        "RAC",
+        "ACL"
+      ],
+      "answer": 2,
+      "explanation": "Start at position 2, take 3 characters."
+    },
+    {
+      "question": "What does SYSDATE + 1 mean in Oracle?",
+      "options": [
+        "One second later",
+        "One month later",
+        "Error",
+        "Tomorrow at the same time"
+      ],
+      "answer": 3,
+      "explanation": "Date arithmetic is in days."
+    },
+    {
+      "question": "Which function formats a date as text?",
+      "options": [
+        "TO_CHAR",
+        "CAST only",
+        "TO_NUMBER",
+        "TO_DATE"
+      ],
+      "answer": 0,
+      "explanation": "TO_CHAR(hiredate, 'DD-MON-YYYY')."
+    },
+    {
+      "question": "What does INSTR('HELLO', 'L') return?",
+      "options": [
+        "2",
+        "0",
+        "4",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "The first occurrence position."
+    },
+    {
+      "question": "What does MONTHS_BETWEEN return?",
+      "options": [
+        "Years",
+        "Days",
+        "The number of months between two dates",
+        "A date"
+      ],
+      "answer": 2,
+      "explanation": "It can be fractional."
+    },
+    {
+      "question": "Which is the standard conditional expression?",
+      "options": [
+        "IIF",
+        "CASE",
+        "DECODE",
+        "IF"
+      ],
+      "answer": 1,
+      "explanation": "DECODE is Oracle-specific."
+    },
+    {
+      "question": "What does LPAD('5', 3, '0') return?",
+      "options": [
+        "005",
+        "050",
+        "5",
+        "500"
+      ],
+      "answer": 0,
+      "explanation": "Left padding."
+    }
+  ],
+  "aggregate-functions-group-by-and-having": [
+    {
+      "question": "What is wrong with `SELECT deptno, ename, SUM(sal) FROM emp GROUP BY deptno`?",
+      "options": [
+        "Nothing",
+        "ename is neither aggregated nor in GROUP BY",
+        "deptno missing",
+        "SUM is invalid"
+      ],
+      "answer": 1,
+      "explanation": "Every non-aggregate column must be grouped."
+    },
+    {
+      "question": "What is the difference between WHERE and HAVING?",
+      "options": [
+        "HAVING is faster",
+        "WHERE filters groups",
+        "None",
+        "WHERE filters rows before grouping; HAVING filters groups after"
+      ],
+      "answer": 3,
+      "explanation": "Aggregates belong in HAVING."
+    },
+    {
+      "question": "Which counts all rows including NULLs?",
+      "options": [
+        "SUM(*)",
+        "COUNT(col)",
+        "COUNT(*)",
+        "COUNT(NULL)"
+      ],
+      "answer": 2,
+      "explanation": "COUNT(col) skips NULLs."
+    },
+    {
+      "question": "Which query finds departments with more than 3 employees?",
+      "options": [
+        "ORDER BY COUNT",
+        "WHERE COUNT(*) > 3",
+        "GROUP BY deptno HAVING COUNT(*) > 3",
+        "DISTINCT COUNT > 3"
+      ],
+      "answer": 2,
+      "explanation": "Filter on the aggregate."
+    },
+    {
+      "question": "What does COUNT(DISTINCT job) return?",
+      "options": [
+        "Number of unique non-NULL jobs",
+        "Number of NULLs",
+        "Number of rows",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "Distinct values."
+    },
+    {
+      "question": "What does `SELECT MAX(AVG(sal)) FROM emp GROUP BY deptno` return?",
+      "options": [
+        "The average",
+        "The highest department average (nested aggregate in Oracle)",
+        "Error always",
+        "The max salary"
+      ],
+      "answer": 1,
+      "explanation": "Oracle allows one level of nesting."
+    },
+    {
+      "question": "Can you GROUP BY multiple columns?",
+      "options": [
+        "Only numeric",
+        "Only two",
+        "Yes, groups are unique combinations",
+        "No"
+      ],
+      "answer": 2,
+      "explanation": "e.g. deptno, job."
+    },
+    {
+      "question": "Without GROUP BY, SELECT AVG(sal) FROM emp returns…",
+      "options": [
+        "One row per employee",
+        "One row for the whole table",
+        "Nothing",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "The whole table is one group."
+    },
+    {
+      "question": "Which aggregate works on strings too?",
+      "options": [
+        "SUM",
+        "AVG",
+        "STDDEV",
+        "MAX/MIN"
+      ],
+      "answer": 3,
+      "explanation": "Alphabetical ordering."
+    },
+    {
+      "question": "Which Oracle function concatenates values within a group?",
+      "options": [
+        "STRING_AGG only",
+        "LISTAGG",
+        "CONCAT",
+        "GROUP_CONCAT"
+      ],
+      "answer": 1,
+      "explanation": "MySQL uses GROUP_CONCAT."
+    }
+  ],
+  "logical-query-processing-order": [
+    {
+      "question": "Which clause is logically evaluated first?",
+      "options": [
+        "SELECT",
+        "WHERE",
+        "FROM",
+        "ORDER BY"
+      ],
+      "answer": 2,
+      "explanation": "Then WHERE, GROUP BY, HAVING, SELECT, ORDER BY."
+    },
+    {
+      "question": "Which is evaluated after HAVING?",
+      "options": [
+        "SELECT",
+        "WHERE",
+        "GROUP BY",
+        "FROM"
+      ],
+      "answer": 0,
+      "explanation": "SELECT comes after HAVING."
+    },
+    {
+      "question": "Why can ORDER BY use SELECT aliases?",
+      "options": [
+        "It is not allowed",
+        "It is first",
+        "ORDER BY is evaluated after SELECT",
+        "Magic"
+      ],
+      "answer": 2,
+      "explanation": "The aliases exist by then."
+    },
+    {
+      "question": "Why can't WHERE contain SUM(sal) > 1000?",
+      "options": [
+        "Aggregates are computed after WHERE (during grouping)",
+        "It can",
+        "SUM is invalid",
+        "Syntax only"
+      ],
+      "answer": 0,
+      "explanation": "Use HAVING."
+    },
+    {
+      "question": "Which order is correct?",
+      "options": [
+        "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
+        "WHERE → FROM → SELECT",
+        "GROUP BY → FROM → WHERE",
+        "SELECT → FROM → WHERE"
+      ],
+      "answer": 0,
+      "explanation": "Logical processing order."
+    },
+    {
+      "question": "When is DISTINCT applied?",
+      "options": [
+        "Before FROM",
+        "After ORDER BY",
+        "Before WHERE",
+        "After SELECT, before ORDER BY"
+      ],
+      "answer": 3,
+      "explanation": "On the selected rows."
+    },
+    {
+      "question": "When is LIMIT/FETCH FIRST applied?",
+      "options": [
+        "After GROUP BY",
+        "First",
+        "Last, after ORDER BY",
+        "After WHERE"
+      ],
+      "answer": 2,
+      "explanation": "Top-N after sorting."
+    },
+    {
+      "question": "Where are JOIN conditions processed?",
+      "options": [
+        "In HAVING",
+        "In ORDER BY",
+        "After SELECT",
+        "As part of FROM (ON)"
+      ],
+      "answer": 3,
+      "explanation": "FROM builds the working set."
+    },
+    {
+      "question": "Can HAVING reference a SELECT alias in standard SQL?",
+      "options": [
+        "Only in Oracle",
+        "Always",
+        "Only with GROUP BY",
+        "No, HAVING runs before SELECT"
+      ],
+      "answer": 3,
+      "explanation": "Some DBs such as MySQL allow it."
+    },
+    {
+      "question": "Does the logical order dictate the physical execution plan?",
+      "options": [
+        "Only in Oracle",
+        "No, the optimizer may reorder while preserving results",
+        "Only for joins",
+        "Yes"
+      ],
+      "answer": 1,
+      "explanation": "It describes semantics."
+    }
+  ],
+  "joins-inner-outer-cross-and-natural": [
+    {
+      "question": "What does INNER JOIN return?",
+      "options": [
+        "Left rows only",
+        "All rows of both",
+        "A Cartesian product",
+        "Only rows with matches in both tables"
+      ],
+      "answer": 3,
+      "explanation": "The intersection on the join condition."
+    },
+    {
+      "question": "What does LEFT JOIN return?",
+      "options": [
+        "All left rows plus matching right rows (NULLs where none)",
+        "Matches only",
+        "All right rows",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Keeps unmatched left rows."
+    },
+    {
+      "question": "What does FULL OUTER JOIN return?",
+      "options": [
+        "Matches only",
+        "Right only",
+        "All rows from both sides, with NULLs where unmatched",
+        "Left only"
+      ],
+      "answer": 2,
+      "explanation": "LEFT ∪ RIGHT."
+    },
+    {
+      "question": "What does a missing join condition between two tables produce?",
+      "options": [
+        "No rows",
+        "Error",
+        "A Cartesian product",
+        "A left join"
+      ],
+      "answer": 2,
+      "explanation": "rows(A) × rows(B)."
+    },
+    {
+      "question": "How many join conditions do n tables need (at minimum)?",
+      "options": [
+        "1",
+        "n − 1",
+        "n",
+        "n + 1"
+      ],
+      "answer": 1,
+      "explanation": "To avoid Cartesian products."
+    },
+    {
+      "question": "In a LEFT JOIN, putting `WHERE right.col = 'X'` does what?",
+      "options": [
+        "Nothing",
+        "Error",
+        "Keeps all left rows",
+        "Turns it effectively into an inner join (drops NULL rows)"
+      ],
+      "answer": 3,
+      "explanation": "Put that filter in ON."
+    },
+    {
+      "question": "What is a risk of NATURAL JOIN?",
+      "options": [
+        "It joins on all same-named columns, which can change silently",
+        "Too slow",
+        "Always a Cartesian product",
+        "Not supported"
+      ],
+      "answer": 0,
+      "explanation": "Prefer explicit ON or USING."
+    },
+    {
+      "question": "What does Oracle's (+) mark?",
+      "options": [
+        "A sequence",
+        "The primary key",
+        "The deficient side (where NULLs appear) in old outer join syntax",
+        "An index"
+      ],
+      "answer": 2,
+      "explanation": "Prefer ANSI JOIN syntax."
+    },
+    {
+      "question": "CROSS JOIN of 4 rows and 5 rows gives…",
+      "options": [
+        "4",
+        "20",
+        "9",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "Every combination."
+    },
+    {
+      "question": "Which clause joins on same-named columns explicitly?",
+      "options": [
+        "ON",
+        "HAVING",
+        "WHERE",
+        "USING (col)"
+      ],
+      "answer": 3,
+      "explanation": "JOIN dept USING (deptno)."
+    }
+  ],
+  "self-join-and-non-equi-join": [
+    {
+      "question": "What is a self join?",
+      "options": [
+        "Joining two databases",
+        "A union",
+        "A cross join",
+        "Joining a table to itself using two aliases"
+      ],
+      "answer": 3,
+      "explanation": "e.g. employee and manager."
+    },
+    {
+      "question": "Which query lists employees with their manager names?",
+      "options": [
+        "SELECT e.ename, m.ename FROM emp e JOIN emp m ON e.mgr = m.empno",
+        "SELECT * FROM emp",
+        "SELECT ename FROM emp GROUP BY mgr",
+        "UNION"
+      ],
+      "answer": 0,
+      "explanation": "Two aliases."
+    },
+    {
+      "question": "How do you keep the top boss (no manager) in a self-join result?",
+      "options": [
+        "CROSS JOIN",
+        "INNER JOIN",
+        "Not possible",
+        "LEFT JOIN emp m ON e.mgr = m.empno"
+      ],
+      "answer": 3,
+      "explanation": "The boss's mgr is NULL."
+    },
+    {
+      "question": "Why use `e1.id < e2.id` when pairing rows?",
+      "options": [
+        "Required",
+        "Sorting",
+        "Speed",
+        "To list each pair once and skip self-pairs"
+      ],
+      "answer": 3,
+      "explanation": "Avoids (A,B) and (B,A)."
+    },
+    {
+      "question": "What is a non-equi join?",
+      "options": [
+        "A self join",
+        "A join using operators like BETWEEN, <, >",
+        "A cross join",
+        "A join using ="
+      ],
+      "answer": 1,
+      "explanation": "e.g. salary grades."
+    },
+    {
+      "question": "Which joins employees to salary grades?",
+      "options": [
+        "NATURAL JOIN",
+        "ON e.sal BETWEEN g.losal AND g.hisal",
+        "USING (sal)",
+        "ON e.sal = g.grade"
+      ],
+      "answer": 1,
+      "explanation": "A range match."
+    },
+    {
+      "question": "Which is required for a self join?",
+      "options": [
+        "A view",
+        "An index",
+        "Table aliases",
+        "Two tables"
+      ],
+      "answer": 2,
+      "explanation": "To distinguish the roles."
+    },
+    {
+      "question": "Find employees earning more than their manager:",
+      "options": [
+        "HAVING sal > mgr",
+        "GROUP BY mgr",
+        "Self join, then WHERE e.sal > m.sal",
+        "WHERE sal > mgr"
+      ],
+      "answer": 2,
+      "explanation": "Compare across aliases."
+    },
+    {
+      "question": "Can self joins model hierarchies of any depth in one join?",
+      "options": [
+        "Only with indexes",
+        "Only in Oracle",
+        "Yes",
+        "No, each join goes one level; use recursive CTEs for arbitrary depth"
+      ],
+      "answer": 3,
+      "explanation": "CONNECT BY / WITH RECURSIVE."
+    },
+    {
+      "question": "Find employees in the same department as 'SMITH':",
+      "options": [
+        "Self join on deptno with e2.ename = 'SMITH'",
+        "Impossible",
+        "CROSS JOIN",
+        "UNION"
+      ],
+      "answer": 0,
+      "explanation": "A subquery also works."
+    }
+  ],
+  "set-operators-union-union-all-intersect-and-minus": [
+    {
+      "question": "What is the difference between UNION and UNION ALL?",
+      "options": [
+        "UNION is faster",
+        "UNION ALL removes duplicates",
+        "UNION removes duplicates; UNION ALL keeps them and is faster",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "UNION must sort or hash."
+    },
+    {
+      "question": "What is required of queries combined by set operators?",
+      "options": [
+        "Same table",
+        "Same aliases",
+        "Same number of columns with compatible types",
+        "Same WHERE"
+      ],
+      "answer": 2,
+      "explanation": "Positional matching."
+    },
+    {
+      "question": "Where do result column names come from?",
+      "options": [
+        "The last query",
+        "The first query",
+        "Both",
+        "Random"
+      ],
+      "answer": 1,
+      "explanation": "Aliases in the first SELECT."
+    },
+    {
+      "question": "Where can ORDER BY appear in a set operation?",
+      "options": [
+        "Nowhere",
+        "Once, at the very end",
+        "Only in the first",
+        "In every query"
+      ],
+      "answer": 1,
+      "explanation": "It sorts the combined result."
+    },
+    {
+      "question": "What does INTERSECT return?",
+      "options": [
+        "Rows in the first only",
+        "All rows",
+        "Rows common to both queries",
+        "Duplicates"
+      ],
+      "answer": 2,
+      "explanation": "Set intersection."
+    },
+    {
+      "question": "What does MINUS (EXCEPT) return?",
+      "options": [
+        "All rows",
+        "Common rows",
+        "Rows in the first query not in the second",
+        "Rows in the second only"
+      ],
+      "answer": 2,
+      "explanation": "Order matters."
+    },
+    {
+      "question": "Which is the standard SQL name for Oracle's MINUS?",
+      "options": [
+        "SUBTRACT",
+        "EXCEPT",
+        "WITHOUT",
+        "DIFF"
+      ],
+      "answer": 1,
+      "explanation": "PostgreSQL and SQL Server use EXCEPT."
+    },
+    {
+      "question": "How does UNION differ from JOIN?",
+      "options": [
+        "UNION stacks rows vertically; JOIN combines columns horizontally",
+        "No difference",
+        "Same",
+        "JOIN stacks rows"
+      ],
+      "answer": 0,
+      "explanation": "Rows vs columns."
+    },
+    {
+      "question": "When should you prefer UNION ALL?",
+      "options": [
+        "Always",
+        "Only with ORDER BY",
+        "When duplicates are impossible or acceptable, for speed",
+        "Never"
+      ],
+      "answer": 2,
+      "explanation": "It avoids a sort."
+    },
+    {
+      "question": "Do set operators treat NULLs as equal when removing duplicates?",
+      "options": [
+        "Error",
+        "Yes",
+        "Random",
+        "No"
+      ],
+      "answer": 1,
+      "explanation": "Unlike = comparisons."
+    }
+  ],
+  "subqueries-single-row-multi-row-and-inline-views": [
+    {
+      "question": "What happens if a single-row subquery used with = returns multiple rows?",
+      "options": [
+        "All match",
+        "Error ORA-01427",
+        "The first is used",
+        "NULL"
+      ],
+      "answer": 1,
+      "explanation": "Use IN instead."
+    },
+    {
+      "question": "What does `> ALL (subquery)` mean?",
+      "options": [
+        "Equal to all",
+        "Greater than the maximum",
+        "Greater than the minimum",
+        "Error"
+      ],
+      "answer": 1,
+      "explanation": "It must exceed every value."
+    },
+    {
+      "question": "What does `> ANY (subquery)` mean?",
+      "options": [
+        "Greater than the maximum",
+        "Error",
+        "Greater than the minimum",
+        "Equal to any"
+      ],
+      "answer": 2,
+      "explanation": "At least one is smaller."
+    },
+    {
+      "question": "What is an inline view?",
+      "options": [
+        "A subquery in the FROM clause",
+        "An index",
+        "A stored view",
+        "A CTE"
+      ],
+      "answer": 0,
+      "explanation": "Also called a derived table."
+    },
+    {
+      "question": "What is a scalar subquery?",
+      "options": [
+        "Returns a table",
+        "Returns exactly one value, usable in SELECT",
+        "Returns many rows",
+        "A view"
+      ],
+      "answer": 1,
+      "explanation": "One row, one column."
+    },
+    {
+      "question": "Which query finds employees earning above the average?",
+      "options": [
+        "WHERE sal > (SELECT AVG(sal) FROM emp)",
+        "HAVING sal > AVG",
+        "WHERE sal > AVG(sal)",
+        "GROUP BY AVG"
+      ],
+      "answer": 0,
+      "explanation": "Aggregates cannot go directly in WHERE."
+    },
+    {
+      "question": "Which operator works with multi-row subqueries?",
+      "options": [
+        ">",
+        "=",
+        "IN",
+        "<"
+      ],
+      "answer": 2,
+      "explanation": "Also ANY and ALL."
+    },
+    {
+      "question": "Can a subquery appear in HAVING?",
+      "options": [
+        "Only in Oracle",
+        "No",
+        "Yes",
+        "Only scalar"
+      ],
+      "answer": 2,
+      "explanation": "e.g. HAVING AVG(sal) > (SELECT ...)."
+    },
+    {
+      "question": "What does `= ANY` mean?",
+      "options": [
+        "Same as IN",
+        "Same as NOT IN",
+        "Same as ALL",
+        "Error"
+      ],
+      "answer": 0,
+      "explanation": "Equality with any value."
+    },
+    {
+      "question": "Can subqueries be used in INSERT, UPDATE and DELETE?",
+      "options": [
+        "Only INSERT",
+        "Yes",
+        "Only DELETE",
+        "No"
+      ],
+      "answer": 1,
+      "explanation": "e.g. DELETE WHERE id IN (SELECT ...)."
+    }
+  ],
+  "correlated-subqueries-exists-and-the-not-in-trap": [
+    {
+      "question": "What is a correlated subquery?",
+      "options": [
+        "References the outer query's row and runs once per outer row",
+        "In FROM only",
+        "Has no WHERE",
+        "Runs once"
+      ],
+      "answer": 0,
+      "explanation": "e.g. salary above own department average."
+    },
+    {
+      "question": "What does EXISTS check?",
+      "options": [
+        "Whether the subquery returns at least one row",
+        "NULLs",
+        "Values equal",
+        "Counts"
+      ],
+      "answer": 0,
+      "explanation": "Stops at the first match."
+    },
+    {
+      "question": "What does `WHERE id NOT IN (1, 2, NULL)` return?",
+      "options": [
+        "No rows",
+        "All rows",
+        "Error",
+        "Rows except 1 and 2"
+      ],
+      "answer": 0,
+      "explanation": "Comparison with NULL makes the whole condition UNKNOWN."
+    },
+    {
+      "question": "What is the safe alternative to NOT IN when NULLs may exist?",
+      "options": [
+        "ALL",
+        "IN",
+        "NOT EXISTS",
+        "ANY"
+      ],
+      "answer": 2,
+      "explanation": "NOT EXISTS ignores NULL issues."
+    },
+    {
+      "question": "Which finds departments with no employees?",
+      "options": [
+        "CROSS JOIN",
+        "UNION",
+        "INNER JOIN",
+        "LEFT JOIN emp e ... WHERE e.empno IS NULL"
+      ],
+      "answer": 3,
+      "explanation": "An anti-join."
+    },
+    {
+      "question": "Find employees earning more than their department's average:",
+      "options": [
+        "WHERE sal > (SELECT AVG(sal) FROM emp i WHERE i.deptno = o.deptno)",
+        "HAVING sal > AVG",
+        "WHERE sal > AVG(sal)",
+        "GROUP BY deptno"
+      ],
+      "answer": 0,
+      "explanation": "Correlated on deptno."
+    },
+    {
+      "question": "What does SELECT list in an EXISTS subquery matter?",
+      "options": [
+        "Must be *",
+        "Must be a key",
+        "A lot",
+        "Not at all; SELECT 1 is common"
+      ],
+      "answer": 3,
+      "explanation": "Only existence matters."
+    },
+    {
+      "question": "When is EXISTS often better than IN?",
+      "options": [
+        "Large subquery results with an indexed correlation",
+        "Always",
+        "Never",
+        "Small subquery"
+      ],
+      "answer": 0,
+      "explanation": "Modern optimizers often treat them alike."
+    },
+    {
+      "question": "What is a semi-join?",
+      "options": [
+        "Cross join",
+        "Full join",
+        "Returns duplicates",
+        "Returns outer rows having at least one match, without duplicating them"
+      ],
+      "answer": 3,
+      "explanation": "EXISTS / IN."
+    },
+    {
+      "question": "Can MINUS find 'no match' rows?",
+      "options": [
+        "Only in MySQL",
+        "No",
+        "Yes, for comparing key sets",
+        "Only with NULLs"
+      ],
+      "answer": 2,
+      "explanation": "SELECT deptno FROM dept MINUS SELECT deptno FROM emp."
+    }
+  ],
+  "top-n-queries-and-the-nth-highest-salary": [
+    {
+      "question": "Which standard syntax returns the top 3 rows?",
+      "options": [
+        "LIMIT FIRST 3",
+        "ROWNUM 3",
+        "TOP 3 only",
+        "ORDER BY sal DESC FETCH FIRST 3 ROWS ONLY"
+      ],
+      "answer": 3,
+      "explanation": "LIMIT in MySQL/PostgreSQL, TOP in SQL Server."
+    },
+    {
+      "question": "Why does `WHERE ROWNUM <= 3 ORDER BY sal DESC` give wrong results in Oracle?",
+      "options": [
+        "ROWNUM is random",
+        "ROWNUM is assigned before ORDER BY",
+        "It is correct",
+        "Syntax"
+      ],
+      "answer": 1,
+      "explanation": "Sort in an inline view first."
+    },
+    {
+      "question": "Why does `WHERE ROWNUM = 2` return no rows?",
+      "options": [
+        "It works",
+        "Error",
+        "Indexing",
+        "The first row gets ROWNUM 1, fails, so no row ever gets 2"
+      ],
+      "answer": 3,
+      "explanation": "ROWNUM increments only when a row passes."
+    },
+    {
+      "question": "Which handles ties for the Nth highest salary?",
+      "options": [
+        "ROW_NUMBER",
+        "ROWNUM",
+        "DENSE_RANK",
+        "COUNT"
+      ],
+      "answer": 2,
+      "explanation": "DENSE_RANK() = N."
+    },
+    {
+      "question": "Second highest salary with a subquery:",
+      "options": [
+        "SELECT MAX(sal) FROM emp",
+        "SELECT sal FROM emp LIMIT 2",
+        "SELECT MAX(sal) FROM emp WHERE sal < (SELECT MAX(sal) FROM emp)",
+        "SELECT MIN(sal)"
+      ],
+      "answer": 2,
+      "explanation": "The max below the max."
+    },
+    {
+      "question": "What does WITH TIES do?",
+      "options": [
+        "Includes extra rows tied with the last row",
+        "Removes ties",
+        "Groups",
+        "Sorts"
+      ],
+      "answer": 0,
+      "explanation": "FETCH FIRST 3 ROWS WITH TIES."
+    },
+    {
+      "question": "Highest-paid employee in each department:",
+      "options": [
+        "ROWNUM = 1",
+        "MAX(sal) only",
+        "RANK() OVER (PARTITION BY deptno ORDER BY sal DESC) = 1",
+        "GROUP BY ename"
+      ],
+      "answer": 2,
+      "explanation": "Per-group ranking."
+    },
+    {
+      "question": "Nth highest using OFFSET:",
+      "options": [
+        "LIMIT N",
+        "SELECT DISTINCT sal ... ORDER BY sal DESC OFFSET N-1 ROWS FETCH NEXT 1 ROW ONLY",
+        "OFFSET N",
+        "TOP N"
+      ],
+      "answer": 1,
+      "explanation": "DISTINCT handles duplicates."
+    },
+    {
+      "question": "Which SQL Server keyword does Top-N?",
+      "options": [
+        "ROWNUM",
+        "FETCH only",
+        "LIMIT",
+        "TOP"
+      ],
+      "answer": 3,
+      "explanation": "SELECT TOP 5 ..."
+    },
+    {
+      "question": "Salaries 5000, 5000, 3000. What is the 2nd highest distinct salary?",
+      "options": [
+        "3000",
+        "NULL",
+        "8000",
+        "5000"
+      ],
+      "answer": 0,
+      "explanation": "DENSE_RANK 2 = 3000."
+    }
+  ],
+  "window-analytic-functions-row-number-rank-dense-rank-lag-lead": [
+    {
+      "question": "What do window functions do?",
+      "options": [
+        "Collapse rows like GROUP BY",
+        "Delete rows",
+        "Create tables",
+        "Add computed values per row without collapsing rows"
+      ],
+      "answer": 3,
+      "explanation": "OVER (...) clause."
+    },
+    {
+      "question": "Values 100, 100, 90. What RANK values result?",
+      "options": [
+        "1, 1, 3",
+        "1, 1, 2",
+        "1, 2, 2",
+        "1, 2, 3"
+      ],
+      "answer": 0,
+      "explanation": "Ties then gaps."
+    },
+    {
+      "question": "Values 100, 100, 90. What DENSE_RANK values result?",
+      "options": [
+        "1, 2, 3",
+        "2, 2, 1",
+        "1, 1, 2",
+        "1, 1, 3"
+      ],
+      "answer": 2,
+      "explanation": "No gaps."
+    },
+    {
+      "question": "What does ROW_NUMBER guarantee?",
+      "options": [
+        "Unique sequential numbers even for ties",
+        "Ties share numbers",
+        "Gaps",
+        "Random"
+      ],
+      "answer": 0,
+      "explanation": "Arbitrary among ties unless ordered."
+    },
+    {
+      "question": "What does PARTITION BY do?",
+      "options": [
+        "Sorts",
+        "Divides rows into groups for the window calculation",
+        "Filters",
+        "Joins"
+      ],
+      "answer": 1,
+      "explanation": "Like GROUP BY without collapsing."
+    },
+    {
+      "question": "What does LAG(sal) return?",
+      "options": [
+        "The max",
+        "The previous row's salary",
+        "The next row's salary",
+        "The first"
+      ],
+      "answer": 1,
+      "explanation": "LEAD returns the next."
+    },
+    {
+      "question": "Running total of salary by hire date:",
+      "options": [
+        "SUM(sal)",
+        "COUNT(sal)",
+        "MAX(sal) OVER ()",
+        "SUM(sal) OVER (ORDER BY hiredate)"
+      ],
+      "answer": 3,
+      "explanation": "ORDER BY makes it cumulative."
+    },
+    {
+      "question": "Can you filter `WHERE RANK() OVER (...) = 1` directly?",
+      "options": [
+        "No, compute it in a subquery or CTE and filter outside",
+        "Only in Oracle",
+        "Yes",
+        "Only in HAVING"
+      ],
+      "answer": 0,
+      "explanation": "Window functions run after WHERE."
+    },
+    {
+      "question": "What does SUM(sal) OVER () compute?",
+      "options": [
+        "Per department",
+        "Running total",
+        "Error",
+        "Grand total on every row"
+      ],
+      "answer": 3,
+      "explanation": "Useful for percentages."
+    },
+    {
+      "question": "What does NTILE(4) do?",
+      "options": [
+        "Divides rows into 4 roughly equal buckets",
+        "Lag 4",
+        "Top 4",
+        "Rank 4"
+      ],
+      "answer": 0,
+      "explanation": "Quartiles."
+    }
+  ],
+  "ctes-and-hierarchical-recursive-queries": [
+    {
+      "question": "What is a CTE?",
+      "options": [
+        "A table",
+        "A named temporary result defined with WITH for one statement",
+        "An index",
+        "A trigger"
+      ],
+      "answer": 1,
+      "explanation": "Common Table Expression."
+    },
+    {
+      "question": "What is a benefit of CTEs?",
+      "options": [
+        "Readability and reuse within a query",
+        "Security",
+        "Faster always",
+        "Permanent storage"
+      ],
+      "answer": 0,
+      "explanation": "Name the steps."
+    },
+    {
+      "question": "What are the two parts of a recursive CTE?",
+      "options": [
+        "SELECT and WHERE",
+        "JOIN and GROUP",
+        "Anchor member UNION ALL recursive member",
+        "Head and tail"
+      ],
+      "answer": 2,
+      "explanation": "Repeats until no new rows."
+    },
+    {
+      "question": "What stops a recursive CTE?",
+      "options": [
+        "LIMIT only",
+        "Nothing",
+        "A timer",
+        "The recursive member returning no new rows"
+      ],
+      "answer": 3,
+      "explanation": "Guard against cycles."
+    },
+    {
+      "question": "In Oracle, what does START WITH do in CONNECT BY queries?",
+      "options": [
+        "Defines the root rows",
+        "Sorts",
+        "Filters leaves",
+        "Ends recursion"
+      ],
+      "answer": 0,
+      "explanation": "e.g. START WITH mgr IS NULL."
+    },
+    {
+      "question": "What does CONNECT BY PRIOR empno = mgr mean?",
+      "options": [
+        "The parent's empno equals the child's mgr (walk top-down)",
+        "Random",
+        "Error",
+        "Child to parent"
+      ],
+      "answer": 0,
+      "explanation": "PRIOR marks the parent side."
+    },
+    {
+      "question": "What does LEVEL return in hierarchical queries?",
+      "options": [
+        "Salary",
+        "Rank",
+        "Row count",
+        "The depth of the row in the hierarchy"
+      ],
+      "answer": 3,
+      "explanation": "The root is 1."
+    },
+    {
+      "question": "What does SYS_CONNECT_BY_PATH do?",
+      "options": [
+        "Builds the path string from root to the current row",
+        "Counts",
+        "Deletes paths",
+        "Sorts"
+      ],
+      "answer": 0,
+      "explanation": "e.g. /KING/JONES/SCOTT."
+    },
+    {
+      "question": "Can a CTE be referenced multiple times in a query?",
+      "options": [
+        "Only in Oracle",
+        "No",
+        "Only twice",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "Reuse within the statement."
+    },
+    {
+      "question": "How do you generate numbers 1..10 with a recursive CTE?",
+      "options": [
+        "LIMIT 10",
+        "Impossible",
+        "SEQUENCE only",
+        "Anchor SELECT 1, recursive SELECT n+1 WHERE n < 10"
+      ],
+      "answer": 3,
+      "explanation": "Series generation."
+    }
+  ],
+  "frequently-asked-sql-interview-queries": [
+    {
+      "question": "How do you find duplicate emails?",
+      "options": [
+        "GROUP BY email HAVING COUNT(*) > 1",
+        "ORDER BY email",
+        "WHERE email = email",
+        "DISTINCT email"
+      ],
+      "answer": 0,
+      "explanation": "Classic interview query."
+    },
+    {
+      "question": "How do you delete duplicates, keeping one per group?",
+      "options": [
+        "DELETE all",
+        "TRUNCATE",
+        "Delete rows whose ROW_NUMBER() OVER (PARTITION BY dup_cols) > 1 (or use ROWID)",
+        "DISTINCT DELETE"
+      ],
+      "answer": 2,
+      "explanation": "Keep row number 1."
+    },
+    {
+      "question": "How do you answer \"employees who work on every project\"?",
+      "options": [
+        "GROUP BY emp HAVING COUNT(DISTINCT project) = (SELECT COUNT(*) FROM project)",
+        "UNION",
+        "JOIN only",
+        "MINUS only"
+      ],
+      "answer": 0,
+      "explanation": "Relational division."
+    },
+    {
+      "question": "Conditional aggregation pivots data with…",
+      "options": [
+        "UNION",
+        "SUM(CASE WHEN ... THEN 1 ELSE 0 END)",
+        "JOIN",
+        "DISTINCT"
+      ],
+      "answer": 1,
+      "explanation": "Rows into columns."
+    },
+    {
+      "question": "How do you get each department's percentage of total payroll?",
+      "options": [
+        "SUM(sal) / COUNT",
+        "AVG(sal)",
+        "MAX(sal)",
+        "SUM(sal) / SUM(SUM(sal)) OVER () * 100"
+      ],
+      "answer": 3,
+      "explanation": "Window grand total."
+    },
+    {
+      "question": "How do you select even-numbered rows?",
+      "options": [
+        "Use ROW_NUMBER() in a subquery, then MOD(rn, 2) = 0",
+        "ROWNUM = even",
+        "WHERE id % 2",
+        "Impossible"
+      ],
+      "answer": 0,
+      "explanation": "Number the rows first."
+    },
+    {
+      "question": "Department with the highest average salary:",
+      "options": [
+        "GROUP BY deptno ORDER BY AVG(sal) DESC FETCH FIRST 1 ROW ONLY",
+        "HAVING MAX",
+        "MAX(sal)",
+        "DISTINCT AVG"
+      ],
+      "answer": 0,
+      "explanation": "Or compare with MAX(AVG)."
+    },
+    {
+      "question": "Employees hired in 2023 (Oracle):",
+      "options": [
+        "YEAR = 2023",
+        "WHERE hiredate = 2023",
+        "LIKE '2023'",
+        "WHERE EXTRACT(YEAR FROM hiredate) = 2023 (or a date range)"
+      ],
+      "answer": 3,
+      "explanation": "A range is index-friendly."
+    },
+    {
+      "question": "Count of employees per manager, with names:",
+      "options": [
+        "Self join emp e to emp m on e.mgr = m.empno, GROUP BY m.ename",
+        "GROUP BY ename",
+        "CROSS JOIN",
+        "UNION"
+      ],
+      "answer": 0,
+      "explanation": "Self join plus aggregate."
+    },
+    {
+      "question": "Which is the most index-friendly filter for a year?",
+      "options": [
+        "EXTRACT always",
+        "hiredate >= DATE '2023-01-01' AND hiredate < DATE '2024-01-01'",
+        "LIKE",
+        "TO_CHAR(hiredate,'YYYY') = '2023'"
+      ],
+      "answer": 1,
+      "explanation": "No function on the column."
+    }
+  ],
+  "views-and-materialized-views": [
+    {
+      "question": "What is a view?",
+      "options": [
+        "A backup",
+        "A stored query acting as a virtual table",
+        "An index",
+        "A table copy"
+      ],
+      "answer": 1,
+      "explanation": "No data of its own."
+    },
+    {
+      "question": "Which is a benefit of views?",
+      "options": [
+        "More disk",
+        "Faster storage",
+        "Replacing tables",
+        "Security, simplicity and logical data independence"
+      ],
+      "answer": 3,
+      "explanation": "Hide columns and complexity."
+    },
+    {
+      "question": "Which views are typically updatable?",
+      "options": [
+        "Complex views with GROUP BY",
+        "None",
+        "Simple views on one table without aggregates or DISTINCT",
+        "All views"
+      ],
+      "answer": 2,
+      "explanation": "Use INSTEAD OF triggers for others."
+    },
+    {
+      "question": "What does WITH CHECK OPTION do?",
+      "options": [
+        "Checks syntax",
+        "Blocks DML that would make rows fall outside the view's WHERE",
+        "Adds indexes",
+        "Refreshes"
+      ],
+      "answer": 1,
+      "explanation": "Keeps rows within the view."
+    },
+    {
+      "question": "What is a materialized view?",
+      "options": [
+        "An index",
+        "A temp table",
+        "A virtual view",
+        "A view whose results are physically stored and refreshed"
+      ],
+      "answer": 3,
+      "explanation": "Good for expensive aggregates."
+    },
+    {
+      "question": "What is the downside of materialized views?",
+      "options": [
+        "None",
+        "They cannot be queried",
+        "They are slower to read",
+        "Data can be stale between refreshes and uses storage"
+      ],
+      "answer": 3,
+      "explanation": "Refresh ON COMMIT or ON DEMAND."
+    },
+    {
+      "question": "How do you change a view definition without dropping it?",
+      "options": [
+        "CREATE OR REPLACE VIEW",
+        "UPDATE VIEW",
+        "ALTER VIEW only",
+        "MODIFY VIEW"
+      ],
+      "answer": 0,
+      "explanation": "Keeps grants."
+    },
+    {
+      "question": "What happens to a view if its base table is dropped?",
+      "options": [
+        "It is dropped too",
+        "It keeps the data",
+        "Nothing",
+        "It becomes invalid"
+      ],
+      "answer": 3,
+      "explanation": "It errors when queried."
+    },
+    {
+      "question": "What does WITH READ ONLY do?",
+      "options": [
+        "Hides the view",
+        "Prevents DML through the view",
+        "Speeds up",
+        "Caches"
+      ],
+      "answer": 1,
+      "explanation": "A safety guard."
+    },
+    {
+      "question": "How do views give security?",
+      "options": [
+        "Encryption",
+        "Indexes",
+        "Passwords",
+        "Grant access to the view, not the underlying tables"
+      ],
+      "answer": 3,
+      "explanation": "Expose only allowed columns and rows."
+    }
+  ],
+  "sequences-identity-columns-and-synonyms": [
+    {
+      "question": "Which returns the next sequence value?",
+      "options": [
+        "seq.CURRVAL",
+        "seq.NEXTVAL",
+        "seq.NEXT",
+        "seq.VALUE"
+      ],
+      "answer": 1,
+      "explanation": "CURRVAL is the last value in this session."
+    },
+    {
+      "question": "Can you use CURRVAL before NEXTVAL in a session?",
+      "options": [
+        "Returns 0",
+        "No, it raises an error",
+        "Returns NULL",
+        "Yes"
+      ],
+      "answer": 1,
+      "explanation": "NEXTVAL must be called first."
+    },
+    {
+      "question": "Are gaps in sequence values normal?",
+      "options": [
+        "Only with CYCLE",
+        "No, it's a bug",
+        "Yes, due to rollbacks, caching and crashes",
+        "Never happen"
+      ],
+      "answer": 2,
+      "explanation": "Don't expect gapless numbering."
+    },
+    {
+      "question": "What does CACHE 20 do?",
+      "options": [
+        "Pre-allocates 20 values in memory for speed",
+        "Limits to 20",
+        "Cycles at 20",
+        "Starts at 20"
+      ],
+      "answer": 0,
+      "explanation": "Values may be lost on a crash."
+    },
+    {
+      "question": "Why use NOCYCLE for primary key sequences?",
+      "options": [
+        "Speed",
+        "Required",
+        "Smaller storage",
+        "To avoid restarting and producing duplicate keys"
+      ],
+      "answer": 3,
+      "explanation": "CYCLE wraps around."
+    },
+    {
+      "question": "What is an identity column?",
+      "options": [
+        "A column whose values are auto-generated by an implicit sequence",
+        "A primary key only",
+        "An index",
+        "A synonym"
+      ],
+      "answer": 0,
+      "explanation": "GENERATED ALWAYS AS IDENTITY."
+    },
+    {
+      "question": "What is a synonym?",
+      "options": [
+        "A copy of a table",
+        "A view with data",
+        "An index",
+        "An alias name for a database object"
+      ],
+      "answer": 3,
+      "explanation": "Simplifies schema-qualified names."
+    },
+    {
+      "question": "Does creating a synonym grant access to the object?",
+      "options": [
+        "No, privileges are still required",
+        "Only public ones",
+        "Yes",
+        "Only to DBAs"
+      ],
+      "answer": 0,
+      "explanation": "It is just a name."
+    },
+    {
+      "question": "What is ROWID in Oracle?",
+      "options": [
+        "The row number in the output",
+        "The physical address of a row",
+        "The primary key",
+        "A sequence"
+      ],
+      "answer": 1,
+      "explanation": "Fastest access path."
+    },
+    {
+      "question": "What is the PUBLIC synonym scope?",
+      "options": [
+        "None",
+        "Owner only",
+        "DBA only",
+        "Accessible by all users (subject to privileges)"
+      ],
+      "answer": 3,
+      "explanation": "CREATE PUBLIC SYNONYM."
+    }
+  ],
+  "indexes-in-sql-and-query-performance": [
+    {
+      "question": "Which constraints create indexes automatically?",
+      "options": [
+        "PRIMARY KEY and UNIQUE",
+        "CHECK",
+        "NOT NULL",
+        "FOREIGN KEY"
+      ],
+      "answer": 0,
+      "explanation": "Foreign keys are often worth indexing manually."
+    },
+    {
+      "question": "For an index on (last_name, first_name), which query uses it best?",
+      "options": [
+        "None",
+        "WHERE first_name = 'A'",
+        "WHERE last_name = 'X'",
+        "WHERE salary = 5"
+      ],
+      "answer": 2,
+      "explanation": "The leading column matters."
+    },
+    {
+      "question": "Which predicate typically prevents normal index use?",
+      "options": [
+        "WHERE id = 5",
+        "WHERE UPPER(name) = 'BOB'",
+        "WHERE name = 'Bob'",
+        "WHERE id BETWEEN 1 AND 9"
+      ],
+      "answer": 1,
+      "explanation": "Use a function-based index."
+    },
+    {
+      "question": "Why does `LIKE '%son'` usually skip the index?",
+      "options": [
+        "Syntax",
+        "It uses it",
+        "A leading wildcard prevents range lookups",
+        "LIKE is never indexed"
+      ],
+      "answer": 2,
+      "explanation": "'son%' can use the index."
+    },
+    {
+      "question": "What is sargability?",
+      "options": [
+        "Security",
+        "Sorting",
+        "Size",
+        "Whether a predicate can use an index (Search ARGument ABLE)"
+      ],
+      "answer": 3,
+      "explanation": "Keep columns bare."
+    },
+    {
+      "question": "How do you view an Oracle execution plan?",
+      "options": [
+        "EXPLAIN PLAN FOR ... then DBMS_XPLAN.DISPLAY",
+        "TRACE ON",
+        "DESCRIBE",
+        "SHOW PLAN"
+      ],
+      "answer": 0,
+      "explanation": "Read access paths and costs."
+    },
+    {
+      "question": "Why keep optimizer statistics fresh?",
+      "options": [
+        "Not needed",
+        "For security",
+        "For backups",
+        "The optimizer relies on them to pick good plans"
+      ],
+      "answer": 3,
+      "explanation": "DBMS_STATS."
+    },
+    {
+      "question": "What can implicit type conversion do?",
+      "options": [
+        "Nothing",
+        "Speed up queries",
+        "Disable index use (e.g. comparing a VARCHAR column to a number)",
+        "Create indexes"
+      ],
+      "answer": 2,
+      "explanation": "Match data types."
+    },
+    {
+      "question": "What is the cost of too many indexes?",
+      "options": [
+        "Slower reads",
+        "Slower DML and more storage",
+        "None",
+        "Locks tables"
+      ],
+      "answer": 1,
+      "explanation": "Index only what is used."
+    },
+    {
+      "question": "What is a function-based index?",
+      "options": [
+        "An index on an expression like UPPER(name)",
+        "A clustered index",
+        "A bitmap index",
+        "An index on a function's code"
+      ],
+      "answer": 0,
+      "explanation": "Makes such predicates sargable."
+    }
+  ],
+  "transaction-control-in-sql-commit-rollback-savepoint-and-locking": [
+    {
+      "question": "What does ROLLBACK TO SAVEPOINT a do?",
+      "options": [
+        "Undoes everything",
+        "Undoes changes made after savepoint a",
+        "Deletes the savepoint only",
+        "Commits"
+      ],
+      "answer": 1,
+      "explanation": "A partial rollback."
+    },
+    {
+      "question": "What happens to a pending transaction when a DDL statement runs in Oracle?",
+      "options": [
+        "Paused",
+        "Nothing",
+        "Rolled back",
+        "Implicitly committed"
+      ],
+      "answer": 3,
+      "explanation": "DDL commits before and after."
+    },
+    {
+      "question": "What happens to uncommitted work if a session ends abnormally?",
+      "options": [
+        "It is saved",
+        "It is committed",
+        "It is rolled back",
+        "It is lost but committed"
+      ],
+      "answer": 2,
+      "explanation": "Crash means rollback."
+    },
+    {
+      "question": "Do readers block writers in Oracle?",
+      "options": [
+        "Sometimes",
+        "Yes",
+        "No, thanks to read consistency (undo)",
+        "Only for DDL"
+      ],
+      "answer": 2,
+      "explanation": "Writers don't block readers either."
+    },
+    {
+      "question": "What does SELECT ... FOR UPDATE do?",
+      "options": [
+        "Locks the selected rows until commit or rollback",
+        "Reads uncommitted data",
+        "Updates rows",
+        "Creates an index"
+      ],
+      "answer": 0,
+      "explanation": "Pessimistic locking."
+    },
+    {
+      "question": "What does NOWAIT do with FOR UPDATE?",
+      "options": [
+        "Commits",
+        "Errors immediately if rows are locked",
+        "Waits forever",
+        "Skips rows"
+      ],
+      "answer": 1,
+      "explanation": "SKIP LOCKED skips them instead."
+    },
+    {
+      "question": "What is SKIP LOCKED useful for?",
+      "options": [
+        "DDL",
+        "Backups",
+        "Job queues: workers take unlocked rows",
+        "Reporting"
+      ],
+      "answer": 2,
+      "explanation": "Concurrent consumers."
+    },
+    {
+      "question": "Can other sessions see your uncommitted changes?",
+      "options": [
+        "Yes",
+        "No",
+        "Only after 1 minute",
+        "Only DBAs"
+      ],
+      "answer": 1,
+      "explanation": "Isolation."
+    },
+    {
+      "question": "When are row locks from UPDATE released?",
+      "options": [
+        "Immediately",
+        "After the statement",
+        "Never",
+        "On COMMIT or ROLLBACK"
+      ],
+      "answer": 3,
+      "explanation": "Transaction scope."
+    },
+    {
+      "question": "Does a normal exit from SQL*Plus commit by default?",
+      "options": [
+        "Asks",
+        "Yes",
+        "No",
+        "Rolls back"
+      ],
+      "answer": 1,
+      "explanation": "Abnormal termination rolls back."
+    }
+  ],
+  "dcl-users-privileges-roles-grant-and-revoke": [
+    {
+      "question": "CREATE TABLE is which kind of privilege?",
+      "options": [
+        "Object privilege",
+        "Role",
+        "System privilege",
+        "Synonym"
+      ],
+      "answer": 2,
+      "explanation": "System privileges allow actions."
+    },
+    {
+      "question": "SELECT ON emp is which kind of privilege?",
+      "options": [
+        "Object",
+        "System",
+        "Admin",
+        "Role"
+      ],
+      "answer": 0,
+      "explanation": "Rights on a specific object."
+    },
+    {
+      "question": "Which statement gives a privilege?",
+      "options": [
+        "GIVE",
+        "PERMIT",
+        "GRANT",
+        "ALLOW"
+      ],
+      "answer": 2,
+      "explanation": "REVOKE removes it."
+    },
+    {
+      "question": "What does granting TO PUBLIC mean?",
+      "options": [
+        "To all users",
+        "To no one",
+        "To the owner",
+        "To DBAs"
+      ],
+      "answer": 0,
+      "explanation": "Use carefully."
+    },
+    {
+      "question": "Revoking an object privilege granted WITH GRANT OPTION…",
+      "options": [
+        "Cascades to users who received it from the grantee",
+        "Fails",
+        "Is impossible",
+        "Does not cascade"
+      ],
+      "answer": 0,
+      "explanation": "System privileges with ADMIN OPTION don't cascade."
+    },
+    {
+      "question": "What is a role?",
+      "options": [
+        "A schema",
+        "A table",
+        "A user",
+        "A named group of privileges"
+      ],
+      "answer": 3,
+      "explanation": "Grant roles to users."
+    },
+    {
+      "question": "What is the principle of least privilege?",
+      "options": [
+        "No passwords",
+        "Grant all",
+        "Give users only the privileges they need",
+        "Use PUBLIC"
+      ],
+      "answer": 2,
+      "explanation": "Limits damage."
+    },
+    {
+      "question": "What is the relationship between a user and a schema in Oracle?",
+      "options": [
+        "None",
+        "One schema, many users always",
+        "Unrelated",
+        "A schema is the set of objects owned by a user of the same name"
+      ],
+      "answer": 3,
+      "explanation": "1:1 in Oracle."
+    },
+    {
+      "question": "Which dictionary view shows table privileges you have been granted?",
+      "options": [
+        "DBA_USERS",
+        "USER_TABLES",
+        "ALL_VIEWS",
+        "USER_TAB_PRIVS"
+      ],
+      "answer": 3,
+      "explanation": "Privilege views."
+    },
+    {
+      "question": "What does WITH ADMIN OPTION allow?",
+      "options": [
+        "Bypass security",
+        "The grantee can grant that system privilege or role to others",
+        "Drop users",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "Revocation doesn't cascade."
+    }
+  ],
+  "pl-sql-basics-blocks-variables-and-control-structures": [
+    {
+      "question": "Which section of a PL/SQL block is required?",
+      "options": [
+        "EXCEPTION",
+        "DECLARE",
+        "All",
+        "BEGIN ... END"
+      ],
+      "answer": 3,
+      "explanation": "DECLARE and EXCEPTION are optional."
+    },
+    {
+      "question": "What happens if SELECT INTO returns no rows?",
+      "options": [
+        "NO_DATA_FOUND exception",
+        "NULL",
+        "Zero",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "More than one row gives TOO_MANY_ROWS."
+    },
+    {
+      "question": "What does v_sal emp.sal%TYPE do?",
+      "options": [
+        "Fixed type",
+        "A cursor",
+        "Anchors the variable to the column's data type",
+        "Creates a column"
+      ],
+      "answer": 2,
+      "explanation": "Adapts to schema changes."
+    },
+    {
+      "question": "What does %ROWTYPE declare?",
+      "options": [
+        "A number",
+        "A column",
+        "A record matching a whole table row",
+        "A cursor"
+      ],
+      "answer": 2,
+      "explanation": "v_emp emp%ROWTYPE."
+    },
+    {
+      "question": "Which is the assignment operator in PL/SQL?",
+      "options": [
+        "<-",
+        ":=",
+        "=",
+        "=="
+      ],
+      "answer": 1,
+      "explanation": "= is comparison."
+    },
+    {
+      "question": "How do you exit a basic LOOP?",
+      "options": [
+        "STOP",
+        "RETURN only",
+        "BREAK",
+        "EXIT WHEN condition"
+      ],
+      "answer": 3,
+      "explanation": "Otherwise it loops forever."
+    },
+    {
+      "question": "What is the syntax of a numeric FOR loop?",
+      "options": [
+        "FOR i IN 1..10 LOOP ... END LOOP",
+        "FOR i = 1 TO 10",
+        "LOOP i 1 10",
+        "FOR (i=1;i<10;i++)"
+      ],
+      "answer": 0,
+      "explanation": "The index is implicit."
+    },
+    {
+      "question": "What keyword is the else-if in PL/SQL?",
+      "options": [
+        "ELSEIF",
+        "ELSE IF",
+        "ELSIF",
+        "ELIF"
+      ],
+      "answer": 2,
+      "explanation": "Spelled ELSIF."
+    },
+    {
+      "question": "How do you print output in PL/SQL?",
+      "options": [
+        "ECHO",
+        "DBMS_OUTPUT.PUT_LINE",
+        "PRINT",
+        "System.out"
+      ],
+      "answer": 1,
+      "explanation": "SET SERVEROUTPUT ON."
+    },
+    {
+      "question": "Which is an advantage of PL/SQL?",
+      "options": [
+        "No SQL",
+        "No compilation",
+        "Runs in the browser",
+        "Fewer network round trips by sending a block at once"
+      ],
+      "answer": 3,
+      "explanation": "Procedural logic close to the data."
+    }
+  ],
+  "pl-sql-cursors": [
+    {
+      "question": "What is the explicit cursor lifecycle?",
+      "options": [
+        "OPEN → DECLARE → FETCH",
+        "DECLARE → CLOSE",
+        "FETCH → OPEN",
+        "DECLARE → OPEN → FETCH → CLOSE"
+      ],
+      "answer": 3,
+      "explanation": "Always close it."
+    },
+    {
+      "question": "What does SQL%ROWCOUNT give after UPDATE?",
+      "options": [
+        "The number of rows affected",
+        "Total rows",
+        "Error",
+        "Columns"
+      ],
+      "answer": 0,
+      "explanation": "Implicit cursor attribute."
+    },
+    {
+      "question": "Which attribute indicates that the last fetch returned no row?",
+      "options": [
+        "%ISOPEN",
+        "%FOUND",
+        "%ROWCOUNT",
+        "%NOTFOUND"
+      ],
+      "answer": 3,
+      "explanation": "Use EXIT WHEN c%NOTFOUND."
+    },
+    {
+      "question": "What is the advantage of a cursor FOR loop?",
+      "options": [
+        "Allows DDL",
+        "No SQL",
+        "Faster syntax only",
+        "It opens, fetches and closes automatically"
+      ],
+      "answer": 3,
+      "explanation": "The preferred form."
+    },
+    {
+      "question": "What does WHERE CURRENT OF do?",
+      "options": [
+        "Nothing",
+        "Updates or deletes the row last fetched by a FOR UPDATE cursor",
+        "Selects current users",
+        "Filters the current date"
+      ],
+      "answer": 1,
+      "explanation": "Positioned update."
+    },
+    {
+      "question": "What is a REF CURSOR?",
+      "options": [
+        "A trigger",
+        "A cursor variable that can point to different queries and be passed around",
+        "An index",
+        "A static cursor"
+      ],
+      "answer": 1,
+      "explanation": "Return result sets from procedures."
+    },
+    {
+      "question": "What does BULK COLLECT do?",
+      "options": [
+        "Deletes rows",
+        "Locks rows",
+        "Fetches many rows into a collection at once",
+        "Fetches one row"
+      ],
+      "answer": 2,
+      "explanation": "Fewer context switches."
+    },
+    {
+      "question": "What does FORALL do?",
+      "options": [
+        "Commits",
+        "Creates a cursor",
+        "Executes a DML statement for all collection elements in bulk",
+        "Loops without SQL"
+      ],
+      "answer": 2,
+      "explanation": "Faster than row-by-row loops."
+    },
+    {
+      "question": "Which cursor does Oracle create for a single DML statement?",
+      "options": [
+        "None",
+        "REF",
+        "Explicit",
+        "Implicit (SQL)"
+      ],
+      "answer": 3,
+      "explanation": "Attributes SQL%..."
+    },
+    {
+      "question": "How are parameters passed to a cursor?",
+      "options": [
+        "CURSOR c(p_dept NUMBER) IS ... ; OPEN c(10)",
+        "Through triggers",
+        "Global variables only",
+        "Not possible"
+      ],
+      "answer": 0,
+      "explanation": "Parameterized cursors."
+    }
+  ],
+  "pl-sql-exception-handling": [
+    {
+      "question": "Which is a predefined exception?",
+      "options": [
+        "SQL_FAIL",
+        "ORA_CUSTOM",
+        "NO_DATA_FOUND",
+        "MY_ERROR"
+      ],
+      "answer": 2,
+      "explanation": "Also TOO_MANY_ROWS, ZERO_DIVIDE."
+    },
+    {
+      "question": "Where must WHEN OTHERS appear?",
+      "options": [
+        "First",
+        "Not allowed",
+        "Last",
+        "Anywhere"
+      ],
+      "answer": 2,
+      "explanation": "It catches everything remaining."
+    },
+    {
+      "question": "How do you name a non-predefined Oracle error?",
+      "options": [
+        "RAISE",
+        "PRAGMA EXCEPTION_INIT(name, -error_code)",
+        "SQLCODE",
+        "DECLARE ERROR"
+      ],
+      "answer": 1,
+      "explanation": "Associates a name with a code."
+    },
+    {
+      "question": "What range does RAISE_APPLICATION_ERROR accept?",
+      "options": [
+        "Any",
+        "-20000 to -20999",
+        "-1 to -100",
+        "0 to 999"
+      ],
+      "answer": 1,
+      "explanation": "Custom error codes."
+    },
+    {
+      "question": "What do SQLCODE and SQLERRM provide?",
+      "options": [
+        "Cursor status",
+        "Row counts",
+        "The error number and message",
+        "Time"
+      ],
+      "answer": 2,
+      "explanation": "Log them."
+    },
+    {
+      "question": "What happens to an unhandled exception in an inner block?",
+      "options": [
+        "Auto-fixed",
+        "Ignored",
+        "It propagates to the enclosing block, then to the caller",
+        "Program continues"
+      ],
+      "answer": 2,
+      "explanation": "Propagation."
+    },
+    {
+      "question": "How do you raise a user-defined exception?",
+      "options": [
+        "ERROR my_exception",
+        "RAISE my_exception",
+        "EXIT",
+        "THROW"
+      ],
+      "answer": 1,
+      "explanation": "Declare it first."
+    },
+    {
+      "question": "Why is `WHEN OTHERS THEN NULL;` bad practice?",
+      "options": [
+        "It silently swallows all errors",
+        "It is fine",
+        "Syntax error",
+        "It is slow"
+      ],
+      "answer": 0,
+      "explanation": "Log and re-raise."
+    },
+    {
+      "question": "What is the error for dividing by zero?",
+      "options": [
+        "VALUE_ERROR",
+        "INVALID_NUMBER",
+        "ZERO_DIVIDE",
+        "NO_DATA_FOUND"
+      ],
+      "answer": 2,
+      "explanation": "ORA-01476."
+    },
+    {
+      "question": "What does a bare RAISE; inside a handler do?",
+      "options": [
+        "Ends the program",
+        "Re-raises the current exception",
+        "Commits",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "Preserves the error."
+    }
+  ],
+  "stored-procedures-functions-and-packages": [
+    {
+      "question": "What is the key difference between a procedure and a function?",
+      "options": [
+        "Functions cannot have parameters",
+        "A function must RETURN a value and can be used in SQL; a procedure performs actions",
+        "None",
+        "Procedures return values"
+      ],
+      "answer": 1,
+      "explanation": "Functions in SELECT must avoid side effects."
+    },
+    {
+      "question": "Which parameter mode passes a value both in and out?",
+      "options": [
+        "IN OUT",
+        "OUT",
+        "IN",
+        "INOUT only in Java"
+      ],
+      "answer": 0,
+      "explanation": "IN is the default."
+    },
+    {
+      "question": "What are the two parts of a package?",
+      "options": [
+        "Head and tail",
+        "Header and footer",
+        "Specification (public) and body (implementation)",
+        "Declare and begin"
+      ],
+      "answer": 2,
+      "explanation": "Private items live in the body only."
+    },
+    {
+      "question": "Which is a benefit of packages?",
+      "options": [
+        "Encapsulation, overloading, session state and performance",
+        "Automatic commits",
+        "None",
+        "No compilation"
+      ],
+      "answer": 0,
+      "explanation": "Whole package loaded at once."
+    },
+    {
+      "question": "What does definer's rights mean?",
+      "options": [
+        "No privileges",
+        "Runs with the owner's privileges",
+        "Runs with the caller's privileges",
+        "Admin always"
+      ],
+      "answer": 1,
+      "explanation": "Grant EXECUTE instead of table access."
+    },
+    {
+      "question": "How do you recompile a procedure?",
+      "options": [
+        "ALTER PROCEDURE p COMPILE",
+        "BUILD p",
+        "RECOMPILE p",
+        "RUN p"
+      ],
+      "answer": 0,
+      "explanation": "Or CREATE OR REPLACE."
+    },
+    {
+      "question": "Can package variables keep state across calls in a session?",
+      "options": [
+        "Only in the body",
+        "No",
+        "Yes",
+        "Only constants"
+      ],
+      "answer": 2,
+      "explanation": "Session-level state."
+    },
+    {
+      "question": "How is a procedure executed in SQL*Plus?",
+      "options": [
+        "CALL ONLY",
+        "RUN p",
+        "EXEC p(args)",
+        "START p"
+      ],
+      "answer": 2,
+      "explanation": "Or in an anonymous block."
+    },
+    {
+      "question": "Can two functions in a package share a name with different parameters?",
+      "options": [
+        "Yes, overloading",
+        "No",
+        "Only procedures",
+        "Only in Java"
+      ],
+      "answer": 0,
+      "explanation": "Packages allow overloading."
+    },
+    {
+      "question": "Which privilege allows a user to run a procedure?",
+      "options": [
+        "RUN",
+        "EXECUTE",
+        "CALL",
+        "SELECT"
+      ],
+      "answer": 1,
+      "explanation": "GRANT EXECUTE ON p TO user."
+    }
+  ],
+  "triggers": [
+    {
+      "question": "When do triggers fire?",
+      "options": [
+        "Daily",
+        "When called manually",
+        "Automatically on specified events like INSERT/UPDATE/DELETE",
+        "Never"
+      ],
+      "answer": 2,
+      "explanation": "Event-driven."
+    },
+    {
+      "question": "What can row-level triggers access?",
+      "options": [
+        ":OLD and :NEW row values",
+        "Nothing",
+        "Only :NEW",
+        "Only table names"
+      ],
+      "answer": 0,
+      "explanation": "FOR EACH ROW."
+    },
+    {
+      "question": "How often does a statement-level trigger fire?",
+      "options": [
+        "Once per statement",
+        "Never",
+        "Once per row",
+        "Twice"
+      ],
+      "answer": 0,
+      "explanation": "Regardless of rows affected."
+    },
+    {
+      "question": "Which trigger timing can modify :NEW values?",
+      "options": [
+        "AFTER row",
+        "None",
+        "BEFORE row",
+        "AFTER statement"
+      ],
+      "answer": 2,
+      "explanation": "Adjust data before it is written."
+    },
+    {
+      "question": "What is an INSTEAD OF trigger used for?",
+      "options": [
+        "Making complex views updatable",
+        "Indexes",
+        "Sequences",
+        "Tables"
+      ],
+      "answer": 0,
+      "explanation": "Replaces the DML on the view."
+    },
+    {
+      "question": "Can you COMMIT inside a normal trigger?",
+      "options": [
+        "Only statement triggers",
+        "Only AFTER triggers",
+        "No",
+        "Yes"
+      ],
+      "answer": 2,
+      "explanation": "Except autonomous transactions."
+    },
+    {
+      "question": "What is the mutating table error (ORA-04091)?",
+      "options": [
+        "Syntax error",
+        "A row trigger queries or modifies the table it fires on",
+        "Deadlock",
+        "Table dropped"
+      ],
+      "answer": 1,
+      "explanation": "Use a compound trigger or another design."
+    },
+    {
+      "question": "How can a trigger reject a change?",
+      "options": [
+        "EXIT",
+        "RAISE_APPLICATION_ERROR",
+        "RETURN",
+        "ROLLBACK only"
+      ],
+      "answer": 1,
+      "explanation": "The statement fails."
+    },
+    {
+      "question": "Which is a common trigger use?",
+      "options": [
+        "Creating users",
+        "Sorting",
+        "Indexing",
+        "Auditing changes and enforcing complex rules"
+      ],
+      "answer": 3,
+      "explanation": "e.g. salary audit log."
+    },
+    {
+      "question": "How do triggers differ from stored procedures?",
+      "options": [
+        "Procedures fire on events",
+        "Same",
+        "Triggers return values",
+        "Triggers fire implicitly on events; procedures are called explicitly"
+      ],
+      "answer": 3,
+      "explanation": "Implicit vs explicit."
+    }
+  ]
+}

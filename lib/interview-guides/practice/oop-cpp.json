@@ -1,1 +1,2018 @@
-{}
+{
+  "classes-and-objects-in-cpp": [
+    {
+      "question": "What is the relationship between a class and an object?",
+      "options": [
+        "A class is a type (blueprint); an object is an instance of it",
+        "An object defines a class",
+        "A class is a variable",
+        "They are the same"
+      ],
+      "answer": 0,
+      "explanation": "Each object has its own copy of the data members."
+    },
+    {
+      "question": "What is the default access of class members?",
+      "options": [
+        "private",
+        "protected",
+        "public",
+        "friend"
+      ],
+      "answer": 0,
+      "explanation": "Struct members default to public."
+    },
+    {
+      "question": "Are member functions stored separately in every object?",
+      "options": [
+        "No, one copy of the code is shared by all objects",
+        "Only virtual functions",
+        "Only inline functions",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "Only data members are per object."
+    },
+    {
+      "question": "What is `sizeof` an object of an empty class?",
+      "options": [
+        "Undefined",
+        "0",
+        "1 (at least)",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Every object needs a unique address."
+    },
+    {
+      "question": "Which operator defines a member function outside its class?",
+      "options": [
+        "`->`",
+        "`:`",
+        "`.`",
+        "`::`"
+      ],
+      "answer": 3,
+      "explanation": "e.g. `void Box::show() { ... }`."
+    },
+    {
+      "question": "How do you access a member through a pointer to an object?",
+      "options": [
+        "`p->member`",
+        "`*p->member`",
+        "`p.member`",
+        "`p::member`"
+      ],
+      "answer": 0,
+      "explanation": "-> dereferences and selects the member."
+    },
+    {
+      "question": "Which OOP concept means hiding internal data behind a public interface?",
+      "options": [
+        "Polymorphism",
+        "Overloading",
+        "Inheritance",
+        "Encapsulation"
+      ],
+      "answer": 3,
+      "explanation": "Private data plus public member functions."
+    },
+    {
+      "question": "Which is NOT one of the four pillars of OOP?",
+      "options": [
+        "Abstraction",
+        "Polymorphism",
+        "Compilation",
+        "Encapsulation"
+      ],
+      "answer": 2,
+      "explanation": "The four are encapsulation, abstraction, inheritance and polymorphism."
+    },
+    {
+      "question": "What does sizeof a class object (without virtual functions) mainly depend on?",
+      "options": [
+        "Number of constructors",
+        "Length of the class name",
+        "Number of member functions",
+        "Its non-static data members (plus padding)"
+      ],
+      "answer": 3,
+      "explanation": "Functions and static members do not add to object size."
+    },
+    {
+      "question": "Can private members be accessed directly from main()?",
+      "options": [
+        "Only in structs",
+        "Yes",
+        "No, only by members and friends of the class",
+        "Only to read"
+      ],
+      "answer": 2,
+      "explanation": "Access control is checked at compile time."
+    }
+  ],
+  "constructors-and-destructors": [
+    {
+      "question": "What is the return type of a constructor?",
+      "options": [
+        "int",
+        "The class type",
+        "void",
+        "It has no return type"
+      ],
+      "answer": 3,
+      "explanation": "Constructors cannot declare a return type."
+    },
+    {
+      "question": "How many parameters can a destructor take?",
+      "options": [
+        "One",
+        "None",
+        "Two",
+        "Any number"
+      ],
+      "answer": 1,
+      "explanation": "Destructors take no arguments and cannot be overloaded."
+    },
+    {
+      "question": "In what order are local objects destroyed?",
+      "options": [
+        "Alphabetical order",
+        "Order of construction",
+        "Random order",
+        "Reverse order of construction"
+      ],
+      "answer": 3,
+      "explanation": "The last constructed is destroyed first."
+    },
+    {
+      "question": "When is a member initializer list mandatory?",
+      "options": [
+        "Never",
+        "For all ints",
+        "For const members, reference members and members without default constructors",
+        "For static members"
+      ],
+      "answer": 2,
+      "explanation": "These cannot be assigned in the constructor body."
+    },
+    {
+      "question": "When does the compiler provide a default constructor automatically?",
+      "options": [
+        "Always",
+        "Never",
+        "Only if no constructor is declared",
+        "Only for structs"
+      ],
+      "answer": 2,
+      "explanation": "Declaring any constructor suppresses the implicit default constructor."
+    },
+    {
+      "question": "When is a global object's constructor called?",
+      "options": [
+        "Before main() starts",
+        "Never",
+        "After main() ends",
+        "When first used"
+      ],
+      "answer": 0,
+      "explanation": "Its destructor runs after main returns."
+    },
+    {
+      "question": "What is the destructor's name for class Box?",
+      "options": [
+        "Box~()",
+        "Box()",
+        "~Box()",
+        "delete Box()"
+      ],
+      "answer": 2,
+      "explanation": "A tilde precedes the class name."
+    },
+    {
+      "question": "Members are initialized in which order?",
+      "options": [
+        "Alphabetical order",
+        "The order they are declared in the class",
+        "The order in the initializer list",
+        "Random order"
+      ],
+      "answer": 1,
+      "explanation": "Initializer list order does not matter; declaration order does."
+    },
+    {
+      "question": "What does a single-parameter constructor allow unless marked explicit?",
+      "options": [
+        "Inheritance",
+        "Virtual calls",
+        "Nothing special",
+        "Implicit conversion from the parameter type"
+      ],
+      "answer": 3,
+      "explanation": "`Box b = 5;` would compile."
+    },
+    {
+      "question": "Can a constructor be private?",
+      "options": [
+        "Yes, e.g. for singletons or factory functions",
+        "Only in structs",
+        "Only if virtual",
+        "No"
+      ],
+      "answer": 0,
+      "explanation": "Private constructors restrict who can create objects."
+    }
+  ],
+  "copy-constructor-deep-copy-and-shallow-copy": [
+    {
+      "question": "Which statement calls the copy constructor?",
+      "options": [
+        "`b = a;` (both already exist)",
+        "`Demo b;`",
+        "`delete a;`",
+        "`Demo b = a;`"
+      ],
+      "answer": 3,
+      "explanation": "Initialization from another object uses the copy constructor; assignment uses operator=."
+    },
+    {
+      "question": "Why must a copy constructor take its parameter by reference?",
+      "options": [
+        "Passing by value would call the copy constructor again, recursing forever",
+        "Style",
+        "References are required everywhere",
+        "Speed only"
+      ],
+      "answer": 0,
+      "explanation": "Copying the argument would itself need a copy constructor."
+    },
+    {
+      "question": "What is a shallow copy?",
+      "options": [
+        "Allocating new memory for pointers",
+        "Copying only the class name",
+        "Copying member values, so pointer members point to the same memory",
+        "Copying nothing"
+      ],
+      "answer": 2,
+      "explanation": "Both objects then share the pointed-to data."
+    },
+    {
+      "question": "What problem does a shallow copy of a class owning heap memory cause?",
+      "options": [
+        "Both destructors free the same memory (double free)",
+        "None",
+        "Memory is copied twice",
+        "Compile error"
+      ],
+      "answer": 0,
+      "explanation": "Deep copies avoid this."
+    },
+    {
+      "question": "What does a deep copy do?",
+      "options": [
+        "Shares pointers",
+        "Allocates new memory and copies the pointed-to contents",
+        "Moves the pointer",
+        "Sets pointers to null"
+      ],
+      "answer": 1,
+      "explanation": "Each object owns its own data."
+    },
+    {
+      "question": "What does the Rule of Three state?",
+      "options": [
+        "Use three access specifiers",
+        "If you define a destructor, copy constructor or copy assignment, you probably need all three",
+        "Every class needs three constructors",
+        "Inherit from three classes"
+      ],
+      "answer": 1,
+      "explanation": "They all deal with resource ownership."
+    },
+    {
+      "question": "The Rule of Five adds which two functions to the Rule of Three?",
+      "options": [
+        "Two destructors",
+        "Default and parameterized constructors",
+        "Two friends",
+        "Move constructor and move assignment"
+      ],
+      "answer": 3,
+      "explanation": "C++11 move semantics."
+    },
+    {
+      "question": "When is the copy constructor called besides explicit initialization?",
+      "options": [
+        "When passing an object by value and returning by value (unless elided)",
+        "On assignment only",
+        "Never",
+        "When deleting"
+      ],
+      "answer": 0,
+      "explanation": "Copies are made for by-value parameters and returns."
+    },
+    {
+      "question": "What is the usual signature of a copy constructor?",
+      "options": [
+        "`Demo(Demo *d)`",
+        "`Demo(Demo d)`",
+        "`void Demo(Demo&)`",
+        "`Demo(const Demo &d)`"
+      ],
+      "answer": 3,
+      "explanation": "A const reference to the same class."
+    },
+    {
+      "question": "Does the default copy constructor perform a deep or shallow copy?",
+      "options": [
+        "Shallow (member-wise)",
+        "Depends on the compiler",
+        "Deep",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "It copies each member's value."
+    }
+  ],
+  "the-this-pointer": [
+    {
+      "question": "What does `this` point to?",
+      "options": [
+        "The class",
+        "The object on which the member function was called",
+        "The base class",
+        "The first object created"
+      ],
+      "answer": 1,
+      "explanation": "It is an implicit parameter of non-static member functions."
+    },
+    {
+      "question": "Why write `this->x = x;` in a constructor?",
+      "options": [
+        "To distinguish the member x from a parameter named x",
+        "To allocate memory",
+        "To call a function",
+        "It is required"
+      ],
+      "answer": 0,
+      "explanation": "The parameter shadows the member."
+    },
+    {
+      "question": "What does `return *this;` enable?",
+      "options": [
+        "Recursion",
+        "Deleting the object",
+        "Method chaining, e.g. `obj.setA(1).setB(2)`",
+        "Inheritance"
+      ],
+      "answer": 2,
+      "explanation": "Returning a reference to the object allows chaining."
+    },
+    {
+      "question": "Do static member functions have a `this` pointer?",
+      "options": [
+        "Only if const",
+        "Only in derived classes",
+        "Yes",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "They are not called on an object."
+    },
+    {
+      "question": "Do friend functions have a `this` pointer?",
+      "options": [
+        "No",
+        "Only friend classes",
+        "Only inline friends",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "Friends are not members."
+    },
+    {
+      "question": "What is the type of `this` in a const member function of class T?",
+      "options": [
+        "`const T*`",
+        "`T&`",
+        "`void*`",
+        "`T*`"
+      ],
+      "answer": 0,
+      "explanation": "Members cannot be modified through it."
+    },
+    {
+      "question": "Can `this` be assigned a new value, as in `this = p;`?",
+      "options": [
+        "Yes",
+        "Only in destructors",
+        "Only in constructors",
+        "No, it is not modifiable"
+      ],
+      "answer": 3,
+      "explanation": "this is a prvalue."
+    },
+    {
+      "question": "Why does `operator=` usually check `if (this == &other)`?",
+      "options": [
+        "To handle self-assignment safely",
+        "To prevent copying",
+        "Style",
+        "To call the destructor"
+      ],
+      "answer": 0,
+      "explanation": "Self-assignment could otherwise free data before copying it."
+    },
+    {
+      "question": "How is `this` passed to member functions?",
+      "options": [
+        "Through the stack only at construction",
+        "As a global variable",
+        "Through a static member",
+        "As a hidden first argument"
+      ],
+      "answer": 3,
+      "explanation": "The compiler passes the object's address implicitly."
+    },
+    {
+      "question": "What does `*this` give?",
+      "options": [
+        "The class name",
+        "The address of the object",
+        "nullptr",
+        "The object itself (as an lvalue)"
+      ],
+      "answer": 3,
+      "explanation": "Dereferencing this yields the current object."
+    }
+  ],
+  "static-data-members-and-static-member-functions": [
+    {
+      "question": "How many copies of a static data member exist?",
+      "options": [
+        "One, shared by all objects of the class",
+        "None until an object is created",
+        "Two",
+        "One per object"
+      ],
+      "answer": 0,
+      "explanation": "Static members belong to the class."
+    },
+    {
+      "question": "Where must a (non-inline) static data member be defined?",
+      "options": [
+        "Inside the class only",
+        "In main",
+        "Once outside the class, e.g. `int Student::count = 0;`",
+        "In every function"
+      ],
+      "answer": 2,
+      "explanation": "The in-class line is only a declaration (unless inline in C++17)."
+    },
+    {
+      "question": "How is a static member usually accessed?",
+      "options": [
+        "ClassName::member",
+        "this->member only",
+        "object->member only",
+        "It cannot be accessed"
+      ],
+      "answer": 0,
+      "explanation": "No object is needed."
+    },
+    {
+      "question": "Can a static member function access non-static data members directly?",
+      "options": [
+        "Yes",
+        "No, it has no this pointer",
+        "Only private ones",
+        "Only in const functions"
+      ],
+      "answer": 1,
+      "explanation": "It can use only static members directly."
+    },
+    {
+      "question": "Do static data members exist before any object is created?",
+      "options": [
+        "No",
+        "Only after main",
+        "Only in derived classes",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "They have static storage duration."
+    },
+    {
+      "question": "What is a common use of a static data member?",
+      "options": [
+        "Counting how many objects have been created",
+        "Replacing constructors",
+        "Storing per-object data",
+        "Virtual dispatch"
+      ],
+      "answer": 0,
+      "explanation": "Increment in the constructor, decrement in the destructor."
+    },
+    {
+      "question": "How is a static member better than a global variable?",
+      "options": [
+        "It is scoped to the class and can be private",
+        "It uses less memory",
+        "It is faster",
+        "No difference"
+      ],
+      "answer": 0,
+      "explanation": "Encapsulation is preserved."
+    },
+    {
+      "question": "Can a static member function be virtual?",
+      "options": [
+        "Only in abstract classes",
+        "Yes",
+        "Only pure virtual",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Virtual dispatch needs an object."
+    },
+    {
+      "question": "Does the size of an object include its static data members?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if public",
+        "Only static ints"
+      ],
+      "answer": 0,
+      "explanation": "Static members are stored outside objects."
+    },
+    {
+      "question": "Can a static member function be called through an object, like `obj.f()`?",
+      "options": [
+        "Only if obj is const",
+        "Yes, though ClassName::f() is clearer",
+        "Only for friends",
+        "No"
+      ],
+      "answer": 1,
+      "explanation": "Both syntaxes are allowed."
+    }
+  ],
+  "friend-functions-and-friend-classes": [
+    {
+      "question": "What is a friend function?",
+      "options": [
+        "A static function",
+        "A non-member function granted access to a class's private and protected members",
+        "A virtual function",
+        "A member function"
+      ],
+      "answer": 1,
+      "explanation": "Declared with the friend keyword inside the class."
+    },
+    {
+      "question": "Is friendship mutual (if A is a friend of B, is B a friend of A)?",
+      "options": [
+        "Only for classes",
+        "Yes",
+        "Only for functions",
+        "No"
+      ],
+      "answer": 3,
+      "explanation": "Friendship is one-way."
+    },
+    {
+      "question": "Is friendship inherited?",
+      "options": [
+        "Yes",
+        "Only for protected members",
+        "No",
+        "Only with public inheritance"
+      ],
+      "answer": 2,
+      "explanation": "A friend of Base is not automatically a friend of Derived."
+    },
+    {
+      "question": "Is friendship transitive?",
+      "options": [
+        "Yes",
+        "No",
+        "Sometimes",
+        "Only for friend classes"
+      ],
+      "answer": 1,
+      "explanation": "A friend of a friend is not a friend."
+    },
+    {
+      "question": "Why is `operator<<` for output often a friend?",
+      "options": [
+        "To make it static",
+        "To make it virtual",
+        "Members are not allowed",
+        "The left operand is ostream, so it must be a non-member, and it needs private access"
+      ],
+      "answer": 3,
+      "explanation": "It cannot be a member of your class."
+    },
+    {
+      "question": "What does `friend class B;` inside class A do?",
+      "options": [
+        "Makes B inherit A",
+        "Nothing",
+        "Makes A a friend of B",
+        "Gives all member functions of B access to A's private members"
+      ],
+      "answer": 3,
+      "explanation": "All of B's members get access."
+    },
+    {
+      "question": "Does a friend function have a `this` pointer?",
+      "options": [
+        "No",
+        "Only if inline",
+        "Yes",
+        "Only if const"
+      ],
+      "answer": 0,
+      "explanation": "It is not a member."
+    },
+    {
+      "question": "When is a friend needed for `int * obj` (int on the left)?",
+      "options": [
+        "Never",
+        "Only for division",
+        "Only in templates",
+        "When implementing operator* with a non-class left operand"
+      ],
+      "answer": 3,
+      "explanation": "Member operators require the class as the left operand."
+    },
+    {
+      "question": "Where can a friend declaration appear in a class?",
+      "options": [
+        "Only in private",
+        "In any section; access specifiers do not affect it",
+        "Only in the public section",
+        "Only at the end"
+      ],
+      "answer": 1,
+      "explanation": "friend is not affected by public/private."
+    },
+    {
+      "question": "What is the main criticism of friends?",
+      "options": [
+        "They are slow",
+        "They need virtual functions",
+        "They cannot access data",
+        "They weaken encapsulation if overused"
+      ],
+      "answer": 3,
+      "explanation": "Used sparingly they are fine."
+    }
+  ],
+  "passing-objects-to-functions-returning-objects-and-object-assignment": [
+    {
+      "question": "What happens when an object is passed by value?",
+      "options": [
+        "Nothing is copied",
+        "The copy constructor creates a copy, destroyed when the function returns",
+        "The original is moved",
+        "A reference is passed"
+      ],
+      "answer": 1,
+      "explanation": "The copy's destructor runs at function exit."
+    },
+    {
+      "question": "Why can passing an object with a raw pointer member by value be dangerous?",
+      "options": [
+        "It does not compile",
+        "With a shallow copy, the copy's destructor frees memory the original still uses",
+        "It leaks nothing",
+        "It is slow only"
+      ],
+      "answer": 1,
+      "explanation": "Deep copies or reference parameters prevent this."
+    },
+    {
+      "question": "How should objects usually be passed when no copy is needed?",
+      "options": [
+        "As globals",
+        "By value",
+        "By const reference",
+        "By pointer to pointer"
+      ],
+      "answer": 2,
+      "explanation": "No copy, and no modification."
+    },
+    {
+      "question": "`b = a;` where both objects already exist calls:",
+      "options": [
+        "operator= (copy assignment)",
+        "The copy constructor",
+        "The destructor",
+        "The default constructor"
+      ],
+      "answer": 0,
+      "explanation": "Assignment, not initialization."
+    },
+    {
+      "question": "`Demo b = a;` calls:",
+      "options": [
+        "operator=",
+        "The default constructor, then operator=",
+        "Nothing",
+        "The copy constructor"
+      ],
+      "answer": 3,
+      "explanation": "It is initialization despite the = sign."
+    },
+    {
+      "question": "What does the default assignment operator do?",
+      "options": [
+        "Member-wise (shallow) copy",
+        "Deep copy",
+        "Nothing",
+        "Throws"
+      ],
+      "answer": 0,
+      "explanation": "Same issue as the default copy constructor."
+    },
+    {
+      "question": "How do you declare an array of 5 objects of class Box?",
+      "options": [
+        "`Box b(5);`",
+        "`new Box 5;`",
+        "`Box[5] b;`",
+        "`Box b[5];`"
+      ],
+      "answer": 3,
+      "explanation": "Each element is default-constructed."
+    },
+    {
+      "question": "What does declaring `Box b[5];` require from Box?",
+      "options": [
+        "A default constructor",
+        "A destructor only",
+        "A copy constructor",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Each element is default-constructed."
+    },
+    {
+      "question": "What allows returning large objects by value efficiently in modern C++?",
+      "options": [
+        "Macros",
+        "Copy elision (RVO) and move semantics",
+        "Static variables",
+        "Friends"
+      ],
+      "answer": 1,
+      "explanation": "Return value optimization avoids copies."
+    },
+    {
+      "question": "Given `Box *p = new Box[3];`, how is it released?",
+      "options": [
+        "Automatically",
+        "`delete p;`",
+        "`free(p);`",
+        "`delete[] p;`"
+      ],
+      "answer": 3,
+      "explanation": "Arrays from new[] need delete[]."
+    }
+  ],
+  "access-specifiers-and-modes-of-inheritance-public-protected-private": [
+    {
+      "question": "What does `protected` mean?",
+      "options": [
+        "Inaccessible to outside code but accessible to derived classes",
+        "Inaccessible to derived classes",
+        "Read-only",
+        "Same as public"
+      ],
+      "answer": 0,
+      "explanation": "protected sits between private and public."
+    },
+    {
+      "question": "Can a derived class directly access the base's private members?",
+      "options": [
+        "Only static ones",
+        "Yes",
+        "No",
+        "Only with public inheritance"
+      ],
+      "answer": 2,
+      "explanation": "They are inherited but not directly accessible."
+    },
+    {
+      "question": "With public inheritance, a base protected member becomes ___ in the derived class.",
+      "options": [
+        "public",
+        "protected",
+        "inaccessible",
+        "private"
+      ],
+      "answer": 1,
+      "explanation": "Public inheritance preserves access levels."
+    },
+    {
+      "question": "With private inheritance, base public members become ___ in the derived class.",
+      "options": [
+        "public",
+        "deleted",
+        "protected",
+        "private"
+      ],
+      "answer": 3,
+      "explanation": "Private inheritance makes them private."
+    },
+    {
+      "question": "What is the default inheritance mode for `class D : B`?",
+      "options": [
+        "public",
+        "protected",
+        "virtual",
+        "private"
+      ],
+      "answer": 3,
+      "explanation": "struct defaults to public inheritance."
+    },
+    {
+      "question": "Public inheritance models which relationship?",
+      "options": [
+        "is-a",
+        "part-of",
+        "uses-a",
+        "has-a"
+      ],
+      "answer": 0,
+      "explanation": "A Derived is a Base."
+    },
+    {
+      "question": "Private inheritance models which relationship?",
+      "options": [
+        "is-a",
+        "virtual",
+        "friend of",
+        "implemented in terms of"
+      ],
+      "answer": 3,
+      "explanation": "It reuses implementation without exposing the interface."
+    },
+    {
+      "question": "With protected inheritance, base public members become:",
+      "options": [
+        "private",
+        "public",
+        "protected",
+        "inaccessible"
+      ],
+      "answer": 2,
+      "explanation": "They are accessible to further derived classes only."
+    },
+    {
+      "question": "Which access specifier is the default in a struct?",
+      "options": [
+        "protected",
+        "public",
+        "private",
+        "none"
+      ],
+      "answer": 1,
+      "explanation": "struct members are public by default."
+    },
+    {
+      "question": "Can outside code call a public base function on a privately derived object?",
+      "options": [
+        "No",
+        "Only for static functions",
+        "Only through a pointer",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "It became private in the derived class."
+    }
+  ],
+  "types-of-inheritance-in-cpp": [
+    {
+      "question": "`class C : public B` and `class B : public A` form which type of inheritance?",
+      "options": [
+        "Multiple",
+        "Multilevel",
+        "Hybrid",
+        "Hierarchical"
+      ],
+      "answer": 1,
+      "explanation": "A chain of single inheritances."
+    },
+    {
+      "question": "Several classes inheriting from one base is called:",
+      "options": [
+        "Multiple",
+        "Single",
+        "Multilevel",
+        "Hierarchical"
+      ],
+      "answer": 3,
+      "explanation": "One base, many derived classes."
+    },
+    {
+      "question": "A class inheriting from two bases is:",
+      "options": [
+        "Hierarchical",
+        "Multilevel",
+        "Multiple inheritance",
+        "Single"
+      ],
+      "answer": 2,
+      "explanation": "class C : public A, public B."
+    },
+    {
+      "question": "A combination of two or more inheritance types is called:",
+      "options": [
+        "Composite",
+        "Hybrid",
+        "Mixed-level",
+        "Diamond only"
+      ],
+      "answer": 1,
+      "explanation": "Hybrid inheritance often leads to the diamond problem."
+    },
+    {
+      "question": "Does C++ support multiple inheritance of classes?",
+      "options": [
+        "Yes",
+        "Only interfaces",
+        "No",
+        "Only with templates"
+      ],
+      "answer": 0,
+      "explanation": "Unlike Java, C++ allows it."
+    },
+    {
+      "question": "How is an ambiguous member name from two bases resolved?",
+      "options": [
+        "Use virtual",
+        "Qualify it, e.g. `A::show()`",
+        "It cannot be",
+        "The first base wins automatically"
+      ],
+      "answer": 1,
+      "explanation": "Explicit qualification removes ambiguity."
+    },
+    {
+      "question": "Which of these is NOT inherited?",
+      "options": [
+        "Public data",
+        "Protected data",
+        "Constructors (by default) and friendship",
+        "Public member functions"
+      ],
+      "answer": 2,
+      "explanation": "Constructors, destructors, assignment operators and friends are not inherited."
+    },
+    {
+      "question": "In `class C : public A, B`, how is B inherited?",
+      "options": [
+        "public",
+        "private (the default for class)",
+        "virtual",
+        "protected"
+      ],
+      "answer": 1,
+      "explanation": "Each base needs its own access specifier."
+    },
+    {
+      "question": "How many levels can multilevel inheritance have?",
+      "options": [
+        "2",
+        "Any number",
+        "1",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "There is no fixed limit."
+    },
+    {
+      "question": "Which type of inheritance has exactly one base and one derived class?",
+      "options": [
+        "Hybrid",
+        "Multiple",
+        "Single",
+        "Hierarchical"
+      ],
+      "answer": 2,
+      "explanation": "The simplest form."
+    }
+  ],
+  "constructors-and-destructors-in-inheritance": [
+    {
+      "question": "When a Derived object is created, which constructor runs first?",
+      "options": [
+        "Base",
+        "Both at once",
+        "Whichever is declared first in main",
+        "Derived"
+      ],
+      "answer": 0,
+      "explanation": "The base part is built before the derived part."
+    },
+    {
+      "question": "When a Derived object is destroyed, which destructor runs first?",
+      "options": [
+        "Derived",
+        "Random",
+        "Base",
+        "Only Base runs"
+      ],
+      "answer": 0,
+      "explanation": "Destruction is the reverse of construction."
+    },
+    {
+      "question": "How are arguments passed to a base-class constructor?",
+      "options": [
+        "Through the derived class's member initializer list",
+        "By calling the base constructor in the body",
+        "They cannot be",
+        "Through a global"
+      ],
+      "answer": 0,
+      "explanation": "e.g. `Derived(int x) : Base(x) { }`."
+    },
+    {
+      "question": "With `class C : public A, public B`, in which order are the bases constructed?",
+      "options": [
+        "Random",
+        "B then A",
+        "A then B (declaration order)",
+        "Initializer-list order"
+      ],
+      "answer": 2,
+      "explanation": "Bases are constructed in the order they are listed in the class head."
+    },
+    {
+      "question": "Are member objects constructed before or after the base classes?",
+      "options": [
+        "At the same time",
+        "Never",
+        "Before",
+        "After"
+      ],
+      "answer": 3,
+      "explanation": "Order: bases, then members, then the constructor body."
+    },
+    {
+      "question": "What happens when a virtual function is called inside a base-class constructor?",
+      "options": [
+        "The base version runs, because the derived part is not built yet",
+        "Undefined always",
+        "The derived override runs",
+        "Compile error"
+      ],
+      "answer": 0,
+      "explanation": "The object is still of the base type during base construction."
+    },
+    {
+      "question": "If the base has no default constructor, what must the derived constructor do?",
+      "options": [
+        "Declare the base virtual",
+        "Use a friend",
+        "Nothing",
+        "Call a base constructor explicitly in its initializer list"
+      ],
+      "answer": 3,
+      "explanation": "Otherwise the code does not compile."
+    },
+    {
+      "question": "For A ← B ← C (multilevel), creating a C prints constructors in which order?",
+      "options": [
+        "A B C",
+        "A C B",
+        "B A C",
+        "C B A"
+      ],
+      "answer": 0,
+      "explanation": "From the top of the hierarchy down."
+    },
+    {
+      "question": "For the same hierarchy, destroying a C prints destructors in which order?",
+      "options": [
+        "B C A",
+        "C A B",
+        "A B C",
+        "C B A"
+      ],
+      "answer": 3,
+      "explanation": "Reverse of construction."
+    },
+    {
+      "question": "Why should a polymorphic base class have a virtual destructor?",
+      "options": [
+        "It should not",
+        "Speed",
+        "So deleting through a base pointer also runs the derived destructor",
+        "To allow inheritance at all"
+      ],
+      "answer": 2,
+      "explanation": "Otherwise the behaviour is undefined."
+    }
+  ],
+  "multiple-inheritance-the-diamond-problem-and-virtual-base-classes": [
+    {
+      "question": "What is the diamond problem?",
+      "options": [
+        "A memory leak",
+        "Circular includes",
+        "A syntax error",
+        "A class inheriting the same base through two paths and getting two copies of it"
+      ],
+      "answer": 3,
+      "explanation": "D derives from B and C, which both derive from A."
+    },
+    {
+      "question": "What symptom does the diamond problem cause?",
+      "options": [
+        "Compile success always",
+        "Ambiguous access to members of the duplicated base",
+        "Smaller objects",
+        "Faster code"
+      ],
+      "answer": 1,
+      "explanation": "The compiler cannot tell which copy is meant."
+    },
+    {
+      "question": "How is the diamond problem solved in C++?",
+      "options": [
+        "With static members",
+        "With friend classes",
+        "With templates",
+        "With virtual base classes: `class B : virtual public A`"
+      ],
+      "answer": 3,
+      "explanation": "All paths then share one A sub-object."
+    },
+    {
+      "question": "Who constructs a virtual base class?",
+      "options": [
+        "The first intermediate class",
+        "No one",
+        "The most-derived class",
+        "The base itself only"
+      ],
+      "answer": 2,
+      "explanation": "The most-derived constructor calls the virtual base's constructor."
+    },
+    {
+      "question": "Why does Java avoid multiple inheritance of classes?",
+      "options": [
+        "It is slow",
+        "The JVM cannot handle it",
+        "To avoid complexity such as the diamond problem; it uses interfaces instead",
+        "Java has no inheritance"
+      ],
+      "answer": 2,
+      "explanation": "Java allows multiple interface inheritance."
+    },
+    {
+      "question": "Without virtual inheritance, how many A sub-objects does D (via B and C) contain?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "One through each path."
+    },
+    {
+      "question": "With virtual inheritance, how many A sub-objects does D contain?",
+      "options": [
+        "Depends on the compiler",
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "That is the purpose of virtual base classes."
+    },
+    {
+      "question": "How can an ambiguous call to A::show() in a non-virtual diamond be resolved?",
+      "options": [
+        "Make show static",
+        "Qualify the path, e.g. `d.B::show()`",
+        "It cannot",
+        "Delete A"
+      ],
+      "answer": 1,
+      "explanation": "Explicit qualification picks one copy."
+    },
+    {
+      "question": "Where is the `virtual` keyword placed to fix the diamond?",
+      "options": [
+        "On A's constructor",
+        "On main",
+        "In D's inheritance list",
+        "In the inheritance of the intermediate classes from A"
+      ],
+      "answer": 3,
+      "explanation": "B and C must inherit A virtually."
+    },
+    {
+      "question": "What is a cost of virtual base classes?",
+      "options": [
+        "Extra indirection and complexity in object layout",
+        "They cannot have data",
+        "They forbid constructors",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Access to the shared base goes through extra pointers or offsets."
+    }
+  ],
+  "virtual-functions-and-runtime-polymorphism": [
+    {
+      "question": "Which mechanism provides run-time polymorphism in C++?",
+      "options": [
+        "Function overloading",
+        "Templates",
+        "Macros",
+        "Virtual functions called through base pointers or references"
+      ],
+      "answer": 3,
+      "explanation": "Overloading and templates are compile-time polymorphism."
+    },
+    {
+      "question": "Given `Base *p = new Derived; p->show();` with show virtual, which version runs?",
+      "options": [
+        "Derived::show",
+        "Both",
+        "Neither",
+        "Base::show"
+      ],
+      "answer": 0,
+      "explanation": "The object's actual type decides."
+    },
+    {
+      "question": "Given the same code but show NOT virtual, which version runs?",
+      "options": [
+        "Both",
+        "Compile error",
+        "Derived::show",
+        "Base::show"
+      ],
+      "answer": 3,
+      "explanation": "Non-virtual calls are bound using the pointer's static type."
+    },
+    {
+      "question": "What does the `override` specifier do?",
+      "options": [
+        "Asks the compiler to check that the function really overrides a base virtual",
+        "Makes a function virtual",
+        "Prevents overriding",
+        "Makes it static"
+      ],
+      "answer": 0,
+      "explanation": "It catches signature mismatches."
+    },
+    {
+      "question": "If a derived class does not override a virtual function, what is called?",
+      "options": [
+        "Nothing",
+        "The nearest base version",
+        "A compile error occurs",
+        "A random version"
+      ],
+      "answer": 1,
+      "explanation": "Virtual functions are inherited."
+    },
+    {
+      "question": "Can constructors be virtual?",
+      "options": [
+        "Only default constructors",
+        "No",
+        "Yes",
+        "Only in abstract classes"
+      ],
+      "answer": 1,
+      "explanation": "The object's type is not yet established during construction."
+    },
+    {
+      "question": "Is virtual dispatch used when calling through an object (not a pointer or reference), like `d.show()`?",
+      "options": [
+        "Yes",
+        "Only in debug",
+        "Only for pure virtuals",
+        "No, the static type is known"
+      ],
+      "answer": 3,
+      "explanation": "Polymorphism needs a pointer or reference."
+    },
+    {
+      "question": "Does a function stay virtual in further derived classes even without the keyword?",
+      "options": [
+        "Yes",
+        "Only with override",
+        "No",
+        "Only one level"
+      ],
+      "answer": 0,
+      "explanation": "Virtual-ness is inherited."
+    },
+    {
+      "question": "What must an override match?",
+      "options": [
+        "Only the return type",
+        "Only the name",
+        "Nothing",
+        "The same signature (name, parameters, const-qualification)"
+      ],
+      "answer": 3,
+      "explanation": "A different signature hides instead of overriding."
+    },
+    {
+      "question": "What does `final` on a virtual function do?",
+      "options": [
+        "Prevents further overriding",
+        "Deletes it",
+        "Makes it pure",
+        "Makes it inline"
+      ],
+      "answer": 0,
+      "explanation": "final can also prevent inheritance from a class."
+    }
+  ],
+  "pure-virtual-functions-and-abstract-classes": [
+    {
+      "question": "How is a pure virtual function declared?",
+      "options": [
+        "`virtual void f();`",
+        "`virtual void f() = 0;`",
+        "`pure void f();`",
+        "`abstract void f();`"
+      ],
+      "answer": 1,
+      "explanation": "= 0 marks it pure."
+    },
+    {
+      "question": "What is an abstract class?",
+      "options": [
+        "A class with at least one pure virtual function",
+        "A template",
+        "A class with only static members",
+        "A class with no members"
+      ],
+      "answer": 0,
+      "explanation": "It cannot be instantiated."
+    },
+    {
+      "question": "Can you create an object of an abstract class?",
+      "options": [
+        "Yes",
+        "Only on the heap",
+        "No",
+        "Only with new"
+      ],
+      "answer": 2,
+      "explanation": "Abstract classes cannot be instantiated."
+    },
+    {
+      "question": "Can you declare a pointer or reference to an abstract class?",
+      "options": [
+        "Only references",
+        "Only pointers",
+        "No",
+        "Yes, and this is how they are used polymorphically"
+      ],
+      "answer": 3,
+      "explanation": "Base pointers refer to concrete derived objects."
+    },
+    {
+      "question": "When does a derived class of an abstract class become concrete?",
+      "options": [
+        "When it overrides all pure virtual functions",
+        "When it adds data",
+        "Never",
+        "Always"
+      ],
+      "answer": 0,
+      "explanation": "Otherwise it is abstract too."
+    },
+    {
+      "question": "Can a pure virtual function have a body?",
+      "options": [
+        "Yes, defined outside the class; derived classes can call it explicitly",
+        "Only destructors",
+        "Only in C++20",
+        "No"
+      ],
+      "answer": 0,
+      "explanation": "A pure virtual destructor must have one."
+    },
+    {
+      "question": "How is an interface typically expressed in C++?",
+      "options": [
+        "With the interface keyword",
+        "A namespace",
+        "A struct with data",
+        "An abstract class with only pure virtual functions and a virtual destructor"
+      ],
+      "answer": 3,
+      "explanation": "C++ has no interface keyword."
+    },
+    {
+      "question": "Can an abstract class have constructors and data members?",
+      "options": [
+        "Yes",
+        "Only constructors",
+        "No",
+        "Only data"
+      ],
+      "answer": 0,
+      "explanation": "They initialize the base part of derived objects."
+    },
+    {
+      "question": "What happens if a derived class fails to override one pure virtual function?",
+      "options": [
+        "Compile error at the class definition always",
+        "Runtime error",
+        "The base version is used",
+        "The derived class is also abstract"
+      ],
+      "answer": 3,
+      "explanation": "Trying to instantiate it gives a compile error."
+    },
+    {
+      "question": "Why use abstract classes?",
+      "options": [
+        "To avoid constructors",
+        "To save memory",
+        "To make code faster",
+        "To define a common interface that derived classes must implement"
+      ],
+      "answer": 3,
+      "explanation": "Example: Shape with a pure virtual area()."
+    }
+  ],
+  "early-vs-late-binding-how-vtable-and-vptr-work": [
+    {
+      "question": "What is early (static) binding?",
+      "options": [
+        "Choosing the function at compile time from the static type",
+        "Loading DLLs",
+        "Linking libraries",
+        "Choosing the function at run time"
+      ],
+      "answer": 0,
+      "explanation": "Non-virtual calls and overloads are early bound."
+    },
+    {
+      "question": "What is late (dynamic) binding?",
+      "options": [
+        "Compile-time selection",
+        "Delayed compilation",
+        "Run-time selection based on the object's dynamic type",
+        "Lazy loading"
+      ],
+      "answer": 2,
+      "explanation": "Virtual calls through pointers or references."
+    },
+    {
+      "question": "What is a vtable?",
+      "options": [
+        "A per-class table of virtual function addresses",
+        "A table of objects",
+        "A table of variables",
+        "A hash table"
+      ],
+      "answer": 0,
+      "explanation": "Each polymorphic class has one."
+    },
+    {
+      "question": "What is the vptr?",
+      "options": [
+        "A pointer to the class name",
+        "A hidden pointer in each object pointing to its class's vtable",
+        "A pointer to the base",
+        "A static member"
+      ],
+      "answer": 1,
+      "explanation": "It is set up by constructors."
+    },
+    {
+      "question": "How does adding a virtual function typically affect sizeof an object?",
+      "options": [
+        "No change",
+        "It doubles the size",
+        "It adds one byte per function",
+        "It adds the size of one pointer (the vptr) per object"
+      ],
+      "answer": 3,
+      "explanation": "One vptr no matter how many virtual functions."
+    },
+    {
+      "question": "How many vtables exist for a polymorphic class?",
+      "options": [
+        "One per class",
+        "One per function",
+        "One per object",
+        "None"
+      ],
+      "answer": 0,
+      "explanation": "Objects share their class's vtable."
+    },
+    {
+      "question": "What is the run-time cost of a virtual call?",
+      "options": [
+        "An indirect call through the vtable, which also prevents easy inlining",
+        "A system call",
+        "None",
+        "A memory allocation"
+      ],
+      "answer": 0,
+      "explanation": "Usually small but measurable in tight loops."
+    },
+    {
+      "question": "Inside a constructor, a virtual call resolves to:",
+      "options": [
+        "nullptr",
+        "The most-derived override",
+        "A random version",
+        "The version of the class currently being constructed"
+      ],
+      "answer": 3,
+      "explanation": "The vptr points to the current class's vtable during construction."
+    },
+    {
+      "question": "Function overloading is an example of:",
+      "options": [
+        "Early binding",
+        "Late binding",
+        "RTTI",
+        "Dynamic dispatch"
+      ],
+      "answer": 0,
+      "explanation": "Overloads are resolved at compile time."
+    },
+    {
+      "question": "Who creates the vtable?",
+      "options": [
+        "The operating system",
+        "The compiler",
+        "The linker at run time",
+        "The programmer"
+      ],
+      "answer": 1,
+      "explanation": "It is generated automatically for polymorphic classes."
+    }
+  ],
+  "virtual-destructors": [
+    {
+      "question": "What happens when deleting a Derived object through a Base pointer whose destructor is not virtual?",
+      "options": [
+        "Only the Derived destructor runs",
+        "Undefined behaviour; typically only the Base destructor runs and Derived resources leak",
+        "Compile error",
+        "Both destructors run"
+      ],
+      "answer": 1,
+      "explanation": "Base destructors of polymorphic classes must be virtual."
+    },
+    {
+      "question": "With a virtual base destructor, in which order do destructors run on `delete basePtr`?",
+      "options": [
+        "Only Base",
+        "Base then Derived",
+        "Only Derived",
+        "Derived then Base"
+      ],
+      "answer": 3,
+      "explanation": "The derived destructor runs first, then the base."
+    },
+    {
+      "question": "What is the rule for virtual destructors?",
+      "options": [
+        "Every class needs one",
+        "Never use them",
+        "Any class meant to be used polymorphically (deleted through a base pointer) needs one",
+        "Only abstract classes"
+      ],
+      "answer": 2,
+      "explanation": "If it has virtual functions, give it a virtual destructor."
+    },
+    {
+      "question": "Can constructors be virtual?",
+      "options": [
+        "Yes",
+        "No",
+        "Only copy constructors",
+        "Only in templates"
+      ],
+      "answer": 1,
+      "explanation": "Virtual constructors do not exist; factory functions are used instead."
+    },
+    {
+      "question": "Does a pure virtual destructor need a body?",
+      "options": [
+        "Only if inline",
+        "Only in abstract classes",
+        "No",
+        "Yes, because derived destructors call it"
+      ],
+      "answer": 3,
+      "explanation": "It must be defined, typically outside the class."
+    },
+    {
+      "question": "When might you deliberately NOT make a destructor virtual?",
+      "options": [
+        "Never",
+        "For abstract classes",
+        "Always",
+        "For classes not designed for inheritance, to avoid the vptr overhead"
+      ],
+      "answer": 3,
+      "explanation": "Value types like a simple Point do not need one."
+    },
+    {
+      "question": "What is printed?\n```cpp\nstruct B { virtual ~B(){ cout << \"B\"; } };\nstruct D : B { ~D(){ cout << \"D\"; } };\nB *p = new D; delete p;\n```",
+      "options": [
+        "DB",
+        "BD",
+        "B",
+        "D"
+      ],
+      "answer": 0,
+      "explanation": "The derived destructor runs first."
+    },
+    {
+      "question": "Is the destructor of a derived class automatically virtual if the base destructor is virtual?",
+      "options": [
+        "No",
+        "Only with override",
+        "Only if public",
+        "Yes"
+      ],
+      "answer": 3,
+      "explanation": "Virtual-ness is inherited."
+    },
+    {
+      "question": "Why does `std::unique_ptr<Base>` holding a Derived still need a virtual Base destructor?",
+      "options": [
+        "unique_ptr requires virtual everywhere",
+        "It calls delete on a Base*, which needs dynamic dispatch",
+        "It does not",
+        "For copying"
+      ],
+      "answer": 1,
+      "explanation": "shared_ptr can avoid this in some cases, but unique_ptr cannot."
+    },
+    {
+      "question": "What problem does a non-virtual base destructor most commonly cause in practice?",
+      "options": [
+        "Faster code",
+        "Stack overflow",
+        "Compile errors",
+        "Resource leaks of the derived part"
+      ],
+      "answer": 3,
+      "explanation": "Members allocated by Derived are never freed."
+    }
+  ],
+  "function-overloading-vs-overriding-vs-hiding": [
+    {
+      "question": "Overloading requires:",
+      "options": [
+        "Same signature in a derived class",
+        "Same name with different parameters in the same scope",
+        "Inheritance",
+        "virtual"
+      ],
+      "answer": 1,
+      "explanation": "Resolved at compile time."
+    },
+    {
+      "question": "Overriding requires:",
+      "options": [
+        "The same scope",
+        "The same signature, a virtual base function and a derived class",
+        "A static function",
+        "Different parameters"
+      ],
+      "answer": 1,
+      "explanation": "Resolved at run time."
+    },
+    {
+      "question": "What happens when a derived class declares `void f(int)` and the base has `f()` and `f(double)`?",
+      "options": [
+        "Only f(double) is hidden",
+        "All overloads are visible",
+        "The derived f hides all base overloads named f",
+        "Compile error"
+      ],
+      "answer": 2,
+      "explanation": "Name lookup stops at the first scope containing f."
+    },
+    {
+      "question": "How do you bring hidden base overloads back into scope?",
+      "options": [
+        "`using Base::f;` in the derived class",
+        "Make them virtual",
+        "Use friend",
+        "Use static"
+      ],
+      "answer": 0,
+      "explanation": "A using declaration re-exposes them."
+    },
+    {
+      "question": "Redefining a non-virtual base function in a derived class leads to:",
+      "options": [
+        "Run-time polymorphism",
+        "A compile error",
+        "Automatic virtual",
+        "Static binding: the called version depends on the pointer type"
+      ],
+      "answer": 3,
+      "explanation": "This is hiding, not overriding."
+    },
+    {
+      "question": "Which keyword should mark intended overrides?",
+      "options": [
+        "override",
+        "virtual",
+        "final",
+        "new"
+      ],
+      "answer": 0,
+      "explanation": "The compiler then reports mistakes."
+    },
+    {
+      "question": "Overloading is a form of:",
+      "options": [
+        "Run-time polymorphism",
+        "Inheritance",
+        "Encapsulation",
+        "Compile-time polymorphism"
+      ],
+      "answer": 3,
+      "explanation": "It is static polymorphism."
+    },
+    {
+      "question": "Can overloaded functions differ only in return type?",
+      "options": [
+        "No",
+        "Only member functions",
+        "Yes",
+        "Only in derived classes"
+      ],
+      "answer": 0,
+      "explanation": "Parameters must differ."
+    },
+    {
+      "question": "If the derived signature differs slightly (e.g. missing const) from the base virtual function, what happens?",
+      "options": [
+        "It still overrides",
+        "It hides the base function instead of overriding it",
+        "Compile error always",
+        "It becomes pure"
+      ],
+      "answer": 1,
+      "explanation": "override would turn this into a compile error."
+    },
+    {
+      "question": "Which needs inheritance: overloading or overriding?",
+      "options": [
+        "Neither",
+        "Overloading",
+        "Both",
+        "Overriding"
+      ],
+      "answer": 3,
+      "explanation": "Overloading works within one scope."
+    }
+  ],
+  "pointers-to-derived-types-and-object-slicing": [
+    {
+      "question": "Can a Base pointer point to a Derived object?",
+      "options": [
+        "Yes (with public inheritance)",
+        "Only with casts",
+        "Only references can",
+        "No"
+      ],
+      "answer": 0,
+      "explanation": "This is an implicit upcast."
+    },
+    {
+      "question": "Through a Base pointer to a Derived object, which members can you access?",
+      "options": [
+        "Only private members",
+        "All Derived members",
+        "Only members declared in Base",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "Derived-only members need a downcast."
+    },
+    {
+      "question": "What is object slicing?",
+      "options": [
+        "Splitting an array",
+        "Copying a derived object into a base object, losing the derived part",
+        "A memory leak",
+        "Deleting part of an object"
+      ],
+      "answer": 1,
+      "explanation": "Only the base sub-object is copied."
+    },
+    {
+      "question": "In which case does slicing occur?",
+      "options": [
+        "`Base &b = d;`",
+        "`auto &b = d;`",
+        "`Base b = d;`",
+        "`Base *p = &d;`"
+      ],
+      "answer": 2,
+      "explanation": "Copying into a base object slices; references and pointers do not."
+    },
+    {
+      "question": "After slicing, a virtual call on the base object runs:",
+      "options": [
+        "The derived version",
+        "Nothing",
+        "A random version",
+        "The base version"
+      ],
+      "answer": 3,
+      "explanation": "The object really is a Base now."
+    },
+    {
+      "question": "How should exceptions of polymorphic types be caught to avoid slicing?",
+      "options": [
+        "By reference",
+        "With catch(...)",
+        "By copy",
+        "By value"
+      ],
+      "answer": 0,
+      "explanation": "Catching by value slices derived exceptions."
+    },
+    {
+      "question": "How do you safely access a derived-only member from a Base pointer?",
+      "options": [
+        "static_cast always",
+        "const_cast",
+        "reinterpret_cast",
+        "dynamic_cast and check for nullptr"
+      ],
+      "answer": 3,
+      "explanation": "dynamic_cast verifies the actual type."
+    },
+    {
+      "question": "Why does storing derived objects in `std::vector<Base>` cause problems?",
+      "options": [
+        "It leaks memory",
+        "Vectors cannot hold classes",
+        "Each element is a Base copy, so objects are sliced",
+        "It is not allowed"
+      ],
+      "answer": 2,
+      "explanation": "Store smart pointers such as std::vector<std::unique_ptr<Base>>."
+    },
+    {
+      "question": "Passing a Derived object by value to `void f(Base b)` causes:",
+      "options": [
+        "A compile error",
+        "Slicing",
+        "Nothing special",
+        "Polymorphic behaviour"
+      ],
+      "answer": 1,
+      "explanation": "Use Base& or const Base& instead."
+    },
+    {
+      "question": "Can a Derived pointer point to a Base object without a cast?",
+      "options": [
+        "No, downcasting needs an explicit cast",
+        "Only for abstract classes",
+        "Only with public inheritance",
+        "Yes"
+      ],
+      "answer": 0,
+      "explanation": "A Base is not necessarily a Derived."
+    }
+  ],
+  "raii-and-smart-pointers": [
+    {
+      "question": "What does RAII stand for?",
+      "options": [
+        "Run-time Allocation Is Immediate",
+        "Resource Acquisition Is Initialization",
+        "Reference Allocation In Inheritance",
+        "Random Access Is Instant"
+      ],
+      "answer": 1,
+      "explanation": "Resources are tied to object lifetime."
+    },
+    {
+      "question": "In RAII, where is a resource released?",
+      "options": [
+        "In main",
+        "By the garbage collector",
+        "Manually by the caller",
+        "In the destructor"
+      ],
+      "answer": 3,
+      "explanation": "Leaving scope runs the destructor, even if an exception is thrown."
+    },
+    {
+      "question": "Which smart pointer represents exclusive ownership?",
+      "options": [
+        "weak_ptr",
+        "shared_ptr",
+        "unique_ptr",
+        "auto_ptr"
+      ],
+      "answer": 2,
+      "explanation": "It cannot be copied, only moved."
+    },
+    {
+      "question": "Which smart pointer uses reference counting?",
+      "options": [
+        "weak_ptr only",
+        "unique_ptr",
+        "shared_ptr",
+        "Raw pointers"
+      ],
+      "answer": 2,
+      "explanation": "The object is deleted when the last shared_ptr goes away."
+    },
+    {
+      "question": "What is weak_ptr used for?",
+      "options": [
+        "Observing a shared_ptr object without owning it, e.g. to break reference cycles",
+        "Faster access",
+        "Exclusive ownership",
+        "Arrays"
+      ],
+      "answer": 0,
+      "explanation": "Two shared_ptrs pointing at each other would never be freed."
+    },
+    {
+      "question": "Why prefer `make_unique` / `make_shared` over raw `new`?",
+      "options": [
+        "They avoid destructors",
+        "Exception safety and (for make_shared) a single allocation",
+        "Style only",
+        "They are required"
+      ],
+      "answer": 1,
+      "explanation": "No naked new means no leaks."
+    },
+    {
+      "question": "Can a unique_ptr be copied?",
+      "options": [
+        "Only with const",
+        "Only to a shared_ptr",
+        "No, only moved with std::move",
+        "Yes"
+      ],
+      "answer": 2,
+      "explanation": "Copying would create two owners."
+    },
+    {
+      "question": "What is the Rule of Zero?",
+      "options": [
+        "Use zero classes",
+        "If members manage their own resources (RAII), write no destructor, copy or move functions",
+        "Initialize everything to zero",
+        "Never use pointers"
+      ],
+      "answer": 1,
+      "explanation": "Let smart pointers and containers do the work."
+    },
+    {
+      "question": "Which standard class is an RAII wrapper for a mutex lock?",
+      "options": [
+        "std::thread",
+        "std::vector",
+        "std::string",
+        "std::lock_guard"
+      ],
+      "answer": 3,
+      "explanation": "It unlocks in its destructor."
+    },
+    {
+      "question": "What happens to a unique_ptr's object when the unique_ptr goes out of scope?",
+      "options": [
+        "It is copied",
+        "It is deleted automatically",
+        "It leaks",
+        "It moves to the heap"
+      ],
+      "answer": 1,
+      "explanation": "The destructor calls delete."
+    }
+  ]
+}
