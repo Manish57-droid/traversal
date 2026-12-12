@@ -9,7 +9,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import UserMenu from "@/components/UserMenu";
 import type { UserRole } from "@/types";
 
-// "Classes" links to /teacher/dashboard — today that one page handles
+// "Classes" links to /teacher/dashboard - today that one page handles
 // both creating/managing classes and the per-student progress rollup,
 // there's no separate analytics route yet, so there's deliberately no
 // second "Dashboard" item pointing at the same URL. Split this into
@@ -18,7 +18,7 @@ const CLASSES_LINK = { href: "/teacher/dashboard", label: "Classes", icon: Users
 const BROWSE_LINK = { href: "/teacher/classes", label: "Browse", icon: Compass };
 const ASSIGN_LINK = { href: "/teacher/assign", label: "Assign", icon: Send };
 
-// Grouped under the "Content" dropdown — same icons Features.tsx uses
+// Grouped under the "Content" dropdown - same icons Features.tsx uses
 // on the landing page for these same concepts, so the iconography
 // reads consistently across the app.
 const CONTENT_LINKS = [
@@ -33,9 +33,8 @@ function NavPill({ href, label, icon: Icon, active }: { href: string; label: str
   return (
     <Link
       href={href}
-      className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors ${
-        active ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
-      }`}
+      className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors ${active ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
+        }`}
     >
       <Icon className="h-4 w-4" />
       {label}
@@ -67,9 +66,8 @@ function ContentDropdown({ active, pathname }: { active: boolean; pathname: stri
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors ${
-          active ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
-        }`}
+        className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors ${active ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
+          }`}
       >
         <BookOpen className="h-4 w-4" />
         Content
@@ -85,9 +83,8 @@ function ContentDropdown({ active, pathname }: { active: boolean; pathname: stri
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
-                  isActive ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg"
-                }`}
+                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${isActive ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg"
+                  }`}
               >
                 <link.icon className="h-4 w-4" />
                 {link.label}
@@ -143,9 +140,8 @@ export default function TeacherNavbar({ user }: { user: { full_name: string | nu
             <Link
               href={CLASSES_LINK.href}
               onClick={() => setMenuOpen(false)}
-              className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors ${
-                pathname === CLASSES_LINK.href ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
-              }`}
+              className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors ${pathname === CLASSES_LINK.href ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
+                }`}
             >
               <Users className="h-4 w-4" />
               {CLASSES_LINK.label}
@@ -154,9 +150,8 @@ export default function TeacherNavbar({ user }: { user: { full_name: string | nu
             <Link
               href={BROWSE_LINK.href}
               onClick={() => setMenuOpen(false)}
-              className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors ${
-                pathname === BROWSE_LINK.href ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
-              }`}
+              className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors ${pathname === BROWSE_LINK.href ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
+                }`}
             >
               <Compass className="h-4 w-4" />
               {BROWSE_LINK.label}
@@ -165,9 +160,8 @@ export default function TeacherNavbar({ user }: { user: { full_name: string | nu
             <button
               type="button"
               onClick={() => setContentExpanded((v) => !v)}
-              className={`flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-left transition-colors ${
-                contentActive ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
-              }`}
+              className={`flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-left transition-colors ${contentActive ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
+                }`}
             >
               <span className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4" />
@@ -184,9 +178,8 @@ export default function TeacherNavbar({ user }: { user: { full_name: string | nu
                       key={link.href}
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors ${
-                        isActive ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
-                      }`}
+                      className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors ${isActive ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
+                        }`}
                     >
                       <link.icon className="h-4 w-4" />
                       {link.label}
@@ -199,9 +192,8 @@ export default function TeacherNavbar({ user }: { user: { full_name: string | nu
             <Link
               href={ASSIGN_LINK.href}
               onClick={() => setMenuOpen(false)}
-              className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors ${
-                pathname === ASSIGN_LINK.href ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
-              }`}
+              className={`flex items-center gap-2 rounded-lg px-2 py-2 transition-colors ${pathname === ASSIGN_LINK.href ? "bg-accent/10 text-accent" : "text-fg-muted hover:text-fg"
+                }`}
             >
               <Send className="h-4 w-4" />
               {ASSIGN_LINK.label}

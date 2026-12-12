@@ -4,7 +4,7 @@ import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 // Thin client wrapper around next-themes so the server-rendered root
 // layout can stay a plain function component. This only ever ends up
-// controlling the class on <html> (next-themes' documented pattern) —
+// controlling the class on <html> (next-themes' documented pattern) -
 // the public landing page is the one place that reacts to it; every
 // other page is pinned to the dark palette via `.dark` on <body>
 // itself (see app/layout.tsx and app/globals.css), so this toggle

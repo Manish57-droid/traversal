@@ -20,8 +20,8 @@ const NAV_LINKS = [
   { href: "/student/proctored-tests", label: "Proctored Tests" },
   { href: "/student/classes", label: "My Classes" },
   // DSA Topics (/topics) also lives under this hub (see
-  // app/student/study-material/page.tsx) but keeps its own route —
-  // /topics is linked from other, non-student navbars — so this stays
+  // app/student/study-material/page.tsx) but keeps its own route -
+  // /topics is linked from other, non-student navbars - so this stays
   // highlighted while browsing it.
   { href: "/student/study-material", label: "Study Material", activePrefixes: ["/topics"] },
 ];
@@ -44,9 +44,8 @@ export default function StudentNavbar({ user }: { user: { full_name: string | nu
             <Link
               key={link.href}
               href={link.href}
-              className={`whitespace-nowrap transition-colors hover:text-fg ${
-                isActive(link) ? "text-fg" : "text-fg-muted"
-              }`}
+              className={`whitespace-nowrap transition-colors hover:text-fg ${isActive(link) ? "text-fg" : "text-fg-muted"
+                }`}
             >
               {link.label}
             </Link>
@@ -79,9 +78,8 @@ export default function StudentNavbar({ user }: { user: { full_name: string | nu
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`py-1 transition-colors hover:text-fg ${
-                  isActive(link) ? "text-fg" : "text-fg-muted"
-                }`}
+                className={`py-1 transition-colors hover:text-fg ${isActive(link) ? "text-fg" : "text-fg-muted"
+                  }`}
               >
                 {link.label}
               </Link>

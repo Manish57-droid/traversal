@@ -7,7 +7,7 @@ import type { AppUser, UserRole, UserStatus } from "@/types";
 const ROLES: UserRole[] = ["student", "teacher", "admin"];
 
 // Kept in sync with app/api/admin/users/route.ts, which is what
-// actually enforces this — the disabled dropdown here is just so the
+// actually enforces this - the disabled dropdown here is just so the
 // UI doesn't invite an admin to try (and get a rejected request) in
 // the first place.
 const PROTECTED_ADMIN_EMAIL = "manishkushwaha572000@gmail.com";
@@ -18,7 +18,7 @@ const STATUS_STYLE: Record<UserStatus, string> = {
   rejected: "border-red-500/40 text-red-400",
 };
 
-// Convenience prefill only — the admin can edit it before submitting.
+// Convenience prefill only - the admin can edit it before submitting.
 // Meets lib/passwordStrength.ts's rule (8+ chars, at least one digit).
 function generateTempPassword() {
   const words = ["Copper", "Circuit", "Vertex", "Sprint", "Pixel", "Nimbus", "Cobalt", "Delta"];
@@ -64,9 +64,9 @@ function DeleteUserDialog({
 
   const totalQuestions = blast
     ? blast.dsa_questions_authored_count +
-      blast.aptitude_questions_authored_count +
-      blast.interview_questions_authored_count +
-      blast.proctored_questions_authored_count
+    blast.aptitude_questions_authored_count +
+    blast.interview_questions_authored_count +
+    blast.proctored_questions_authored_count
     : 0;
 
   const emailMatches = blast && confirmEmail.trim().toLowerCase() === blast.user.email.toLowerCase();
@@ -107,7 +107,7 @@ function DeleteUserDialog({
               <span className="text-xs uppercase text-fg-subtle">({blast.user.role})</span>
             </p>
             <ul className="space-y-1 text-xs text-fg-muted">
-              <li>{blast.classes_owned_count} class{blast.classes_owned_count === 1 ? "" : "es"} owned — will be deleted entirely</li>
+              <li>{blast.classes_owned_count} class{blast.classes_owned_count === 1 ? "" : "es"} owned - will be deleted entirely</li>
               <li>{blast.students_enrolled_count} student enrollment{blast.students_enrolled_count === 1 ? "" : "s"} in those classes</li>
               <li>{totalQuestions} authored question{totalQuestions === 1 ? "" : "s"} across DSA/Aptitude/Interview Prep/Proctored</li>
             </ul>
@@ -147,7 +147,7 @@ function DeleteUserDialog({
   );
 }
 
-// Shared "here are the credentials, copy them now" confirmation —
+// Shared "here are the credentials, copy them now" confirmation -
 // shown once after create/reset since the password is never
 // retrievable again afterward (Supabase Auth only ever stores its hash).
 function CredentialsConfirmation({
@@ -162,7 +162,7 @@ function CredentialsConfirmation({
   return (
     <div className="space-y-3">
       <p className="text-sm text-fg">
-        Share these with the user — they'll be asked to set their own password the first time they sign in.
+        Share these with the user - they'll be asked to set their own password the first time they sign in.
       </p>
       <div className="space-y-2 rounded-lg border border-line/70 bg-surface-2 p-3 font-mono text-sm">
         <p className="text-fg-muted">
@@ -216,7 +216,7 @@ function AddUserDialog({ onClose, onCreated }: { onClose: () => void; onCreated:
       <div className="card w-full max-w-md space-y-4 p-6">
         <div>
           <p className="font-display text-lg text-fg">Add a user</p>
-          <p className="mt-1 text-xs text-fg-subtle">Creates the login directly — approved immediately, no sign-up needed.</p>
+          <p className="mt-1 text-xs text-fg-subtle">Creates the login directly - approved immediately, no sign-up needed.</p>
         </div>
 
         {created ? (
@@ -435,11 +435,10 @@ export default function AdminUsersPage() {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`rounded-full border px-3 py-1.5 text-xs capitalize transition-colors ${
-                filter === f
+              className={`rounded-full border px-3 py-1.5 text-xs capitalize transition-colors ${filter === f
                   ? "border-success/60 bg-success/10 text-success"
                   : "border-line/70 text-fg-muted hover:border-line"
-              }`}
+                }`}
             >
               {f}
             </button>
@@ -472,7 +471,7 @@ export default function AdminUsersPage() {
                 const isProtectedAdmin = u.email.toLowerCase() === PROTECTED_ADMIN_EMAIL;
                 return (
                   <tr key={u.id} className="border-b border-line/40 last:border-0">
-                    <td className="px-4 py-3 text-fg">{u.full_name || "—"}</td>
+                    <td className="px-4 py-3 text-fg">{u.full_name || "-"}</td>
                     <td className="px-4 py-3 text-fg-muted">{u.email}</td>
                     <td className="px-4 py-3">
                       <select

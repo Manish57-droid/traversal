@@ -9,7 +9,7 @@ import type { QuestionStatus } from "@/types";
 // set's questions are completed/attempted/not_started. `progress` has
 // no assignment_id of its own (it's a global per-(student,question)
 // row), so "not started" here means no progress row exists yet for
-// that pair — the best-available reading given the schema.
+// that pair - the best-available reading given the schema.
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const user = await requireRole(["teacher", "admin"]).catch(() => null);
   if (!user) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -37,10 +37,10 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
 
   const { data: progressRows } = questionIds.length && studentIds.length
     ? await supabase
-        .from("progress")
-        .select("student_id, question_id, status")
-        .in("student_id", studentIds)
-        .in("question_id", questionIds)
+      .from("progress")
+      .select("student_id, question_id, status")
+      .in("student_id", studentIds)
+      .in("question_id", questionIds)
     : { data: [] };
 
   const statusByPair = new Map<string, QuestionStatus>();

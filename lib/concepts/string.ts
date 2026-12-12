@@ -15,7 +15,7 @@ function generateSteps(input: Record<string, string>): Step<StringStepState>[] {
   const steps: Step<StringStepState>[] = [
     {
       title: "The string",
-      description: "A string is just an array of characters — the same index-access rules apply.",
+      description: "A string is just an array of characters - the same index-access rules apply.",
       state: { chars, activeIndices: [], status: "comparing", note: `Searching for "${pattern}" in a ${chars.length}-character string.` },
     },
   ];
@@ -29,7 +29,7 @@ function generateSteps(input: Record<string, string>): Step<StringStepState>[] {
     return steps;
   }
 
-  // Naive (brute-force) substring search — one step per candidate
+  // Naive (brute-force) substring search - one step per candidate
   // start position, not per character comparison, so the walkthrough
   // stays a manageable length even for longer strings.
   let foundAt = -1;
@@ -40,18 +40,18 @@ function generateSteps(input: Record<string, string>): Step<StringStepState>[] {
 
     let note: string;
     if (isMatch) {
-      note = `"${window}" matches "${pattern}" — found at index ${start}.`;
+      note = `"${window}" matches "${pattern}" - found at index ${start}.`;
     } else {
       let diffAt = 0;
       while (diffAt < pattern.length && window[diffAt] === pattern[diffAt]) diffAt++;
-      note = `"${window}" vs "${pattern}" — differs at position ${diffAt} ('${window[diffAt] ?? ""}' ≠ '${pattern[diffAt] ?? ""}').`;
+      note = `"${window}" vs "${pattern}" - differs at position ${diffAt} ('${window[diffAt] ?? ""}' ≠ '${pattern[diffAt] ?? ""}').`;
     }
 
     steps.push({
       title: start === 0 ? "Try position 0" : isMatch ? "Found it" : `Try position ${start}`,
       description: isMatch
         ? "The whole window matches the pattern character by character."
-        : "Slide the pattern one position to the right and compare again — this is what makes naive search O(n·m).",
+        : "Slide the pattern one position to the right and compare again - this is what makes naive search O(n·m).",
       state: { chars, activeIndices: windowIndices, status: isMatch ? "match" : "mismatch", note },
     });
 
@@ -75,10 +75,10 @@ function generateSteps(input: Record<string, string>): Step<StringStepState>[] {
 export const stringTopic: ConceptTopic<StringStepState> = withDefaultSteps({
   slug: "strings",
   title: "String",
-  summary: "Naive pattern search — slide the pattern across the text one position at a time.",
+  summary: "Naive pattern search - slide the pattern across the text one position at a time.",
   theory: {
     definition:
-      "A string is a sequence (array) of characters. Most array intuition transfers directly — indexing, slicing, and iterating all work the same way, just over characters instead of numbers.",
+      "A string is a sequence (array) of characters. Most array intuition transfers directly - indexing, slicing, and iterating all work the same way, just over characters instead of numbers.",
     operations: [
       { name: "Access a character by index", complexity: "O(1)" },
       { name: "Naive substring search", complexity: "O(n·m)" },
@@ -87,7 +87,7 @@ export const stringTopic: ConceptTopic<StringStepState> = withDefaultSteps({
     ],
     useCases: [
       "Text search and \"find in page\"",
-      "Parsing — tokenizing source code, log lines, user input",
+      "Parsing - tokenizing source code, log lines, user input",
       "Validation (matching against a pattern or format)",
       "The foundation for more advanced string algorithms (KMP, tries, suffix arrays)",
     ],

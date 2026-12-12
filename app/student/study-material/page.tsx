@@ -18,9 +18,9 @@ function formatBytes(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-// The student nav's "Study Material" entry — a small hub in front of
+// The student nav's "Study Material" entry - a small hub in front of
 // two pages that live on their own routes: DSA Topics (/topics, public
-// — also reachable from the landing/teacher navbars) and Interview
+// - also reachable from the landing/teacher navbars) and Interview
 // Prep (/student/interview-prep, which also has its own top-level nav
 // entry). Below those, class materials a teacher uploads (see
 // ClassMaterialsPanel on the teacher dashboard) show up per class the
@@ -30,13 +30,13 @@ const SECTIONS = [
     href: "/topics",
     icon: BookOpen,
     title: "DSA Topics",
-    description: "Step through each concept in 3D — play it end to end, or scrub through at your own pace.",
+    description: "Step through each concept in 3D - play it end to end, or scrub through at your own pace.",
   },
   {
     href: "/student/interview-prep",
     icon: MessagesSquare,
     title: "Interview Prep",
-    description: "In-depth reading guides for C++, Java, Python, JavaScript, OS, DBMS, SQL and more — with your teachers' questions alongside.",
+    description: "In-depth reading guides for C++, Java, Python, JavaScript, OS, DBMS, SQL and more - with your teachers' questions alongside.",
   },
 ];
 

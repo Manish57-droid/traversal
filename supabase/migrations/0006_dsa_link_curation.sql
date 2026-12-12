@@ -1,11 +1,11 @@
 -- ============================================================
--- 0006_dsa_link_curation — 2026-09-11
+-- 0006_dsa_link_curation - 2026-09-11
 -- A bulk seed of DSA problem titles/topics (the well-known ~450-style
 -- sheet) was requested, matched against dsa.apnacollege.in and
 -- hynts.in for real judge links. Neither site's actual problem data
 -- was fetchable (hynts.in's list is behind sign-up; apnacollege.in's
 -- public sheet is a different, smaller list with JS/login-gated
--- per-problem links) — rather than fabricate URLs, seeded questions
+-- per-problem links) - rather than fabricate URLs, seeded questions
 -- with no real link are inserted with `needs_link_curation = true`
 -- and no `url`, for a teacher to fill in later through the normal
 -- question-bank UI. See changelog.md for the full story.

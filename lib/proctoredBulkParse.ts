@@ -1,4 +1,4 @@
-// Parser for the "Bulk Add from Paste" importer — turns a block of
+// Parser for the "Bulk Add from Paste" importer - turns a block of
 // freeform pasted text into a list of candidate MCQs for the teacher
 // to review/edit before anything is saved. Runs entirely client-side
 // (no data leaves the browser until the review screen is confirmed).
@@ -6,7 +6,7 @@
 // Heuristic, not a strict grammar. Question boundaries are numbered
 // lines ("Q1.", "1)", "1."). Options nested under a question reuse one
 // of the same numbering shapes ("A)", "a.", "1)"-"4)"), which makes a
-// bare "N)" line ambiguous between "next question" and "next option" —
+// bare "N)" line ambiguous between "next question" and "next option" -
 // resolved with two running counters while walking the text:
 //   - questionNumberExpected: what the *next real question's* number
 //     must be, continuing from the previous one.
@@ -16,19 +16,19 @@
 // first, since within a block that's always tried before treating it
 // as a new question); otherwise it's a new question only if N matches
 // questionNumberExpected. "Q1."/"1." (period or Q-prefixed) are
-// unambiguous and always start a new question — only options ever use
+// unambiguous and always start a new question - only options ever use
 // the "N)" paren form for numbers, never a bare period.
 //
 // A plain-prose line encountered after options have already started
 // for the current block (i.e. it isn't a question start, an option
 // marker, or an answer line) closes that block right there instead of
-// being merged into whatever option came before it — it becomes its
+// being merged into whatever option came before it - it becomes its
 // own block, which will fail to parse (no options) and surface to the
 // teacher as a flagged, unparseable chunk instead of silently
 // corrupting a real question's data.
 
 export interface ParsedQuestion {
-  /** Client-side only, for React keys / edits — never sent as-is. */
+  /** Client-side only, for React keys / edits - never sent as-is. */
   clientId: string;
   prompt: string;
   options: string[];
@@ -97,7 +97,7 @@ function splitIntoBlocks(text: string): string[][] {
         openBlock(line, n + 1);
         continue;
       }
-      // Ambiguous "N)" — could be the next option or the next question.
+      // Ambiguous "N)" - could be the next option or the next question.
       if (current.length > 0 && n === optionNumberExpected) {
         current.push(line);
         optionNumberExpected += 1;
@@ -108,7 +108,7 @@ function splitIntoBlocks(text: string): string[][] {
         openBlock(line, n + 1);
         continue;
       }
-      // Neither counter matches (out-of-sequence numbering) — best
+      // Neither counter matches (out-of-sequence numbering) - best
       // effort: attach to the current block if one is open, else start
       // a new (likely-to-be-flagged) block.
       if (current.length === 0) {
@@ -120,7 +120,7 @@ function splitIntoBlocks(text: string): string[][] {
       continue;
     }
 
-    // Not a numbered line — a letter option, an answer line, or prose.
+    // Not a numbered line - a letter option, an answer line, or prose.
     if (current.length === 0) {
       current = [line];
       continue;
@@ -131,7 +131,7 @@ function splitIntoBlocks(text: string): string[][] {
       continue;
     }
     if (inOptions) {
-      // Stray prose after options have already started — don't let it
+      // Stray prose after options have already started - don't let it
       // corrupt the previous option; give it its own block instead.
       closeBlock();
       current = [line];
@@ -191,7 +191,7 @@ function parseBlock(lines: string[]): ParsedQuestion {
 
   let parseError: string | null = null;
   if (!prompt) parseError = "No question text detected.";
-  else if (options.length < 2) parseError = `Only ${options.length} option${options.length === 1 ? "" : "s"} detected — need at least 2.`;
+  else if (options.length < 2) parseError = `Only ${options.length} option${options.length === 1 ? "" : "s"} detected - need at least 2.`;
 
   const correctOutOfRange = correctOption !== null && (correctOption < 0 || correctOption >= options.length);
   if (correctOutOfRange && !parseError) parseError = "Detected answer marker doesn't match any option.";

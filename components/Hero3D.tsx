@@ -4,7 +4,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-// A binary-tree-shaped node graph, slowly rotating — a nod to
+// A binary-tree-shaped node graph, slowly rotating - a nod to
 // traversal algorithms (BFS/DFS) rather than a generic abstract mesh.
 // Kept intentionally lightweight (no postprocessing) so it stays
 // smooth on low-end laptops and phones.

@@ -19,7 +19,7 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      // Clipboard can be blocked (insecure context, permissions) — the
+      // Clipboard can be blocked (insecure context, permissions) - the
       // code is still selectable by hand, so just do nothing.
     }
   }
@@ -27,9 +27,8 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
   return (
     <div className={`my-5 overflow-hidden rounded-xl border ${isOutput ? "border-success/30" : "border-line/70"}`}>
       <div
-        className={`flex items-center justify-between border-b px-4 py-1.5 text-xs ${
-          isOutput ? "border-success/20 bg-success/10 text-success" : "border-line/60 bg-surface-2 text-fg-subtle"
-        }`}
+        className={`flex items-center justify-between border-b px-4 py-1.5 text-xs ${isOutput ? "border-success/20 bg-success/10 text-success" : "border-line/60 bg-surface-2 text-fg-subtle"
+          }`}
       >
         <span className="font-medium uppercase tracking-wide">{LANGUAGE_LABELS[language] ?? language}</span>
         {!isOutput && (
@@ -52,8 +51,8 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
 }
 
 // Long-form reading renderer for the static Interview Prep guides
-// (lib/interview-guides). Same Markdown dialect as AnswerContent — GFM
-// plus ```mermaid diagrams — but laid out for reading one topic per
+// (lib/interview-guides). Same Markdown dialect as AnswerContent - GFM
+// plus ```mermaid diagrams - but laid out for reading one topic per
 // page: larger type, labelled code/output panels with copy, callout
 // blockquotes, and internal links that stay in the same tab.
 export default function GuideArticle({ content }: { content: string }) {

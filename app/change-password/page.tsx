@@ -7,10 +7,10 @@ import { passwordStrengthError } from "@/lib/passwordStrength";
 import PasswordInput from "@/components/PasswordInput";
 
 // Reached only via middleware's force_password_change redirect (new
-// account or an admin-triggered reset — see app/api/admin/users and
+// account or an admin-triggered reset - see app/api/admin/users and
 // .../[id]/reset-password). Unlike /reset-password (OTP-based, for a
 // signed-out visitor), this user already has a session from signing
-// in with the admin-set password, so updateUser needs no code —
+// in with the admin-set password, so updateUser needs no code -
 // just clear the flag server-side once it succeeds.
 export default function ChangePasswordPage() {
   const router = useRouter();
@@ -61,7 +61,7 @@ export default function ChangePasswordPage() {
         <div>
           <p className="font-display text-xl text-fg">Set a new password</p>
           <p className="mt-1 text-sm text-fg-muted">
-            An admin set up (or reset) this account's password — choose your own before continuing.
+            An admin set up (or reset) this account's password - choose your own before continuing.
           </p>
         </div>
 

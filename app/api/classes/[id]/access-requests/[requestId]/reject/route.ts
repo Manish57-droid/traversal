@@ -5,7 +5,7 @@ import { getClassAuthorization } from "@/lib/classAccess";
 
 // POST /api/classes/:id/access-requests/:requestId/reject
 // Owner or admin only. Marks the request resolved without granting
-// access — the same teacher can request again later (the "no two
+// access - the same teacher can request again later (the "no two
 // pending requests" constraint only blocks pending duplicates).
 export async function POST(req: Request, { params }: { params: { id: string; requestId: string } }) {
   const user = await requireRole(["teacher", "admin"]).catch(() => null);

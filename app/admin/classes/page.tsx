@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { GraduationCap } from "lucide-react";
 
-// Placeholder — a dedicated admin classes view (rename/delete/reassign
+// Placeholder - a dedicated admin classes view (rename/delete/reassign
 // ownership, etc.) is a follow-up task. For now, admins already have
 // full access to the real "browse all classes" view built for
 // teachers (they're authorized for every class via getClassAuthorization).
@@ -17,7 +17,7 @@ export default function AdminClassesPage() {
         <GraduationCap className="h-8 w-8 text-fg-subtle" />
         <p className="text-sm text-fg-muted">
           In the meantime, you can browse and manage every class in the system from the same view
-          teachers use — you're already authorized for all of it.
+          teachers use - you're already authorized for all of it.
         </p>
         <Link href="/teacher/classes" className="btn-secondary">
           Browse all classes

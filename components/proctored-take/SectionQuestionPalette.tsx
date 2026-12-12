@@ -1,10 +1,10 @@
 "use client";
 
 // The proctored take-screen's 6-state, section-grouped question
-// palette — a deliberate fork of the shared components/QuestionPalette
+// palette - a deliberate fork of the shared components/QuestionPalette
 // (which stays untouched for Aptitude Test Mode, whose 3-state model
 // means something different: there, red = "not visited". Here red
-// means "visited, not answered" and gray means "not visited" — a real
+// means "visited, not answered" and gray means "not visited" - a real
 // semantic remap, not just an extra color, so reusing one component
 // for both would have silently changed Aptitude's meaning too).
 //

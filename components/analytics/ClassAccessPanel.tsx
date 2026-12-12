@@ -70,11 +70,11 @@ export default function ClassAccessPanel({
 
   async function handleDeleteClass() {
     const typed = prompt(
-      `This permanently deletes "${className}" — every student, assignment, and test result in it. This can't be undone.\n\nType the class name to confirm.`
+      `This permanently deletes "${className}" - every student, assignment, and test result in it. This can't be undone.\n\nType the class name to confirm.`
     );
     if (typed === null) return;
     if (typed.trim() !== className) {
-      alert("Class name didn't match — nothing was deleted.");
+      alert("Class name didn't match - nothing was deleted.");
       return;
     }
     setDeleteError(null);

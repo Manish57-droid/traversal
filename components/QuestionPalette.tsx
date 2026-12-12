@@ -1,6 +1,6 @@
 "use client";
 
-// Shared numbered question grid for a test-taking screen — green
+// Shared numbered question grid for a test-taking screen - green
 // (answered), yellow (visited, not answered), red (not visited yet).
 // Used by both Proctored Tests and Aptitude Test Mode's take screens;
 // domain-specific behavior (violations, fullscreen, etc.) stays in the
@@ -35,9 +35,8 @@ export default function QuestionPalette({
               key={q.id}
               type="button"
               onClick={() => onJump(i)}
-              className={`flex h-9 w-9 items-center justify-center rounded-lg border text-xs font-medium transition-colors ${style} ${
-                currentIndex === i ? "ring-2 ring-accent" : ""
-              }`}
+              className={`flex h-9 w-9 items-center justify-center rounded-lg border text-xs font-medium transition-colors ${style} ${currentIndex === i ? "ring-2 ring-accent" : ""
+                }`}
             >
               {i + 1}
             </button>

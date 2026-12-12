@@ -80,7 +80,7 @@ export default function StudentClassesPage() {
         {!loading && classes.length === 0 && (
           <div className="card flex flex-col items-center gap-3 p-10 text-center">
             <Users className="h-8 w-8 text-fg-subtle" />
-            <p className="text-sm text-fg-muted">You haven't joined any classes yet — use a join code above.</p>
+            <p className="text-sm text-fg-muted">You haven't joined any classes yet - use a join code above.</p>
           </div>
         )}
         {classes.map((c) => (

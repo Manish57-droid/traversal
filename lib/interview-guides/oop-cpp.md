@@ -1,7 +1,7 @@
 === Classes and Objects in C++
 difficulty: easy
 ---
-A **class** is a user-defined type that bundles **data** (data members) and the **functions that operate on that data** (member functions) into a single unit. An **object** is an **instance** of a class — a real variable of that type, occupying memory. The class is the blueprint; objects are the houses built from it. Classes are the mechanism by which C++ supports encapsulation, and everything else in object-oriented C++ is built on them.
+A **class** is a user-defined type that bundles **data** (data members) and the **functions that operate on that data** (member functions) into a single unit. An **object** is an **instance** of a class - a real variable of that type, occupying memory. The class is the blueprint; objects are the houses built from it. Classes are the mechanism by which C++ supports encapsulation, and everything else in object-oriented C++ is built on them.
 
 The book introduces classes with a simple stack. Here is a version of it:
 
@@ -55,10 +55,10 @@ int main()
 
 **What to notice:**
 - **Access specifiers** control who can use each member:
-  - `private` — accessible only by member functions (and friends) of the class. This is the **default** in a `class`.
-  - `public` — accessible from anywhere the object is visible.
-  - `protected` — like private, but also accessible in derived classes (matters for inheritance).
-- The data (`stck`, `tos`) is private, so the only way to change it is through `push()` and `pop()`. The class can therefore guarantee that `tos` is always valid — that is **encapsulation**.
+  - `private` - accessible only by member functions (and friends) of the class. This is the **default** in a `class`.
+  - `public` - accessible from anywhere the object is visible.
+  - `protected` - like private, but also accessible in derived classes (matters for inheritance).
+- The data (`stck`, `tos`) is private, so the only way to change it is through `push()` and `pop()`. The class can therefore guarantee that `tos` is always valid - that is **encapsulation**.
 - **`::` (scope resolution operator)** in `Stack::push` tells the compiler that `push` belongs to class `Stack`. Functions defined inside the class body are automatically inline.
 - Each object gets its **own copy of the data members**, but there is **only one copy of each member function** in memory, shared by all objects. (How does the function know which object's data to use? Through the hidden `this` pointer.)
 - Members are accessed with the dot operator on objects (`s1.push(1)`) and with the arrow operator through pointers (`p->push(1)`).
@@ -80,13 +80,13 @@ classDiagram
 - A `union` can also have member functions and constructors, but all of its data members share the same memory.
 
 ### Size of an object
-`sizeof(Stack)` equals the size of its data members (plus any padding) — member functions add nothing to an object's size. An **empty class** has size **1**, so that two distinct objects always have distinct addresses. A class with virtual functions gets an extra hidden pointer (the vptr).
+`sizeof(Stack)` equals the size of its data members (plus any padding) - member functions add nothing to an object's size. An **empty class** has size **1**, so that two distinct objects always have distinct addresses. A class with virtual functions gets an extra hidden pointer (the vptr).
 
 ### Why use classes?
 Before classes, the stack's array and index would be global variables that any function could corrupt. Wrapping them in a class:
-1. **Hides** the implementation — you could switch to a linked list without changing any code that uses `push` and `pop`.
+1. **Hides** the implementation - you could switch to a linked list without changing any code that uses `push` and `pop`.
 2. **Groups** related data and behaviour, which makes large programs easier to understand.
-3. **Allows multiple independent instances** — `s1` and `s2` do not interfere with each other.
+3. **Allows multiple independent instances** - `s1` and `s2` do not interfere with each other.
 
 The `init()` function in this example has a weakness: if the user forgets to call it, `tos` contains garbage. **Constructors** solve that problem by initializing objects automatically.
 
@@ -99,7 +99,7 @@ The `init()` function in this example has a weakness: if the user forgets to cal
 === Constructors and Destructors
 difficulty: easy
 ---
-An object usually needs some setup before it can be used — variables set to known values, memory allocated, a file opened. A **constructor** is a special member function that is **called automatically when an object is created**, so initialization can never be forgotten. Its partner, the **destructor**, is called automatically when the object is **destroyed**, so cleanup can never be forgotten either.
+An object usually needs some setup before it can be used - variables set to known values, memory allocated, a file opened. A **constructor** is a special member function that is **called automatically when an object is created**, so initialization can never be forgotten. Its partner, the **destructor**, is called automatically when the object is **destroyed**, so cleanup can never be forgotten either.
 
 ### Rules
 - A constructor has the **same name as the class** and **no return type** (not even `void`).
@@ -158,7 +158,7 @@ Destroying Unknown
 ```
 
 ### When are constructors and destructors executed?
-- **Local objects:** the constructor runs when the declaration is reached; the destructor runs when the object goes out of scope. Locals are destroyed in the **reverse order of construction** (last created, first destroyed — like a stack).
+- **Local objects:** the constructor runs when the declaration is reached; the destructor runs when the object goes out of scope. Locals are destroyed in the **reverse order of construction** (last created, first destroyed - like a stack).
 - **Global objects:** constructed **before `main()` starts** and destroyed after `main()` ends.
 - **Static local objects:** constructed the first time execution reaches the declaration, destroyed at program end.
 - **Dynamic objects:** constructed by `new`, destroyed only when you call `delete`.
@@ -170,7 +170,7 @@ The syntax `: name(n), roll(r)` after the parameter list is a **member initializ
 - members of a class type that has no default constructor,
 - passing arguments to a base-class constructor.
 
-Members are always initialized in the **order they are declared in the class**, not the order written in the list — a common trick question.
+Members are always initialized in the **order they are declared in the class**, not the order written in the list - a common trick question.
 
 ### Constructors with one parameter: a special case
 If a constructor takes a single argument, you can initialize an object with `=`: `Student s = "Riya";` would call a `Student(string)` constructor. This implicit conversion can be disabled with the `explicit` keyword.
@@ -187,8 +187,8 @@ If a constructor takes a single argument, you can initialize an object with `=`:
 Once you define **any** constructor, the compiler no longer generates the default one. So if `Student` had only the parameterized constructor, `Student a;` and `Student arr[10];` would not compile.
 
 **Interview questions:**
-- *Can a constructor be virtual?* No — when the constructor runs, the object's type is being established, so there is nothing to dispatch on yet. A destructor, however, can and often should be virtual.
-- *Can a constructor be private?* Yes — it prevents outside code from creating objects, used in the Singleton pattern and factory functions.
+- *Can a constructor be virtual?* No - when the constructor runs, the object's type is being established, so there is nothing to dispatch on yet. A destructor, however, can and often should be virtual.
+- *Can a constructor be private?* Yes - it prevents outside code from creating objects, used in the Singleton pattern and factory functions.
 - *Can a destructor throw?* It should not; throwing from a destructor during stack unwinding terminates the program.
 
 **Key points:**
@@ -206,9 +206,9 @@ A **copy constructor** is a constructor that creates a new object as a **copy of
 The copy constructor is used for **initialization**, which happens in three situations:
 1. When one object explicitly initializes another: `Array x = y;` or `Array x(y);`
 2. When an object is **passed by value** to a function.
-3. When a function **returns an object by value** (a temporary is created — though modern compilers often elide this copy).
+3. When a function **returns an object by value** (a temporary is created - though modern compilers often elide this copy).
 
-It is **not** called for **assignment** between two existing objects (`b = a;`) — that uses the assignment operator `operator=`.
+It is **not** called for **assignment** between two existing objects (`b = a;`) - that uses the assignment operator `operator=`.
 
 ### The problem: shallow copy
 If you do not write a copy constructor, the compiler generates one that copies each member **bit by bit** (memberwise). For a pointer member, this copies the *address*, not the data it points to. Both objects then point to the **same memory**:
@@ -227,7 +227,7 @@ flowchart LR
 
 With a shallow copy:
 - changing one object's data silently changes the other's, and
-- when both destructors run, the same memory is `delete[]`d **twice** — undefined behaviour, usually a crash.
+- when both destructors run, the same memory is `delete[]`d **twice** - undefined behaviour, usually a crash.
 
 ### The fix: deep copy
 The book's example is a "safe array" class that allocates its storage with `new`. It needs its own copy constructor that allocates **fresh memory** and copies the **contents**:
@@ -302,7 +302,7 @@ Assignment operator
 ```
 
 ### Why must the parameter be a reference?
-If the copy constructor took its parameter **by value** — `Array(Array a)` — then passing the argument would itself require a copy, which would call the copy constructor, which would need another copy... infinite recursion. The compiler rejects it. The parameter is `const` so that temporaries can be copied and the source cannot be modified.
+If the copy constructor took its parameter **by value** - `Array(Array a)` - then passing the argument would itself require a copy, which would call the copy constructor, which would need another copy... infinite recursion. The compiler rejects it. The parameter is `const` so that temporaries can be copied and the source cannot be modified.
 
 ### The Rule of Three (and Five)
 If a class needs **any one** of these, it almost certainly needs **all three**:
@@ -316,7 +316,7 @@ You can also **forbid** copying: `Array(const Array &) = delete;`.
 
 **Key points:**
 - The copy constructor runs on initialization (declaration, pass by value, return by value), not on assignment.
-- The default copy is shallow — dangerous for pointer members.
+- The default copy is shallow - dangerous for pointer members.
 - A deep copy allocates new memory and copies the contents.
 - The parameter must be a (const) reference to avoid infinite recursion.
 - Rule of Three: destructor, copy constructor and copy assignment go together.
@@ -369,14 +369,14 @@ int main()
 ```
 
 ### Common uses of `this`
-1. **Disambiguating names** — when a parameter has the same name as a data member, `this->member` refers to the member. (A member initializer list `: owner(owner)` also works.)
-2. **Returning the current object** — `return *this;` returns the object itself (by reference), enabling **method chaining** such as `a.deposit(500).withdraw(200)`. This is how `cout << a << b` works: each `operator<<` returns the stream.
+1. **Disambiguating names** - when a parameter has the same name as a data member, `this->member` refers to the member. (A member initializer list `: owner(owner)` also works.)
+2. **Returning the current object** - `return *this;` returns the object itself (by reference), enabling **method chaining** such as `a.deposit(500).withdraw(200)`. This is how `cout << a << b` works: each `operator<<` returns the stream.
 3. **Self-assignment check** in `operator=`: `if (this != &other) { ... }` prevents deleting your own data before copying it.
 4. **Passing the current object** to another function, e.g. registering itself with a manager: `registry.add(this);`.
-5. **Operator overloading** — in a member `operator+`, the left operand is `*this`.
+5. **Operator overloading** - in a member `operator+`, the left operand is `*this`.
 
 ### Facts interviewers check
-- `this` is a **prvalue** of type `ClassName *` (in practice a constant pointer) — you cannot assign to it: `this = &other;` is an error.
+- `this` is a **prvalue** of type `ClassName *` (in practice a constant pointer) - you cannot assign to it: `this = &other;` is an error.
 - In a **const member function**, `this` has type `const ClassName *`, which is why such functions cannot modify members.
 - **Static member functions do not have a `this` pointer**, because they are not called on an object. That is why a static function cannot access non-static members directly.
 - **Friend functions** do not have a `this` pointer either, because they are not members.
@@ -397,7 +397,7 @@ flowchart LR
 === Static Data Members and Static Member Functions
 difficulty: medium
 ---
-Normally each object has its own copy of every data member. Sometimes, though, you need data that belongs to the **class as a whole** rather than to any one object — for example, a count of how many objects exist, a shared configuration value, or the next ID to hand out. Declaring a member **`static`** does exactly that: **only one copy exists, shared by all objects of the class**.
+Normally each object has its own copy of every data member. Sometimes, though, you need data that belongs to the **class as a whole** rather than to any one object - for example, a count of how many objects exist, a shared configuration value, or the next ID to hand out. Declaring a member **`static`** does exactly that: **only one copy exists, shared by all objects of the class**.
 
 ### Static data members
 
@@ -459,20 +459,20 @@ classDiagram
 **Important rules:**
 - The declaration inside the class does **not** allocate storage. You must **define** the static member exactly once outside the class (in a `.cpp` file), using the scope resolution operator: `int Student::count = 0;`. Forgetting this produces a linker error ("undefined reference to Student::count"). (Since C++17 you can write `inline static int count = 0;` inside the class instead. A `static const int` of integral type can also be initialized inside the class.)
 - Static data members exist **before any object is created** and are zero-initialized by default.
-- They can be accessed through the class name (`Student::count`, preferred) or through any object (`a.count`) — both refer to the same variable.
+- They can be accessed through the class name (`Student::count`, preferred) or through any object (`a.count`) - both refer to the same variable.
 - They still obey access control: a private static is only visible to members and friends.
 
 ### Static member functions
 A **static member function** belongs to the class rather than to an object. It can be called without any object: `Student::getCount()`.
 
 Restrictions (frequently asked):
-- It has **no `this` pointer**, so it can access **only static members** directly — it cannot touch `name` or `id`, because there is no object to take them from.
+- It has **no `this` pointer**, so it can access **only static members** directly - it cannot touch `name` or `id`, because there is no object to take them from.
 - It **cannot be virtual**, and cannot be declared `const`.
-- It can, however, access private static data — and private non-static members of an object passed to it as a parameter.
+- It can, however, access private static data - and private non-static members of an object passed to it as a parameter.
 
 Typical uses:
 - Accessing or modifying static data (counters, shared settings).
-- **Factory functions** — `static Student create(string name);`.
+- **Factory functions** - `static Student create(string name);`.
 - The **Singleton pattern**, where a static function returns the single instance:
 
 ```cpp
@@ -488,7 +488,7 @@ public:
 ```
 
 ### Static members vs global variables
-Static data members do the same job as global variables but without polluting the global namespace, and with access control. The book notes that one of their purposes is to eliminate the need for globals when objects must share information — for example a shared flag that tells every object whether a resource is currently in use.
+Static data members do the same job as global variables but without polluting the global namespace, and with access control. The book notes that one of their purposes is to eliminate the need for globals when objects must share information - for example a shared flag that tells every object whether a resource is currently in use.
 
 **Key points:**
 - One copy of a static data member is shared by every object of the class.
@@ -499,7 +499,7 @@ Static data members do the same job as global variables but without polluting th
 === Friend Functions and Friend Classes
 difficulty: medium
 ---
-Private members are normally accessible only to a class's own member functions. Occasionally, however, a function that is *not* a member needs access to the private data of a class — typically because it works with **two classes at once**, or because it must be a non-member to have the right syntax (as with `operator<<`). C++ lets a class grant such access by declaring the function a **friend**.
+Private members are normally accessible only to a class's own member functions. Occasionally, however, a function that is *not* a member needs access to the private data of a class - typically because it works with **two classes at once**, or because it must be a non-member to have the right syntax (as with `operator<<`). C++ lets a class grant such access by declaring the function a **friend**.
 
 ### Friend functions
 A friend function is declared inside the class with the keyword **`friend`**, but it is **not a member** of the class. It is defined like a normal function (without `ClassName::`) and called like a normal function (without an object and dot).
@@ -548,9 +548,9 @@ int main()
 Without the friend function you would need public getters on both classes, or make `idle()` a member of one class and still need access to the other.
 
 **Friend function facts:**
-- It can be declared in the `public` or `private` section — it makes no difference.
+- It can be declared in the `public` or `private` section - it makes no difference.
 - It has **no `this` pointer**; the objects it works on must be passed as arguments.
-- It is **not inherited** — a friend of the base class is not automatically a friend of a derived class.
+- It is **not inherited** - a friend of the base class is not automatically a friend of a derived class.
 - A member function of *another* class can be a friend: `friend void Logger::write(const Account &);`.
 
 ### Friend functions in operator overloading
@@ -604,7 +604,7 @@ int main()
 - **Not mutual:** if `A` declares `B` a friend, `B` can access `A`'s privates, but `A` cannot access `B`'s.
 - **Not transitive:** a friend of a friend is not a friend.
 - **Not inherited:** classes derived from `Mechanic` do not get access to `Engine`.
-- Friendship is **granted** by the class, never taken — code cannot declare itself a friend of someone else's class.
+- Friendship is **granted** by the class, never taken - code cannot declare itself a friend of someone else's class.
 
 ### Does friend break encapsulation?
 Partly, which is why it should be used sparingly. But a friend is declared *inside* the class, so the class still controls exactly who has access; it is often cleaner than making data public or adding getters just for one outside function. Stroustrup describes friends as part of the class's interface.
@@ -618,7 +618,7 @@ Partly, which is why it should be used sparingly. But a friend is declared *insi
 === Passing Objects to Functions, Returning Objects and Object Assignment
 difficulty: medium
 ---
-Objects can be passed to functions, returned from functions and assigned to one another just like built-in variables. But because objects have constructors and destructors — and may own resources such as dynamic memory — each of these operations has consequences that interviewers like to probe.
+Objects can be passed to functions, returned from functions and assigned to one another just like built-in variables. But because objects have constructors and destructors - and may own resources such as dynamic memory - each of these operations has consequences that interviewers like to probe.
 
 ### Passing objects by value
 By default objects are passed **by value**: a **copy** of the object is made for the parameter. This copy is created with the **copy constructor** (not the normal constructor), and when the function ends, the copy's **destructor** runs.
@@ -663,7 +663,7 @@ Reading 42
 Destroying 42
 ```
 
-The book points out the danger here: when the parameter copy is destroyed, its **destructor runs**. If the class frees dynamic memory in its destructor and has **no proper copy constructor**, the copy's destructor frees the memory that the original object is still using. The original is then left with a dangling pointer, and the memory is freed a second time when the original is destroyed. Two solutions: write a copy constructor that does a deep copy, or — usually better — **pass by reference** (`const Demo &` when the function only reads).
+The book points out the danger here: when the parameter copy is destroyed, its **destructor runs**. If the class frees dynamic memory in its destructor and has **no proper copy constructor**, the copy's destructor frees the memory that the original object is still using. The original is then left with a dangling pointer, and the memory is freed a second time when the original is destroyed. Two solutions: write a copy constructor that does a deep copy, or - usually better - **pass by reference** (`const Demo &` when the function only reads).
 
 ### Returning objects
 A function can return an object by value. Conceptually a **temporary object** is created to hold the return value, and destroyed after it has been used. That temporary has the same destructor problem as above if the class owns memory and lacks a deep-copying copy constructor. Modern compilers apply **return value optimization (RVO)** and C++11 adds **move semantics**, so returning even large objects such as `vector` by value is cheap and is the recommended style.
@@ -676,7 +676,7 @@ Demo make(int i)
 }
 ```
 
-**Never return a reference or pointer to a local object** — it is destroyed when the function returns.
+**Never return a reference or pointer to a local object** - it is destroyed when the function returns.
 
 ### Object assignment
 One object can be assigned to another **of the same type**. By default this does a **memberwise copy** of all the data:
@@ -715,7 +715,7 @@ When a class inherits from another, two separate things control access: the **ac
 - Like `private`, a protected member **cannot** be accessed by outside code.
 - Unlike `private`, a protected member **can** be accessed by the member functions of **derived classes**.
 
-Private members of a base class are **never** directly accessible in a derived class, under any inheritance mode — they still exist inside the derived object, but only the base class's own functions can touch them.
+Private members of a base class are **never** directly accessible in a derived class, under any inheritance mode - they still exist inside the derived object, but only the base class's own functions can touch them.
 
 ```cpp
 #include <iostream>
@@ -760,7 +760,7 @@ The inheritance mode decides what the **inherited** public and protected members
 | `protected` | protected | protected | private |
 | `private` | not accessible | not accessible | not accessible |
 
-An easy way to remember it: the inheritance mode is a **ceiling** — members can only become *more* restricted, never less.
+An easy way to remember it: the inheritance mode is a **ceiling** - members can only become *more* restricted, never less.
 
 - **Public inheritance** models an **"is-a"** relationship: a `Car` *is a* `Vehicle`, and every public operation of `Vehicle` is also a public operation of `Car`. This is what you want 95% of the time, and it is the only mode in which a base-class pointer can point to a derived object from outside code.
 - **Protected inheritance** keeps the base's interface available to further-derived classes but hides it from the outside world. It is rarely used.
@@ -776,7 +776,7 @@ public:
 // Stack s; s.push_back(1);   // ERROR: push_back is private in Stack
 ```
 
-The `using Base::name;` declaration (older C++ used an *access declaration* `Base::name;`) **restores** the original access level of a specific inherited member — the book calls this "granting access".
+The `using Base::name;` declaration (older C++ used an *access declaration* `Base::name;`) **restores** the original access level of a specific inherited member - the book calls this "granting access".
 
 ### Defaults
 If no mode is written, a `class` inherits **privately** by default and a `struct` inherits **publicly**:
@@ -841,7 +841,7 @@ public:
 ```
 
 ### 2. Multilevel inheritance
-A class is derived from a class that is itself derived — a chain. `Animal → Mammal → Dog`. The `Dog` has everything from both `Mammal` and `Animal`.
+A class is derived from a class that is itself derived - a chain. `Animal → Mammal → Dog`. The `Dog` has everything from both `Mammal` and `Animal`.
 
 ### 3. Hierarchical inheritance
 Several classes derive from the same base. `Shape → Circle`, `Shape → Rectangle`, `Shape → Triangle`. This is the typical shape of polymorphic designs.
@@ -942,7 +942,7 @@ int main()
 === Constructors and Destructors in Inheritance
 difficulty: medium
 ---
-When a derived object is created, it contains a complete base-class part inside it. Both the base and the derived constructors must therefore run — in a defined order — and so must both destructors. "What is the order of constructor and destructor calls?" is a very common interview question, often asked as an output-prediction problem.
+When a derived object is created, it contains a complete base-class part inside it. Both the base and the derived constructors must therefore run - in a defined order - and so must both destructors. "What is the order of constructor and destructor calls?" is a very common interview question, often asked as an output-prediction problem.
 
 ### The order
 - **Constructors run from base to derived:** the base part must be built first, because the derived constructor may use it.
@@ -1053,12 +1053,12 @@ Area: 12
 ```
 
 Notes:
-- If you do not call a base constructor explicitly, the base's **default constructor** is called. If the base has no default constructor, the code does not compile — you *must* use the initializer list.
+- If you do not call a base constructor explicitly, the base's **default constructor** is called. If the base has no default constructor, the code does not compile - you *must* use the initializer list.
 - You cannot initialize base-class members directly in the derived initializer list (`: name("x")` is an error); pass the value to the base constructor instead.
 - The derived constructor may take arguments that it only passes on, or that it shares with the base.
 - Arguments to a **virtual base class** are passed by the **most-derived** class.
 
-### Calling virtual functions in constructors — a trap
+### Calling virtual functions in constructors - a trap
 While the `Shape` constructor is running, the `Rectangle` part does not exist yet, so a virtual function call inside a base constructor (or destructor) calls the **base** version, not the override. Never rely on virtual dispatch during construction or destruction.
 
 ### Destructors and polymorphism
@@ -1105,7 +1105,7 @@ int main()
 }
 ```
 
-A `derived3` object physically contains two `base` sub-objects — one inside its `derived1` part and one inside its `derived2` part. Any reference to `i` is ambiguous, converting a `derived3*` to a `base*` is ambiguous, and in most designs having two copies is simply wrong (one `Person` should not have two names).
+A `derived3` object physically contains two `base` sub-objects - one inside its `derived1` part and one inside its `derived2` part. Any reference to `i` is ambiguous, converting a `derived3*` to a `base*` is ambiguous, and in most designs having two copies is simply wrong (one `Person` should not have two names).
 
 ### The solution: virtual base classes
 When the intermediate classes inherit with the keyword **`virtual`**, the compiler ensures that only **one shared copy** of the base exists in any object that inherits it through several paths:
@@ -1174,7 +1174,7 @@ public:
 };
 ```
 
-If `TA` did not call `Person(n)`, the compiler would try `Person`'s default constructor — and fail here because there is none.
+If `TA` did not call `Person(n)`, the compiler would try `Person`'s default constructor - and fail here because there is none.
 
 ### Facts to remember
 - `virtual` is placed on the **intermediate** classes (`derived1`, `derived2`), not on the final class. Where it is placed relative to `public` does not matter: `virtual public` = `public virtual`.
@@ -1249,7 +1249,7 @@ The **same statement**, `p->vfunc()`, does different things depending on what `p
 2. The derived class must override it with the **same signature** (name, parameters, constness). A different signature creates a new, unrelated function that **hides** the base version instead of overriding it.
 3. The call must be made through a **pointer or reference** to the base class. Calling through an object (`d1.vfunc()`) or a base *object* copied from a derived one uses static binding.
 
-Mark overrides with **`override`** (C++11): the compiler then reports an error if the function does not actually override anything — catching typos and signature mismatches. `final` prevents further overriding.
+Mark overrides with **`override`** (C++11): the compiler then reports an error if the function does not actually override anything - catching typos and signature mismatches. `final` prevents further overriding.
 
 ### Calling through a reference
 Polymorphism works just as well through references, which is the most common style for function parameters:
@@ -1260,7 +1260,7 @@ describe(d1);    // derived1's vfunc()
 describe(d2);    // derived2's vfunc()
 ```
 
-### The virtual attribute is inherited — and hierarchical
+### The virtual attribute is inherited - and hierarchical
 Once a function is virtual, it stays virtual in every class derived further down, whether or not they repeat the keyword. If a derived class does **not** override a virtual function, the **nearest version up the hierarchy** is used. In the book's example, if `derived2` inherits from `derived1` and does not override `vfunc()`, calling it on a `derived2` runs `derived1::vfunc()`.
 
 ### A practical example
@@ -1294,7 +1294,7 @@ int main()
 }
 ```
 
-The payroll loop never checks types. Adding a new `Contractor` class requires **no change** to the loop — this is the **open/closed principle** in action, and the real reason polymorphism matters.
+The payroll loop never checks types. Adding a new `Contractor` class requires **no change** to the loop - this is the **open/closed principle** in action, and the real reason polymorphism matters.
 
 **Key points:**
 - Compile-time polymorphism: overloading and templates. Run-time polymorphism: virtual functions.
@@ -1319,8 +1319,8 @@ It says: "every concrete derived class **must** provide this function". If a der
 
 ### Abstract classes
 A class with at least one pure virtual function is an **abstract class**:
-- You **cannot create objects** of an abstract class — the compiler refuses, because the object would have a function with no body.
-- You **can** declare **pointers and references** to it — that is the whole point, since they are used to access derived objects polymorphically.
+- You **cannot create objects** of an abstract class - the compiler refuses, because the object would have a function with no body.
+- You **can** declare **pointers and references** to it - that is the whole point, since they are used to access derived objects polymorphically.
 - It can still have data members, constructors, and ordinary (even non-virtual) functions.
 
 The book's `figure` example, slightly extended:
@@ -1409,7 +1409,7 @@ classDiagram
 Notice that `show()` is written once in the base class but works for every shape: it calls `area()` and `name()`, which dispatch to the right derived version. This is the **Template Method** pattern.
 
 ### Abstract classes as interfaces
-C++ has no `interface` keyword. A class containing **only pure virtual functions** (plus a virtual destructor) plays the same role as a Java interface — it defines a contract without any implementation:
+C++ has no `interface` keyword. A class containing **only pure virtual functions** (plus a virtual destructor) plays the same role as a Java interface - it defines a contract without any implementation:
 
 ```cpp
 class Printable {
@@ -1422,7 +1422,7 @@ public:
 A class can implement several such interfaces via multiple inheritance without any diamond problems, since interfaces hold no data.
 
 ### Can a pure virtual function have a body?
-Surprisingly, yes. You may define it outside the class; derived classes still must override it, but they can call the base version explicitly as `Base::func()` — useful for shared default work. A **pure virtual destructor** must always have a body, because derived destructors always call it:
+Surprisingly, yes. You may define it outside the class; derived classes still must override it, but they can call the base version explicitly as `Base::func()` - useful for shared default work. A **pure virtual destructor** must always have a body, because derived destructors always call it:
 
 ```cpp
 class Base { public: virtual ~Base() = 0; };
@@ -1446,10 +1446,10 @@ Base::~Base() {}   // required
 === Early vs Late Binding: How vtable and vptr Work
 difficulty: hard
 ---
-**Binding** means connecting a function call to the actual code that will run. C++ supports two kinds, and understanding how late binding is implemented — the **vtable** and **vptr** — is a favourite question for C++ roles.
+**Binding** means connecting a function call to the actual code that will run. C++ supports two kinds, and understanding how late binding is implemented - the **vtable** and **vptr** - is a favourite question for C++ roles.
 
 ### Early (static) binding
-With **early binding** the compiler decides at **compile time** which function to call. It applies to normal functions, overloaded functions, non-virtual member functions and templates. Because everything is known ahead of time, the call is a direct jump — the fastest kind of call, and the compiler can even inline it.
+With **early binding** the compiler decides at **compile time** which function to call. It applies to normal functions, overloaded functions, non-virtual member functions and templates. Because everything is known ahead of time, the call is a direct jump - the fastest kind of call, and the compiler can even inline it.
 
 ### Late (dynamic) binding
 With **late binding** the decision is postponed until **run time**. In C++ it happens when a **virtual function** is called through a **base-class pointer or reference**. The object's actual type is only known while the program runs, so the right function is looked up then. The book sums up the trade-off: late binding gives flexibility (a single interface handling many unforeseen types) at the cost of a slightly slower call.
@@ -1508,7 +1508,7 @@ Because each object's vptr points to its *own* class's table, the same machine c
 - **Constructors cannot be virtual:** the vptr is set *by* the constructor; before that, there is no table to look in.
 - **During construction and destruction** the vptr points to the vtable of the class currently being constructed or destroyed. That is why a virtual call inside a base constructor runs the base version.
 - **Calling a virtual function on an object (not a pointer/reference)**, or with explicit qualification like `a->Animal::speak()`, uses early binding.
-- **Static functions and friends** cannot be virtual — there is no object, hence no vptr.
+- **Static functions and friends** cannot be virtual - there is no object, hence no vptr.
 
 ### Early vs late binding summary
 
@@ -1532,7 +1532,7 @@ difficulty: medium
 "Why should a base class destructor be virtual?" is one of the most frequently asked C++ OOP questions. The answer comes straight from how virtual functions and `delete` interact.
 
 ### The problem
-When you `delete` an object through a **pointer to its base class**, C++ needs to know which destructor to run. If the base destructor is **not virtual**, the call is bound **statically**, using the pointer's type — so only the **base destructor** runs. The derived class's destructor never executes, and any resources it owns are **leaked**. Formally the behaviour is **undefined**.
+When you `delete` an object through a **pointer to its base class**, C++ needs to know which destructor to run. If the base destructor is **not virtual**, the call is bound **statically**, using the pointer's type - so only the **base destructor** runs. The derived class's destructor never executes, and any resources it owns are **leaked**. Formally the behaviour is **undefined**.
 
 ```cpp
 #include <iostream>
@@ -1593,19 +1593,19 @@ flowchart LR
 ```
 
 ### The rule
-> **If a class has any virtual function — i.e. it is meant to be used polymorphically — give it a virtual destructor.**
+> **If a class has any virtual function - i.e. it is meant to be used polymorphically - give it a virtual destructor.**
 
 Once the base destructor is virtual, every derived destructor is automatically virtual too, even without the keyword. In modern C++ you can write `virtual ~Base() = default;`.
 
 ### When not to make it virtual
-A virtual destructor adds a vtable and a vptr (if the class did not already have virtual functions). For a class that is **not designed to be a base class** — a simple value type like `Point` or `Date` — this is unnecessary overhead. Such classes can be marked `final` to prevent derivation. Another accepted alternative is a **protected non-virtual destructor**, which makes `delete` through a base pointer a compile error rather than a silent bug.
+A virtual destructor adds a vtable and a vptr (if the class did not already have virtual functions). For a class that is **not designed to be a base class** - a simple value type like `Point` or `Date` - this is unnecessary overhead. Such classes can be marked `final` to prevent derivation. Another accepted alternative is a **protected non-virtual destructor**, which makes `delete` through a base pointer a compile error rather than a silent bug.
 
 Standard library containers such as `std::vector` and `std::string` do **not** have virtual destructors, so you should not inherit from them publicly and delete through a base pointer.
 
 ### Related questions
 - *Can a constructor be virtual?* No. Virtual dispatch needs the vptr, which the constructor itself sets up. To "virtually construct" objects, use a virtual `clone()` function or a factory.
-- *Can a destructor be pure virtual?* Yes — `virtual ~Base() = 0;` makes a class abstract when it has no other natural pure virtual function. It **must still have a definition** (`Base::~Base() {}`), because every derived destructor calls it.
-- *Does `unique_ptr<Base>` fix the problem?* No — `unique_ptr<Base>` calls `delete` on a `Base*`, so the base still needs a virtual destructor. (`shared_ptr` created with `make_shared<Derived>` happens to remember the correct deleter, but you should not rely on it.)
+- *Can a destructor be pure virtual?* Yes - `virtual ~Base() = 0;` makes a class abstract when it has no other natural pure virtual function. It **must still have a definition** (`Base::~Base() {}`), because every derived destructor calls it.
+- *Does `unique_ptr<Base>` fix the problem?* No - `unique_ptr<Base>` calls `delete` on a `Base*`, so the base still needs a virtual destructor. (`shared_ptr` created with `make_shared<Derived>` happens to remember the correct deleter, but you should not rely on it.)
 
 **Key points:**
 - Deleting a derived object through a base pointer with a non-virtual destructor is undefined behaviour and typically leaks the derived part.
@@ -1619,10 +1619,10 @@ difficulty: medium
 Overloading and overriding sound similar and both involve functions with the same name, which is exactly why interviewers ask you to compare them. A third related concept, **name hiding**, explains a lot of confusing compiler errors.
 
 ### Overloading
-**Overloading** means several functions with the **same name** but **different parameter lists** in the **same scope**. The compiler chooses one at **compile time** from the argument types — compile-time (static) polymorphism. No inheritance or `virtual` is involved.
+**Overloading** means several functions with the **same name** but **different parameter lists** in the **same scope**. The compiler chooses one at **compile time** from the argument types - compile-time (static) polymorphism. No inheritance or `virtual` is involved.
 
 ### Overriding
-**Overriding** means a **derived class** provides its own implementation of a **virtual** function from its base class, with the **same signature**. The version is chosen at **run time** from the actual object type when called through a base pointer or reference — run-time (dynamic) polymorphism.
+**Overriding** means a **derived class** provides its own implementation of a **virtual** function from its base class, with the **same signature**. The version is chosen at **run time** from the actual object type when called through a base pointer or reference - run-time (dynamic) polymorphism.
 
 ```cpp
 #include <iostream>
@@ -1674,10 +1674,10 @@ int main()
 | Applies to constructors | Yes | No |
 | Static functions | Can be overloaded | Cannot be overridden |
 
-**Covariant return types:** an override may return a pointer or reference to a *derived* class where the base version returns one to the *base* class — for example `Base* clone()` overridden as `Derived* clone()`.
+**Covariant return types:** an override may return a pointer or reference to a *derived* class where the base version returns one to the *base* class - for example `Base* clone()` overridden as `Derived* clone()`.
 
-### Name hiding — the trap between the two
-If a derived class declares a function with the **same name** as a base-class function but a **different signature**, it does **not** overload the base function — it **hides every base function with that name**:
+### Name hiding - the trap between the two
+If a derived class declares a function with the **same name** as a base-class function but a **different signature**, it does **not** overload the base function - it **hides every base function with that name**:
 
 ```cpp
 #include <iostream>
@@ -1705,7 +1705,7 @@ int main()
 }
 ```
 
-Name lookup stops at the first scope where it finds the name (`Derived`), and only then does overload resolution happen — among `Derived`'s functions only. Fix it by bringing the base overloads into the derived scope:
+Name lookup stops at the first scope where it finds the name (`Derived`), and only then does overload resolution happen - among `Derived`'s functions only. Fix it by bringing the base overloads into the derived scope:
 
 ```cpp
 class Derived : public Base {
@@ -1715,7 +1715,7 @@ public:
 };
 ```
 
-The same mistake with a virtual function — slightly wrong signature, e.g. missing `const` — silently creates a new function instead of an override. Writing **`override`** turns that silent bug into a compile error.
+The same mistake with a virtual function - slightly wrong signature, e.g. missing `const` - silently creates a new function instead of an override. Writing **`override`** turns that silent bug into a compile error.
 
 ### Redefining a non-virtual function
 If a derived class redefines a **non-virtual** base function with the same signature, it also hides it; calls through a base pointer still run the base version (static binding). This is legal but confusing and is generally considered bad design.
@@ -1729,7 +1729,7 @@ If a derived class redefines a **non-virtual** base function with the same signa
 === Pointers to Derived Types and Object Slicing
 difficulty: hard
 ---
-C++ allows a **base-class pointer** (or reference) to point to an object of any class derived from that base. This one rule is what makes run-time polymorphism possible — and misusing it, by copying derived objects into base **objects**, causes **object slicing**.
+C++ allows a **base-class pointer** (or reference) to point to an object of any class derived from that base. This one rule is what makes run-time polymorphism possible - and misusing it, by copying derived objects into base **objects**, causes **object slicing**.
 
 ### Base pointers to derived objects
 ```cpp
@@ -1771,12 +1771,12 @@ int main()
 ```
 
 **Rules, as the book explains them:**
-- A base pointer can point to a derived object (**upcasting**, implicit and always safe with public inheritance). The reverse — a derived pointer to a base object — is not allowed without a cast.
+- A base pointer can point to a derived object (**upcasting**, implicit and always safe with public inheritance). The reverse - a derived pointer to a base object - is not allowed without a cast.
 - Through a base pointer you can access **only the members defined in the base class**. Derived-only members (`setJ`) need a cast to a derived pointer (**downcasting**). Prefer `dynamic_cast`, which checks at run time and returns `nullptr` if the object is not really a `Derived`.
-- **Pointer arithmetic** uses the pointer's base type. Incrementing a `Base*` that walks an array of `Derived` objects advances by `sizeof(Base)`, landing in the middle of an object — **never** do pointer arithmetic on base pointers to arrays of derived objects.
+- **Pointer arithmetic** uses the pointer's base type. Incrementing a `Base*` that walks an array of `Derived` objects advances by `sizeof(Base)`, landing in the middle of an object - **never** do pointer arithmetic on base pointers to arrays of derived objects.
 
 ### Object slicing
-Slicing happens when a derived object is **copied by value** into a base-class **object** (not a pointer or reference). Only the base part is copied; the derived part is "sliced off", and the copy is a genuine `Base` — its vptr points to `Base`'s vtable, so virtual calls no longer reach the derived overrides.
+Slicing happens when a derived object is **copied by value** into a base-class **object** (not a pointer or reference). Only the base part is copied; the derived part is "sliced off", and the copy is a genuine `Base` - its vptr points to `Base`'s vtable, so virtual calls no longer reach the derived overrides.
 
 ```cpp
 #include <iostream>
@@ -1833,7 +1833,7 @@ flowchart LR
 
 ### Where slicing sneaks in
 - Passing a derived object to a function that takes the base **by value**.
-- Storing derived objects in a container of base objects: `vector<Animal> zoo; zoo.push_back(Dog(...));` — every element is a plain `Animal`.
+- Storing derived objects in a container of base objects: `vector<Animal> zoo; zoo.push_back(Dog(...));` - every element is a plain `Animal`.
 - Catching exceptions by value: `catch (exception e)` slices a `runtime_error` (always catch by reference).
 - Assigning: `Animal a = d;` or `a = d;`.
 
@@ -1851,7 +1851,7 @@ flowchart LR
 === RAII and Smart Pointers
 difficulty: hard
 ---
-**RAII — Resource Acquisition Is Initialization** — is the single most important idiom in C++, and it ties together constructors, destructors and exceptions. The idea: **tie the lifetime of a resource to the lifetime of an object**. The constructor acquires the resource (memory, a file, a lock, a network connection) and the destructor releases it. Because C++ guarantees that destructors of local objects run when they go out of scope — on normal return, on `break`, *and* during exception stack unwinding — the resource is always released and can never leak.
+**RAII - Resource Acquisition Is Initialization** - is the single most important idiom in C++, and it ties together constructors, destructors and exceptions. The idea: **tie the lifetime of a resource to the lifetime of an object**. The constructor acquires the resource (memory, a file, a lock, a network connection) and the destructor releases it. Because C++ guarantees that destructors of local objects run when they go out of scope - on normal return, on `break`, *and* during exception stack unwinding - the resource is always released and can never leak.
 
 ### The problem RAII solves
 ```cpp
@@ -1865,7 +1865,7 @@ void process()
 }
 ```
 
-Every early `return` and every possible exception needs its own cleanup code — easy to get wrong.
+Every early `return` and every possible exception needs its own cleanup code - easy to get wrong.
 
 ### An RAII class
 ```cpp
@@ -1916,7 +1916,7 @@ The file is closed during stack unwinding, **before** the handler runs. The stan
 ### Smart pointers
 A **smart pointer** is an RAII class that owns a dynamically allocated object and deletes it automatically. They live in `<memory>` and replace almost every raw `new`/`delete` in modern C++.
 
-**`unique_ptr` — exclusive ownership**
+**`unique_ptr` - exclusive ownership**
 ```cpp
 #include <iostream>
 #include <memory>
@@ -1965,10 +1965,10 @@ Node 1 destroyed
 
 **Reference cycles:** if two objects hold `shared_ptr`s to each other (e.g. parent ↔ child), their counts never reach zero and both leak. Make one direction a `weak_ptr`.
 
-**Prefer `make_unique` / `make_shared`** over `new`: they are exception-safe, and `make_shared` allocates the object and its control block in one allocation. (The book predates these — it shows the older `auto_ptr`, which was deprecated and later removed from C++ because its "copy" silently transferred ownership.)
+**Prefer `make_unique` / `make_shared`** over `new`: they are exception-safe, and `make_shared` allocates the object and its control block in one allocation. (The book predates these - it shows the older `auto_ptr`, which was deprecated and later removed from C++ because its "copy" silently transferred ownership.)
 
 ### RAII and the Rule of Zero
-If every resource is held by an RAII member (`vector`, `string`, `unique_ptr`), your class needs **no** user-written destructor, copy constructor or assignment operator — the compiler-generated ones do the right thing. That is the **Rule of Zero**, the modern alternative to hand-writing the Rule of Three/Five.
+If every resource is held by an RAII member (`vector`, `string`, `unique_ptr`), your class needs **no** user-written destructor, copy constructor or assignment operator - the compiler-generated ones do the right thing. That is the **Rule of Zero**, the modern alternative to hand-writing the Rule of Three/Five.
 
 **Key points:**
 - RAII: acquire in the constructor, release in the destructor; scope exit guarantees cleanup, even with exceptions.

@@ -5,7 +5,7 @@
 :root {
   color-scheme: dark;
 
-  /* "Circuit Board" palette — a dark FR4-green base with copper,
+  /* "Circuit Board" palette - a dark FR4-green base with copper,
      gold, and flux-orange accents, standing in for traces, plated
      contacts, and solder. RGB triples (no commas) so Tailwind's
      rgb(var(--x) / <alpha-value>) pattern can add opacity.
@@ -13,7 +13,7 @@
      This bare :root block is only a no-JS/pre-hydration fallback now.
      next-themes (components/ThemeProvider.tsx) writes an explicit
      `.light` or `.dark` class to <html> on every page, site-wide, via
-     a blocking script that runs before paint — so in practice every
+     a blocking script that runs before paint - so in practice every
      visitor gets one of the two classed palettes below, not this one.
      Default theme is light (see ThemeProvider's `defaultTheme`); this
      :root copy matches `.dark` simply because that was the app's one
@@ -32,14 +32,14 @@
   --success-2: 245 212 136;  /* #F5D488 gold, lighter */
   --warn: 255 107 74;        /* #FF6B4A flux orange-red */
   --warn-2: 255 148 120;     /* #FF9478 flux, lighter */
-  --review: 168 140 255;     /* #A88CFF violet — "marked for review", the
+  --review: 168 140 255;     /* #A88CFF violet - "marked for review", the
                                  one semantic color outside the PCB copper/
                                  gold/flux family (added for the proctored
                                  test palette's 6th state) */
-  --review-2: 124 92 220;    /* #7C5CDC deeper indigo-violet — "answered
+  --review-2: 124 92 220;    /* #7C5CDC deeper indigo-violet - "answered
                                  and marked for review", the 6th palette state */
 
-  /* Leaderboard medal colors (ProctoredLeaderboardWidget) — a fixed,
+  /* Leaderboard medal colors (ProctoredLeaderboardWidget) - a fixed,
      universal gold/silver/bronze association, not one of the semantic
      success/warn/review states above, so it gets its own tokens rather
      than reusing --success (which is gold-ish here purely by
@@ -48,20 +48,20 @@
   --silver: 199 203 209; /* #C7CBD1 */
   --bronze: 224 138 79;  /* #E08A4F */
 
-  /* Proctored test-taking palette (SectionQuestionPalette) — kept
+  /* Proctored test-taking palette (SectionQuestionPalette) - kept
      separate from --success/--warn/--review above because those are
      reused for unrelated meanings across 40+ other files; repainting
      them would repaint buttons and badges site-wide that have nothing
      to do with this screen. not-visited intentionally keeps using the
      existing --line/--surface-2 tokens (the current brown-ish neutral). */
-  --pq-attempted: 34 197 94;      /* #22C55E dark-ish green — "answered" */
-  --pq-not-attempted: 239 68 68;  /* #EF4444 red — "not answered" */
-  --pq-marked: 96 165 250;        /* #60A5FA blue — "marked for review" */
-  --pq-marked-2: 59 130 246;      /* #3B82F6 deeper blue — "answered and marked" */
+  --pq-attempted: 34 197 94;      /* #22C55E dark-ish green - "answered" */
+  --pq-not-attempted: 239 68 68;  /* #EF4444 red - "not answered" */
+  --pq-marked: 96 165 250;        /* #60A5FA blue - "marked for review" */
+  --pq-marked-2: 59 130 246;      /* #3B82F6 deeper blue - "answered and marked" */
 }
 
-/* Dark palette, applied by next-themes as a class on <html> — site-wide,
-   on every page — whenever the visitor's stored/chosen theme is dark. */
+/* Dark palette, applied by next-themes as a class on <html> - site-wide,
+   on every page - whenever the visitor's stored/chosen theme is dark. */
 .dark {
   color-scheme: dark;
   --bg: 10 18 13;
@@ -88,7 +88,7 @@
   --pq-marked-2: 59 130 246;
 }
 
-/* Light palette — same "circuit board" family, same token names,
+/* Light palette - same "circuit board" family, same token names,
    re-tuned for contrast on a warm paper background instead of PCB
    black. Applied by next-themes as a class on <html>, site-wide, and
    is the default theme for every visitor (see ThemeProvider). */
@@ -99,7 +99,7 @@
   --surface-2: 241 236 227;  /* #F1ECE3 */
   --fg: 26 20 16;            /* #1A1410 warm ink */
   --fg-muted: 96 89 79;      /* #60594F */
-  --fg-subtle: 120 113 101;  /* #786F65 — darkened from an earlier pass;
+  --fg-subtle: 120 113 101;  /* #786F65 - darkened from an earlier pass;
                                  the original (#8A8276) only hit ~3.55:1
                                  against --bg, below WCAG AA for text */
   --line: 226 217 202;       /* #E2D9CA */
@@ -131,7 +131,7 @@ body {
 /* Faint copper circuit traces in the empty side margins on wide
    screens. Every layout centres its content in a max-w-6xl (1152px)
    column, so the mask keeps a clear 1200px band in the middle and
-   fades the pattern in beyond it — on screens narrower than ~1300px
+   fades the pattern in beyond it - on screens narrower than ~1300px
    nothing shows at all. Fixed, behind all page content (z-index -1
    still paints above the body background, which propagates to the
    canvas) and click-through, so it never scrolls or gets in the way. */
@@ -163,7 +163,7 @@ body::before {
 /* Pages whose content is much narrower than max-w-6xl (auth cards,
    profile) would otherwise leave a wide blank band around it. Marking
    any element with data-circuit pulls the traces in closer. Tablet and
-   up only — on phones the content already fills the screen. */
+   up only - on phones the content already fills the screen. */
 @media (min-width: 768px) {
   body:has([data-circuit="narrow"])::before {
     --circuit-band: 260px; /* max-w-sm card (384px) + breathing room */
@@ -199,7 +199,7 @@ body::before {
 }
 
 /* @layer components (not plain CSS) so these compile in at
-   @tailwind components' position, BEFORE @tailwind utilities — a
+   @tailwind components' position, BEFORE @tailwind utilities - a
    one-off utility like `pl-8` on an `.input` (icon-in-input pattern,
    used in several places) needs to win the cascade over `.input`'s
    own `px-3.5`, which only happens if `.input` is registered as a

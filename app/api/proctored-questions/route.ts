@@ -16,7 +16,7 @@ const DEFAULT_MIN_WORD_COUNT = 150;
 //         legacy/unassigned questions regardless of subject/set filters.
 // POST   /api/proctored-questions { prompt, options, correct_option, subject_id, set_ids?, explanation?, difficulty? }
 //         -> teacher/admin only. subject_id is required for new questions;
-//         set_ids is optional — a question can belong to any number of
+//         set_ids is optional - a question can belong to any number of
 //         Sets (or none), independent of its subject.
 // PATCH  /api/proctored-questions { id, ...fields } -> teacher/admin only.
 //         subject_id: null explicitly un-assigns and flags needs_categorization.
@@ -200,7 +200,7 @@ async function handlePatch(req: Request) {
   if (!id) return NextResponse.json({ error: "id is required." }, { status: 400 });
 
   // A question's type is always resent by the editing UI (it always
-  // loads the full question, including its type, before saving) — so
+  // loads the full question, including its type, before saving) - so
   // when it's present, this always rewrites BOTH type-specific field
   // groups together (the other type's fields going to null), which is
   // the only way to keep proctored_questions_type_shape satisfied if a
@@ -213,7 +213,7 @@ async function handlePatch(req: Request) {
     const marksError = validateMaxMarks(max_marks);
     if (marksError) return NextResponse.json({ error: marksError }, { status: 400 });
   } else if (options !== undefined || correct_option !== undefined) {
-    // No type given (an older client) but MCQ fields were — keep the
+    // No type given (an older client) but MCQ fields were - keep the
     // pre-theory validation behavior for that case.
     const optionsError = validateOptions(options, correct_option);
     if (optionsError) return NextResponse.json({ error: optionsError }, { status: 400 });
@@ -230,9 +230,9 @@ async function handlePatch(req: Request) {
         : type === "theory"
           ? { options: null, correct_option: null, min_word_count: Number(min_word_count) || DEFAULT_MIN_WORD_COUNT, max_marks: Number(max_marks) }
           : {
-              ...(options ? { options: (options as string[]).map((o) => o.trim()) } : {}),
-              ...(correct_option !== undefined ? { correct_option: Number(correct_option) } : {}),
-            }),
+            ...(options ? { options: (options as string[]).map((o) => o.trim()) } : {}),
+            ...(correct_option !== undefined ? { correct_option: Number(correct_option) } : {}),
+          }),
       ...(explanation !== undefined ? { explanation: explanation?.trim() || null } : {}),
       ...(difficulty ? { difficulty } : {}),
       ...(image_url !== undefined ? { image_url: image_url || null } : {}),

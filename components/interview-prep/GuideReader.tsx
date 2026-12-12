@@ -44,9 +44,8 @@ function TopicNav({
           href={`/student/interview-prep/guides/${guideSlug}/${t.slug}`}
           onClick={onNavigate}
           aria-current={i === currentIndex ? "page" : undefined}
-          className={`flex gap-2 rounded-lg px-3 py-2 text-xs transition-colors ${
-            i === currentIndex ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg"
-          }`}
+          className={`flex gap-2 rounded-lg px-3 py-2 text-xs transition-colors ${i === currentIndex ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg"
+            }`}
         >
           <span className="w-5 shrink-0 text-right text-fg-subtle">{i + 1}.</span>
           <span className="line-clamp-2">{t.title}</span>
@@ -82,11 +81,11 @@ export default function GuideReader({
   const Icon = getInterviewIcon(guide.icon);
 
   // Per-viewer convenience only: lets the guide overview offer
-  // "Continue reading". Storage can be unavailable — never required.
+  // "Continue reading". Storage can be unavailable - never required.
   useEffect(() => {
     try {
       localStorage.setItem(lastTopicKey(guide.slug), topic.slug);
-    } catch {}
+    } catch { }
   }, [guide.slug, topic.slug]);
 
   // ← / → turn pages, unless the reader is typing somewhere.
@@ -141,7 +140,7 @@ export default function GuideReader({
         </div>
       </div>
 
-      {/* Mobile: the topic list lives in a drawer — no room for two columns. */}
+      {/* Mobile: the topic list lives in a drawer - no room for two columns. */}
       <button
         type="button"
         onClick={() => setDrawerOpen(true)}
@@ -212,11 +211,10 @@ export default function GuideReader({
                   href={hrefFor(p - 1)}
                   aria-current={p === currentIndex + 1 ? "page" : undefined}
                   title={topics[p - 1].title}
-                  className={`flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-sm transition-colors ${
-                    p === currentIndex + 1
+                  className={`flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-sm transition-colors ${p === currentIndex + 1
                       ? "border-accent bg-accent text-ink-fixed"
                       : "border-line/70 text-fg-muted hover:border-accent/60 hover:text-fg"
-                  }`}
+                    }`}
                 >
                   {p}
                 </Link>

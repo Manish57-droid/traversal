@@ -1,5 +1,5 @@
 -- ============================================================
--- 0023_interview_prep_welcome_tip — 2026-09-22
+-- 0023_interview_prep_welcome_tip - 2026-09-22
 -- A one-time, dismissible banner nudging a NEW student toward
 -- Interview Preparation for quick topic revision (see
 -- components/WelcomeInterviewPrepTip.tsx, shown site-wide via
@@ -9,7 +9,7 @@
 --      exists at migration time to "already seen" (so nothing changes
 --      for current students on their next login).
 --   2. ALTER COLUMN ... set default false changes the column's
---      go-forward default — handle_new_user's insert (schema.sql)
+--      go-forward default - handle_new_user's insert (schema.sql)
 --      never lists this column explicitly, so every new signup after
 --      this migration picks up the new default and starts unseen.
 -- ============================================================

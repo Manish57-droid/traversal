@@ -6,7 +6,7 @@ import { getClassAuthorization, isAuthorized } from "@/lib/classAccess";
 // GET  /api/aptitude/tests?classId=xxx -> list Aptitude Test Mode
 //       tests assigned to a class, with a question_count. Teacher/
 //       admin only, and only if authorized on that specific class.
-//       Unlike Proctored Tests, a test has no class_id of its own —
+//       Unlike Proctored Tests, a test has no class_id of its own -
 //       "assigned to this class" means an aptitude_assignments row
 //       links the two, mirroring the DSA question_set/assignment model.
 // POST /api/aptitude/tests { class_id, name, description?, category?,

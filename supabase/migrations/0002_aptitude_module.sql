@@ -1,5 +1,5 @@
 -- ============================================================
--- 0002_aptitude_module — 2026-09-09 (retroactively split out)
+-- 0002_aptitude_module - 2026-09-09 (retroactively split out)
 -- Practice mode (untimed, topic-wise) and test mode (timed, teacher-
 -- assigned, scored) for aptitude MCQs. See project.md §5 for the
 -- module overview; test-taking (attempts/scoring) was designed here
@@ -11,7 +11,7 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 
 -- Reuses the existing question_difficulty enum (easy/medium/hard/unknown)
--- from 0001_initial_schema.sql's DSA module — no need for a second
+-- from 0001_initial_schema.sql's DSA module - no need for a second
 -- difficulty type.
 
 do $$ begin
@@ -19,7 +19,7 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 
 -- One MCQ. `options` is a JSON array of plain strings; `correct_option`
--- is the 0-based index into that array — kept simple (no separate
+-- is the 0-based index into that array - kept simple (no separate
 -- options table) since options never need independent history/reuse.
 create table if not exists aptitude_questions (
   id uuid primary key default gen_random_uuid(),
@@ -40,7 +40,7 @@ create table if not exists aptitude_questions (
 create index if not exists idx_aptitude_questions_category on aptitude_questions(category);
 create index if not exists idx_aptitude_questions_topic on aptitude_questions(topic);
 
--- One row per (student, question) — mirrors the DSA `progress` table's
+-- One row per (student, question) - mirrors the DSA `progress` table's
 -- shape, but tracks MCQ correctness instead of a manual status pill.
 -- Written by the app itself on every practice submission (not
 -- user-toggled), so `attempts_count` reflects real attempts.
@@ -95,7 +95,7 @@ create table if not exists aptitude_assignments (
   created_at timestamptz not null default now()
 );
 
--- One row per (student, test) — a student submits once, enforced by
+-- One row per (student, test) - a student submits once, enforced by
 -- the unique constraint plus an app-level check on `status`.
 create table if not exists aptitude_test_attempts (
   id uuid primary key default gen_random_uuid(),
@@ -121,4 +121,4 @@ alter table aptitude_tests enable row level security;
 alter table aptitude_test_questions enable row level security;
 alter table aptitude_assignments enable row level security;
 alter table aptitude_test_attempts enable row level security;
--- No policies — service-role only, same posture as 0001.
+-- No policies - service-role only, same posture as 0001.

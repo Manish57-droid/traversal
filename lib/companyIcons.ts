@@ -23,7 +23,7 @@ import {
 import type { IconType } from "react-icons";
 
 // Confirmed against the installed react-icons/si package directly
-// rather than guessed — brand icons come and go from Simple Icons, so
+// rather than guessed - brand icons come and go from Simple Icons, so
 // any company not listed here (including ones a teacher adds, like
 // Adobe/Amazon/Microsoft which Simple Icons doesn't currently carry)
 // falls back to a colored initial instead of a broken import.
@@ -53,7 +53,7 @@ const KNOWN_ICONS: Record<string, { icon: IconType; color: string }> = {
 };
 
 // A handful of visually-distinct, on-theme colors for the fallback
-// badge — picked deterministically from the name so the same company
+// badge - picked deterministically from the name so the same company
 // always lands on the same color across reloads/sessions.
 const FALLBACK_COLORS = [
   "#B05C2A",

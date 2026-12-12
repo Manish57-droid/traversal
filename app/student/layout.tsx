@@ -23,7 +23,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
         {children}
       </main>
       <StudentFooter />
-      {/* Site-wide, not just the dashboard — "guide through the
+      {/* Site-wide, not just the dashboard - "guide through the
           website" means every student page, not one of them. */}
       <StudentGuide />
     </div>

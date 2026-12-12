@@ -5,7 +5,7 @@ import { finalizeAttempt } from "@/lib/proctoredScoring";
 
 // POST /api/proctored-tests/[id]/attempts/[attemptId]/submit
 // The only place an attempt's score is ever computed. Deliberately
-// takes no body — whether this is a normal manual submit, a timeout,
+// takes no body - whether this is a normal manual submit, a timeout,
 // or a violation-triggered auto-submit is derived entirely from the
 // attempt's own server-known state (violation_count vs the test's
 // threshold, elapsed time vs its limit) inside finalizeAttempt, never

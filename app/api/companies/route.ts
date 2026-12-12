@@ -7,7 +7,7 @@ import type { CompanyWithCount } from "@/types";
 
 // GET    /api/companies -> every company with a live question count.
 //         Any signed-in role can read; only teacher/admin can write.
-//         Shared bank, not class-scoped — same spirit as dsa_topics.
+//         Shared bank, not class-scoped - same spirit as dsa_topics.
 // POST   /api/companies { name } -> teacher/admin only.
 // PATCH  /api/companies { id, name } -> teacher/admin only.
 // DELETE /api/companies { id } -> teacher/admin only. Its questions

@@ -9,7 +9,7 @@ A **synonym** is a word with the same, or nearly the same, meaning as another wo
 3. **Check the part of speech.** The answer must be the same type of word: a noun for a noun, an adjective for an adjective.
 4. **Use it in a sentence.** Put each option in place of the word in a simple sentence. The one that keeps the meaning is the answer.
 
-### Shortcut 1 — Roots, prefixes and suffixes
+### Shortcut 1 - Roots, prefixes and suffixes
 
 Most hard words are built from parts you can learn once and reuse.
 
@@ -32,7 +32,7 @@ Most hard words are built from parts you can learn once and reuse.
 → great-spirited → generous, forgiving
 ```
 
-### Shortcut 2 — Positive or negative?
+### Shortcut 2 - Positive or negative?
 
 Even if you don't know a word, you can often tell whether it sounds positive or negative. Remove the options with the wrong "feel". For example, *Pernicious* sounds negative, so a positive option like "helpful" can be ruled out.
 
@@ -70,7 +70,7 @@ An **antonym** is a word with the **opposite** meaning. Antonym questions test t
 3. **Match the strength.** If the word is strong (*furious*), choose a strongly opposite word (*calm*) rather than a weak one.
 4. **Match the part of speech.** The antonym of an adjective must be an adjective.
 
-### Shortcut 1 — Prefixes that make opposites
+### Shortcut 1 - Prefixes that make opposites
 
 | Prefix | Example |
 |---|---|
@@ -83,7 +83,7 @@ An **antonym** is a word with the **opposite** meaning. Antonym questions test t
 
 > **Careful:** not every "in-" word is a negative. *Inflammable* means the same as *flammable* (easily set on fire).
 
-### Shortcut 2 — Elimination
+### Shortcut 2 - Elimination
 
 If three options are near-synonyms of each other (or of the given word), the odd one out is usually the answer.
 
@@ -115,7 +115,7 @@ The odd one out → Scarce
 ---
 One-word substitution asks you to replace a phrase or description with a **single word**. For example, "a person who can speak many languages" is a **polyglot**. These words are mostly built from Greek and Latin roots, so learning a few roots unlocks many answers.
 
-### Shortcut 1 — Learn the roots
+### Shortcut 1 - Learn the roots
 
 | Root | Meaning | Words |
 |---|---|---|
@@ -128,7 +128,7 @@ One-word substitution asks you to replace a phrase or description with a **singl
 | mono- | one | monogamy, monologue, monotheism |
 | -archy | government | monarchy (a king), anarchy (no government), oligarchy (a few) |
 
-### Shortcut 2 — Ages
+### Shortcut 2 - Ages
 
 | Age | Word |
 |---|---|
@@ -142,7 +142,7 @@ One-word substitution asks you to replace a phrase or description with a **singl
 "A person aged between 80 and 90" → octo = eight → Octogenarian
 ```
 
-### Shortcut 3 — Pairs that are easy to confuse
+### Shortcut 3 - Pairs that are easy to confuse
 
 | Word | Meaning |
 |---|---|
@@ -183,7 +183,7 @@ One-word substitution asks you to replace a phrase or description with a **singl
 ---
 Fill in the blanks questions test **grammar** (verb forms, articles, prepositions) and **vocabulary** (choosing the word that fits the meaning). Read the **whole sentence** first. The clue is often after the blank.
 
-### Grammar rule 1 — Subject–verb agreement
+### Grammar rule 1 - Subject–verb agreement
 
 A singular subject takes a singular verb; a plural subject takes a plural verb.
 
@@ -193,7 +193,7 @@ A singular subject takes a singular verb; a plural subject takes a plural verb.
 - **Collective nouns** (committee, team, jury) are singular when they act as one unit: *The committee **is** yet to announce.*
 - **"The number of"** takes a singular verb; **"a number of"** takes a plural verb.
 
-### Grammar rule 2 — Tenses
+### Grammar rule 2 - Tenses
 
 | Signal | Tense | Example |
 |---|---|---|
@@ -203,7 +203,7 @@ A singular subject takes a singular verb; a plural subject takes a plural verb.
 | by the time + past | Past perfect | By the time we arrived, the film **had started**. |
 | while / when (ongoing past action) | Past continuous | They **were playing** when it rained. |
 
-### Grammar rule 3 — Fixed structures
+### Grammar rule 3 - Fixed structures
 
 | Structure | Rule | Example |
 |---|---|---|
@@ -214,7 +214,7 @@ A singular subject takes a singular verb; a plural subject takes a plural verb.
 | If I were you | "were" for all subjects | If he **were** rich... |
 | Lest | should + verb | Work hard **lest** you **should** fail. |
 
-### Grammar rule 4 — Articles
+### Grammar rule 4 - Articles
 
 - **a** before a consonant **sound**: a university, a one-way street.
 - **an** before a vowel **sound**: an hour, an honest man, an MBA.
@@ -222,7 +222,7 @@ A singular subject takes a singular verb; a plural subject takes a plural verb.
 
 > Go by the **sound**, not the letter: "an **h**onest" (silent h) but "a **u**nion" (sounds like "you").
 
-### Grammar rule 5 — Prepositions
+### Grammar rule 5 - Prepositions
 
 Some words always take a particular preposition. Learn them as pairs:
 
@@ -234,7 +234,7 @@ Some words always take a particular preposition. Learn them as pairs:
 | agree **with** a person | agree **to** a proposal |
 | superior / inferior **to** | married **to** |
 
-### Vocabulary blanks — strategy
+### Vocabulary blanks - strategy
 1. Find the **clue words** in the sentence: *although, but, however* signal a **contrast**; *and, also, moreover* signal **similarity**; *because, so* signal **cause and effect**.
 2. Predict the tone (positive or negative) of the missing word.
 3. Try each option in the sentence. Read it aloud in your head.
@@ -249,7 +249,7 @@ So the blank is something negative: tired / discouraged
 ---
 Sentence correction asks you to spot the grammatically correct sentence, or fix the incorrect part. Most errors come from a **short list of rules**, so check them one by one.
 
-### Checklist — go through it in order
+### Checklist - go through it in order
 
 **1. Subject–verb agreement**
 - *She **doesn't** like* (not "don't").
@@ -283,10 +283,10 @@ Sentence correction asks you to spot the grammatically correct sentence, or fix 
 **8. Reported speech**
 - *He asked **why I was** late* (not "asked that why", and no question word order).
 
-**9. Redundancy** — words that repeat the meaning
+**9. Redundancy** - words that repeat the meaning
 - *return back*, *repeat again*, *revert back*, *the reason is because*. Remove the extra word.
 
-**10. Articles and prepositions** — see the rules under Fill in the Blanks.
+**10. Articles and prepositions** - see the rules under Fill in the Blanks.
 
 ### Common errors at a glance
 
@@ -301,7 +301,7 @@ Sentence correction asks you to spot the grammatically correct sentence, or fix 
 | I have seen him yesterday. | I saw him yesterday. |
 | He is more taller than me. | He is taller than me. |
 
-### Shortcut — Compare the options
+### Shortcut - Compare the options
 The options usually differ in just one or two places. **Look only at the differences** and apply the relevant rule. There's no need to reread every sentence in full.
 
 === Reading Comprehension
@@ -328,7 +328,7 @@ Reading comprehension (RC) gives you a passage and asks questions about it. RC r
    - *For example, such as* → supporting detail.
 4. **Find proof for each answer.** If you can't point to the line that supports it, the answer is probably wrong.
 
-### Shortcut — Eliminate wrong options
+### Shortcut - Eliminate wrong options
 
 Wrong options usually fall into one of these types:
 

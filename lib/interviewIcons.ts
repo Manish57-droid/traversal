@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 // Admin picks an icon name (free text on `interview_categories.icon`)
-// from this known set when authoring a category — mapped here to the
+// from this known set when authoring a category - mapped here to the
 // actual component. Anything unrecognized falls back to a generic
 // icon rather than rendering nothing.
 export const INTERVIEW_ICONS: Record<string, LucideIcon> = {

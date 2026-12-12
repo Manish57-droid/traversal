@@ -1,5 +1,5 @@
 -- ============================================================
--- 0001_initial_schema — 2026-09-06 (approx., retroactively split out)
+-- 0001_initial_schema - 2026-09-06 (approx., retroactively split out)
 -- Users/auth/roles, classes, the DSA question bank, question sets,
 -- assignments, and per-student progress. This was the original,
 -- single schema.sql before per-migration files were adopted.
@@ -30,7 +30,7 @@ exception when duplicate_object then null; end $$;
 
 -- ---------- USERS ----------
 -- One row per Supabase Auth user (id matches auth.users.id exactly).
--- Populated automatically by the trigger below at sign-up — never
+-- Populated automatically by the trigger below at sign-up - never
 -- inserted into directly from application code.
 create table if not exists users (
   id uuid primary key references auth.users(id) on delete cascade,
@@ -169,7 +169,7 @@ create index if not exists idx_progress_question on progress(question_id);
 -- Supabase Auth identifies the caller; the app's own API routes use
 -- the service-role key for every read/write (see lib/supabase/server.ts),
 -- which bypasses RLS by design. RLS is enabled here as defense-in-depth
--- so the anon key alone can't touch any of this data — with one
+-- so the anon key alone can't touch any of this data - with one
 -- exception below, so a signed-in user can check their own
 -- role/approval status directly if ever needed client-side.
 -- ============================================================

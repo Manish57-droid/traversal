@@ -6,7 +6,7 @@ import type { UserRole, UserStatus } from "@/types";
 
 // GET   /api/admin/users -> list every user (role + approval status)
 // POST  /api/admin/users { full_name, email, password, role } -> admin
-//        creates a login directly (any role, including admin) — no
+//        creates a login directly (any role, including admin) - no
 //        self-serve sign-up/approval flow. The account is approved
 //        immediately and flagged force_password_change so the admin-
 //        set password must be replaced on first sign-in (see
@@ -43,12 +43,12 @@ export async function POST(req: Request) {
   const supabase = supabaseAdmin();
 
   // handle_new_user (the on_auth_user_created trigger) fires on this
-  // insert and creates the public.users row itself — it only ever
+  // insert and creates the public.users row itself - it only ever
   // assigns 'teacher' or 'student' from requested_role (never 'admin'
   // from client-supplied metadata, by design, since that same trigger
   // path is reachable from the public sign-up form). The explicit
   // update right after is what actually applies the admin's chosen
-  // role — including 'admin' — plus approval and the forced-change flag.
+  // role - including 'admin' - plus approval and the forced-change flag.
   const { data: created, error: createError } = await supabase.auth.admin.createUser({
     email: email.trim(),
     password,
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
 const VALID_ROLES: UserRole[] = ["student", "teacher", "admin"];
 const VALID_STATUSES: UserStatus[] = ["pending", "approved", "rejected"];
 
-// The platform's one permanent admin — every other admin (including
+// The platform's one permanent admin - every other admin (including
 // ones this account itself promotes) can be freely changed to any
 // role by this account, but this account's own role can never be
 // changed away from "admin" by anyone, itself included. Checked by
@@ -93,7 +93,7 @@ export async function PATCH(req: Request) {
 
   // Guard: this is a generic "update any user" endpoint, and the admin
   // themselves shows up as a normal row in the /admin/users table like
-  // everyone else — nothing stopped a stray click on their own row's
+  // everyone else - nothing stopped a stray click on their own row's
   // role dropdown from silently demoting them, with no confirmation.
   // Self-role-change isn't an intentional feature anywhere in this
   // app, so block it outright rather than let a UI slip cause it again.
@@ -104,7 +104,7 @@ export async function PATCH(req: Request) {
   const supabase = supabaseAdmin();
 
   // Fetch the current role first so we can log the actual before/after
-  // — and so we only log when the role is genuinely changing, not on
+  // - and so we only log when the role is genuinely changing, not on
   // every PATCH that happens to include a role matching what's already
   // there.
   let previousRole: UserRole | null = null;
@@ -138,7 +138,7 @@ export async function PATCH(req: Request) {
       changed_by: admin.id,
     });
     // A failed audit-log insert shouldn't block the actual role change
-    // (which already succeeded) — just surface it server-side.
+    // (which already succeeded) - just surface it server-side.
     if (logError) console.error("role_change_log insert failed:", logError.message);
   }
 

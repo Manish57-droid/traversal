@@ -9,11 +9,11 @@ SQL statements are **not case-sensitive** (keywords, table and column names), bu
 
 | Category | Purpose | Commands |
 |---|---|---|
-| **DDL** — Data Definition Language | Create and change the structure (schema) | CREATE, ALTER, DROP, TRUNCATE, RENAME, COMMENT |
-| **DML** — Data Manipulation Language | Change the data | INSERT, UPDATE, DELETE, MERGE |
-| **DQL** — Data Query Language | Read the data | SELECT |
-| **DCL** — Data Control Language | Permissions | GRANT, REVOKE |
-| **TCL** — Transaction Control Language | Manage transactions | COMMIT, ROLLBACK, SAVEPOINT |
+| **DDL** - Data Definition Language | Create and change the structure (schema) | CREATE, ALTER, DROP, TRUNCATE, RENAME, COMMENT |
+| **DML** - Data Manipulation Language | Change the data | INSERT, UPDATE, DELETE, MERGE |
+| **DQL** - Data Query Language | Read the data | SELECT |
+| **DCL** - Data Control Language | Permissions | GRANT, REVOKE |
+| **TCL** - Transaction Control Language | Manage transactions | COMMIT, ROLLBACK, SAVEPOINT |
 
 Many books (including Shah's) count SELECT as DML. **DDL commits automatically** in Oracle; DML changes are not permanent until COMMIT.
 
@@ -77,11 +77,11 @@ proj_id | proj_name      | emp_id | hours
 3       | Data Warehouse | 108    | 35
 ```
 
-Things worth noticing — many interview queries depend on them:
-- **Rahul Mehta (101)** has no manager (`manager_id` NULL) — he is the CEO.
+Things worth noticing - many interview queries depend on them:
+- **Rahul Mehta (101)** has no manager (`manager_id` NULL) - he is the CEO.
 - **Meera Joshi (108)** has **no department** (`dept_id` NULL).
 - **Research (40)** has **no employees**.
-- **Vikram Rao and Karan Singh both earn 61000** — a tie, useful for RANK vs DENSE_RANK.
+- **Vikram Rao and Karan Singh both earn 61000** - a tie, useful for RANK vs DENSE_RANK.
 - Only the Sales staff have a **commission**; for others it is NULL.
 - Employees 101, 104 and 106 work on **no project**.
 
@@ -127,16 +127,16 @@ difficulty: easy
 | Purpose | Oracle | Standard / MySQL / PostgreSQL |
 |---|---|---|
 | Variable-length text | **VARCHAR2(n)** | VARCHAR(n) |
-| Fixed-length text | CHAR(n) — padded with spaces | CHAR(n) |
+| Fixed-length text | CHAR(n) - padded with spaces | CHAR(n) |
 | Integer | NUMBER(p) / INTEGER | INT, BIGINT, SMALLINT |
-| Decimal | **NUMBER(p, s)** — p = total digits, s = digits after the point | DECIMAL(p, s) / NUMERIC(p, s) |
+| Decimal | **NUMBER(p, s)** - p = total digits, s = digits after the point | DECIMAL(p, s) / NUMERIC(p, s) |
 | Date | **DATE** (stores date *and* time) | DATE (date only) |
 | Date + time | TIMESTAMP | TIMESTAMP |
 | Large text | CLOB | TEXT |
 | Binary | BLOB, RAW | BYTEA, BLOB |
 
 - **CHAR vs VARCHAR2:** CHAR(10) always uses 10 characters (pads 'Ram' to 'Ram       '); VARCHAR2(10) stores only what is given. Use CHAR only for truly fixed-length codes (gender 'M'/'F', state codes).
-- **NUMBER(7,2)** stores up to 99999.99 — 7 digits in total, 2 after the decimal point.
+- **NUMBER(7,2)** stores up to 99999.99 - 7 digits in total, 2 after the decimal point.
 - In Oracle, VARCHAR is currently a synonym for VARCHAR2, but Oracle recommends VARCHAR2.
 
 ### CREATE TABLE
@@ -255,9 +255,9 @@ Removes the table **structure and data**, plus its indexes, constraints and trig
 - Oracle 10g+ moves dropped tables to the **recycle bin** (`FLASHBACK TABLE t TO BEFORE DROP` restores it) unless you add **PURGE**.
 
 ### TRUNCATE TABLE
-Removes **all rows** but keeps the structure — very fast, because it deallocates the storage instead of deleting row by row.
+Removes **all rows** but keeps the structure - very fast, because it deallocates the storage instead of deleting row by row.
 
-### DELETE vs TRUNCATE vs DROP — a classic interview question
+### DELETE vs TRUNCATE vs DROP - a classic interview question
 
 | | DELETE | TRUNCATE | DROP |
 |---|---|---|---|
@@ -266,7 +266,7 @@ Removes **all rows** but keeps the structure — very fast, because it deallocat
 | WHERE clause | Yes | No | No |
 | Rollback | **Yes** (before COMMIT) | **No** in Oracle (auto-commit) | No (only flashback/recycle bin) |
 | Triggers fired | Yes (DELETE triggers) | No | No |
-| Speed | Slow — logs every row | Fast — minimal undo | Fast |
+| Speed | Slow - logs every row | Fast - minimal undo | Fast |
 | Storage | Space stays allocated | Space released, high-water mark reset | Everything released |
 | Identity / auto-increment | Not reset | Reset (in most DBMSs) | Gone |
 
@@ -330,7 +330,7 @@ emp_id | name        | salary
 107    | Karan Singh | 67100
 ```
 
-**Always check the WHERE clause** — `UPDATE employee SET salary = 0;` updates every row. Several columns can be set at once (`SET salary = ..., commission = ...`), and the new value may come from a subquery:
+**Always check the WHERE clause** - `UPDATE employee SET salary = 0;` updates every row. Several columns can be set at once (`SET salary = ..., commission = ...`), and the new value may come from a subquery:
 
 ```sql
 -- Give Meera (no department) the department of her manager
@@ -361,7 +361,7 @@ rows_left
 DELETE without WHERE removes every row (but, unlike TRUNCATE, can be rolled back). Deleting a parent row that still has children fails unless the foreign key says ON DELETE CASCADE / SET NULL.
 
 ### MERGE (upsert)
-**MERGE** inserts a row if it doesn't exist and updates it if it does — in one statement. Typical use: syncing a staging table into a master table.
+**MERGE** inserts a row if it doesn't exist and updates it if it does - in one statement. Typical use: syncing a staging table into a master table.
 
 ```sql
 CREATE TABLE salary_changes (emp_id INT, new_salary INT);
@@ -405,7 +405,7 @@ FROM   table
 [ORDER BY columns [ASC | DESC]];
 ```
 
-Only SELECT and FROM are required (Oracle requires FROM even for a calculation: `SELECT 2 * 3 FROM dual;` — **DUAL** is a one-row dummy table).
+Only SELECT and FROM are required (Oracle requires FROM even for a calculation: `SELECT 2 * 3 FROM dual;` - **DUAL** is a one-row dummy table).
 
 ### Columns, expressions and aliases
 ```sql
@@ -427,10 +427,10 @@ Priya Sharma | 95000  | 1140000       | 9500.00   | Emp-102
 Arjun Nair   | 72000  | 864000        | 7200.00   | Emp-103
 ```
 
-- **Column alias** — renames a column in the output; `AS` is optional. Use **double quotes** for aliases with spaces, special characters or case to preserve.
+- **Column alias** - renames a column in the output; `AS` is optional. Use **double quotes** for aliases with spaces, special characters or case to preserve.
 - **`||`** concatenates strings (Oracle, PostgreSQL); MySQL/SQL Server use `CONCAT()` / `+`.
 - **Arithmetic precedence:** `*` and `/` before `+` and `-`; use parentheses.
-- An alias **cannot be used in WHERE** (WHERE runs before SELECT — see "Logical Query Processing Order"), but can be used in ORDER BY.
+- An alias **cannot be used in WHERE** (WHERE runs before SELECT - see "Logical Query Processing Order"), but can be used in ORDER BY.
 
 ### NULL in arithmetic
 **Any arithmetic with NULL gives NULL.** Total pay = salary + commission is NULL for everyone without a commission:
@@ -473,15 +473,15 @@ dept_id
 NULL
 ```
 
-Note that NULL appears once — DISTINCT treats NULLs as equal to each other. (`SELECT DISTINCT dept_id, manager_id` would return each distinct pair.)
+Note that NULL appears once - DISTINCT treats NULLs as equal to each other. (`SELECT DISTINCT dept_id, manager_id` would return each distinct pair.)
 
-### SELECT * — use with care
+### SELECT * - use with care
 `SELECT *` returns every column. Fine for exploring, but in application code list the columns: it reads only needed data, is robust to added columns and documents intent.
 
 **Key points:**
 - Aliases rename output columns; quote them for spaces; not usable in WHERE.
 - `||` concatenates; Oracle needs `FROM dual` for table-less SELECTs.
-- NULL + anything = NULL — use NVL/COALESCE.
+- NULL + anything = NULL - use NVL/COALESCE.
 - DISTINCT works on the whole row.
 
 === Filtering and Sorting: WHERE, BETWEEN, IN, LIKE and ORDER BY
@@ -517,8 +517,8 @@ Vikram Rao  | 61000
 BETWEEN is **inclusive**, and the lower value must come first (`BETWEEN 90000 AND 60000` returns nothing). The `ORDER BY salary DESC, name` breaks the 61000 tie alphabetically.
 
 ### LIKE wildcards
-- `%` — any sequence of zero or more characters.
-- `_` — exactly one character.
+- `%` - any sequence of zero or more characters.
+- `_` - exactly one character.
 
 ```sql
 SELECT name FROM employee
@@ -557,7 +557,7 @@ Arjun Nair   | 20      | 72000
 Sneha Iyer   | 30      | 88000
 ```
 
-It was read as `dept_id = 20 OR (dept_id = 30 AND salary > 80000)`, so every IT employee appears. Use parentheses — or IN:
+It was read as `dept_id = 20 OR (dept_id = 30 AND salary > 80000)`, so every IT employee appears. Use parentheses - or IN:
 
 ```sql
 SELECT name, dept_id, salary FROM employee
@@ -596,18 +596,18 @@ Arjun Nair  | NULL
 
 (LIMIT is PostgreSQL/MySQL; see "Top-N Queries" for Oracle's ROWNUM and FETCH FIRST.)
 
-**Without ORDER BY the order of rows is not guaranteed** — never rely on insertion order.
+**Without ORDER BY the order of rows is not guaranteed** - never rely on insertion order.
 
 **Key points:**
 - BETWEEN is inclusive; IN replaces chains of OR; LIKE uses % and _.
-- NOT > AND > OR — use parentheses.
+- NOT > AND > OR - use parentheses.
 - ORDER BY supports DESC, multiple columns, aliases and positions.
 - Oracle sorts NULLs last in ascending order; use NULLS FIRST/LAST to control it.
 
 === Handling NULL: Three-Valued Logic, NVL, COALESCE, NULLIF
 difficulty: medium
 ---
-**NULL means "unknown" or "not applicable"** — not zero, not an empty string. (Oracle is unusual: it treats the **empty string '' as NULL**.)
+**NULL means "unknown" or "not applicable"** - not zero, not an empty string. (Oracle is unusual: it treats the **empty string '' as NULL**.)
 
 ### Three-valued logic
 A comparison with NULL is neither TRUE nor FALSE but **UNKNOWN**, and WHERE keeps only TRUE rows. So `NULL = NULL` is unknown, and `commission <> 5000` does **not** return the employees with NULL commission.
@@ -626,7 +626,7 @@ eq_null | is_null | not_5000 | total
 0       | 5       | 2        | 8
 ```
 
-8 employees, yet `<> 5000` returns only 2 — the 5 NULL rows are UNKNOWN. And `= NULL` never matches anything; always use **IS NULL / IS NOT NULL**.
+8 employees, yet `<> 5000` returns only 2 - the 5 NULL rows are UNKNOWN. And `= NULL` never matches anything; always use **IS NULL / IS NOT NULL**.
 
 Truth tables (T = true, F = false, U = unknown): `U AND F = F`, `U AND T = U`, `U OR T = T`, `U OR F = U`, `NOT U = U`.
 
@@ -636,7 +636,7 @@ Truth tables (T = true, F = false, U = unknown): `U AND F = F`, `U AND T = U`, `
 |---|---|---|
 | **NVL(a, b)** | b if a is NULL, else a | Oracle (MySQL: IFNULL, SQL Server: ISNULL) |
 | **NVL2(a, b, c)** | b if a is **not** NULL, c if it is | Oracle |
-| **COALESCE(a, b, c, ...)** | The first non-NULL argument | Standard — everywhere |
+| **COALESCE(a, b, c, ...)** | The first non-NULL argument | Standard - everywhere |
 | **NULLIF(a, b)** | NULL if a = b, else a | Standard |
 
 ```sql
@@ -661,11 +661,11 @@ Karan Singh | 2000       | 2000      | Yes        | NULL
 In Oracle the second and third columns are simply `NVL(commission, 0)` and `NVL2(commission, 'Yes', 'No')`. A classic use of NULLIF is avoiding division by zero: `total / NULLIF(count, 0)` returns NULL instead of an error.
 
 ### NULL in other places
-- **Aggregates ignore NULLs** — `COUNT(commission)` counts only non-NULL values, and `AVG(commission)` divides by that count, not by the number of rows (see "Aggregate Functions").
+- **Aggregates ignore NULLs** - `COUNT(commission)` counts only non-NULL values, and `AVG(commission)` divides by that count, not by the number of rows (see "Aggregate Functions").
 - **GROUP BY** puts all NULLs into **one group**.
 - **DISTINCT / UNION** treat NULLs as duplicates of each other.
 - **UNIQUE constraints** allow multiple NULLs (in Oracle, PostgreSQL, MySQL; SQL Server allows only one).
-- **NOT IN with a NULL in the list returns no rows** — see "Correlated Subqueries, EXISTS and the NOT IN Trap".
+- **NOT IN with a NULL in the list returns no rows** - see "Correlated Subqueries, EXISTS and the NOT IN Trap".
 
 **Key points:**
 - Any comparison with NULL is UNKNOWN; WHERE keeps only TRUE.
@@ -748,10 +748,10 @@ Oracle DATE stores date and time. `SYSDATE` returns the current date/time, and *
 | ROUND(d, 'MONTH') / TRUNC(d, 'YEAR') | Round/truncate dates |
 
 ### Conversion functions
-- **TO_CHAR(date, format)** — date → text: `TO_CHAR(hire_date, 'DD-Mon-YYYY')`, `'Month DD, YYYY'`, `'Day'`.
-- **TO_CHAR(number, format)** — `TO_CHAR(150000, '99,99,999')`.
-- **TO_DATE(text, format)** — text → date: `TO_DATE('15-06-2017', 'DD-MM-YYYY')`.
-- **TO_NUMBER(text)** — text → number.
+- **TO_CHAR(date, format)** - date → text: `TO_CHAR(hire_date, 'DD-Mon-YYYY')`, `'Month DD, YYYY'`, `'Day'`.
+- **TO_CHAR(number, format)** - `TO_CHAR(150000, '99,99,999')`.
+- **TO_DATE(text, format)** - text → date: `TO_DATE('15-06-2017', 'DD-MM-YYYY')`.
+- **TO_NUMBER(text)** - text → number.
 
 TO_CHAR works the same way in PostgreSQL:
 
@@ -808,7 +808,7 @@ Meera Joshi  | 54000  | Junior | Other
 - Oracle's older **DECODE** is a compact simple CASE: `DECODE(dept_id, 20, 'Tech', 30, 'Business', 'Other')`.
 
 **Key points:**
-- Single-row functions: one output per row — character, number, date, conversion, general.
+- Single-row functions: one output per row - character, number, date, conversion, general.
 - ROUND vs TRUNC; negative precision rounds to tens/hundreds.
 - Oracle date arithmetic is in days; TO_CHAR/TO_DATE convert with format models.
 - CASE (standard) and DECODE (Oracle) provide conditional logic.
@@ -858,9 +858,9 @@ dept_id | headcount | total  | highest
 NULL    | 1         | 54000  | 54000
 ```
 
-NULL forms its own group (Meera). Research (40) does not appear — it has no employee rows (an outer join would be needed; see "Joins").
+NULL forms its own group (Meera). Research (40) does not appear - it has no employee rows (an outer join would be needed; see "Joins").
 
-**The golden rule:** every column in the SELECT list must either be **in GROUP BY** or **inside an aggregate**. `SELECT dept_id, name, COUNT(*) ... GROUP BY dept_id` is an error (Oracle: ORA-00979 *not a GROUP BY expression*) — which name would the group show?
+**The golden rule:** every column in the SELECT list must either be **in GROUP BY** or **inside an aggregate**. `SELECT dept_id, name, COUNT(*) ... GROUP BY dept_id` is an error (Oracle: ORA-00979 *not a GROUP BY expression*) - which name would the group show?
 
 ### HAVING
 **WHERE filters rows before grouping; HAVING filters groups after grouping**, so conditions on aggregates go in HAVING:
@@ -890,7 +890,7 @@ Rahul (hired 2015) was removed by WHERE before IT's group was formed; HR and Mee
 | **Cannot** use aggregate functions | Usually uses aggregate functions |
 | Works without GROUP BY | Normally used with GROUP BY |
 
-Put a condition in WHERE whenever possible — it reduces the rows before the expensive grouping step.
+Put a condition in WHERE whenever possible - it reduces the rows before the expensive grouping step.
 
 ### Grouping by several columns and nested aggregates
 
@@ -942,7 +942,7 @@ flowchart LR
 ```
 
 ### Consequences
-1. **A column alias cannot be used in WHERE** — WHERE runs before SELECT creates the alias:
+1. **A column alias cannot be used in WHERE** - WHERE runs before SELECT creates the alias:
 
 ```sql
 SELECT name, salary * 12 AS annual FROM employee WHERE annual > 1000000;
@@ -954,7 +954,7 @@ ERROR: column "annual" does not exist
 
 Repeat the expression (`WHERE salary * 12 > 1000000`) or wrap the query in a subquery/CTE.
 
-2. **An alias can be used in ORDER BY** — ORDER BY runs after SELECT:
+2. **An alias can be used in ORDER BY** - ORDER BY runs after SELECT:
 
 ```sql
 SELECT name, salary * 12 AS annual FROM employee ORDER BY annual DESC LIMIT 2;
@@ -967,10 +967,10 @@ Rahul Mehta  | 1800000
 Priya Sharma | 1140000
 ```
 
-3. **Aggregates cannot appear in WHERE** — groups don't exist yet. `WHERE AVG(salary) > 70000` is an error; use HAVING.
-4. **Window functions cannot appear in WHERE or HAVING** — they are computed in the SELECT step; filter them in an outer query.
-5. **ROWNUM in Oracle is assigned before ORDER BY** — the reason `WHERE ROWNUM <= 3 ORDER BY salary DESC` does not return the top 3 (see "Top-N Queries").
-6. (MySQL and PostgreSQL relax some rules — e.g. PostgreSQL allows SELECT aliases in GROUP BY — but the logical order is the safe mental model.)
+3. **Aggregates cannot appear in WHERE** - groups don't exist yet. `WHERE AVG(salary) > 70000` is an error; use HAVING.
+4. **Window functions cannot appear in WHERE or HAVING** - they are computed in the SELECT step; filter them in an outer query.
+5. **ROWNUM in Oracle is assigned before ORDER BY** - the reason `WHERE ROWNUM <= 3 ORDER BY salary DESC` does not return the top 3 (see "Top-N Queries").
+6. (MySQL and PostgreSQL relax some rules - e.g. PostgreSQL allows SELECT aliases in GROUP BY - but the logical order is the safe mental model.)
 
 The optimizer may **physically** execute steps in a different order (pushing filters down, using indexes) as long as the result is the same.
 
@@ -982,7 +982,7 @@ The optimizer may **physically** execute steps in a different order (pushing fil
 === Joins: Inner, Outer, Cross and Natural
 difficulty: medium
 ---
-A **join** combines rows from two or more tables using related columns — usually a foreign key and the primary key it references. Shah's book treats the join as the core multi-table operation and shows both the **Oracle traditional syntax** (join condition in WHERE) and the **ANSI JOIN syntax** (Oracle 9i+).
+A **join** combines rows from two or more tables using related columns - usually a foreign key and the primary key it references. Shah's book treats the join as the core multi-table operation and shows both the **Oracle traditional syntax** (join condition in WHERE) and the **ANSI JOIN syntax** (Oracle 9i+).
 
 ```mermaid
 flowchart LR
@@ -1015,7 +1015,7 @@ Neha Gupta   | HR
 Karan Singh  | Sales
 ```
 
-Meera (no department) and Research (no employees) are missing — they have no match. The equivalent traditional syntax is `FROM employee e, department d WHERE e.dept_id = d.dept_id`. **Table aliases** (e, d) shorten queries and are required when column names are ambiguous. Joining n tables needs at least **n − 1 join conditions**; forgetting one produces a Cartesian product.
+Meera (no department) and Research (no employees) are missing - they have no match. The equivalent traditional syntax is `FROM employee e, department d WHERE e.dept_id = d.dept_id`. **Table aliases** (e, d) shorten queries and are required when column names are ambiguous. Joining n tables needs at least **n − 1 join conditions**; forgetting one produces a Cartesian product.
 
 ### LEFT (OUTER) JOIN
 All rows from the **left** table, plus matching rows from the right; NULLs where there is no match.
@@ -1056,7 +1056,7 @@ HR        | 1
 Research  | 0
 ```
 
-Note `COUNT(e.emp_id)`, not `COUNT(*)` — COUNT(\*) would count Research's NULL-extended row as 1.
+Note `COUNT(e.emp_id)`, not `COUNT(*)` - COUNT(\*) would count Research's NULL-extended row as 1.
 
 ### FULL (OUTER) JOIN
 All rows from **both** tables, matched where possible:
@@ -1102,7 +1102,7 @@ Research  | NULL
 Every department stays. Moving `e.salary > 90000` into WHERE would leave only the IT row.
 
 ### CROSS JOIN (Cartesian product)
-Every row of one table with every row of the other: 8 employees × 4 departments = 32 rows. Rarely wanted — usually the result of a missing join condition — but useful for generating combinations (sizes × colours).
+Every row of one table with every row of the other: 8 employees × 4 departments = 32 rows. Rarely wanted - usually the result of a missing join condition - but useful for generating combinations (sizes × colours).
 
 ### NATURAL JOIN and USING
 - **NATURAL JOIN** joins automatically on **all columns with the same name**. Risky: adding a same-named column later silently changes the join.
@@ -1130,7 +1130,7 @@ Rahul Mehta  | IT
 difficulty: medium
 ---
 ### Self join
-A **self join** joins a table **to itself**, using two different aliases as if they were two tables. It is used for **hierarchical or comparative data within one table** — the classic example is employee/manager, because `manager_id` references `emp_id` in the same table.
+A **self join** joins a table **to itself**, using two different aliases as if they were two tables. It is used for **hierarchical or comparative data within one table** - the classic example is employee/manager, because `manager_id` references `emp_id` in the same table.
 
 ```sql
 SELECT e.name AS employee, m.name AS manager
@@ -1154,7 +1154,7 @@ Meera Joshi  | Priya Sharma
 
 A LEFT join keeps Rahul, who has no manager; an inner join would drop him.
 
-**Employees who earn more than their manager** — a very common interview question:
+**Employees who earn more than their manager** - a very common interview question:
 
 ```sql
 SELECT e.name, e.salary, m.name AS manager, m.salary AS manager_salary
@@ -1169,7 +1169,7 @@ name | salary | manager | manager_salary
 (0 rows)
 ```
 
-Nobody does — so let's check the query works by asking the opposite, "employees earning at least 30000 less than their manager":
+Nobody does - so let's check the query works by asking the opposite, "employees earning at least 30000 less than their manager":
 
 ```sql
 SELECT e.name, m.name AS manager, m.salary - e.salary AS gap
@@ -1188,7 +1188,7 @@ Priya Sharma | Rahul Mehta  | 55000
 Meera Joshi  | Priya Sharma | 41000
 ```
 
-Other self-join uses: pairs of employees in the same department (`e1.dept_id = e2.dept_id AND e1.emp_id < e2.emp_id` — the `<` avoids pairing a row with itself and listing each pair twice), and comparing a row with the previous one (now usually done with LAG).
+Other self-join uses: pairs of employees in the same department (`e1.dept_id = e2.dept_id AND e1.emp_id < e2.emp_id` - the `<` avoids pairing a row with itself and listing each pair twice), and comparing a row with the previous one (now usually done with LAG).
 
 ```sql
 SELECT e1.name AS emp1, e2.name AS emp2, e1.salary
@@ -1203,7 +1203,7 @@ Vikram Rao | Karan Singh | 61000
 ```
 
 ### Non-equi join
-A **non-equi join** uses an operator other than `=` — usually BETWEEN, `<`, `>`. The classic example matches salaries to a **grade table** of ranges (Oracle's SALGRADE):
+A **non-equi join** uses an operator other than `=` - usually BETWEEN, `<`, `>`. The classic example matches salaries to a **grade table** of ranges (Oracle's SALGRADE):
 
 ```sql
 CREATE TABLE salgrade (grade INT, low_sal INT, high_sal INT);
@@ -1248,7 +1248,7 @@ Set operators combine the **results of two queries vertically** (stacking rows),
 | Operator | Returns |
 |---|---|
 | **UNION** | Rows in either query, duplicates removed (result sorted/hashed) |
-| **UNION ALL** | All rows from both, duplicates kept — faster |
+| **UNION ALL** | All rows from both, duplicates kept - faster |
 | **INTERSECT** | Rows in both queries |
 | **MINUS** (Oracle) / **EXCEPT** (standard) | Rows in the first query but not the second |
 
@@ -1315,9 +1315,9 @@ dept_id
 40
 ```
 
-### UNION vs UNION ALL — the interview answer
-- **UNION** removes duplicates, which requires a sort or hash — slower.
-- **UNION ALL** simply appends — faster; use it whenever duplicates are impossible or wanted.
+### UNION vs UNION ALL - the interview answer
+- **UNION** removes duplicates, which requires a sort or hash - slower.
+- **UNION ALL** simply appends - faster; use it whenever duplicates are impossible or wanted.
 
 ### UNION vs JOIN
 
@@ -1357,7 +1357,7 @@ Priya Sharma | 95000
 Sneha Iyer   | 88000
 ```
 
-(The average is 81000.) If a single-row subquery returns more than one row you get an error — Oracle ORA-01427 *single-row subquery returns more than one row*:
+(The average is 81000.) If a single-row subquery returns more than one row you get an error - Oracle ORA-01427 *single-row subquery returns more than one row*:
 
 ```sql
 SELECT name FROM employee
@@ -1386,8 +1386,8 @@ Sneha Iyer
 Vikram Rao
 ```
 
-- **`> ANY (list)`** — greater than **at least one** value (= greater than the minimum). `= ANY` is the same as IN.
-- **`> ALL (list)`** — greater than **every** value (= greater than the maximum).
+- **`> ANY (list)`** - greater than **at least one** value (= greater than the minimum). `= ANY` is the same as IN.
+- **`> ALL (list)`** - greater than **every** value (= greater than the maximum).
 - `< ANY` = less than the maximum; `< ALL` = less than the minimum.
 
 ```sql
@@ -1421,7 +1421,7 @@ dept_id | avg_sal
 ```
 
 ### Subquery in FROM (inline view / derived table)
-A subquery in FROM acts as a temporary table — useful for filtering on aggregates or window results:
+A subquery in FROM acts as a temporary table - useful for filtering on aggregates or window results:
 
 ```sql
 SELECT d.dept_name, t.avg_sal
@@ -1459,7 +1459,7 @@ Arjun Nair   | 72000  | -9000
 ```
 
 ### Subqueries in DML
-Subqueries also drive UPDATE, DELETE, INSERT ... SELECT and CREATE TABLE ... AS SELECT — e.g. `DELETE FROM works_on WHERE emp_id IN (SELECT emp_id FROM employee WHERE dept_id IS NULL);`.
+Subqueries also drive UPDATE, DELETE, INSERT ... SELECT and CREATE TABLE ... AS SELECT - e.g. `DELETE FROM works_on WHERE emp_id IN (SELECT emp_id FROM employee WHERE dept_id IS NULL);`.
 
 **Key points:**
 - Single-row subqueries use =, >, <...; more than one row → error (ORA-01427).
@@ -1470,7 +1470,7 @@ Subqueries also drive UPDATE, DELETE, INSERT ... SELECT and CREATE TABLE ... AS 
 difficulty: hard
 ---
 ### Correlated subquery
-A **correlated subquery** refers to a column of the **outer** query, so it is (logically) **re-executed for every outer row** — unlike a normal subquery, which runs once.
+A **correlated subquery** refers to a column of the **outer** query, so it is (logically) **re-executed for every outer row** - unlike a normal subquery, which runs once.
 
 ```sql
 -- Employees who earn more than the average of THEIR OWN department
@@ -1545,7 +1545,7 @@ name
 
 Why? The subquery's list contains a **NULL** (Rahul's manager_id). `emp_id NOT IN (101, 102, 104, NULL)` means `emp_id <> 101 AND ... AND emp_id <> NULL`, and `emp_id <> NULL` is UNKNOWN, so the whole condition is never TRUE. **If a NOT IN list contains a NULL, NOT IN returns no rows.**
 
-Fixes — exclude NULLs, or use NOT EXISTS (which is NULL-safe):
+Fixes - exclude NULLs, or use NOT EXISTS (which is NULL-safe):
 
 ```sql
 SELECT name FROM employee e
@@ -1594,13 +1594,13 @@ Research
 **Key points:**
 - Correlated subqueries reference the outer row and run once per outer row.
 - EXISTS tests for at least one row; NOT EXISTS for none.
-- NOT IN with a NULL in the list returns no rows — prefer NOT EXISTS.
+- NOT IN with a NULL in the list returns no rows - prefer NOT EXISTS.
 - "No match" queries: NOT EXISTS, LEFT JOIN ... IS NULL, or MINUS/EXCEPT.
 
 === Top-N Queries and the Nth Highest Salary
 difficulty: hard
 ---
-"Find the top 3 earners" and "find the 2nd/Nth highest salary" are probably **the most frequently asked SQL interview questions**. Watch out for **ties** — Vikram and Karan both earn 61000.
+"Find the top 3 earners" and "find the 2nd/Nth highest salary" are probably **the most frequently asked SQL interview questions**. Watch out for **ties** - Vikram and Karan both earn 61000.
 
 ### Top-N
 ```sql
@@ -1620,7 +1620,7 @@ Sneha Iyer   | 88000
 Equivalents: `LIMIT 3` (MySQL, PostgreSQL), `SELECT TOP 3` (SQL Server). `FETCH FIRST 3 ROWS WITH TIES` also returns rows tied with the last one; `OFFSET 3 ROWS FETCH NEXT 3 ROWS ONLY` does paging.
 
 ### The ROWNUM pitfall (Oracle before 12c)
-**ROWNUM** is a pseudo-column numbering rows **as they are fetched — before ORDER BY**. So this is **wrong**: it takes 3 arbitrary rows and then sorts them.
+**ROWNUM** is a pseudo-column numbering rows **as they are fetched - before ORDER BY**. So this is **wrong**: it takes 3 arbitrary rows and then sorts them.
 
 ```sql
 -- Oracle: WRONG
@@ -1632,7 +1632,7 @@ WHERE ROWNUM <= 3;
 
 Also, `WHERE ROWNUM = 2` (or `> 1`) never returns rows: the first fetched row gets ROWNUM 1, fails the test and is discarded, so the next row is ROWNUM 1 again.
 
-### 2nd highest salary — several approaches
+### 2nd highest salary - several approaches
 **1. MAX below the MAX** (simple, only for the 2nd):
 
 ```sql
@@ -1647,7 +1647,7 @@ second_highest
 95000
 ```
 
-**2. DISTINCT + OFFSET** (Nth highest — skip N−1 distinct salaries):
+**2. DISTINCT + OFFSET** (Nth highest - skip N−1 distinct salaries):
 
 ```sql
 SELECT DISTINCT salary FROM employee
@@ -1661,7 +1661,7 @@ salary
 95000
 ```
 
-**3. DENSE_RANK** (the best general answer — handles ties and returns the employees too):
+**3. DENSE_RANK** (the best general answer - handles ties and returns the employees too):
 
 ```sql
 SELECT name, salary
@@ -1678,9 +1678,9 @@ Vikram Rao  | 61000
 Karan Singh | 61000
 ```
 
-The 6th highest *distinct* salary is 61000, shared by two people — both are returned. ROW_NUMBER would return only one of them. RANK also gives 6 here, but ask for the **7th** highest and RANK returns nothing (it jumps from 6 to 8), while `DENSE_RANK = 7` correctly returns Meera (54000). That is why DENSE_RANK is the right tool for "Nth highest".
+The 6th highest *distinct* salary is 61000, shared by two people - both are returned. ROW_NUMBER would return only one of them. RANK also gives 6 here, but ask for the **7th** highest and RANK returns nothing (it jumps from 6 to 8), while `DENSE_RANK = 7` correctly returns Meera (54000). That is why DENSE_RANK is the right tool for "Nth highest".
 
-**4. Correlated subquery** (classic, no window functions — "N−1 distinct salaries are higher"):
+**4. Correlated subquery** (classic, no window functions - "N−1 distinct salaries are higher"):
 
 ```sql
 SELECT DISTINCT e1.salary
@@ -1720,14 +1720,14 @@ dept_id | name        | salary
 
 **Key points:**
 - FETCH FIRST n ROWS ONLY / LIMIT / TOP for Top-N; WITH TIES to include ties.
-- Oracle ROWNUM is assigned before ORDER BY — sort in an inline view first; ROWNUM = 2 never matches.
+- Oracle ROWNUM is assigned before ORDER BY - sort in an inline view first; ROWNUM = 2 never matches.
 - Nth highest: DENSE_RANK() = N (handles ties), or DISTINCT ... OFFSET N−1.
 - Per-group top: RANK() OVER (PARTITION BY ...).
 
 === Window (Analytic) Functions: ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD
 difficulty: hard
 ---
-**Window functions** (Oracle: **analytic functions**) compute a value **across a set of rows related to the current row**, but — unlike GROUP BY — they **do not collapse rows**: every row stays and gets an extra computed column.
+**Window functions** (Oracle: **analytic functions**) compute a value **across a set of rows related to the current row**, but - unlike GROUP BY - they **do not collapse rows**: every row stays and gets an extra computed column.
 
 ```sql
 -- not run (syntax)
@@ -1765,13 +1765,13 @@ Meera Joshi  | 54000  | 8       | 8   | 7
 
 | Function | Ties | Gaps after ties | Example |
 |---|---|---|---|
-| ROW_NUMBER | Different numbers (arbitrary order among ties) | — | 1, 2, 3, 4 |
-| RANK | Same rank | **Yes** — skips | 1, 2, 2, 4 |
+| ROW_NUMBER | Different numbers (arbitrary order among ties) | - | 1, 2, 3, 4 |
+| RANK | Same rank | **Yes** - skips | 1, 2, 2, 4 |
 | DENSE_RANK | Same rank | **No** | 1, 2, 2, 3 |
 
 Look at the last row: after the 61000 tie, RANK jumps from 6 to **8** (position-based), while DENSE_RANK continues with **7**. ROW_NUMBER breaks ties arbitrarily, so add a tie-breaker (`ORDER BY salary DESC, name`) whenever the numbering must be repeatable.
 
-### PARTITION BY — ranking within groups
+### PARTITION BY - ranking within groups
 
 ```sql
 SELECT dept_id, name, salary,
@@ -1794,7 +1794,7 @@ dept_id | name         | salary | rank_in_dept | dept_max | vs_dept_avg
 30      | Vikram Rao   | 61000  | 2            | 88000    | -9000
 ```
 
-GROUP BY could give the department max, but not alongside every employee's own row — that's what window functions add.
+GROUP BY could give the department max, but not alongside every employee's own row - that's what window functions add.
 
 ### Running totals and moving averages
 With ORDER BY inside OVER, aggregate functions become **cumulative**:
@@ -1822,7 +1822,7 @@ Meera Joshi  | 2023-03-01 | 54000  | 648000          | 8
 
 A frame clause controls the window precisely, e.g. a 3-row moving average: `AVG(salary) OVER (ORDER BY hire_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)`.
 
-### LAG and LEAD — previous and next rows
+### LAG and LEAD - previous and next rows
 `LAG(col, n, default)` reads the value n rows **before** the current one; `LEAD` reads **after**. No self join needed.
 
 ```sql
@@ -1847,13 +1847,13 @@ Meera Joshi  | 2023-03-01 | Karan Singh  | 597
 ```
 
 ### Other useful window functions
-- **NTILE(n)** — divides rows into n buckets (quartiles: NTILE(4)).
-- **FIRST_VALUE / LAST_VALUE / NTH_VALUE** — a value from the first/last/nth row of the window.
-- **PERCENT_RANK, CUME_DIST** — relative position (0–1).
+- **NTILE(n)** - divides rows into n buckets (quartiles: NTILE(4)).
+- **FIRST_VALUE / LAST_VALUE / NTH_VALUE** - a value from the first/last/nth row of the window.
+- **PERCENT_RANK, CUME_DIST** - relative position (0–1).
 - Oracle: **LISTAGG(name, ', ') WITHIN GROUP (ORDER BY name)** concatenates values (PostgreSQL: STRING_AGG).
 
 ### Filtering on a window function
-Window functions are computed in the SELECT phase, so they **cannot be used in WHERE** — wrap the query in a subquery or CTE and filter outside (as in the Nth-highest-salary examples).
+Window functions are computed in the SELECT phase, so they **cannot be used in WHERE** - wrap the query in a subquery or CTE and filter outside (as in the Nth-highest-salary examples).
 
 **Key points:**
 - Window functions add a computed column without collapsing rows.
@@ -1865,7 +1865,7 @@ Window functions are computed in the SELECT phase, so they **cannot be used in W
 difficulty: hard
 ---
 ### Common Table Expressions (WITH clause)
-A **CTE** names a subquery at the top of a statement so it can be referenced — even several times — like a table. It makes complex queries readable, step by step (Oracle calls it **subquery factoring**).
+A **CTE** names a subquery at the top of a statement so it can be referenced - even several times - like a table. It makes complex queries readable, step by step (Oracle calls it **subquery factoring**).
 
 ```sql
 WITH dept_stats AS (
@@ -1894,7 +1894,7 @@ HR        | 1         | 67000   | 81000
 
 **CTE vs subquery vs view vs temporary table:** a CTE exists only for one statement; a view is a stored, reusable query; a temporary table actually stores rows for the session.
 
-### Recursive CTE — walking a hierarchy
+### Recursive CTE - walking a hierarchy
 A recursive CTE has an **anchor member** (the starting rows) and a **recursive member** that joins back to the CTE itself, repeated until no new rows are produced. Perfect for org charts, category trees and bill-of-materials.
 
 ```sql
@@ -1941,7 +1941,7 @@ ORDER SIBLINGS BY name;
 - **LEVEL** is the depth (1 for the root); `SYS_CONNECT_BY_PATH(name, '/')` builds the path; `CONNECT_BY_ISLEAF` flags leaves; `NOCYCLE` guards against loops.
 
 ### Generating series
-Recursive CTEs can also generate rows — e.g. numbers 1–5 (Oracle: `SELECT LEVEL FROM dual CONNECT BY LEVEL <= 5`):
+Recursive CTEs can also generate rows - e.g. numbers 1–5 (Oracle: `SELECT LEVEL FROM dual CONNECT BY LEVEL <= 5`):
 
 ```sql
 WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < 5)
@@ -1979,7 +1979,7 @@ salary | cnt
 ```
 
 ### 2. Delete duplicate rows, keeping one
-Duplicates in a table without a key are removed by keeping the row with the smallest **ROWID** (Oracle) — or the smallest key / ctid elsewhere:
+Duplicates in a table without a key are removed by keeping the row with the smallest **ROWID** (Oracle) - or the smallest key / ctid elsewhere:
 
 ```sql
 -- Oracle
@@ -2008,7 +2008,7 @@ name       | copies
 Arjun Nair | 1
 ```
 
-(`ctid` is PostgreSQL's physical row address — the equivalent of Oracle's ROWID.)
+(`ctid` is PostgreSQL's physical row address - the equivalent of Oracle's ROWID.)
 
 ### 3. Department with the highest average salary
 ```sql
@@ -2109,7 +2109,7 @@ HR         | 67000   | 10.3
 Unassigned | 54000   | 8.3
 ```
 
-`SUM(SUM(salary)) OVER ()` is a window over the grouped result — the grand total.
+`SUM(SUM(salary)) OVER ()` is a window over the grouped result - the grand total.
 
 ### 9. Odd/even rows and every Nth row
 ```sql
@@ -2173,10 +2173,10 @@ emp_id | name        | dept_name | location
 ```
 
 ### Why use views?
-- **Security** — expose only some columns/rows: emp_public hides salaries and commissions; grant users access to the view, not the table.
-- **Simplicity** — hide complex joins and calculations behind a simple name.
-- **Logical data independence** — if base tables are restructured, the view can keep presenting the old shape so applications don't change.
-- **Consistency** — a business definition (e.g. "active customer") lives in one place.
+- **Security** - expose only some columns/rows: emp_public hides salaries and commissions; grant users access to the view, not the table.
+- **Simplicity** - hide complex joins and calculations behind a simple name.
+- **Logical data independence** - if base tables are restructured, the view can keep presenting the old shape so applications don't change.
+- **Consistency** - a business definition (e.g. "active customer") lives in one place.
 
 ### Simple vs complex views
 
@@ -2186,7 +2186,7 @@ emp_id | name        | dept_name | location
 | No functions, GROUP BY, DISTINCT | Contains functions, GROUP BY, DISTINCT, set operators |
 | DML usually **allowed** | DML usually **not allowed** (or restricted) |
 
-DML through a view is allowed only when each view row maps to exactly one base-table row — no aggregates, GROUP BY, DISTINCT, ROWNUM, set operators, and columns defined by expressions cannot be updated. Oracle lets you make any view updatable with an **INSTEAD OF trigger**.
+DML through a view is allowed only when each view row maps to exactly one base-table row - no aggregates, GROUP BY, DISTINCT, ROWNUM, set operators, and columns defined by expressions cannot be updated. Oracle lets you make any view updatable with an **INSTEAD OF trigger**.
 
 ```sql
 CREATE VIEW sales_staff AS
@@ -2226,7 +2226,7 @@ Oracle also has **WITH READ ONLY** to forbid all DML through a view.
 - Dictionary views: `USER_VIEWS` shows your views and their query text.
 
 ### Inline view
-A subquery in the FROM clause is called an **inline view** — a view that exists only for one query (see "Subqueries").
+A subquery in the FROM clause is called an **inline view** - a view that exists only for one query (see "Subqueries").
 
 ### Materialized views
 A **materialized view** (Oracle; also PostgreSQL) **stores the query result physically**, like a table, and is **refreshed** periodically or on commit.
@@ -2235,7 +2235,7 @@ A **materialized view** (Oracle; also PostgreSQL) **stores the query result phys
 |---|---|
 | Stores only the query | Stores the result rows |
 | Always current | Can be stale until refreshed |
-| Query runs every time — slower for heavy queries | Fast reads; costs storage and refresh time |
+| Query runs every time - slower for heavy queries | Fast reads; costs storage and refresh time |
 | Used for security/simplicity | Used for performance: summaries, data warehouses, replication |
 
 ```sql
@@ -2255,7 +2255,7 @@ before_refresh
 The stored result still shows the old payroll; `REFRESH MATERIALIZED VIEW dept_payroll;` (Oracle: `DBMS_MVIEW.REFRESH`, or `REFRESH FAST/COMPLETE ON COMMIT/ON DEMAND` options) brings it up to date.
 
 **Key points:**
-- A view is a stored query (virtual table) — no data of its own.
+- A view is a stored query (virtual table) - no data of its own.
 - Views provide security, simplicity and logical data independence.
 - Simple views are updatable; complex views usually are not (use INSTEAD OF triggers).
 - WITH CHECK OPTION blocks changes that would move rows outside the view; materialized views store results and need refreshing.
@@ -2292,12 +2292,12 @@ INSERT INTO employee (emp_id, name, salary) VALUES (emp_seq.NEXTVAL, 'Intern One
 SELECT emp_seq.CURRVAL FROM dual;
 ```
 
-Options: **START WITH**, **INCREMENT BY** (can be negative), **MINVALUE/MAXVALUE**, **CYCLE/NOCYCLE** (restart after the max — never for primary keys), **CACHE n** (pre-allocate n numbers in memory for speed).
+Options: **START WITH**, **INCREMENT BY** (can be negative), **MINVALUE/MAXVALUE**, **CYCLE/NOCYCLE** (restart after the max - never for primary keys), **CACHE n** (pre-allocate n numbers in memory for speed).
 
 **Gaps are normal:** a rolled-back transaction does not return its number, cached numbers are lost on a restart, and other sessions take numbers in between. Never use a sequence where gap-free numbering is a legal requirement (invoice numbers in some countries).
 
 ### Identity columns
-Oracle 12c+, PostgreSQL, SQL Server (`IDENTITY`) and MySQL (`AUTO_INCREMENT`) can generate the key automatically — an implicit sequence attached to the column:
+Oracle 12c+, PostgreSQL, SQL Server (`IDENTITY`) and MySQL (`AUTO_INCREMENT`) can generate the key automatically - an implicit sequence attached to the column:
 
 ```sql
 CREATE TABLE ticket (
@@ -2328,10 +2328,10 @@ SELECT * FROM emp;                               -- instead of SELECT * FROM hr.
 DROP SYNONYM emp;
 ```
 
-A synonym gives **no privileges** by itself — the user still needs SELECT on hr.employee. Synonyms also make it possible to move an object to another schema or database (via a database link) without changing application code.
+A synonym gives **no privileges** by itself - the user still needs SELECT on hr.employee. Synonyms also make it possible to move an object to another schema or database (via a database link) without changing application code.
 
 ### Pseudo-columns (Oracle)
-Values that behave like columns but are not stored in the table: **ROWID** (physical address of a row — the fastest way to reach it), **ROWNUM** (order in which rows were fetched), **LEVEL** (hierarchical queries), **NEXTVAL/CURRVAL**, and **SYSDATE/USER**.
+Values that behave like columns but are not stored in the table: **ROWID** (physical address of a row - the fastest way to reach it), **ROWNUM** (order in which rows were fetched), **LEVEL** (hierarchical queries), **NEXTVAL/CURRVAL**, and **SYSDATE/USER**.
 
 **Key points:**
 - Sequences generate unique numbers (NEXTVAL / CURRVAL); gaps are normal.
@@ -2360,7 +2360,7 @@ emp_dept_sal_idx
 employee_pkey
 ```
 
-- **PRIMARY KEY and UNIQUE constraints create unique indexes automatically** (employee_pkey above). Foreign keys do **not** get an index automatically — index them yourself, because joins and parent deletes use them.
+- **PRIMARY KEY and UNIQUE constraints create unique indexes automatically** (employee_pkey above). Foreign keys do **not** get an index automatically - index them yourself, because joins and parent deletes use them.
 - Oracle: `DROP INDEX emp_dept_idx;`, `ALTER INDEX ... REBUILD;`, list with `SELECT index_name FROM user_indexes;`. Oracle also has **bitmap** indexes (`CREATE BITMAP INDEX`) for low-cardinality columns.
 - An index can be made **invisible** (Oracle 11g+) to test whether queries need it.
 
@@ -2368,7 +2368,7 @@ employee_pkey
 An index on (dept_id, salary) helps:
 - `WHERE dept_id = 30` ✔
 - `WHERE dept_id = 30 AND salary > 60000` ✔
-- `WHERE salary > 60000` ✘ (leading column missing — though Oracle may use an index *skip scan*)
+- `WHERE salary > 60000` ✘ (leading column missing - though Oracle may use an index *skip scan*)
 
 Put the most frequently filtered (and equality-filtered) column first.
 
@@ -2381,11 +2381,11 @@ A condition is **sargable** (Search ARGument ABLE) when the database can search 
 | `WHERE salary * 12 > 1000000` | `WHERE salary > 1000000 / 12` |
 | `WHERE name LIKE '%Gupta'` | `LIKE 'Neha%'` uses the index; leading `%` can't |
 | `WHERE TO_CHAR(hire_date, 'YYYY') = '2018'` | `WHERE hire_date >= DATE '2018-01-01' AND hire_date < DATE '2019-01-01'` |
-| `WHERE emp_code = 123` (emp_code is VARCHAR) | `WHERE emp_code = '123'` — avoid implicit conversion |
+| `WHERE emp_code = 123` (emp_code is VARCHAR) | `WHERE emp_code = '123'` - avoid implicit conversion |
 | `WHERE commission IS NULL` (Oracle B-tree) | Oracle B-tree indexes don't store all-NULL keys |
 
 ### Execution plans
-The **optimizer** decides how to run a query — full table scan or index, join order, join method (nested loops, hash join, sort-merge). Inspect its choice:
+The **optimizer** decides how to run a query - full table scan or index, join order, join method (nested loops, hash join, sort-merge). Inspect its choice:
 
 ```sql
 -- Oracle
@@ -2397,7 +2397,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 Look for **full table scans on large tables**, **index range/unique scans**, and the estimated rows and cost. The optimizer relies on **statistics** (Oracle `DBMS_STATS.GATHER_TABLE_STATS`), so stale statistics cause bad plans.
 
 ### General SQL performance tips
-1. Select only the columns you need (avoid `SELECT *`) — may allow **index-only** scans.
+1. Select only the columns you need (avoid `SELECT *`) - may allow **index-only** scans.
 2. Filter early with WHERE; use HAVING only for aggregate conditions.
 3. Index foreign keys and frequently filtered/joined columns; don't over-index write-heavy tables.
 4. Prefer UNION ALL to UNION when duplicates are impossible.
@@ -2415,12 +2415,12 @@ Look for **full table scans on large tables**, **index range/unique scans**, and
 === Transaction Control in SQL: COMMIT, ROLLBACK, SAVEPOINT and Locking
 difficulty: medium
 ---
-(The theory — ACID, isolation levels, deadlocks — is in the DBMS guide. Here is how it looks in SQL.)
+(The theory - ACID, isolation levels, deadlocks - is in the DBMS guide. Here is how it looks in SQL.)
 
 ### COMMIT and ROLLBACK
 - **COMMIT** makes the transaction's changes permanent and visible to others, and releases its locks.
 - **ROLLBACK** undoes all uncommitted changes and releases the locks.
-- **SAVEPOINT name** marks an intermediate point; **ROLLBACK TO [SAVEPOINT] name** undoes only the work after it — the transaction stays open.
+- **SAVEPOINT name** marks an intermediate point; **ROLLBACK TO [SAVEPOINT] name** undoes only the work after it - the transaction stays open.
 
 ```sql
 BEGIN;                                            -- Oracle starts transactions implicitly
@@ -2453,12 +2453,12 @@ The raise survived; the delete and the bad update were rolled back.
 ### Read consistency
 Until you commit:
 - **You** see your own changes;
-- **other sessions** see the data as it was before your changes (Oracle builds the old version from undo) — they are never blocked from reading;
+- **other sessions** see the data as it was before your changes (Oracle builds the old version from undo) - they are never blocked from reading;
 - the rows you changed are **locked**, so other sessions trying to update them wait.
 
 ### Locking from SQL
 - Oracle automatically takes a **row-level exclusive lock** on every row changed by INSERT/UPDATE/DELETE, and a table-level lock to prevent the table being dropped meanwhile.
-- **SELECT ... FOR UPDATE** locks the selected rows *now* (pessimistic locking) — use it when you read a value and will update it based on what you read:
+- **SELECT ... FOR UPDATE** locks the selected rows *now* (pessimistic locking) - use it when you read a value and will update it based on what you read:
 
 ```sql
 -- Oracle
@@ -2471,7 +2471,7 @@ COMMIT;                                                       -- releases the lo
 ```
 
 - `LOCK TABLE employee IN EXCLUSIVE MODE;` locks a whole table (rarely needed).
-- **Optimistic locking** (common in web apps): don't lock; add a `version` column and update with `WHERE id = :id AND version = :old_version` — if 0 rows are updated, someone else changed the row first.
+- **Optimistic locking** (common in web apps): don't lock; add a `version` column and update with `WHERE id = :id AND version = :old_version` - if 0 rows are updated, someone else changed the row first.
 
 **Key points:**
 - COMMIT makes changes permanent; ROLLBACK undoes; SAVEPOINT allows partial rollback.
@@ -2485,7 +2485,7 @@ difficulty: easy
 **Data Control Language** controls **who can do what** in the database.
 
 ### Users and schemas
-In Oracle every user owns a **schema** — the set of objects (tables, views, procedures) they created. hr.employee is the employee table in HR's schema.
+In Oracle every user owns a **schema** - the set of objects (tables, views, procedures) they created. hr.employee is the employee table in HR's schema.
 
 ```sql
 -- Oracle
@@ -2496,8 +2496,8 @@ DROP USER app_user CASCADE;                         -- drop with all their objec
 ```
 
 ### Two kinds of privileges
-- **System privileges** — the right to perform an action in the database: CREATE SESSION (log in), CREATE TABLE, CREATE VIEW, CREATE SEQUENCE, CREATE PROCEDURE, CREATE USER, DROP ANY TABLE...
-- **Object privileges** — rights on a specific object: SELECT, INSERT, UPDATE, DELETE, ALTER, INDEX, REFERENCES on tables; EXECUTE on procedures; SELECT on sequences.
+- **System privileges** - the right to perform an action in the database: CREATE SESSION (log in), CREATE TABLE, CREATE VIEW, CREATE SEQUENCE, CREATE PROCEDURE, CREATE USER, DROP ANY TABLE...
+- **Object privileges** - rights on a specific object: SELECT, INSERT, UPDATE, DELETE, ALTER, INDEX, REFERENCES on tables; EXECUTE on procedures; SELECT on sequences.
 
 ### GRANT and REVOKE
 ```sql
@@ -2517,7 +2517,7 @@ REVOKE CREATE TABLE FROM app_user;
 - **WITH ADMIN OPTION** (system privileges and roles): the grantee can grant it on; revoking it does **not** cascade.
 
 ### Roles
-A **role** is a **named group of privileges**. Grant privileges to the role once, then grant the role to many users — much easier to manage.
+A **role** is a **named group of privileges**. Grant privileges to the role once, then grant the role to many users - much easier to manage.
 
 ```sql
 -- Oracle
@@ -2528,7 +2528,7 @@ GRANT reporting TO asha, ravi;
 REVOKE reporting FROM ravi;
 ```
 
-Oracle's predefined roles include **CONNECT**, **RESOURCE** and **DBA** (all privileges — never give it to applications).
+Oracle's predefined roles include **CONNECT**, **RESOURCE** and **DBA** (all privileges - never give it to applications).
 
 ### Data dictionary views for privileges
 `USER_SYS_PRIVS`, `USER_TAB_PRIVS`, `USER_ROLE_PRIVS`, `ROLE_TAB_PRIVS`, `SESSION_PRIVS`.
@@ -2547,7 +2547,7 @@ difficulty: medium
 ---
 **PL/SQL** (Procedural Language/SQL) is Oracle's procedural extension of SQL. SQL alone can't loop, branch or handle errors; PL/SQL adds **variables, conditions, loops, cursors, exception handling and named program units**, while SQL statements are embedded directly in the code.
 
-Benefits: **fewer network round trips** — a whole block is sent to the server and executed there; tight integration with SQL data types; modular, reusable code (procedures, functions, packages, triggers); and better security (users can be given EXECUTE on a procedure instead of access to tables).
+Benefits: **fewer network round trips** - a whole block is sent to the server and executed there; tight integration with SQL data types; modular, reusable code (procedures, functions, packages, triggers); and better security (users can be given EXECUTE on a procedure instead of access to tables).
 
 ### Block structure
 PL/SQL code is organized in **blocks**:
@@ -2573,7 +2573,7 @@ Priya Sharma earns 95000
 
 - An **anonymous block** has no name and is not stored; **named blocks** (procedures, functions, packages, triggers) are compiled and stored in the database.
 - In SQL*Plus, `/` runs the block and **`SET SERVEROUTPUT ON`** is needed to see DBMS_OUTPUT.
-- **SELECT ... INTO** must return **exactly one row** — zero rows raise NO_DATA_FOUND, more than one raises TOO_MANY_ROWS.
+- **SELECT ... INTO** must return **exactly one row** - zero rows raise NO_DATA_FOUND, more than one raises TOO_MANY_ROWS.
 
 ### Variables and data types
 ```plsql
@@ -2656,7 +2656,7 @@ k = 1
 The FOR loop counter is declared automatically, is read-only, and exists only inside the loop. `CONTINUE` (11g+) skips to the next iteration.
 
 ### Using DML in PL/SQL
-INSERT, UPDATE, DELETE and MERGE are written directly. **SQL%ROWCOUNT** returns the number of rows affected by the last statement (see "Cursors"). **DDL** cannot be written directly — use `EXECUTE IMMEDIATE 'CREATE TABLE ...'` (dynamic SQL).
+INSERT, UPDATE, DELETE and MERGE are written directly. **SQL%ROWCOUNT** returns the number of rows affected by the last statement (see "Cursors"). **DDL** cannot be written directly - use `EXECUTE IMMEDIATE 'CREATE TABLE ...'` (dynamic SQL).
 
 **Key points:**
 - Block = DECLARE (optional) / BEGIN (required) / EXCEPTION (optional) / END.
@@ -2695,7 +2695,7 @@ END;
 ```
 
 ### Explicit cursors
-Declared by the programmer for a SELECT that returns **several rows**. Four steps — **DECLARE, OPEN, FETCH, CLOSE**:
+Declared by the programmer for a SELECT that returns **several rows**. Four steps - **DECLARE, OPEN, FETCH, CLOSE**:
 
 ```plsql
 DECLARE
@@ -2723,8 +2723,8 @@ END;
 
 Explicit cursor attributes: **%ISOPEN, %FOUND, %NOTFOUND, %ROWCOUNT** (rows fetched so far). Fetching from a closed cursor raises INVALID_CURSOR; opening an open one raises CURSOR_ALREADY_OPEN.
 
-### Cursor FOR loop — the preferred form
-Opens, fetches every row into an implicitly declared record and closes the cursor automatically — even if an exception occurs:
+### Cursor FOR loop - the preferred form
+Opens, fetches every row into an implicitly declared record and closes the cursor automatically - even if an exception occurs:
 
 ```plsql
 BEGIN
@@ -2761,10 +2761,10 @@ END;
 `CURSOR c IS SELECT ... FOR UPDATE;` locks the rows when the cursor opens; inside the loop, `UPDATE employee SET ... WHERE CURRENT OF c;` updates exactly the row just fetched.
 
 ### Ref cursors (cursor variables)
-`SYS_REFCURSOR` is a pointer to a cursor that can be opened for different queries at run time and **returned from procedures** to applications (Java, .NET) — the standard way to return result sets from Oracle procedures.
+`SYS_REFCURSOR` is a pointer to a cursor that can be opened for different queries at run time and **returned from procedures** to applications (Java, .NET) - the standard way to return result sets from Oracle procedures.
 
 ### Bulk processing
-`FETCH c BULK COLLECT INTO collection LIMIT 1000;` and `FORALL i IN ... INSERT/UPDATE` move many rows per round trip between the PL/SQL and SQL engines — much faster than row-by-row loops for large data.
+`FETCH c BULK COLLECT INTO collection LIMIT 1000;` and `FORALL i IN ... INSERT/UPDATE` move many rows per round trip between the PL/SQL and SQL engines - much faster than row-by-row loops for large data.
 
 **Key points:**
 - Implicit cursor (SQL%) for DML and SELECT INTO; explicit cursors for multi-row queries.
@@ -2856,7 +2856,7 @@ Salary below the minimum wage policy
 ```
 
 ### RAISE_APPLICATION_ERROR
-Sends a **custom error number (−20000 to −20999) and message** back to the caller (application, trigger, SQL*Plus) as a real Oracle error — the usual way to reject an operation from procedures and triggers:
+Sends a **custom error number (−20000 to −20999) and message** back to the caller (application, trigger, SQL*Plus) as a real Oracle error - the usual way to reject an operation from procedures and triggers:
 
 ```plsql
 -- inside a procedure or trigger
@@ -2866,7 +2866,7 @@ END IF;
 ```
 
 ### SQLCODE and SQLERRM
-In a handler, **SQLCODE** returns the error number (negative for Oracle errors, +100 for NO_DATA_FOUND, 1 for user-defined) and **SQLERRM** the message. Log them in `WHEN OTHERS`, and then usually **re-raise** with `RAISE;` — swallowing every error with `WHEN OTHERS THEN NULL` hides bugs.
+In a handler, **SQLCODE** returns the error number (negative for Oracle errors, +100 for NO_DATA_FOUND, 1 for user-defined) and **SQLERRM** the message. Log them in `WHEN OTHERS`, and then usually **re-raise** with `RAISE;` - swallowing every error with `WHEN OTHERS THEN NULL` hides bugs.
 
 ### Propagation
 An exception raised in the **declaration section** or inside a handler propagates **immediately to the enclosing block**. Nesting blocks lets you handle an error locally and continue: put risky statements in an inner `BEGIN ... EXCEPTION ... END;`.
@@ -2884,9 +2884,9 @@ difficulty: hard
 
 ### Procedures
 A **procedure** performs an action. Parameters have a **mode**:
-- **IN** (default) — passes a value in; read-only inside.
-- **OUT** — returns a value to the caller.
-- **IN OUT** — passes a value in and returns an updated value.
+- **IN** (default) - passes a value in; read-only inside.
+- **OUT** - returns a value to the caller.
+- **IN OUT** - passes a value in and returns an updated value.
 
 ```plsql
 CREATE OR REPLACE PROCEDURE give_raise (
@@ -2921,7 +2921,7 @@ END;
 A procedure with only IN parameters can also be run from SQL*Plus with `EXECUTE proc_name(args);`. Parameter types are declared **without size** (NUMBER, not NUMBER(5)).
 
 ### Functions
-A **function** computes and **RETURNs a value**, so it can be used in expressions — and, if it has no side effects (no DML, only IN parameters, SQL data types), **inside SQL statements**:
+A **function** computes and **RETURNs a value**, so it can be used in expressions - and, if it has no side effects (no DML, only IN parameters, SQL data types), **inside SQL statements**:
 
 ```plsql
 CREATE OR REPLACE FUNCTION annual_pay (p_emp_id employee.emp_id%TYPE)
@@ -2961,8 +2961,8 @@ Karan Singh    756000
 
 ### Packages
 A **package** groups related procedures, functions, variables, cursors and exceptions into one unit with two parts:
-- **Specification** — the **public interface**: declarations visible to callers.
-- **Body** — the **implementation**, plus private items not declared in the spec.
+- **Specification** - the **public interface**: declarations visible to callers.
+- **Body** - the **implementation**, plus private items not declared in the spec.
 
 ```plsql
 CREATE OR REPLACE PACKAGE hr_pkg IS
@@ -3002,11 +3002,11 @@ SELECT hr_pkg.headcount(20) FROM dual;
 ```
 
 **Advantages of packages:**
-- **Modularity** — related code lives together.
-- **Encapsulation / information hiding** — only the spec is public; the body can change without affecting callers (callers don't need recompiling).
-- **Performance** — the whole package is loaded into memory on first use.
-- **Session-level state** — package variables keep their values for the whole session.
-- **Overloading** — several subprograms with the same name and different parameters.
+- **Modularity** - related code lives together.
+- **Encapsulation / information hiding** - only the spec is public; the body can change without affecting callers (callers don't need recompiling).
+- **Performance** - the whole package is loaded into memory on first use.
+- **Session-level state** - package variables keep their values for the whole session.
+- **Overloading** - several subprograms with the same name and different parameters.
 
 Oracle's own built-in packages: DBMS_OUTPUT, DBMS_SQL, DBMS_JOB/DBMS_SCHEDULER, UTL_FILE, DBMS_STATS.
 
@@ -3014,7 +3014,7 @@ Oracle's own built-in packages: DBMS_OUTPUT, DBMS_SQL, DBMS_JOB/DBMS_SCHEDULER, 
 - `SHOW ERRORS` in SQL*Plus lists compilation errors.
 - Dictionary views: `USER_SOURCE` (code), `USER_OBJECTS` (status VALID/INVALID), `USER_PROCEDURES`.
 - `DROP PROCEDURE name; DROP FUNCTION name; DROP PACKAGE name;`
-- Grant `EXECUTE ON proc TO user` so others can run it — by default it runs with the **owner's** privileges (definer's rights; `AUTHID CURRENT_USER` for invoker's rights).
+- Grant `EXECUTE ON proc TO user` so others can run it - by default it runs with the **owner's** privileges (definer's rights; `AUTHID CURRENT_USER` for invoker's rights).
 
 **Key points:**
 - Procedures perform actions (IN/OUT/IN OUT parameters); functions RETURN a value and can be used in SQL.
@@ -3025,21 +3025,21 @@ Oracle's own built-in packages: DBMS_OUTPUT, DBMS_SQL, DBMS_JOB/DBMS_SCHEDULER, 
 === Triggers
 difficulty: hard
 ---
-A **trigger** is a stored PL/SQL block that **executes automatically** when a specific event happens — you never call it directly.
+A **trigger** is a stored PL/SQL block that **executes automatically** when a specific event happens - you never call it directly.
 
 ### Uses
-- **Auditing** — record who changed what and when.
+- **Auditing** - record who changed what and when.
 - **Complex business rules** that CHECK constraints can't express (rules involving other rows or tables, time of day).
-- **Derived/denormalized data** — keep totals or history tables in sync.
-- **Automatic values** — fill in IDs (before identity columns existed), timestamps, usernames.
+- **Derived/denormalized data** - keep totals or history tables in sync.
+- **Automatic values** - fill in IDs (before identity columns existed), timestamps, usernames.
 - **Making complex views updatable** (INSTEAD OF triggers).
 
 ### Classification
 - **Timing:** **BEFORE** (validate or modify values before the change) or **AFTER** (audit, cascade once the change is done); **INSTEAD OF** for views.
-- **Event:** INSERT, UPDATE [OF columns], DELETE — or several with OR.
+- **Event:** INSERT, UPDATE [OF columns], DELETE - or several with OR.
 - **Level:**
-  - **Statement-level** (default) — fires **once per statement**, even if it affects 0 or 1000 rows.
-  - **Row-level** (`FOR EACH ROW`) — fires **once for each affected row**, with access to **:OLD** and **:NEW** values.
+  - **Statement-level** (default) - fires **once per statement**, even if it affects 0 or 1000 rows.
+  - **Row-level** (`FOR EACH ROW`) - fires **once for each affected row**, with access to **:OLD** and **:NEW** values.
 - Other kinds: **DDL triggers** (CREATE/ALTER/DROP) and **database event triggers** (LOGON, LOGOFF, STARTUP, SERVERERROR).
 
 **:OLD and :NEW**
@@ -3050,7 +3050,7 @@ A **trigger** is a stored PL/SQL block that **executes automatically** when a sp
 | UPDATE | Values before | Values after |
 | DELETE | The deleted row | NULL |
 
-### Example 1 — audit salary changes (AFTER, row level)
+### Example 1 - audit salary changes (AFTER, row level)
 ```plsql
 CREATE TABLE salary_audit (
   emp_id     NUMBER,
@@ -3080,7 +3080,7 @@ EMP_ID  OLD_SALARY  NEW_SALARY
    106       67000       68000
 ```
 
-### Example 2 — validate and adjust data (BEFORE, row level)
+### Example 2 - validate and adjust data (BEFORE, row level)
 ```plsql
 CREATE OR REPLACE TRIGGER trg_emp_check
 BEFORE INSERT OR UPDATE ON employee
@@ -3099,7 +3099,7 @@ END;
 
 The predicates **INSERTING, UPDATING, DELETING** tell a multi-event trigger which event fired it. Raising an error inside a trigger **rolls back the triggering statement**.
 
-### Example 3 — statement-level trigger (restrict changes to office hours)
+### Example 3 - statement-level trigger (restrict changes to office hours)
 ```plsql
 CREATE OR REPLACE TRIGGER trg_office_hours
 BEFORE INSERT OR UPDATE OR DELETE ON employee
@@ -3116,9 +3116,9 @@ END;
 For one DML statement: **BEFORE statement → (for each row: BEFORE row → the change → AFTER row) → AFTER statement**. Oracle 11g+ **FOLLOWS** controls the order among triggers of the same type; **compound triggers** combine all four timing points in one trigger.
 
 ### Restrictions and pitfalls
-- A trigger **cannot COMMIT or ROLLBACK** (it is part of the triggering transaction) — except with an autonomous transaction (`PRAGMA AUTONOMOUS_TRANSACTION`), typically for logging.
+- A trigger **cannot COMMIT or ROLLBACK** (it is part of the triggering transaction) - except with an autonomous transaction (`PRAGMA AUTONOMOUS_TRANSACTION`), typically for logging.
 - **Mutating table error (ORA-04091):** a row-level trigger cannot query or modify the table that is being changed by the triggering statement. Solutions: a statement-level trigger, a compound trigger, or rethinking the design.
-- Triggers are invisible to developers reading application code — overuse makes behaviour hard to follow and slows bulk DML. Prefer **declarative constraints** when they can express the rule.
+- Triggers are invisible to developers reading application code - overuse makes behaviour hard to follow and slows bulk DML. Prefer **declarative constraints** when they can express the rule.
 - `ALTER TRIGGER name DISABLE/ENABLE;`, `ALTER TABLE employee DISABLE ALL TRIGGERS;`, `DROP TRIGGER name;`; code in `USER_TRIGGERS`.
 
 ### Trigger vs stored procedure

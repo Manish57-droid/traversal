@@ -63,9 +63,8 @@ function QuestionNav({
           key={q.id}
           type="button"
           onClick={() => onJump(q.id)}
-          className={`block w-full truncate rounded-lg px-3 py-2 text-left text-xs transition-colors ${
-            activeId === q.id ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg"
-          }`}
+          className={`block w-full truncate rounded-lg px-3 py-2 text-left text-xs transition-colors ${activeId === q.id ? "bg-accent/10 text-accent" : "text-fg-muted hover:bg-surface-2 hover:text-fg"
+            }`}
           title={q.question}
         >
           {i + 1}. {q.question}
@@ -85,7 +84,7 @@ export default function InterviewPrepCategoryPage() {
   const questions = useMemo(() => questionsRes.data?.questions ?? [], [questionsRes.data]);
   const loading = categoriesRes.isLoading || questionsRes.isLoading;
 
-  // Multiple questions can stay open at once — jumping to a new one
+  // Multiple questions can stay open at once - jumping to a new one
   // from the sidebar doesn't collapse whatever you already had open.
   const [openIds, setOpenIds] = useState<Set<string>>(new Set());
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -169,13 +168,13 @@ export default function InterviewPrepCategoryPage() {
 
       {!loading && questions.length === 0 && (
         <p className="card p-6 text-center text-sm text-fg-muted">
-          No topics in this category yet — check back once your teacher adds some.
+          No topics in this category yet - check back once your teacher adds some.
         </p>
       )}
 
       {!loading && questions.length > 0 && (
         <>
-          {/* Mobile: collapsed into a drawer trigger — no room for two columns. */}
+          {/* Mobile: collapsed into a drawer trigger - no room for two columns. */}
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}

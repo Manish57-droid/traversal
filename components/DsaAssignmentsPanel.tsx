@@ -75,7 +75,7 @@ export default function DsaAssignmentsPanel({ classId }: { classId: string }) {
       <div>
         <p className="text-sm font-medium text-fg">DSA assignments</p>
         <p className="text-xs text-fg-muted">
-          Question sets assigned to this class — build and assign a new one from the Assign page.
+          Question sets assigned to this class - build and assign a new one from the Assign page.
         </p>
       </div>
 

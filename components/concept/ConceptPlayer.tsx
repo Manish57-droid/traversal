@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 // Chrome around any concept visualization: play/pause, step forward/back,
-// a scrubbable dot-per-step progress row, a caption panel, and — the
-// "game" part — the scene itself is tappable to advance, like a story,
+// a scrubbable dot-per-step progress row, a caption panel, and - the
+// "game" part - the scene itself is tappable to advance, like a story,
 // so reading a topic feels like clicking through rather than watching
 // a video. The 3D scene itself is passed in as a render prop so each
 // topic (array, stack, linked list, tree) can bring its own visual.
@@ -94,9 +94,8 @@ export default function ConceptPlayer({
                 key={i}
                 onClick={() => goTo(i)}
                 aria-label={`Go to step ${i + 1}`}
-                className={`h-1.5 flex-1 min-w-[8px] rounded-full transition-colors ${
-                  i === current ? "bg-success" : i < current ? "bg-success/40" : "bg-surface-2"
-                }`}
+                className={`h-1.5 flex-1 min-w-[8px] rounded-full transition-colors ${i === current ? "bg-success" : i < current ? "bg-success/40" : "bg-surface-2"
+                  }`}
               />
             ))}
           </div>

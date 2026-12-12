@@ -7,13 +7,13 @@ import type { QuestionStatus } from "@/types";
 
 // GET  /api/progress -> the whole DSA bank for the signed-in student,
 //        each question carrying their own status ("not_started" for
-//        anything they haven't touched yet — no assignment or class
+//        anything they haven't touched yet - no assignment or class
 //        membership required, the bank itself is open to any student,
 //        same as Aptitude practice already is). Left join done in JS:
 //        every question comes back regardless of whether a progress
 //        row exists for it yet.
 // POST /api/progress { question_id, status } -> update/checkmark a
-//        question — upserts on (student_id, question_id), so this
+//        question - upserts on (student_id, question_id), so this
 //        works identically whether or not a row already existed.
 export async function GET() {
   const user = await getCurrentAppUser();

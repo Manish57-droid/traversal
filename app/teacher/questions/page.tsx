@@ -42,9 +42,8 @@ function CompanyPicker({
       {companies.map((c) => (
         <div
           key={c.id}
-          className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors ${
-            c.id in selected ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
-          }`}
+          className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-colors ${c.id in selected ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
+            }`}
         >
           <button type="button" onClick={() => toggle(c.id)}>{c.name}</button>
           {c.id in selected && (
@@ -59,7 +58,7 @@ function CompanyPicker({
           )}
         </div>
       ))}
-      {companies.length === 0 && <p className="text-xs text-fg-subtle">No companies yet — add one below.</p>}
+      {companies.length === 0 && <p className="text-xs text-fg-subtle">No companies yet - add one below.</p>}
     </div>
   );
 }
@@ -119,7 +118,7 @@ export default function TeacherQuestionsPage() {
     setCompanies(data.companies ?? []);
   }
 
-  // Both filters are sent as query params to the API — filtering
+  // Both filters are sent as query params to the API - filtering
   // happens server-side (not just on whatever's already loaded on this
   // page), so counts stay correct as the bank grows.
   async function load() {
@@ -626,7 +625,7 @@ export default function TeacherQuestionsPage() {
           </select>
         </div>
         <div className="sm:col-span-2 lg:col-span-5">
-          <label className="mb-1 block text-xs text-fg-muted">Companies (optional — pick any that asked this)</label>
+          <label className="mb-1 block text-xs text-fg-muted">Companies (optional - pick any that asked this)</label>
           <CompanyPicker companies={companies} selected={companyFreqs} onChange={setCompanyFreqs} />
         </div>
         <button className="btn-primary lg:col-span-5" disabled={submitting}>
@@ -668,12 +667,11 @@ export default function TeacherQuestionsPage() {
       {needsLinkCount > 0 && (
         <button
           onClick={() => setShowNeedsLinkOnly((v) => !v)}
-          className={`card block w-full p-4 text-left text-sm transition-colors ${
-            showNeedsLinkOnly ? "border-warn/60 text-warn" : "border-warn/40 text-warn hover:border-warn/70"
-          }`}
+          className={`card block w-full p-4 text-left text-sm transition-colors ${showNeedsLinkOnly ? "border-warn/60 text-warn" : "border-warn/40 text-warn hover:border-warn/70"
+            }`}
         >
           {needsLinkCount} question{needsLinkCount === 1 ? "" : "s"} still need a real link
-          {showNeedsLinkOnly ? " — showing only these →" : " — click to filter →"}
+          {showNeedsLinkOnly ? " - showing only these →" : " - click to filter →"}
         </button>
       )}
 
@@ -695,13 +693,13 @@ export default function TeacherQuestionsPage() {
               }
               actions={
                 t.teacher_only ? null : (
-                <button
-                  type="button"
-                  onClick={() => handleDeleteTopic(t.id, t.name)}
-                  className="text-xs text-fg-subtle hover:text-red-400"
-                >
-                  Delete
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteTopic(t.id, t.name)}
+                    className="text-xs text-fg-subtle hover:text-red-400"
+                  >
+                    Delete
+                  </button>
                 )
               }
             >

@@ -6,7 +6,7 @@ import { revalidateTag } from "next/cache";
 // user-specific (progress, attempts, notifications, ...) is cached.
 //
 // Each list is invalidated by tag from every route that can change it
-// — including the question routes, since a list's question counts
+// - including the question routes, since a list's question counts
 // move whenever a question is added, re-tagged or deleted. The time
 // limit is only a safety net for edits made outside the app (e.g.
 // directly in the Supabase dashboard).
@@ -25,7 +25,7 @@ export function invalidate(...tags: string[]) {
 }
 
 // Wraps a mutating route handler so `tags` are invalidated however it
-// exits — including the partial-failure paths (e.g. a question
+// exits - including the partial-failure paths (e.g. a question
 // inserted but its company tags failing) where data already changed.
 export function invalidatesAfter<A extends unknown[]>(
   tags: string[],

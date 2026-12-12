@@ -3,7 +3,7 @@ import { requireRole } from "@/lib/roles";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
 // DELETE /api/student/classes/[id] -> the signed-in student leaves a
-// class they belong to (deletes their own class_members row only —
+// class they belong to (deletes their own class_members row only -
 // their assignment/attempt history isn't touched, same as a teacher
 // collaborator leaving doesn't delete anything). No-op if they weren't
 // a member.

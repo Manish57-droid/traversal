@@ -8,7 +8,7 @@ export default function CtaBand() {
           Your placement drive is coming. Be ready for it.
         </h2>
         <p className="mt-4 text-base text-fg-muted">
-          Free for students, always. Teachers and colleges — jump in and start assigning today.
+          Free for students, always. Teachers and colleges - jump in and start assigning today.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link href="/sign-up" className="btn-primary">Get Started Free</Link>

@@ -9,7 +9,7 @@ import type { ProctoredLeaderboardWidget } from "@/types";
 // released proctored test (by their own submitted_at, among tests in
 // classes they belong to), then returns its top 5 ranked students plus
 // the student's own row if they're outside the top 5. Hard-gated the
-// same way as the review endpoint — a test that isn't results_released
+// same way as the review endpoint - a test that isn't results_released
 // never reaches the ranking step at all, so there's nothing to leak
 // even momentarily. Returns `test: null` (not an error) when no
 // released-and-completed test exists yet.

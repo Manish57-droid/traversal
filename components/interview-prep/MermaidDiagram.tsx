@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 
 // Reads a live theme token (e.g. "--accent") as an "r, g, b" triple
-// (see app/globals.css) and hands mermaid a real rgb() string — mermaid's
+// (see app/globals.css) and hands mermaid a real rgb() string - mermaid's
 // themeVariables need concrete colors, not CSS custom properties, so
 // this is what keeps diagrams matching the app's light/dark palette
 // instead of shipping a fixed color set that fights the current theme.
@@ -16,7 +16,7 @@ function readColor(varName: string, fallback: string) {
 
 // Renders one ```mermaid fenced block (from AnswerContent) as an
 // inline SVG diagram. Mermaid is dynamically imported client-side only
-// — it's a large library and every render call already happens inside
+// - it's a large library and every render call already happens inside
 // a "use client" component, so there's no SSR path to protect, just a
 // bundle-splitting one.
 export default function MermaidDiagram({ chart }: { chart: string }) {

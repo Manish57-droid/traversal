@@ -8,7 +8,7 @@ import type { AppUser } from "@/types";
 
 Chart.register(...registerables);
 
-// Brand-matched colors for chart PNGs — pulled from the same token
+// Brand-matched colors for chart PNGs - pulled from the same token
 // values as app/globals.css (`--success` is actually gold in this
 // app's palette, `--warn` a flux orange-red, not literal green/red).
 export const REPORT_COLORS = {
@@ -21,7 +21,7 @@ export const REPORT_COLORS = {
 /**
  * Every report endpoint needs the same "is this teacher/admin allowed
  * to see this class's data" check `getClassAuthorization` already
- * enforces everywhere else in the app — centralized here so a new
+ * enforces everywhere else in the app - centralized here so a new
  * report type can't accidentally skip it. `classIds` is a list because
  * Aptitude tests can be assigned to more than one class; passes if the
  * caller is authorized on at least one.
@@ -36,14 +36,14 @@ export async function requireReportAccess(classIds: string[]): Promise<AppUser |
 
 /**
  * Renders a pie chart to a PNG buffer entirely server-side, for
- * embedding as a static image at the top of a report sheet — this is
+ * embedding as a static image at the top of a report sheet - this is
  * NOT a live/editable Excel chart object (those need paid tooling,
  * SheetJS Pro); an embedded image is the standard, practical approach
  * for a plain-JS stack and is what every report here uses.
  *
  * Uses `@napi-rs/canvas` (prebuilt binary, no native compilation)
  * instead of the `canvas` package `chartjs-node-canvas` normally
- * wraps — `canvas` requires a full C++ toolchain to build from source
+ * wraps - `canvas` requires a full C++ toolchain to build from source
  * and this environment has neither the Windows SDK nor prebuilt-binary
  * network access. Same Chart.js rendering, same visual output, just a
  * different (actually installable) canvas backend underneath.
@@ -92,7 +92,7 @@ export function newReportWorkbook(): ExcelJS.Workbook {
   return workbook;
 }
 
-/** Bold white-on-dark header row — used for every table's first row
+/** Bold white-on-dark header row - used for every table's first row
  * across all three report types, so they look like one system. */
 export function styleHeaderRow(row: ExcelJS.Row) {
   row.font = { bold: true, color: { argb: "FFFFFFFF" } };
@@ -132,7 +132,7 @@ export async function excelResponse(workbook: ExcelJS.Workbook, filename: string
   });
 }
 
-/** Hardcoded pass threshold — a score >= 50% of total_questions counts
+/** Hardcoded pass threshold - a score >= 50% of total_questions counts
  * as a pass for the Summary sheet's pie chart. Not currently
  * configurable per test; flagged here as the one place to change it
  * if that's ever needed. */

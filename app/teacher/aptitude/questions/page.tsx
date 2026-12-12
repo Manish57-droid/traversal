@@ -7,7 +7,7 @@ import { APTITUDE_TOPIC_SUGGESTIONS } from "@/lib/aptitudeTopics";
 
 const CATEGORIES: AptitudeCategory[] = ["quant", "logical", "verbal"];
 const CATEGORY_LABELS: Record<AptitudeCategory, string> = {
-  quant: "Quant",
+  quant: "Quantitative",
   logical: "Logical",
   verbal: "Verbal",
 };
@@ -270,7 +270,7 @@ export default function TeacherAptitudeQuestionsPage() {
                     }
                   }}
                 />
-                {/* Suggestions only — a name not in this starting
+                {/* Suggestions only - a name not in this starting
                     taxonomy is still accepted as a new topic. */}
                 <datalist id="aptitude-topic-suggestions">
                   {APTITUDE_TOPIC_SUGGESTIONS[form.category].map((t) => (
@@ -345,7 +345,7 @@ export default function TeacherAptitudeQuestionsPage() {
 
         <div>
           <label className="mb-1 block text-xs text-fg-muted">
-            Options — pick the radio button next to the correct one
+            Options - pick the radio button next to the correct one
           </label>
           <div className="space-y-2">
             {form.options.map((opt, i) => (
@@ -399,7 +399,7 @@ export default function TeacherAptitudeQuestionsPage() {
         {loading && <p className="text-sm text-fg-muted">Loading…</p>}
         {!loading && questions.length === 0 && (
           <p className="card p-6 text-center text-sm text-fg-muted">
-            No questions yet — add one above.
+            No questions yet - add one above.
           </p>
         )}
         {!loading && CATEGORIES.map((category) => {

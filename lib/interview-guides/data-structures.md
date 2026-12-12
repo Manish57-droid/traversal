@@ -1,7 +1,7 @@
 === Introduction to Data Structures
 difficulty: easy
 ---
-A **data structure** is a way of organising data in memory so that the operations a program needs — finding, adding, removing, ordering — can be done efficiently. Choosing the right structure is often the difference between an algorithm that finishes in milliseconds and one that never finishes.
+A **data structure** is a way of organising data in memory so that the operations a program needs - finding, adding, removing, ordering - can be done efficiently. Choosing the right structure is often the difference between an algorithm that finishes in milliseconds and one that never finishes.
 
 > **Algorithm + Data structure = Program** (Niklaus Wirth). The algorithm is the step-by-step procedure; the data structure is how the data it works on is laid out.
 
@@ -29,15 +29,15 @@ flowchart TB
 | **Dynamic** | Size grows and shrinks at run time | Linked list, tree built with `malloc` |
 
 ### Operations on data structures
-1. **Traversing** — visiting every element once (e.g. printing all records).
-2. **Searching** — finding the location of an element with a given value.
-3. **Insertion** — adding a new element.
-4. **Deletion** — removing an element.
-5. **Sorting** — arranging elements in order.
-6. **Merging** — combining two sorted collections into one.
+1. **Traversing** - visiting every element once (e.g. printing all records).
+2. **Searching** - finding the location of an element with a given value.
+3. **Insertion** - adding a new element.
+4. **Deletion** - removing an element.
+5. **Sorting** - arranging elements in order.
+6. **Merging** - combining two sorted collections into one.
 
 ### Abstract Data Type (ADT)
-An **ADT** describes *what* a type does (its values and operations) without saying *how* it is stored. A **stack** ADT, for instance, is "push, pop, peek, isEmpty". It can be implemented with an array or a linked list — the user of the stack does not care.
+An **ADT** describes *what* a type does (its values and operations) without saying *how* it is stored. A **stack** ADT, for instance, is "push, pop, peek, isEmpty". It can be implemented with an array or a linked list - the user of the stack does not care.
 
 ### Characteristics of a good algorithm
 - **Input / output:** zero or more inputs, at least one output.
@@ -54,12 +54,12 @@ An **ADT** describes *what* a type does (its values and operations) without sayi
 === Algorithm Complexity and Asymptotic Notation
 difficulty: easy
 ---
-We measure an algorithm by how its **running time** (time complexity) and **extra memory** (space complexity) grow with the input size `n` — not by seconds on one machine.
+We measure an algorithm by how its **running time** (time complexity) and **extra memory** (space complexity) grow with the input size `n` - not by seconds on one machine.
 
 ### The three notations
 | Notation | Meaning | Read as |
 |---|---|---|
-| **O(g(n))** | Upper bound: f(n) ≤ c·g(n) for all n ≥ n₀ | "at most of order g" — used for **worst case** |
+| **O(g(n))** | Upper bound: f(n) ≤ c·g(n) for all n ≥ n₀ | "at most of order g" - used for **worst case** |
 | **Ω(g(n))** | Lower bound: f(n) ≥ c·g(n) for all n ≥ n₀ | "at least of order g" |
 | **Θ(g(n))** | Tight bound: both O and Ω | "exactly of order g" |
 
@@ -112,7 +112,7 @@ An **array** is a fixed-size collection of elements of the **same type** stored 
 int a[5] = {10, 20, 30, 40, 50};   // a[0] = 10 ... a[4] = 50
 ```
 
-Because elements are contiguous and equal-sized, the address of any element is computed directly — that is why array access is **O(1)** (random access).
+Because elements are contiguous and equal-sized, the address of any element is computed directly - that is why array access is **O(1)** (random access).
 
 ### One-dimensional address formula
 ```text
@@ -153,13 +153,13 @@ difficulty: easy
 ---
 All examples below use an array `a` with `n` filled elements and capacity `MAX`.
 
-### Traversal — O(n)
+### Traversal - O(n)
 ```c
 for (int i = 0; i < n; i++)
     printf("%d ", a[i]);
 ```
 
-### Insertion at position `pos` — O(n)
+### Insertion at position `pos` - O(n)
 Shift elements from the end one place right to open a gap, then write the new value.
 ```text
 Algorithm INSERT(a, n, pos, item)
@@ -170,7 +170,7 @@ Algorithm INSERT(a, n, pos, item)
 5. n = n + 1
 ```
 
-### Deletion at position `pos` — O(n)
+### Deletion at position `pos` - O(n)
 Shift every element after `pos` one place left.
 ```text
 Algorithm DELETE(a, n, pos)
@@ -260,7 +260,7 @@ Matrix (4 x 5)            Triplet table
                            3   2   6
 ```
 
-Space: a full matrix needs `m × n` cells (20 here); the triplet form needs `3 × (t + 1)` where `t` is the number of non-zeros (21 here — savings appear as the matrix grows; a 1000×1000 matrix with 50 non-zeros needs 153 cells instead of 1,000,000).
+Space: a full matrix needs `m × n` cells (20 here); the triplet form needs `3 × (t + 1)` where `t` is the number of non-zeros (21 here - savings appear as the matrix grows; a 1000×1000 matrix with 50 non-zeros needs 153 cells instead of 1,000,000).
 
 ### Converting to triplet form in C
 ```c
@@ -283,7 +283,7 @@ int main(void) {
 ```
 
 ### Other representations
-- **Linked list:** each node holds row, column, value and a `next` pointer — easy to insert new non-zeros.
+- **Linked list:** each node holds row, column, value and a `next` pointer - easy to insert new non-zeros.
 - **Compressed Sparse Row (CSR):** used in scientific computing and machine learning libraries.
 
 ### Transpose of a sparse matrix
@@ -297,9 +297,9 @@ Swap the row and column of every triplet, then sort the triplets by the new row.
 === Stack: Concept and Array Implementation
 difficulty: easy
 ---
-A **stack** is a linear data structure in which insertion and deletion happen at **one end only**, called the **top**. It follows **LIFO — Last In, First Out**: the last element pushed is the first popped. Think of a pile of plates.
+A **stack** is a linear data structure in which insertion and deletion happen at **one end only**, called the **top**. It follows **LIFO - Last In, First Out**: the last element pushed is the first popped. Think of a pile of plates.
 
-### Operations — all O(1)
+### Operations - all O(1)
 | Operation | Action |
 |---|---|
 | `push(x)` | Add `x` on top. Error **overflow** if the stack is full. |
@@ -373,12 +373,12 @@ An arithmetic expression can be written in three ways depending on where the ope
 
 | Notation | Operator position | Example of A + B | Also called |
 |---|---|---|---|
-| **Infix** | Between operands | `A + B` | — |
+| **Infix** | Between operands | `A + B` | - |
 | **Prefix** | Before operands | `+ A B` | Polish notation |
 | **Postfix** | After operands | `A B +` | Reverse Polish notation (RPN) |
 
 ### Why postfix?
-Infix needs **precedence rules and parentheses** to be unambiguous: `A + B * C` means `A + (B * C)`. Prefix and postfix never need parentheses — the order of operators fully determines the order of evaluation. A computer can evaluate postfix in **one left-to-right scan with a stack**, so compilers convert infix to postfix (or to a tree) first.
+Infix needs **precedence rules and parentheses** to be unambiguous: `A + B * C` means `A + (B * C)`. Prefix and postfix never need parentheses - the order of operators fully determines the order of evaluation. A computer can evaluate postfix in **one left-to-right scan with a stack**, so compilers convert infix to postfix (or to a tree) first.
 
 ### Precedence and associativity (used in these notes)
 | Operator | Precedence | Associativity |
@@ -517,7 +517,7 @@ Postfix evaluation uses a stack of **operands**.
 Scan from left to right:
 1. **Operand** → push it.
 2. **Operator** → pop the top two values: the first popped is the **right** operand (`B`), the second is the **left** operand (`A`). Compute `A op B` and push the result.
-3. At the end the stack holds exactly one value — the answer.
+3. At the end the stack holds exactly one value - the answer.
 
 The order matters for `-`, `/` and `^`: for `8 2 /` we pop 2 then 8 and compute `8 / 2 = 4`.
 
@@ -632,7 +632,7 @@ Any recursion can be rewritten iteratively using an **explicit stack**.
 Move `n` disks from peg A to C using B: move `n−1` to B, move the largest to C, move `n−1` from B to C. Moves = **2ⁿ − 1**.
 
 ### Backtracking
-Backtracking builds a solution step by step and **undoes the last step** when it hits a dead end — exactly a stack: push a choice, and pop it when it fails. Examples: solving a maze, N-Queens, generating permutations, DFS on a graph.
+Backtracking builds a solution step by step and **undoes the last step** when it hits a dead end - exactly a stack: push a choice, and pop it when it fails. Examples: solving a maze, N-Queens, generating permutations, DFS on a graph.
 
 ```text
 Maze: at each cell, push the move and go forward.
@@ -647,9 +647,9 @@ Dead end -> pop the last move and try the next direction from the previous cell.
 === Queue: Concept and Array Implementation
 difficulty: easy
 ---
-A **queue** is a linear data structure where insertion happens at one end (the **rear**) and deletion at the other (the **front**). It follows **FIFO — First In, First Out**, like people in a ticket line.
+A **queue** is a linear data structure where insertion happens at one end (the **rear**) and deletion at the other (the **front**). It follows **FIFO - First In, First Out**, like people in a ticket line.
 
-### Operations — all O(1)
+### Operations - all O(1)
 | Operation | Action |
 |---|---|
 | `enqueue(x)` | Insert at the rear. **Overflow** if full. |
@@ -806,7 +806,7 @@ struct node {
 | | Array | Linked list |
 |---|---|---|
 | Memory | Contiguous, fixed size | Scattered, grows at run time |
-| Access i-th element | O(1) | O(n) — must walk from head |
+| Access i-th element | O(1) | O(n) - must walk from head |
 | Insert/delete at front | O(n) | **O(1)** |
 | Extra memory | None | One pointer per node |
 | Cache behaviour | Good | Poor |
@@ -906,7 +906,7 @@ int main(void) {
 === Linked List Operations: Traverse, Search, Count and Reverse
 difficulty: medium
 ---
-### Traverse and count — O(n)
+### Traverse and count - O(n)
 ```c
 int count(struct node *head) {
     int c = 0;
@@ -915,7 +915,7 @@ int count(struct node *head) {
 }
 ```
 
-### Search — O(n)
+### Search - O(n)
 ```c
 struct node *search(struct node *head, int key) {
     while (head != NULL && head->data != key) head = head->next;
@@ -924,7 +924,7 @@ struct node *search(struct node *head, int key) {
 ```
 Binary search is **not** practical on a linked list: reaching the middle takes O(n).
 
-### Reverse (iterative) — O(n) time, O(1) space
+### Reverse (iterative) - O(n) time, O(1) space
 Walk the list with three pointers and flip each `next` pointer.
 ```c
 struct node *reverse(struct node *head) {
@@ -946,7 +946,7 @@ Step 2: NULL <- 1 <- 2    3 -> NULL
 Step 3: NULL <- 1 <- 2 <- 3        head = 3
 ```
 
-### Reverse (recursive) — O(n) time, O(n) stack
+### Reverse (recursive) - O(n) time, O(n) stack
 ```c
 struct node *reverseRec(struct node *head) {
     if (head == NULL || head->next == NULL) return head;
@@ -1096,7 +1096,7 @@ struct dnode {
 | Delete a node in O(1) given only a pointer to it | Every insert/delete updates more pointers |
 | Insert before a given node easily | |
 
-### Insertion — four cases
+### Insertion - four cases
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -1178,7 +1178,7 @@ Browser back/forward history, undo/redo, LRU caches (with a hash map), music pla
 === Circular Linked List
 difficulty: medium
 ---
-In a **circular linked list** the last node points back to the **first** node instead of `NULL`, so the list forms a ring. There is no natural end — traversal stops when we come back to the starting node.
+In a **circular linked list** the last node points back to the **first** node instead of `NULL`, so the list forms a ring. There is no natural end - traversal stops when we come back to the starting node.
 
 ```mermaid
 flowchart LR
@@ -1517,7 +1517,7 @@ Tree A(B(D,E), C(F,G))   ->   index: 0 1 2 3 4 5 6
                               value: A B C D E F G
 ```
 
-- Perfect for **complete** trees (no gaps) — this is how a **heap** is stored.
+- Perfect for **complete** trees (no gaps) - this is how a **heap** is stored.
 - Wasteful for skewed trees: a right-skewed tree of height h needs an array of size 2ʰ⁺¹ − 1 for only h + 1 nodes.
 
 ### Linked representation
@@ -1557,7 +1557,7 @@ flowchart TB
 | **Postorder** | Left, Right, Root | D E B F G C A |
 | **Level order** | Level by level, left to right | A B C D E F G |
 
-### Recursive implementations — O(n) time, O(h) stack space
+### Recursive implementations - O(n) time, O(h) stack space
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -1654,7 +1654,7 @@ flowchart TB
 | Traversal | Result |
 |---|---|
 | Preorder | `* + a b - c d` (prefix) |
-| Inorder | `a + b * c - d` (infix — add parentheses around each subtree to keep the meaning) |
+| Inorder | `a + b * c - d` (infix - add parentheses around each subtree to keep the meaning) |
 | Postorder | `a b + c d - *` (postfix) |
 
 Operator precedence is encoded in the **shape** of the tree: lower nodes are evaluated first, so no parentheses are needed.
@@ -1809,14 +1809,14 @@ int main(void) {
 ### The three deletion cases
 1. **Leaf:** just remove it.
 2. **One child:** link the parent directly to that child.
-3. **Two children:** replace the key with its **inorder successor** (smallest key in the right subtree) — or the inorder predecessor — and then delete that node, which has at most one child.
+3. **Two children:** replace the key with its **inorder successor** (smallest key in the right subtree) - or the inorder predecessor - and then delete that node, which has at most one child.
 
 ### Complexity
 | Operation | Average (random keys) | Worst (skewed) |
 |---|---|---|
 | Search / insert / delete | O(log n) | **O(n)** |
 
-Inserting already-sorted keys (10, 20, 30, 40, ...) produces a **right-skewed** tree — effectively a linked list. **Self-balancing** BSTs (AVL, red-black) keep the height O(log n).
+Inserting already-sorted keys (10, 20, 30, 40, ...) produces a **right-skewed** tree - effectively a linked list. **Self-balancing** BSTs (AVL, red-black) keep the height O(log n).
 
 - Minimum key: keep going left. Maximum key: keep going right.
 
@@ -1914,7 +1914,7 @@ Databases and file systems store indexes on **disk**, where reading one block (a
 - Every node has at most **m children** and **m − 1 keys**, kept sorted.
 - Every node except the root has at least **⌈m/2⌉ children** (so it is at least half full).
 - The root has at least 2 children (unless it is a leaf).
-- **All leaves are at the same level** — the tree is always perfectly height-balanced.
+- **All leaves are at the same level** - the tree is always perfectly height-balanced.
 - Keys **and their data** may live in any node.
 
 ### B+ tree
@@ -1946,7 +1946,7 @@ Each node then has up to 409 children, so three levels index more than 409³ ≈
 1. Search down to the correct leaf and insert the key in sorted position.
 2. If the leaf now has 2d + 1 = 5 keys, **split** it: the first d keys stay, the remaining d + 1 go to a new leaf, and the **first key of the new leaf is copied up** into the parent.
 3. If the parent overflows, split it too, but for an **internal** node the middle key is **moved up** (not copied).
-4. If the root splits, a new root is created — the tree grows **at the top**, which is why all leaves stay at the same depth.
+4. If the root splits, a new root is created - the tree grows **at the top**, which is why all leaves stay at the same depth.
 
 ```text
 Leaf [5 10 15 20], insert 25 -> [5 10 15 20 25] overflows
@@ -1964,7 +1964,7 @@ Split: [5 10] and [15 20 25]; copy 15 into the parent
 4. If both siblings have exactly d keys, **merge** the leaf with a sibling and delete the separator from the parent. The parent may then underflow and the process repeats upwards; if the root is left with no keys, the tree shrinks by one level.
 
 ### Complexity
-Search, insert and delete are **O(log n)** — precisely O(log_d n) block reads, which is tiny because d is in the hundreds.
+Search, insert and delete are **O(log n)** - precisely O(log_d n) block reads, which is tiny because d is in the hundreds.
 
 **Key points:**
 - B-trees are balanced, wide trees designed to minimise disk reads; all leaves are at the same level.
@@ -1995,7 +1995,7 @@ A **graph** `G = (V, E)` is a set of **vertices** (nodes) `V` and a set of **edg
 | **Subgraph / spanning tree** | Part of a graph / a tree containing all its vertices |
 
 ### Important properties (simple graph, n vertices, m edges)
-- **Handshaking lemma:** **Σ deg(v) = 2m** — each edge adds 1 to the degree of both its endpoints. So the number of odd-degree vertices is always **even**.
+- **Handshaking lemma:** **Σ deg(v) = 2m** - each edge adds 1 to the degree of both its endpoints. So the number of odd-degree vertices is always **even**.
 - In a digraph: Σ in-degree = Σ out-degree = m.
 - Maximum edges: **n(n − 1)/2** undirected, **n(n − 1)** directed. A complete graph Kₙ reaches this bound.
 - A connected graph needs at least **n − 1** edges; a connected graph with exactly n − 1 edges is a tree.
@@ -2067,7 +2067,7 @@ void addEdge(int u, int v) {                  /* undirected: add both ways */
 | Add an edge | O(1) | O(1) |
 | Best for | Dense graphs, quick edge lookups (e.g. Floyd–Warshall) | Sparse graphs (most real graphs) |
 
-Another option is an **edge list** — just an array of (u, v, w) triples — used by Kruskal's MST algorithm.
+Another option is an **edge list** - just an array of (u, v, w) triples - used by Kruskal's MST algorithm.
 
 **Key points:**
 - Matrix: O(V²) space, O(1) edge test; symmetric for undirected graphs.
@@ -2155,7 +2155,7 @@ difficulty: medium
 ---
 A **topological ordering** of a **directed acyclic graph (DAG)** is a linear order of its vertices such that for every edge `u → v`, **u comes before v**. It answers "in what order can I do these tasks?" when some tasks depend on others: course prerequisites, build systems (`make`), package installation, spreadsheet recalculation.
 
-- It exists **only for DAGs** — a cycle means there is no valid order.
+- It exists **only for DAGs** - a cycle means there is no valid order.
 - It is usually **not unique**.
 
 ### Example
@@ -2270,7 +2270,7 @@ int main(void) {
 The path 0 → 3 improves from 10 (direct) to 9 (0 → 1 → 2 → 3 = 5 + 3 + 1).
 
 ### Complexity and comparisons
-- Time **O(V³)**, space **O(V²)** — simple, good for small dense graphs.
+- Time **O(V³)**, space **O(V²)** - simple, good for small dense graphs.
 - **Negative cycle detection:** after the algorithm, if any `dist[i][i] < 0`, there is a negative cycle.
 - **Dijkstra** finds shortest paths from **one** source in O((V + E) log V) with a heap, but needs non-negative weights.
 - **Bellman–Ford:** one source, handles negative weights, O(V·E).
@@ -2299,7 +2299,7 @@ int linearSearch(int a[], int n, int key) {
 | Average | about n/2 | O(n) |
 | Worst (last or absent) | n | O(n) |
 
-**Sentinel trick:** put the key at `a[n]` so the loop needs no `i < n` check — one comparison per element instead of two.
+**Sentinel trick:** put the key at `a[n]` so the loop needs no `i < n` check - one comparison per element instead of two.
 
 ### Binary search
 Works only on a **sorted** array with random access. Compare the key with the middle element; discard the half that cannot contain it.
@@ -2394,7 +2394,7 @@ void selectionSort(int a[], int n) {
     }
 }
 ```
-Always n(n−1)/2 comparisons, but **at most n − 1 swaps** — useful when writes are expensive. Not stable.
+Always n(n−1)/2 comparisons, but **at most n − 1 swaps** - useful when writes are expensive. Not stable.
 
 ### Insertion sort
 Grow a sorted prefix: take the next element and shift larger elements right until its place is found (like sorting cards in your hand).
@@ -2499,14 +2499,14 @@ void quickSort(int a[], int low, int high) {
 after partition: 10 30 40 50 70 90 80   (70 is in its final place)
 ```
 
-### Quick sort complexity — a common exam trap
+### Quick sort complexity - a common exam trap
 | Case | When | Time |
 |---|---|---|
 | Best | Pivot splits the array in half every time | O(n log n) |
 | **Average** | Random input | **O(n log n)** (about 1.39 n log₂ n comparisons) |
-| Worst | Pivot is always the smallest or largest — e.g. already sorted input with the last element as pivot | **O(n²)** |
+| Worst | Pivot is always the smallest or largest - e.g. already sorted input with the last element as pivot | **O(n²)** |
 
-(Some lecture notes state the average case as O(n²) — that is wrong; only the worst case is quadratic.) Choosing the pivot at random or as the **median of three** makes the worst case very unlikely. Space is O(log n) on average for the recursion. Quick sort is **in-place** but **not stable**.
+(Some lecture notes state the average case as O(n²) - that is wrong; only the worst case is quadratic.) Choosing the pivot at random or as the **median of three** makes the worst case very unlikely. Space is O(log n) on average for the recursion. Quick sort is **in-place** but **not stable**.
 
 ### Merge vs quick
 | | Merge sort | Quick sort |
@@ -2551,8 +2551,8 @@ Max-heap array: 90 15 10 7 12 2
 | Build heap from n elements | Heapify every internal node from `n/2 − 1` down to 0 | **O(n)** |
 
 ### Heap sort
-1. **Build a max-heap** from the array — O(n).
-2. Repeat n − 1 times: swap the root (maximum) with the last element of the heap, shrink the heap by one, and **heapify** the root — O(log n) each.
+1. **Build a max-heap** from the array - O(n).
+2. Repeat n − 1 times: swap the root (maximum) with the last element of the heap, shrink the heap by one, and **heapify** the root - O(log n) each.
 
 ```c
 #include <stdio.h>
@@ -2592,7 +2592,7 @@ int main(void) {
 
 ### Complexity
 - **O(n log n) in the best, average and worst cases.**
-- **O(1) extra space** (in-place) — better than merge sort's O(n).
+- **O(1) extra space** (in-place) - better than merge sort's O(n).
 - **Not stable.**
 - In practice slower than quick sort because of poor cache locality.
 
@@ -2685,7 +2685,7 @@ Related: **counting sort** (O(n + k), for small integer ranges) and **bucket sor
 === Hashing: Hash Tables and Collision Resolution
 difficulty: medium
 ---
-**Hashing** maps a key directly to an array index with a **hash function** `h(key)`, giving **O(1) average** search, insert and delete — much faster than O(log n) for a balanced tree.
+**Hashing** maps a key directly to an array index with a **hash function** `h(key)`, giving **O(1) average** search, insert and delete - much faster than O(log n) for a balanced tree.
 
 ```text
 key ---> h(key) ---> index in the hash table (array of m slots, called buckets)
@@ -2704,7 +2704,7 @@ A **collision** happens when two different keys hash to the same index. Since th
 ```text
 α = n / m      (number of stored keys / number of slots)
 ```
-Performance depends on α, not on n alone. Tables are **resized (rehashed)** — typically doubled — when α crosses a threshold (Java's `HashMap` uses 0.75).
+Performance depends on α, not on n alone. Tables are **resized (rehashed)** - typically doubled - when α crosses a threshold (Java's `HashMap` uses 0.75).
 
 ### Separate chaining (open hashing)
 Each slot holds a **linked list** of all keys that hash there.
@@ -2726,18 +2726,18 @@ All keys live in the table itself; on a collision, **probe** other slots. Needs 
 
 | Probing | Sequence for attempt i = 0, 1, 2, ... | Issue |
 |---|---|---|
-| **Linear probing** | (h(k) + i) mod m | **Primary clustering** — long runs of filled slots |
+| **Linear probing** | (h(k) + i) mod m | **Primary clustering** - long runs of filled slots |
 | **Quadratic probing** | (h(k) + c₁i + c₂i²) mod m | Secondary clustering |
 | **Double hashing** | (h₁(k) + i · h₂(k)) mod m | Best spread; h₂(k) must never be 0 |
 
-*Linear probing example* — m = 7, h(k) = k mod 7, insert 50, 700, 76, 85, 92, 73, 101:
+*Linear probing example* - m = 7, h(k) = k mod 7, insert 50, 700, 76, 85, 92, 73, 101:
 ```text
 50 -> 1;  700 -> 0;  76 -> 6;  85 -> 1 taken -> 2;  92 -> 1,2 taken -> 3;
 73 -> 3 taken -> 4;  101 -> 3,4 taken -> 5
 Table: [700, 50, 85, 92, 73, 101, 76]
 ```
 
-**Deletion in open addressing** cannot just empty a slot — that would break the probe chain for later keys. Mark it **deleted** (a tombstone) instead.
+**Deletion in open addressing** cannot just empty a slot - that would break the probe chain for later keys. Mark it **deleted** (a tombstone) instead.
 
 ### Complexity
 | | Average | Worst |
@@ -2750,7 +2750,7 @@ Hash tables do **not** keep keys in order: finding the minimum or iterating in s
 
 **Key points:**
 - Hashing gives O(1) average operations; collisions are unavoidable.
-- Separate chaining: list per slot. Open addressing: probe — linear (primary clustering), quadratic, double hashing.
+- Separate chaining: list per slot. Open addressing: probe - linear (primary clustering), quadratic, double hashing.
 - Load factor α = n/m; rehash when it grows too large; use tombstones for deletion in open addressing.
 
 === Hash Functions: Division, Multiplication and Universal Hashing
@@ -2763,7 +2763,7 @@ A good hash function is **fast** to compute and spreads keys **uniformly** over 
 h(k) = k mod m
 ```
 - Very fast.
-- Choose **m to be a prime not close to a power of 2**. If m = 2ᵖ, h(k) is just the lowest p bits of k, ignoring the rest — bad for keys with patterned low bits. If m = 10ⁿ, only the last n decimal digits matter.
+- Choose **m to be a prime not close to a power of 2**. If m = 2ᵖ, h(k) is just the lowest p bits of k, ignoring the rest - bad for keys with patterned low bits. If m = 10ⁿ, only the last n decimal digits matter.
 - *Example:* to store about 2000 keys with an average chain length of about 3, a prime such as **701** works well (m ≈ 2000 / 3, prime, far from 512 and 1024). For a table of about 4096 slots, prefer the prime **4093** over 4096.
 
 ### 2. Multiplication method
@@ -2771,7 +2771,7 @@ h(k) = k mod m
 h(k) = ⌊ m × (k·A mod 1) ⌋       with 0 < A < 1
 ```
 `k·A mod 1` is the **fractional part** of k·A.
-- The value of m is **not critical** — powers of 2 are fine, which makes it fast on computers (shifts instead of division).
+- The value of m is **not critical** - powers of 2 are fine, which makes it fast on computers (shifts instead of division).
 - Knuth suggests **A = (√5 − 1) / 2 ≈ 0.6180339887** (the golden ratio conjugate).
 
 *Example:* k = 123456, m = 10000, A = 0.6180339887
@@ -2809,7 +2809,7 @@ unsigned long hashString(const char *s, unsigned long m) {
 ```
 
 ### Properties of a good hash function
-1. Deterministic — the same key always gives the same index.
+1. Deterministic - the same key always gives the same index.
 2. Uses **all** of the key, not just part of it.
 3. Uniform distribution over the table; similar keys should land far apart.
 4. Fast to compute.

@@ -54,7 +54,7 @@ function buildBST(values: number[]): { nodes: BSTNode[]; root: number } {
 /** In-order x-position layout: visiting left-subtree, self, right-
  * subtree in that order and incrementing an x counter each time
  * guarantees no two nodes ever overlap horizontally, for any BST
- * shape — a standard, simple tree-drawing technique. */
+ * shape - a standard, simple tree-drawing technique. */
 function layoutPositions(nodes: BSTNode[], root: number): [number, number, number][] {
   const positions: [number, number, number][] = new Array(nodes.length);
   if (root === -1) return positions;
@@ -115,7 +115,7 @@ function generateSteps(input: Record<string, string>): Step<TreeStepState>[] {
   const steps: Step<TreeStepState>[] = [
     {
       title: "The tree",
-      description: `Inserting ${inserted.join(", ")} into a binary search tree, in order — each value goes left if smaller than the node it's compared to, right if larger.${skipped > 0 ? ` (${skipped} duplicate${skipped === 1 ? "" : "s"} skipped.)` : ""}`,
+      description: `Inserting ${inserted.join(", ")} into a binary search tree, in order - each value goes left if smaller than the node it's compared to, right if larger.${skipped > 0 ? ` (${skipped} duplicate${skipped === 1 ? "" : "s"} skipped.)` : ""}`,
       state: { values, edges, positions, visited: [], activeNode: null, note: `${nodes.length} node${nodes.length === 1 ? "" : "s"}. Root is ${nodes[root].value}.` },
     },
   ];
@@ -126,8 +126,8 @@ function generateSteps(input: Record<string, string>): Step<TreeStepState>[] {
     visited.push(idx);
     steps.push({
       title: i === 0 ? "Visit the root" : "Next in line",
-      description: i === 0 ? "BFS starts at the root and enqueues its children." : "BFS finishes a whole level before moving to the next — dequeue the next node in line.",
-      state: { values, edges, positions, visited: [...visited], activeNode: idx, note: `Visit ${nodes[idx].value}${i === order.length - 1 ? " — queue is empty, traversal complete." : "."}` },
+      description: i === 0 ? "BFS starts at the root and enqueues its children." : "BFS finishes a whole level before moving to the next - dequeue the next node in line.",
+      state: { values, edges, positions, visited: [...visited], activeNode: idx, note: `Visit ${nodes[idx].value}${i === order.length - 1 ? " - queue is empty, traversal complete." : "."}` },
     });
   });
 
@@ -166,7 +166,7 @@ export const treeTopic: ConceptTopic<TreeStepState> = withDefaultSteps({
     },
     {
       question: "What data structure does BFS use to keep track of what to visit next?",
-      options: ["A stack", "A queue", "A hash map", "Nothing — it's recursive only"],
+      options: ["A stack", "A queue", "A hash map", "Nothing - it's recursive only"],
       correctIndex: 1,
     },
     {

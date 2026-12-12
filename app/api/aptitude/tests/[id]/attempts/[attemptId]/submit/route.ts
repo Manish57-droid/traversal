@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 import { finalizeAptitudeAttempt } from "@/lib/aptitudeScoring";
 
 // POST /api/aptitude/tests/[id]/attempts/[attemptId]/submit
-// The only place an attempt's score is ever computed. Takes no body —
+// The only place an attempt's score is ever computed. Takes no body -
 // whether this is a manual submit or a timeout is derived entirely
 // from elapsed time vs. the test's limit inside finalizeAptitudeAttempt,
 // never from anything the client claims. Idempotent.

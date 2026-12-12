@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 
 // GET /api/admin/users/[id]/blast-radius -> real counts of what would
 // be destroyed if this user were deleted, for the confirmation dialog.
-// Admin only. Read-only — computing these counts never mutates anything.
+// Admin only. Read-only - computing these counts never mutates anything.
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const admin = await requireRole(["admin"]).catch(() => null);
   if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });

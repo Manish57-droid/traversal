@@ -27,7 +27,7 @@ async function loadAuthorizedAttempt(testId: string, attemptId: string, userId: 
 
 // GET /api/proctored-tests/[id]/attempts/[attemptId]/grade -> every
 // theory question in the test, with this student's written answer and
-// any marks already awarded — the data a teacher's grading panel needs.
+// any marks already awarded - the data a teacher's grading panel needs.
 // Teacher/admin only, same class-scoped authorization as every other
 // teacher-facing proctored-tests route.
 export async function GET(req: Request, { params }: { params: { id: string; attemptId: string } }) {
@@ -64,7 +64,7 @@ export async function GET(req: Request, { params }: { params: { id: string; atte
 //   { question_id, marks_awarded: number | null }
 // Awards (or clears, with null) marks for one theory answer, then
 // re-derives the attempt's real score/grading_status from the full set
-// of theory_grades (see recomputeTheoryScore) — never just adds the
+// of theory_grades (see recomputeTheoryScore) - never just adds the
 // delta, so this stays correct even if a mark is edited more than once.
 export async function PATCH(req: Request, { params }: { params: { id: string; attemptId: string } }) {
   const user = await requireRole(["teacher", "admin"]).catch(() => null);

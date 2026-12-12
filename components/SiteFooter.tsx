@@ -113,57 +113,57 @@ export default function SiteFooter({
 
           {/* Link columns */}
           <div className="lg:col-span-7 lg:pl-8">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
-            {columns.map((col) => (
-              <div key={col.heading}>
-                <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-fg-subtle">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                  {col.heading}
-                </p>
-                <ul className="mt-4 space-y-2.5">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <FooterAnchor
-                        href={link.href}
-                        className="group inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg"
-                      >
-                        {link.icon && (
-                          <link.icon className="h-4 w-4 shrink-0 text-fg-subtle transition-colors group-hover:text-accent" />
-                        )}
-                        {link.label}
-                        {link.href.startsWith("http") && (
-                          <ArrowUpRight className="h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        )}
-                      </FooterAnchor>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+            <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+              {columns.map((col) => (
+                <div key={col.heading}>
+                  <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-fg-subtle">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    {col.heading}
+                  </p>
+                  <ul className="mt-4 space-y-2.5">
+                    {col.links.map((link) => (
+                      <li key={link.label}>
+                        <FooterAnchor
+                          href={link.href}
+                          className="group inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg"
+                        >
+                          {link.icon && (
+                            <link.icon className="h-4 w-4 shrink-0 text-fg-subtle transition-colors group-hover:text-accent" />
+                          )}
+                          {link.label}
+                          {link.href.startsWith("http") && (
+                            <ArrowUpRight className="h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                          )}
+                        </FooterAnchor>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
 
-          {/* Emoji highlight tiles */}
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {highlights.map((h) => (
-              <div
-                key={h.title}
-                className="group rounded-xl border border-line bg-surface/70 p-3.5 transition-colors hover:border-accent/50"
-              >
-                <span
-                  className="inline-block text-2xl transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"
-                  aria-hidden="true"
+            {/* Emoji highlight tiles */}
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {highlights.map((h) => (
+                <div
+                  key={h.title}
+                  className="group rounded-xl border border-line bg-surface/70 p-3.5 transition-colors hover:border-accent/50"
                 >
-                  {h.emoji}
-                </span>
-                <p className="mt-2 text-sm font-medium text-fg">{h.title}</p>
-                <p className="mt-0.5 text-xs leading-snug text-fg-subtle">{h.hint}</p>
-              </div>
-            ))}
-          </div>
+                  <span
+                    className="inline-block text-2xl transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"
+                    aria-hidden="true"
+                  >
+                    {h.emoji}
+                  </span>
+                  <p className="mt-2 text-sm font-medium text-fg">{h.title}</p>
+                  <p className="mt-0.5 text-xs leading-snug text-fg-subtle">{h.hint}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Oversized wordmark — decorative */}
+        {/* Oversized wordmark - decorative */}
         <p
           aria-hidden="true"
           className="pointer-events-none mt-12 select-none bg-gradient-to-b from-fg/[0.09] to-transparent bg-clip-text text-center font-display text-[clamp(4.5rem,17vw,13rem)] leading-[0.8] tracking-tighter text-transparent"

@@ -9,7 +9,7 @@ export default async function PendingApprovalPage() {
 
   return (
     <div data-circuit="narrow" className="min-h-screen">
-      {/* No role passed — this account doesn't have dashboard access yet,
+      {/* No role passed - this account doesn't have dashboard access yet,
           so the nav shows just the logo + Sign out, same as every other
           page, instead of a page with no header at all. */}
       <Navbar authed />
@@ -27,7 +27,7 @@ export default async function PendingApprovalPage() {
               <p className="font-display text-xl text-fg">Waiting for approval</p>
               <p className="mt-2 text-sm text-fg-muted">
                 Your {user.role} account is created but needs an admin to approve it before you can sign in.
-                Check back soon, or browse the DSA topics below in the meantime — those don't need approval.
+                Check back soon, or browse the DSA topics below in the meantime - those don't need approval.
               </p>
             </>
           )}

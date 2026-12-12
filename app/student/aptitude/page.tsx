@@ -14,7 +14,7 @@ export default function StudentAptitudePage() {
       <div>
         <h1 className="font-display text-2xl text-fg sm:text-3xl">Aptitude practice</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          Pick a category, then a topic, and work through questions at your own pace — you'll get
+          Pick a category, then a topic, and work through questions at your own pace - you'll get
           feedback and an explanation right after each answer.
         </p>
       </div>

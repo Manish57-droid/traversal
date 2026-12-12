@@ -13,7 +13,7 @@ import type { AptitudeCategory, AptitudeTopicWithCount } from "@/types";
 //         DSA topic, this is BLOCKED while any question still uses it:
 //         aptitude_questions.topic is NOT NULL (a topic has always
 //         been mandatory there), so there's no "uncategorized" state
-//         to fall back to — recategorize those questions first.
+//         to fall back to - recategorize those questions first.
 // Throws on error so a failed query is never cached.
 const getTopics = unstable_cache(
   async (): Promise<AptitudeTopicWithCount[]> => {
@@ -86,7 +86,7 @@ export async function DELETE(req: Request) {
 
   if (count && count > 0) {
     return NextResponse.json(
-      { error: `${count} question${count === 1 ? "" : "s"} still use this topic — recategorize them first.` },
+      { error: `${count} question${count === 1 ? "" : "s"} still use this topic - recategorize them first.` },
       { status: 400 }
     );
   }

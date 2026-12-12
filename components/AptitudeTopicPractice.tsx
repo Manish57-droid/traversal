@@ -23,7 +23,7 @@ interface Feedback {
 
 /** Picks the next question to show, favoring ones the student hasn't
  * attempted yet or got wrong last time over ones they've already
- * mastered — with randomness within each priority tier so practice
+ * mastered - with randomness within each priority tier so practice
  * doesn't feel like a fixed quiz. Avoids immediately repeating
  * `excludeId` when another candidate is available. */
 function pickNextQuestion(
@@ -171,9 +171,8 @@ export default function AptitudeTopicPractice({
               role="tab"
               aria-selected={tab === id}
               onClick={() => setTab(id)}
-              className={`-mb-px flex items-center gap-2 border-b-2 px-3 py-2 text-sm transition-colors ${
-                tab === id ? "border-accent text-fg" : "border-transparent text-fg-muted hover:text-fg"
-              }`}
+              className={`-mb-px flex items-center gap-2 border-b-2 px-3 py-2 text-sm transition-colors ${tab === id ? "border-accent text-fg" : "border-transparent text-fg-muted hover:text-fg"
+                }`}
             >
               <Icon className="h-4 w-4" />
               {label}
@@ -246,9 +245,8 @@ export default function AptitudeTopicPractice({
 
           {feedback && (
             <div
-              className={`rounded-lg border p-3 text-sm ${
-                feedback.correct ? "border-success/40 bg-success/5 text-success" : "border-red-500/40 bg-red-500/5 text-red-400"
-              }`}
+              className={`rounded-lg border p-3 text-sm ${feedback.correct ? "border-success/40 bg-success/5 text-success" : "border-red-500/40 bg-red-500/5 text-red-400"
+                }`}
             >
               <p className="font-medium">{feedback.correct ? "Correct!" : "Not quite."}</p>
               {feedback.explanation && <p className="mt-1 text-fg">{feedback.explanation}</p>}

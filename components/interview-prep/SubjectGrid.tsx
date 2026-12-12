@@ -21,7 +21,7 @@ interface Subject {
 
 // One card per subject on the student Interview Prep page. A subject
 // can have a static guide (lib/interview-guides), teacher-authored
-// topics (interview_categories), or both — matched by slug. A subject
+// topics (interview_categories), or both - matched by slug. A subject
 // with a guide opens the guide; the guide page links on to its
 // teacher-added topics.
 function mergeSubjects(categories: InterviewCategoryWithCount[], guides: GuideCardInfo[]): Subject[] {
@@ -72,7 +72,7 @@ export default function SubjectGrid({ guides }: { guides: GuideCardInfo[] }) {
   if (subjects.length === 0) {
     return (
       <p className="card p-6 text-center text-sm text-fg-muted">
-        No categories yet — check back once your teacher adds some.
+        No categories yet - check back once your teacher adds some.
       </p>
     );
   }

@@ -6,7 +6,7 @@ import type { StudentNotification } from "@/types";
 const LIST_LIMIT = 30;
 
 // GET /api/student/notifications -> the signed-in student's most
-// recent notifications (newest first, capped at 30 — this is a
+// recent notifications (newest first, capped at 30 - this is a
 // dashboard feed, not a full history page) plus how many are unread.
 export async function GET() {
   const user = await requireRole(["student"]).catch(() => null);

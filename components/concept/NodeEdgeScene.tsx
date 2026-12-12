@@ -5,7 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Text } from "@react-three/drei";
 import * as THREE from "three";
 
-// Shared node-and-edge renderer behind both TreeScene and GraphScene —
+// Shared node-and-edge renderer behind both TreeScene and GraphScene -
 // both are "some nodes, some edges, a visited set, an active node",
 // just with different data prep (BST layout vs. a circle of nodes).
 

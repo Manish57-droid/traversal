@@ -1,4 +1,4 @@
-// Client-safe pieces of the aptitude theory module — kept apart from
+// Client-safe pieces of the aptitude theory module - kept apart from
 // index.ts, which imports the .md content, so client components can use
 // these without pulling every topic's text into their bundle.
 

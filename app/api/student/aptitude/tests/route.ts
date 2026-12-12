@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 
 // GET /api/student/aptitude/tests -> every Aptitude Test Mode test
 // assigned to a class the signed-in student belongs to, with their own
-// attempt status — powers the "Tests" section on the student Aptitude
+// attempt status - powers the "Tests" section on the student Aptitude
 // index page.
 export async function GET() {
   const user = await getCurrentAppUser();
@@ -28,10 +28,10 @@ export async function GET() {
   const testIds = (assignments ?? []).map((a: any) => a.aptitude_tests?.id).filter(Boolean);
   const { data: attempts } = testIds.length
     ? await supabase
-        .from("aptitude_test_attempts")
-        .select("test_id, status, score, total_questions")
-        .eq("student_id", user.id)
-        .in("test_id", testIds)
+      .from("aptitude_test_attempts")
+      .select("test_id, status, score, total_questions")
+      .eq("student_id", user.id)
+      .in("test_id", testIds)
     : { data: [] };
 
   const attemptByTest = new Map((attempts ?? []).map((a) => [a.test_id, a]));

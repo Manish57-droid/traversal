@@ -6,7 +6,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 // the requester's access, with just enough info to browse: name,
 // owner name, student count, and the requester's own relationship to
 // each one ('owner' | 'collaborator' | 'admin' | 'pending' | 'none').
-// Roster/content/analytics are NOT included here — that's the whole
+// Roster/content/analytics are NOT included here - that's the whole
 // point of this endpoint vs. GET /api/classes or /api/teacher/analytics,
 // which require actual access.
 export async function GET() {

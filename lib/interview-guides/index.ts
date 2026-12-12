@@ -1,4 +1,4 @@
-// Static, read-only Interview Prep guides — long-form subject
+// Static, read-only Interview Prep guides - long-form subject
 // reading material, paged one topic at a time at
 // /student/interview-prep/guides/[guide]/[topic]. Unlike the
 // teacher-authored categories (interview_categories /

@@ -6,7 +6,7 @@ import CompanyBadge from "@/components/CompanyBadge";
 import type { Question, QuestionStatus } from "@/types";
 
 // Caps how many chips render inline before collapsing into "+N more"
-// — a question can carry ~5 companies and ~3 topics on average in the
+// - a question can carry ~5 companies and ~3 topics on average in the
 // imported dataset, too many to show in full inside a table cell.
 const MAX_CHIPS = 2;
 
@@ -35,7 +35,7 @@ export default function QuestionRow({
   companyFilter?: string;
   onStatusChange: (next: QuestionStatus) => void;
 }) {
-  // Just two states now — "attempted" still exists as a DB value for
+  // Just two states now - "attempted" still exists as a DB value for
   // any old row that predates this, but this toggle only ever reads
   // "completed or not" and only ever writes those two, collapsing
   // "attempted" into "not completed" everywhere it shows up.
@@ -57,7 +57,7 @@ export default function QuestionRow({
       <td className="py-3 pr-3 text-xs text-fg-subtle">{index}</td>
       <td className="py-3 pr-3">
         {question.companies.length === 0 ? (
-          <span className="text-xs text-fg-subtle">—</span>
+          <span className="text-xs text-fg-subtle">-</span>
         ) : (
           <div className="flex flex-wrap items-center gap-1">
             {shownCompanies.map((c) => (
@@ -91,7 +91,7 @@ export default function QuestionRow({
           </a>
         )}
       </td>
-      <td className="py-3 pr-3 text-sm text-fg-muted">{frequency !== null ? `×${frequency}` : "—"}</td>
+      <td className="py-3 pr-3 text-sm text-fg-muted">{frequency !== null ? `×${frequency}` : "-"}</td>
       <td className="py-3 pr-3">
         {question.topics.length === 0 ? (
           <span className="text-xs text-fg-subtle">Uncategorized</span>
@@ -110,15 +110,14 @@ export default function QuestionRow({
             {DIFFICULTY_LABELS[question.difficulty]}
           </span>
         ) : (
-          <span className="text-xs text-fg-subtle">—</span>
+          <span className="text-xs text-fg-subtle">-</span>
         )}
       </td>
       <td className="py-3">
         <button
           onClick={() => onStatusChange(isCompleted ? "not_started" : "completed")}
-          className={`flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm transition-colors ${
-            isCompleted ? "border-success/40 bg-success/10 text-success" : "border-line/70 hover:border-line"
-          }`}
+          className={`flex items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm transition-colors ${isCompleted ? "border-success/40 bg-success/10 text-success" : "border-line/70 hover:border-line"
+            }`}
           aria-label={`Mark as ${isCompleted ? "not completed" : "completed"}`}
         >
           <span className={`h-3 w-3 rounded-full ${isCompleted ? "bg-success" : "border border-line"}`} />

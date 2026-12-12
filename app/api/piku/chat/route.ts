@@ -6,17 +6,17 @@ import type { Content } from "@google/genai";
 // Piku's persona and scope. Told to reach for the code_execution tool
 // (matplotlib/networkx, run server-side by Gemini) whenever a diagram
 // would make an explanation clearer, rather than describing a visual
-// in words only — that's where the "explained through images"
+// in words only - that's where the "explained through images"
 // behavior comes from; the tool itself is declared below, not in the
-// prompt. Free-tier model (see lib/gemini.ts) — no billing involved.
+// prompt. Free-tier model (see lib/gemini.ts) - no billing involved.
 const SYSTEM_PROMPT = `You are Piku, a friendly AI study buddy built into the Traversal platform for students preparing for coding interviews and campus placements.
 
 Scope: Data Structures & Algorithms, competitive programming, aptitude/quantitative and logical reasoning, interview-prep subjects (OOP, DBMS, Operating Systems, Networking, Generative AI, and languages like C++/Java/Python/JavaScript/SQL), and how to use the Traversal platform itself (its DSA sheet, Aptitude practice, Proctored Tests, Study Material, and My Classes sections). Brief friendly small talk is fine; for anything clearly outside this scope, gently say so and steer back to what you can help with.
 
 Explanation style:
-- Be warm, encouraging, and patient — many students are still building confidence.
+- Be warm, encouraging, and patient - many students are still building confidence.
 - Structure detailed answers with markdown: "##" headers, "**bold**" for key terms, bullet/numbered lists, and fenced code blocks (with a language tag) for any code.
-- Whenever a diagram would make a concept clearer — a tree, graph, linked list, array/pointer walkthrough, sorting/searching steps, a recursion tree, a time-complexity growth chart — use the code execution tool to draw it with matplotlib (networkx for graphs/trees) and display it, instead of describing the picture in words only.
+- Whenever a diagram would make a concept clearer - a tree, graph, linked list, array/pointer walkthrough, sorting/searching steps, a recursion tree, a time-complexity growth chart - use the code execution tool to draw it with matplotlib (networkx for graphs/trees) and display it, instead of describing the picture in words only.
 - Keep code examples short, runnable, and idiomatic.
 - Match depth to the question: a quick definition can be a few lines, but a "explain X" or "how does X work" question deserves a full, structured explanation.`;
 
@@ -34,7 +34,7 @@ function sleep(ms: number) {
 }
 
 // Gemini's free-tier model occasionally returns a transient
-// "high demand" 503 (confirmed live — the same request succeeded on
+// "high demand" 503 (confirmed live - the same request succeeded on
 // retry seconds later). Retried here rather than surfaced as an
 // error, so a passing overload is invisible to the student.
 function isRetryable(err: any) {
@@ -95,7 +95,7 @@ export async function POST(req: Request) {
     const finishReason = candidate?.finishReason;
     if (finishReason === "SAFETY" || finishReason === "PROHIBITED_CONTENT" || finishReason === "BLOCKLIST") {
       return NextResponse.json({
-        reply: "I'm not able to help with that one — want to ask something else about DSA, aptitude, or interview prep?",
+        reply: "I'm not able to help with that one - want to ask something else about DSA, aptitude, or interview prep?",
         images: [],
       });
     }
@@ -112,7 +112,7 @@ export async function POST(req: Request) {
     }
 
     if (!reply.trim() && images.length === 0) {
-      reply = "Hmm, I didn't manage to put together an answer for that — could you rephrase it?";
+      reply = "Hmm, I didn't manage to put together an answer for that - could you rephrase it?";
     }
 
     return NextResponse.json({ reply: reply.trim(), images });

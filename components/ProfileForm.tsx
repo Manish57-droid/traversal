@@ -19,8 +19,8 @@ interface BlastRadius {
 }
 
 // Self-service account deletion, deliberately mirroring the admin
-// "delete this user" dialog (app/admin/users/page.tsx) — same blast-
-// radius preview, same irreversible framing — but confirmed with the
+// "delete this user" dialog (app/admin/users/page.tsx) - same blast-
+// radius preview, same irreversible framing - but confirmed with the
 // account's own current password instead of typing someone else's
 // email, since here the person confirming and the account being
 // destroyed are the same person.
@@ -43,9 +43,9 @@ function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
 
   const totalQuestions = blast
     ? blast.dsa_questions_authored_count +
-      blast.aptitude_questions_authored_count +
-      blast.interview_questions_authored_count +
-      blast.proctored_questions_authored_count
+    blast.aptitude_questions_authored_count +
+    blast.interview_questions_authored_count +
+    blast.proctored_questions_authored_count
     : 0;
 
   async function handleDelete() {
@@ -61,7 +61,7 @@ function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
 
-      // The users row and Auth account are already gone server-side —
+      // The users row and Auth account are already gone server-side -
       // this just clears the now-dangling session cookie client-side,
       // then a full navigation (not router.push) so every bit of
       // cached app state is dropped along with it.
@@ -86,7 +86,7 @@ function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
 
         {blast && blast.is_last_admin && (
           <p className="rounded-lg border border-red-500/40 bg-red-500/5 p-3 text-sm text-red-400">
-            You're the last remaining admin — promote another admin before you can delete this account.
+            You're the last remaining admin - promote another admin before you can delete this account.
           </p>
         )}
 
@@ -188,7 +188,7 @@ export default function ProfileForm({
       if (!res.ok) throw new Error(data.error);
       setSavedName(name.trim());
       setEditingName(false);
-      // The navbar reads the name server-side on layout render — a
+      // The navbar reads the name server-side on layout render - a
       // full refresh is the simplest way to make it show the new
       // value immediately without threading a second data source.
       window.location.reload();
@@ -226,7 +226,7 @@ export default function ProfileForm({
     const supabase = supabaseBrowser();
 
     // Re-authenticate with the current password before allowing the
-    // change — signInWithPassword fails cleanly if it's wrong, so this
+    // change - signInWithPassword fails cleanly if it's wrong, so this
     // doubles as the "current password is incorrect" check without a
     // separate verification endpoint.
     const { error: reauthError } = await supabase.auth.signInWithPassword({
@@ -276,7 +276,7 @@ export default function ProfileForm({
             </div>
           ) : (
             <div className="flex items-center gap-3">
-              <p className="text-fg">{savedName || "—"}</p>
+              <p className="text-fg">{savedName || "-"}</p>
               <button
                 onClick={() => setEditingName(true)}
                 className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg"

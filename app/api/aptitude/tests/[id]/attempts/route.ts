@@ -39,8 +39,8 @@ async function refreshIfExpired(attempt: any, test: any) {
 
 // GET /api/aptitude/tests/[id]/attempts
 //   Student: their own attempt, remaining_seconds, and the sanitized
-//     question list — powers the take-test screen.
-//   Teacher/admin: every attempt for the test — the results rollup
+//     question list - powers the take-test screen.
+//   Teacher/admin: every attempt for the test - the results rollup
 //     (score, status, time taken per student).
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const user = await getCurrentAppUser();

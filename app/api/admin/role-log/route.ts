@@ -5,14 +5,14 @@ import type { RoleChangeLogRow } from "@/types";
 
 // GET /api/admin/role-log -> every role_change_log row, newest first,
 // with target/actor names resolved. Admin only. Sorting/filtering by
-// target happens client-side — this is expected to stay small.
+// target happens client-side - this is expected to stay small.
 export async function GET() {
   const admin = await requireRole(["admin"]).catch(() => null);
   if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const supabase = supabaseAdmin();
 
-  // Two FKs to users on this table (target_user_id, changed_by) — the
+  // Two FKs to users on this table (target_user_id, changed_by) - the
   // explicit constraint-name hint is required or PostgREST can't
   // disambiguate which relationship to embed (PGRST201).
   const { data, error } = await supabase

@@ -1,14 +1,14 @@
 -- ============================================================
--- 0030_teacher_only_folders — 2026-10-12
+-- 0030_teacher_only_folders - 2026-10-12
 -- 1. Teacher-only DSA folders. A dsa_topics row with teacher_only =
 --    true is visible in the teacher bank but every question filed in
---    it (questions.topic_id) is hidden from students — the student
+--    it (questions.topic_id) is hidden from students - the student
 --    bank (/api/progress) and the questions list filter them out.
 --    Seeded with one such folder, "LeetCode Premium", which holds the
 --    questions LeetCode only shows to paying subscribers (students
 --    without Premium can't open them anyway).
 -- 2. solution_video_language on questions: which language the
---    solution_video_url walkthrough (0029) is in — 'java' first
+--    solution_video_url walkthrough (0029) is in - 'java' first
 --    choice, 'python' where no Java video exists.
 -- ============================================================
 

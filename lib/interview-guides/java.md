@@ -1,12 +1,12 @@
 === Introduction to Java: History, Features, JDK, JRE and JVM
 difficulty: easy
 ---
-**Java** is a general-purpose, **object-oriented**, class-based programming language designed so that compiled code runs on **any platform that has a Java Virtual Machine** — "**write once, run anywhere**".
+**Java** is a general-purpose, **object-oriented**, class-based programming language designed so that compiled code runs on **any platform that has a Java Virtual Machine** - "**write once, run anywhere**".
 
 ### A short history
-- **1990–91** — Sun Microsystems starts the **Green Project**, led by **James Gosling**, to build software for consumer electronics (set-top boxes, TVs, appliances). C++ was tried first; the team created a new language called **Oak**.
-- **1993–94** — the World Wide Web takes off. The team builds **applets** (small programs that run inside web pages) and the **HotJava** browser to run them.
-- **1995** — Oak is renamed **Java** (the old name failed trademark registration). Netscape and Microsoft announce support.
+- **1990–91** - Sun Microsystems starts the **Green Project**, led by **James Gosling**, to build software for consumer electronics (set-top boxes, TVs, appliances). C++ was tried first; the team created a new language called **Oak**.
+- **1993–94** - the World Wide Web takes off. The team builds **applets** (small programs that run inside web pages) and the **HotJava** browser to run them.
+- **1995** - Oak is renamed **Java** (the old name failed trademark registration). Netscape and Microsoft announce support.
 - Since then: Java 2 (J2SE/J2EE/J2ME editions), **Java 5** (generics, enhanced for, autoboxing), **Java 8** (lambdas, streams), **Java 11** and **17** and **21** (long-term-support releases). Oracle acquired Sun in 2010.
 
 Java was described as "C++ −−++": C++-like syntax with dangerous features removed (explicit pointers, multiple inheritance of classes, operator overloading, manual memory freeing) and useful ones added (garbage collection, built-in threads, a large standard library).
@@ -69,16 +69,16 @@ java Hello            -> starts a JVM, loads Hello.class, calls main
 +-----------------------------------------------------------------------------+
 ```
 
-- **JVM** — an abstract machine that **executes bytecode**. The JVM itself is platform-**dependent** (there is a different JVM for each OS), which is exactly what makes bytecode platform-**independent**.
-- **JRE** — JVM + class libraries: what you need to **run** Java programs.
-- **JDK** — JRE + development tools (compiler `javac`, debugger, `jar`, `javadoc`): what you need to **develop**. (Since Java 11 Oracle ships only the JDK.)
+- **JVM** - an abstract machine that **executes bytecode**. The JVM itself is platform-**dependent** (there is a different JVM for each OS), which is exactly what makes bytecode platform-**independent**.
+- **JRE** - JVM + class libraries: what you need to **run** Java programs.
+- **JDK** - JRE + development tools (compiler `javac`, debugger, `jar`, `javadoc`): what you need to **develop**. (Since Java 11 Oracle ships only the JDK.)
 
 ### Java editions and the standard library
-- **Java SE** (Standard Edition) — the core language and libraries.
-- **Java EE / Jakarta EE** (Enterprise Edition) — servlets, JSP, EJB, web services.
-- **Java ME** (Micro Edition) — small devices.
+- **Java SE** (Standard Edition) - the core language and libraries.
+- **Java EE / Jakarta EE** (Enterprise Edition) - servlets, JSP, EJB, web services.
+- **Java ME** (Micro Edition) - small devices.
 
-Core packages: `java.lang` (String, Math, Object, Thread — imported automatically), `java.util` (collections, Scanner), `java.io` (streams, files), `java.net` (networking), `java.sql` (JDBC), `java.awt` / `javax.swing` (GUI), `java.rmi` (remote objects).
+Core packages: `java.lang` (String, Math, Object, Thread - imported automatically), `java.util` (collections, Scanner), `java.io` (streams, files), `java.net` (networking), `java.sql` (JDBC), `java.awt` / `javax.swing` (GUI), `java.rmi` (remote objects).
 
 **Key points:**
 - Java source → bytecode (`.class`) → runs on any JVM: write once, run anywhere.
@@ -106,15 +106,15 @@ flowchart TB
 ```
 
 ### Class loading
-Classes are loaded **lazily** — the first time they are used.
-1. **Loading** — find the `.class` file and read the bytecode. Loaders form a **delegation hierarchy**: **Bootstrap** (core `java.*` classes) → **Platform/Extension** → **Application (system)** class loader (your classpath). A loader first asks its **parent**; this prevents user code from replacing core classes like `java.lang.String`.
-2. **Linking** — **verify** (the bytecode verifier checks the code is safe and well-formed), **prepare** (allocate static fields with default values), **resolve** (symbolic references → direct references).
-3. **Initialization** — run static initializers and assign static fields their values.
+Classes are loaded **lazily** - the first time they are used.
+1. **Loading** - find the `.class` file and read the bytecode. Loaders form a **delegation hierarchy**: **Bootstrap** (core `java.*` classes) → **Platform/Extension** → **Application (system)** class loader (your classpath). A loader first asks its **parent**; this prevents user code from replacing core classes like `java.lang.String`.
+2. **Linking** - **verify** (the bytecode verifier checks the code is safe and well-formed), **prepare** (allocate static fields with default values), **resolve** (symbolic references → direct references).
+3. **Initialization** - run static initializers and assign static fields their values.
 
 ### Memory areas
 | Area | Holds | Shared? |
 |---|---|---|
-| **Heap** | All **objects and arrays** (`new`), including instance variables; the **String pool** | Shared by all threads — garbage collected |
+| **Heap** | All **objects and arrays** (`new`), including instance variables; the **String pool** | Shared by all threads - garbage collected |
 | **Stack** | One **frame per method call**: local variables (primitives and **references**), operands, return address | **One per thread** |
 | **Method area (Metaspace since Java 8)** | Class structure, method code, static variables, runtime constant pool | Shared |
 | **PC register** | Address of the current bytecode instruction | One per thread |
@@ -140,9 +140,9 @@ hi10 1
 Errors: deep or infinite recursion → **StackOverflowError**; too many live objects → **OutOfMemoryError: Java heap space**.
 
 ### Execution engine
-- **Interpreter** — executes bytecode instruction by instruction; quick to start.
-- **JIT (Just-In-Time) compiler** — finds "hot" methods (run many times) and compiles them to native machine code, with optimizations (inlining, escape analysis). HotSpot JVM is named after this.
-- **Garbage collector** — frees memory of unreachable objects (see "Memory Management and Garbage Collection").
+- **Interpreter** - executes bytecode instruction by instruction; quick to start.
+- **JIT (Just-In-Time) compiler** - finds "hot" methods (run many times) and compiles them to native machine code, with optimizations (inlining, escape analysis). HotSpot JVM is named after this.
+- **Garbage collector** - frees memory of unreachable objects (see "Memory Management and Garbage Collection").
 
 ### Bytecode
 Platform-neutral instructions for the JVM's stack machine. `javap -c Hello` shows them:
@@ -166,7 +166,7 @@ difficulty: easy
 Java is **strongly and statically typed**: every variable has a type checked at compile time.
 
 ### The eight primitive types
-Sizes are **fixed on every platform** — part of Java's portability.
+Sizes are **fixed on every platform** - part of Java's portability.
 
 | Type | Size | Range / values | Default (fields) |
 |---|---|---|---|
@@ -179,7 +179,7 @@ Sizes are **fixed on every platform** — part of Java's portability.
 | `char` | 16 bits | one **Unicode** character, '\u0000' to '￿' | '\u0000' |
 | `boolean` | JVM-dependent | `true` / `false` (not 0/1) | false |
 
-> The book's table includes `decimal` and `string` and gives `boolean` 8 bits — those come from C#. Java has exactly **eight** primitives; `String` is a **class**, and `boolean`'s size is not specified by the language.
+> The book's table includes `decimal` and `string` and gives `boolean` 8 bits - those come from C#. Java has exactly **eight** primitives; `String` is a **class**, and `boolean`'s size is not specified by the language.
 
 Everything else is a **reference type**: classes (`String`, `Scanner`), interfaces, arrays, enums. A reference variable holds the **address** of an object on the heap (or `null`).
 
@@ -208,21 +208,21 @@ B
 31 15 5
 ```
 
-Notes: integer overflow **wraps around without an error**; `0.1 + 0.2` is not exactly 0.3 (binary floating point) — use `BigDecimal` for money; integer literals are `int` by default, decimals are `double` by default.
+Notes: integer overflow **wraps around without an error**; `0.1 + 0.2` is not exactly 0.3 (binary floating point) - use `BigDecimal` for money; integer literals are `int` by default, decimals are `double` by default.
 
 ### Variables
-- **Local variables** — declared in methods/blocks; live on the stack; **must be initialized before use** (no default value — compile error otherwise).
-- **Instance variables (fields)** — per object, on the heap; get **default values** (0, false, null).
-- **Static (class) variables** — one copy per class, shared by all objects.
-- **`final`** variable — a constant; can be assigned only once (`static final double PI = 3.14159;`).
-- **`var`** (Java 10+) — local type inference: `var list = new ArrayList<String>();` — still statically typed.
+- **Local variables** - declared in methods/blocks; live on the stack; **must be initialized before use** (no default value - compile error otherwise).
+- **Instance variables (fields)** - per object, on the heap; get **default values** (0, false, null).
+- **Static (class) variables** - one copy per class, shared by all objects.
+- **`final`** variable - a constant; can be assigned only once (`static final double PI = 3.14159;`).
+- **`var`** (Java 10+) - local type inference: `var list = new ArrayList<String>();` - still statically typed.
 
 ### Wrapper classes and autoboxing
-Each primitive has a wrapper class in `java.lang`: `Byte, Short, Integer, Long, Float, Double, Character, Boolean`. Wrappers are needed where objects are required — **collections** (`List<Integer>`), generics, `null` values — and provide utilities (`Integer.parseInt`, `Integer.MAX_VALUE`).
-- **Autoboxing** — automatic conversion primitive → wrapper (`Integer x = 5;`).
-- **Unboxing** — wrapper → primitive (`int y = x;`). Unboxing `null` throws **NullPointerException**.
+Each primitive has a wrapper class in `java.lang`: `Byte, Short, Integer, Long, Float, Double, Character, Boolean`. Wrappers are needed where objects are required - **collections** (`List<Integer>`), generics, `null` values - and provide utilities (`Integer.parseInt`, `Integer.MAX_VALUE`).
+- **Autoboxing** - automatic conversion primitive → wrapper (`Integer x = 5;`).
+- **Unboxing** - wrapper → primitive (`int y = x;`). Unboxing `null` throws **NullPointerException**.
 
-The classic interview trap — the **Integer cache** (−128 to 127):
+The classic interview trap - the **Integer cache** (−128 to 127):
 
 ```java
 public class Boxing {
@@ -245,7 +245,7 @@ true
 50
 ```
 
-**Never compare wrapper objects with `==`** — use `equals()` (or unbox).
+**Never compare wrapper objects with `==`** - use `equals()` (or unbox).
 
 **Key points:**
 - Eight primitives with fixed sizes; `String` is a class, not a primitive.
@@ -258,8 +258,8 @@ difficulty: medium
 ---
 ### Widening and narrowing conversions
 Types have a **rank**; from lowest to highest: `byte → short → int → long → float → double` (and `char → int`).
-- **Widening (implicit)** — a lower-ranked value assigned to a higher-ranked type: **automatic and safe**. `int x = 5; double y = x;`
-- **Narrowing (explicit casting)** — higher → lower **requires a cast** and may lose information. `double d = 2.9; int i = (int) d;` → 2 (the fraction is **truncated**, not rounded).
+- **Widening (implicit)** - a lower-ranked value assigned to a higher-ranked type: **automatic and safe**. `int x = 5; double y = x;`
+- **Narrowing (explicit casting)** - higher → lower **requires a cast** and may lose information. `double d = 2.9; int i = (int) d;` → 2 (the fraction is **truncated**, not rounded).
 
 The book's example: `int x; double y = 2.5; x = y;` is a **compile error**; `short y; x = y;` is fine because short widens to int.
 
@@ -300,7 +300,7 @@ public class Casting {
 | Relational | `== != > < >= <=` (result is boolean) |
 | Logical | `&&` `\|\|` (short-circuit), `!` |
 | Bitwise | `& \| ^ ~` |
-| Shift | `<<` (left), `>>` (signed right — keeps the sign), `>>>` (unsigned right — fills with 0) |
+| Shift | `<<` (left), `>>` (signed right - keeps the sign), `>>>` (unsigned right - fills with 0) |
 | Assignment | `= += -= *= /= %= &= ...` |
 | Ternary | `condition ? a : b` |
 | Type check | `instanceof` |
@@ -340,7 +340,7 @@ Sum: 12 | 3 is the sum
 ```
 
 - **Pre-increment** `++i` increments then uses; **post-increment** `i++` uses then increments.
-- `&&` and `||` **short-circuit** — the right operand isn't evaluated if the result is already known (avoids the divide by zero above). `&` and `|` on booleans evaluate both sides.
+- `&&` and `||` **short-circuit** - the right operand isn't evaluated if the result is already known (avoids the divide by zero above). `&` and `|` on booleans evaluate both sides.
 - `+` with a String on either side means **concatenation**, evaluated left to right.
 
 **Key points:**
@@ -383,7 +383,7 @@ Tuesday
 Weekday
 ```
 
-- `switch` works on `byte, short, char, int`, their wrappers, **`String`** (Java 7) and **enums** — not on `long`, `float`, `double` or `boolean`.
+- `switch` works on `byte, short, char, int`, their wrappers, **`String`** (Java 7) and **enums** - not on `long`, `float`, `double` or `boolean`.
 - Without `break`, execution **falls through** into the next case (shown above).
 - Java 14+ adds **switch expressions** with arrows and no fall-through: `String type = switch (day) { case "SAT", "SUN" -> "Weekend"; default -> "Weekday"; };`
 
@@ -422,11 +422,11 @@ do-while ran with k = 10
 | `for` | Before each iteration | Number of iterations known |
 | `while` | Before each iteration (may run 0 times) | Repeat while a condition holds |
 | `do-while` | After each iteration (runs **at least once**) | Menus, input validation |
-| for-each | — | Iterate arrays/collections without an index |
+| for-each | - | Iterate arrays/collections without an index |
 
 ### break, continue and labels
 - **`break`** exits the innermost loop or switch; **`continue`** skips to the next iteration.
-- A **labeled** break/continue acts on an outer loop — Java's replacement for `goto` (which is reserved but unused).
+- A **labeled** break/continue acts on an outer loop - Java's replacement for `goto` (which is reserved but unused).
 
 ```java
 public class Labels {
@@ -468,8 +468,8 @@ int[] primes = {2, 3, 5, 7};    // declaration + initialization
 String[] names = new String[3]; // elements default to null
 ```
 
-- **Length is fixed** once created — read it with the **`length` field** (no parentheses; `String` uses `length()`).
-- Accessing index < 0 or ≥ length throws **ArrayIndexOutOfBoundsException** — Java checks bounds, unlike C.
+- **Length is fixed** once created - read it with the **`length` field** (no parentheses; `String` uses `length()`).
+- Accessing index < 0 or ≥ length throws **ArrayIndexOutOfBoundsException** - Java checks bounds, unlike C.
 - Default values: 0 for numbers, `false` for boolean, `'\u0000'` for char, `null` for references.
 
 ```java
@@ -504,7 +504,7 @@ index of 9 in sorted: 3
 [I@6f79caec
 ```
 
-(The last line's hash code differs between runs — always print arrays with `Arrays.toString`.)
+(The last line's hash code differs between runs - always print arrays with `Arrays.toString`.)
 
 ### Two-dimensional and jagged arrays
 A 2-D array is an **array of arrays**. Rows can have different lengths (**jagged / ragged arrays**).
@@ -556,7 +556,7 @@ public class Matrix {
 === Strings: Immutability, the String Pool, StringBuilder and StringBuffer
 difficulty: medium
 ---
-A `String` is an **object** representing a sequence of characters. Strings are **immutable** — once created, the contents can never change; every "modifying" method returns a **new** String.
+A `String` is an **object** representing a sequence of characters. Strings are **immutable** - once created, the contents can never change; every "modifying" method returns a **new** String.
 
 ### String literals and the String pool
 - A **literal** (`"Java"`) is stored in the **String constant pool** (in the heap). Identical literals share **one** object.
@@ -592,10 +592,10 @@ true false
 > **`==` compares references; `equals()` compares contents.** Always use `equals()` (or `equalsIgnoreCase()`) for strings.
 
 ### Why are strings immutable?
-- **Security** — strings hold file names, URLs, class names, passwords; they can't be altered after validation.
-- **String pool** — sharing literals is safe only if nobody can change them.
-- **Thread safety** — immutable objects can be shared freely between threads.
-- **Hash code caching** — the hash is computed once, making strings fast `HashMap` keys.
+- **Security** - strings hold file names, URLs, class names, passwords; they can't be altered after validation.
+- **String pool** - sharing literals is safe only if nobody can change them.
+- **Thread safety** - immutable objects can be shared freely between threads.
+- **Hash code caching** - the hash is computed once, making strings fast `HashMap` keys.
 
 ```java
 public class Immutable {
@@ -643,10 +643,10 @@ Interview-Prep
 true
 ```
 
-`compareTo` returns a negative number, zero or a positive number (lexicographic order) — used for sorting.
+`compareTo` returns a negative number, zero or a positive number (lexicographic order) - used for sorting.
 
 ### StringBuilder and StringBuffer
-For building strings in a loop, use a **mutable** builder — concatenating `String`s in a loop creates a new object every iteration (O(n²) copying).
+For building strings in a loop, use a **mutable** builder - concatenating `String`s in a loop creates a new object every iteration (O(n²) copying).
 
 ```java
 public class Builders {
@@ -694,12 +694,12 @@ class ClassName [extends SuperClass] [implements Interface1, Interface2] {
 ```
 
 ### Constructors
-A **constructor** initializes a new object. It has the **same name as the class** and **no return type** (not even `void` — adding one turns it into an ordinary method). It runs automatically when `new` is used.
-- **Default constructor** — if a class declares **no** constructor, the compiler supplies a no-argument one that sets fields to default values. As soon as you write **any** constructor, the default one is **no longer provided**.
-- **Parameterized constructor** — takes arguments to set initial state.
-- **Constructor overloading** — several constructors with different parameter lists.
-- **`this(...)`** — calls another constructor of the same class (**constructor chaining**); must be the **first statement**.
-- **`this`** — refers to the current object; used when a parameter shadows a field (`this.name = name`).
+A **constructor** initializes a new object. It has the **same name as the class** and **no return type** (not even `void` - adding one turns it into an ordinary method). It runs automatically when `new` is used.
+- **Default constructor** - if a class declares **no** constructor, the compiler supplies a no-argument one that sets fields to default values. As soon as you write **any** constructor, the default one is **no longer provided**.
+- **Parameterized constructor** - takes arguments to set initial state.
+- **Constructor overloading** - several constructors with different parameter lists.
+- **`this(...)`** - calls another constructor of the same class (**constructor chaining**); must be the **first statement**.
+- **`this`** - refers to the current object; used when a parameter shadows a field (`this.name = name`).
 
 ```java
 public class Circle {
@@ -744,7 +744,7 @@ green circle r=3.0
 ```
 
 ### Objects and references
-- `Circle c = new Circle(3, "blue");` — `new` allocates the object on the heap, runs the constructor and returns a **reference**, stored in `c` (on the stack).
+- `Circle c = new Circle(3, "blue");` - `new` allocates the object on the heap, runs the constructor and returns a **reference**, stored in `c` (on the stack).
 - Assigning one reference to another makes both **point to the same object**.
 - An object with no references left becomes **eligible for garbage collection**.
 
@@ -758,7 +758,7 @@ green circle r=3.0
 | Not inherited | Inherited (unless private) |
 | Default one supplied if none is written | No default |
 
-> Can a constructor be `private`? Yes — used for **singletons** and utility classes so outsiders can't create instances. Can it be `final`, `static` or `abstract`? **No.**
+> Can a constructor be `private`? Yes - used for **singletons** and utility classes so outsiders can't create instances. Can it be `final`, `static` or `abstract`? **No.**
 
 **Key points:**
 - Class = blueprint (fields + methods); object = instance created with `new` on the heap.
@@ -777,8 +777,8 @@ difficulty: medium
 
 ### Java is always pass-by-value
 Java passes **a copy of the value** of every argument:
-- for primitives, a copy of the number — the caller's variable can't change;
-- for objects, a **copy of the reference** — the method can **modify the object** it points to, but **reassigning** the parameter doesn't affect the caller's variable.
+- for primitives, a copy of the number - the caller's variable can't change;
+- for objects, a **copy of the reference** - the method can **modify the object** it points to, but **reassigning** the parameter doesn't affect the caller's variable.
 
 ```java
 public class PassByValue {
@@ -839,10 +839,10 @@ Java
 A **varargs** parameter (`int... nums`) must be the **last** parameter, and only one is allowed.
 
 ### static members
-- **Static variable** — one copy per **class**, shared by all objects (e.g. a counter of created objects).
-- **Static method** — belongs to the class; called as `ClassName.method()` without an object. It **cannot use `this` or access instance members directly** (there is no current object). `main` is static so the JVM can call it before any object exists. `Math.sqrt`, `Integer.parseInt` are static.
-- **Static block** — runs **once**, when the class is loaded; used to initialize static data.
-- **Instance initializer block** — runs **every time an object is created**, before the constructor body.
+- **Static variable** - one copy per **class**, shared by all objects (e.g. a counter of created objects).
+- **Static method** - belongs to the class; called as `ClassName.method()` without an object. It **cannot use `this` or access instance members directly** (there is no current object). `main` is static so the JVM can call it before any object exists. `Math.sqrt`, `Integer.parseInt` are static.
+- **Static block** - runs **once**, when the class is loaded; used to initialize static data.
+- **Instance initializer block** - runs **every time an object is created**, before the constructor body.
 
 ```java
 public class InitOrder {
@@ -870,12 +870,12 @@ constructor, i=5, s=10
 ```
 
 ### final
-- **final variable** — a constant: can be assigned once (a `final` reference can't be repointed, but the object it points to can still change).
-- **final method** — cannot be **overridden**.
-- **final class** — cannot be **extended** (e.g. `String`, `Integer`, `Math`).
+- **final variable** - a constant: can be assigned once (a `final` reference can't be repointed, but the object it points to can still change).
+- **final method** - cannot be **overridden**.
+- **final class** - cannot be **extended** (e.g. `String`, `Integer`, `Math`).
 
 ### Recursion
-A method that calls itself; needs a **base case**. Each call takes a stack frame — too deep → `StackOverflowError`.
+A method that calls itself; needs a **base case**. Each call takes a stack frame - too deep → `StackOverflowError`.
 
 ```java
 public class Recursion {
@@ -905,12 +905,12 @@ difficulty: easy
 | Modifier | Same class | Same package | Subclass (other package) | Everywhere |
 |---|---|---|---|---|
 | `private` | Yes | No | No | No |
-| *(default — no keyword, "package-private")* | Yes | Yes | No | No |
+| *(default - no keyword, "package-private")* | Yes | Yes | No | No |
 | `protected` | Yes | Yes | Yes | No |
 | `public` | Yes | Yes | Yes | Yes |
 
 - Top-level classes can be only `public` or package-private.
-- `protected` gives subclasses access even in other packages — more than default, less than public. The book notes that public fields violate encapsulation, and protected is a compromise for inheritance.
+- `protected` gives subclasses access even in other packages - more than default, less than public. The book notes that public fields violate encapsulation, and protected is a compromise for inheritance.
 
 ### Encapsulation
 **Bundle data with the methods that operate on it and hide the data**: fields `private`, access through public **getters/setters** that can **validate**. Benefits: control over valid state, freedom to change the internal representation, read-only or write-only properties.
@@ -967,7 +967,7 @@ import static java.lang.Math.PI;       // static import of a member
 
 - Package names mirror the directory structure (`com/traversal/bank/Account.java`) and by convention use a reversed domain name.
 - `java.lang` is imported automatically.
-- Fully qualified names avoid imports: `java.util.Date d = new java.util.Date();` — needed when two packages have a class with the same name (`java.util.Date` vs `java.sql.Date`).
+- Fully qualified names avoid imports: `java.util.Date d = new java.util.Date();` - needed when two packages have a class with the same name (`java.util.Date` vs `java.sql.Date`).
 - Built-in packages: `java.lang, java.util, java.io, java.net, java.sql, java.awt, javax.swing, java.applet, java.rmi`.
 - Compile with `javac -d . Account.java` to create the package folders; run with the full name `java com.traversal.bank.Account`.
 
@@ -980,7 +980,7 @@ import static java.lang.Math.PI;       // static import of a member
 === Inheritance: extends, super and Constructor Chaining
 difficulty: medium
 ---
-**Inheritance** lets a new class (**subclass / child / derived**) acquire the fields and methods of an existing class (**superclass / parent / base**) and add or change behaviour — an **"is-a"** relationship (a Car *is a* Vehicle). It promotes **code reuse** and enables **polymorphism**.
+**Inheritance** lets a new class (**subclass / child / derived**) acquire the fields and methods of an existing class (**superclass / parent / base**) and add or change behaviour - an **"is-a"** relationship (a Car *is a* Vehicle). It promotes **code reuse** and enables **polymorphism**.
 
 ```java
 class Vehicle {
@@ -1026,9 +1026,9 @@ true
 ```
 
 ### super
-- **`super(args)`** — calls the parent constructor; must be the **first statement** of the child constructor. If you don't write it, the compiler inserts **`super()`** (no-arg) — a compile error if the parent has no no-arg constructor.
-- **`super.method()`** / **`super.field`** — accesses the parent's version of an overridden method or hidden field.
-- **Constructor chaining:** constructors run **from the top of the hierarchy down** — `Object`, then Vehicle, then Car (as the output shows).
+- **`super(args)`** - calls the parent constructor; must be the **first statement** of the child constructor. If you don't write it, the compiler inserts **`super()`** (no-arg) - a compile error if the parent has no no-arg constructor.
+- **`super.method()`** / **`super.field`** - accesses the parent's version of an overridden method or hidden field.
+- **Constructor chaining:** constructors run **from the top of the hierarchy down** - `Object`, then Vehicle, then Car (as the output shows).
 
 ### Types of inheritance
 
@@ -1048,21 +1048,21 @@ Hybrid:        combination          only via interfaces
 - Every class implicitly extends **`java.lang.Object`** if it extends nothing else.
 
 ### Inheritance vs composition
-- **Inheritance** — "is-a"; tight coupling; changes in the parent ripple into children.
-- **Composition** — "has-a" (a Car *has an* Engine field); more flexible. Common advice: **favour composition over inheritance** unless there is a true is-a relationship.
+- **Inheritance** - "is-a"; tight coupling; changes in the parent ripple into children.
+- **Composition** - "has-a" (a Car *has an* Engine field); more flexible. Common advice: **favour composition over inheritance** unless there is a true is-a relationship.
 
 **Key points:**
 - `extends` creates an is-a relationship; Java allows single, multilevel and hierarchical inheritance of classes.
 - `super(...)` must be first; the compiler inserts `super()` if omitted; constructors run parent-first.
-- No multiple inheritance of classes (diamond problem) — use interfaces.
+- No multiple inheritance of classes (diamond problem) - use interfaces.
 - Private members and constructors aren't inherited; every class extends Object.
 
 === Polymorphism: Overriding, Dynamic Method Dispatch and Overloading
 difficulty: medium
 ---
-**Polymorphism** ("many forms") — one interface, many implementations.
-- **Compile-time (static) polymorphism** — **method overloading**; the compiler picks the method from the argument types.
-- **Run-time (dynamic) polymorphism** — **method overriding**; the JVM picks the method from the **actual object's class** at run time (**dynamic method dispatch**).
+**Polymorphism** ("many forms") - one interface, many implementations.
+- **Compile-time (static) polymorphism** - **method overloading**; the compiler picks the method from the argument types.
+- **Run-time (dynamic) polymorphism** - **method overriding**; the JVM picks the method from the **actual object's class** at run time (**dynamic method dispatch**).
 
 ### Method overriding
 A subclass provides its own implementation of a method inherited from the superclass. Rules:
@@ -1070,7 +1070,7 @@ A subclass provides its own implementation of a method inherited from the superc
 - Access can be the **same or wider** (protected → public is fine; public → protected is not).
 - It may not throw **new or broader checked exceptions**.
 - `private`, `static` and `final` methods **cannot be overridden** (a static method with the same signature **hides** the parent's).
-- Use **`@Override`** — the compiler then catches typos that would silently create a new method.
+- Use **`@Override`** - the compiler then catches typos that would silently create a new method.
 
 ```java
 abstract class Shape {
@@ -1152,16 +1152,16 @@ difficulty: medium
 ---
 ### Abstract classes
 A class declared **`abstract`** cannot be instantiated; it serves as a base for subclasses.
-- It may contain **abstract methods** (no body — `abstract double area();`) **and** concrete methods, fields, constructors, static members.
+- It may contain **abstract methods** (no body - `abstract double area();`) **and** concrete methods, fields, constructors, static members.
 - A concrete subclass **must implement all abstract methods**, or be abstract itself.
 - A class with an abstract method **must** be abstract; an abstract class need not have abstract methods (the book notes this).
 - Use when related classes share **state and common code** but differ in some behaviour.
 
 ### Interfaces
-An **interface** is a contract — a collection of **abstract methods and constants** that implementing classes promise to provide.
+An **interface** is a contract - a collection of **abstract methods and constants** that implementing classes promise to provide.
 - Methods are implicitly **`public abstract`**; fields are implicitly **`public static final`** (constants).
 - Since **Java 8**: **default methods** (with a body, inherited by implementers) and **static methods**. Since **Java 9**: **private methods**.
-- A class can **implement many interfaces** — Java's form of multiple inheritance. An interface can **extend** several interfaces.
+- A class can **implement many interfaces** - Java's form of multiple inheritance. An interface can **extend** several interfaces.
 - No constructors, no instance state.
 
 ```java
@@ -1208,7 +1208,7 @@ Ravi: 22000.0 INR
 ```
 
 ### Functional interfaces
-An interface with **exactly one abstract method** (e.g. `Runnable`, `Comparator`, `Predicate`) — can be implemented with a **lambda** (see "Java 8 Features"). `@FunctionalInterface` makes the compiler check this.
+An interface with **exactly one abstract method** (e.g. `Runnable`, `Comparator`, `Predicate`) - can be implemented with a **lambda** (see "Java 8 Features"). `@FunctionalInterface` makes the compiler check this.
 
 **Marker interfaces** have no methods and just tag a class: `Serializable`, `Cloneable`.
 
@@ -1239,8 +1239,8 @@ difficulty: hard
 
 | Method | Default behaviour |
 |---|---|
-| `toString()` | `ClassName@hexHashCode` — override to give a readable description |
-| `equals(Object o)` | Reference equality (`this == o`) — override for value equality |
+| `toString()` | `ClassName@hexHashCode` - override to give a readable description |
+| `equals(Object o)` | Reference equality (`this == o`) - override for value equality |
 | `hashCode()` | An int typically derived from the object's identity |
 | `getClass()` | Runtime class object |
 | `clone()` | Field-by-field copy (protected; class must implement `Cloneable`) |
@@ -1302,8 +1302,8 @@ with hashCode: true, size 1
 ```
 
 ### Shallow vs deep copy (clone)
-- **Shallow copy** — copies field values; reference fields still point to the **same** objects (`Object.clone()` does this).
-- **Deep copy** — also copies the referenced objects, so the copy is fully independent.
+- **Shallow copy** - copies field values; reference fields still point to the **same** objects (`Object.clone()` does this).
+- **Deep copy** - also copies the referenced objects, so the copy is fully independent.
 
 ```java
 import java.util.*;
@@ -1408,7 +1408,7 @@ lambda comparator: [fig, banana, apple]
 ```
 
 Notes:
-- An inner class instance holds a hidden reference to its outer object — a possible **memory leak** if the inner object outlives the outer one; prefer **static nested** classes when you don't need the outer instance.
+- An inner class instance holds a hidden reference to its outer object - a possible **memory leak** if the inner object outlives the outer one; prefer **static nested** classes when you don't need the outer instance.
 - Local and anonymous classes may use local variables only if they are **final or effectively final** (never reassigned).
 - Anonymous classes are common for event listeners and comparators; since Java 8, a **lambda** replaces an anonymous class that implements a **functional interface**.
 - Inside an anonymous class, `this` refers to the anonymous object; inside a lambda, `this` refers to the enclosing object.
@@ -1422,7 +1422,7 @@ Notes:
 === Exception Handling: try, catch, finally, throw and throws
 difficulty: medium
 ---
-An **exception** is an event that disrupts normal flow — division by zero, a missing file, a null reference, invalid input. Exception handling separates **error-handling code** from normal code and lets a program recover or fail gracefully instead of crashing. (The book notes it's meant for **synchronous** errors such as invalid parameters or memory exhaustion, not asynchronous events like disk I/O completion, and is not optimized for speed — don't use it for normal control flow.)
+An **exception** is an event that disrupts normal flow - division by zero, a missing file, a null reference, invalid input. Exception handling separates **error-handling code** from normal code and lets a program recover or fail gracefully instead of crashing. (The book notes it's meant for **synchronous** errors such as invalid parameters or memory exhaustion, not asynchronous events like disk I/O completion, and is not optimized for speed - don't use it for normal control flow.)
 
 ### Exception hierarchy
 
@@ -1438,7 +1438,7 @@ flowchart TB
 | Checked exceptions | Unchecked exceptions |
 |---|---|
 | Subclasses of `Exception` except `RuntimeException` | `RuntimeException` and its subclasses (and `Error`s) |
-| Checked **at compile time** — must be caught or declared with `throws` | Not checked by the compiler |
+| Checked **at compile time** - must be caught or declared with `throws` | Not checked by the compiler |
 | Recoverable external conditions (file missing, network down) | Usually **programming bugs** (null, bad index, bad cast) |
 | `IOException`, `SQLException` | `NullPointerException`, `ArithmeticException` |
 
@@ -1479,8 +1479,8 @@ finally runs for abc
 program continues
 ```
 
-- **try** encloses code that may throw. **catch** blocks are checked **in order**; the first matching type handles it — so put **subclasses before superclasses** (a `catch (Exception e)` before `catch (ArithmeticException e)` is a compile error: unreachable code).
-- **finally** always runs — whether an exception occurred, was caught or not, or the try block returned — used to release resources. (It is skipped only if the JVM exits, e.g. `System.exit()`.)
+- **try** encloses code that may throw. **catch** blocks are checked **in order**; the first matching type handles it - so put **subclasses before superclasses** (a `catch (Exception e)` before `catch (ArithmeticException e)` is a compile error: unreachable code).
+- **finally** always runs - whether an exception occurred, was caught or not, or the try block returned - used to release resources. (It is skipped only if the JVM exits, e.g. `System.exit()`.)
 - **Multi-catch** (Java 7): `catch (IOException | SQLException e)`.
 - An uncaught exception propagates up the call stack; if nothing catches it, the thread dies and the JVM prints the **stack trace**.
 
@@ -1528,7 +1528,7 @@ balance = 300.0
 | Inside a method body | After the parameter list |
 
 ### try-with-resources (Java 7)
-Any object implementing **`AutoCloseable`** declared in the try header is **closed automatically**, even if an exception occurs — no `finally` needed.
+Any object implementing **`AutoCloseable`** declared in the try header is **closed automatically**, even if an exception occurs - no `finally` needed.
 
 ```java
 public class TryWithResources {
@@ -1560,9 +1560,9 @@ caught boom
 Resources are closed in **reverse order of creation**, before the catch block runs.
 
 ### final vs finally vs finalize
-- **final** — keyword: constant variable, non-overridable method, non-extendable class.
-- **finally** — block that always executes after try/catch.
-- **finalize()** — `Object` method the GC may call before reclaiming an object; unreliable and **deprecated** — use try-with-resources instead.
+- **final** - keyword: constant variable, non-overridable method, non-extendable class.
+- **finally** - block that always executes after try/catch.
+- **finalize()** - `Object` method the GC may call before reclaiming an object; unreliable and **deprecated** - use try-with-resources instead.
 
 **Key points:**
 - Throwable → Exception (checked; RuntimeException = unchecked) and Error.
@@ -1596,10 +1596,10 @@ flowchart TB
 ```
 
 ### The main interfaces
-- **List** — ordered sequence, index-based access, **duplicates allowed**.
-- **Set** — **no duplicates** (uses `equals`/`hashCode`, or `compareTo` for TreeSet).
-- **Queue / Deque** — elements processed in order (FIFO, priority, or both ends).
-- **Map** — **key → value** pairs, keys unique. Not a subtype of `Collection`.
+- **List** - ordered sequence, index-based access, **duplicates allowed**.
+- **Set** - **no duplicates** (uses `equals`/`hashCode`, or `compareTo` for TreeSet).
+- **Queue / Deque** - elements processed in order (FIFO, priority, or both ends).
+- **Map** - **key → value** pairs, keys unique. Not a subtype of `Collection`.
 
 ### Implementations at a glance
 
@@ -1611,10 +1611,10 @@ flowchart TB
 | `LinkedHashSet` | Hash table + linked list | **Insertion** | One null | O(1) |
 | `TreeSet` | Red-black tree | **Sorted** | No | O(log n) |
 | `HashMap` | Hash table | None | One null key | O(1) average |
-| `LinkedHashMap` | Hash table + linked list | Insertion (or access — LRU caches) | Yes | O(1) |
+| `LinkedHashMap` | Hash table + linked list | Insertion (or access - LRU caches) | Yes | O(1) |
 | `TreeMap` | Red-black tree | **Sorted by key** | No null key | O(log n) |
 | `PriorityQueue` | Binary heap | Smallest first | No | offer/poll O(log n), peek O(1) |
-| `ArrayDeque` | Circular array | Both ends | No | O(1) at ends — use for stacks and queues |
+| `ArrayDeque` | Circular array | Both ends | No | O(1) at ends - use for stacks and queues |
 
 ```java
 import java.util.*;
@@ -1669,7 +1669,7 @@ sorted desc: [kiwi, cherry, banana, apple, apple] max=kiwi
 | ArrayList | LinkedList |
 |---|---|
 | Dynamic array; grows by ~50% when full | Doubly linked nodes |
-| **Fast random access** `get(i)` O(1) | `get(i)` O(n) — walks the list |
+| **Fast random access** `get(i)` O(1) | `get(i)` O(n) - walks the list |
 | Insert/delete in the middle shifts elements O(n) | Insert/delete O(1) **once at the position** |
 | Less memory per element; cache friendly | Extra memory for prev/next pointers |
 | Default choice for lists | Also implements `Deque` |
@@ -1709,7 +1709,7 @@ ConcurrentModificationException
 The iterators of `ArrayList`, `HashMap` etc. are **fail-fast**: if the collection is structurally modified during iteration (except through the iterator itself) they throw **ConcurrentModificationException**. Concurrent collections (`CopyOnWriteArrayList`, `ConcurrentHashMap`) have **fail-safe/weakly consistent** iterators that work on a snapshot or tolerate changes.
 
 ### Legacy and synchronized collections
-- `Vector` (synchronized ArrayList), `Stack` (extends Vector), `Hashtable` (synchronized map; **no null keys or values**) — older, slower; avoid in new code.
+- `Vector` (synchronized ArrayList), `Stack` (extends Vector), `Hashtable` (synchronized map; **no null keys or values**) - older, slower; avoid in new code.
 - `Collections.synchronizedList(...)` wraps any list; for concurrency prefer `java.util.concurrent` classes.
 - `List.of(...)`, `Set.of`, `Map.of` (Java 9) create **immutable** collections; `Collections.unmodifiableList` gives a read-only view.
 
@@ -1727,7 +1727,7 @@ A `HashMap` is an **array of buckets** (`Node<K,V>[] table`). Each node stores `
 
 `put(key, value)`:
 1. Compute `key.hashCode()`, then spread it: `hash = h ^ (h >>> 16)` (mixes high bits into low bits).
-2. Bucket index = `hash & (capacity − 1)` — capacity is always a **power of two**, so this equals `hash % capacity`.
+2. Bucket index = `hash & (capacity − 1)` - capacity is always a **power of two**, so this equals `hash % capacity`.
 3. If the bucket is empty, store the node. Otherwise walk the bucket: if a node has an equal hash **and `equals()` key**, **replace the value**; else append a new node (**collision**).
 4. If size exceeds **capacity × load factor**, **resize** (double the table) and redistribute entries.
 
@@ -1749,7 +1749,7 @@ Java 8+: when one bucket holds more than 8 entries (and capacity >= 64)
 ### Why equals and hashCode matter
 - `hashCode` picks the **bucket**; `equals` finds the **entry** inside it.
 - If equal keys have different hash codes, `get` looks in the wrong bucket → returns null.
-- **Mutable keys are dangerous**: if a key's fields (used in hashCode) change after insertion, the entry is "lost" in its old bucket. Use immutable keys — `String`, `Integer`, records.
+- **Mutable keys are dangerous**: if a key's fields (used in hashCode) change after insertion, the entry is "lost" in its old bucket. Use immutable keys - `String`, `Integer`, records.
 
 ```java
 import java.util.*;
@@ -1794,7 +1794,7 @@ size still 1
 
 | | HashMap | Hashtable | ConcurrentHashMap |
 |---|---|---|---|
-| Thread-safe | **No** | Yes — every method synchronized (one lock) | Yes — fine-grained (per-bucket CAS/locks) |
+| Thread-safe | **No** | Yes - every method synchronized (one lock) | Yes - fine-grained (per-bucket CAS/locks) |
 | Null keys/values | One null key, null values | **None** | **None** |
 | Performance | Fastest (single thread) | Slow under contention | High concurrency |
 | Iterator | Fail-fast | Enumerator (legacy) | Weakly consistent (no CME) |
@@ -1803,15 +1803,15 @@ size still 1
 `ConcurrentHashMap` (Java 8) locks only the bucket being written (using CAS for empty buckets), so readers never block and many writers proceed in parallel. Methods like `computeIfAbsent`, `merge` are **atomic**.
 
 ### Related classes
-- **LinkedHashMap** — keeps a doubly linked list through entries for **insertion order**; constructed with `accessOrder = true` and overriding `removeEldestEntry` it becomes an **LRU cache**.
-- **TreeMap** — red-black tree; keys sorted; `firstKey`, `floorKey`, `headMap` and other navigation methods.
-- **HashSet** — internally a HashMap whose values are a dummy constant.
-- **WeakHashMap** — keys held by weak references; entries vanish when keys are no longer used elsewhere.
+- **LinkedHashMap** - keeps a doubly linked list through entries for **insertion order**; constructed with `accessOrder = true` and overriding `removeEldestEntry` it becomes an **LRU cache**.
+- **TreeMap** - red-black tree; keys sorted; `firstKey`, `floorKey`, `headMap` and other navigation methods.
+- **HashSet** - internally a HashMap whose values are a dummy constant.
+- **WeakHashMap** - keys held by weak references; entries vanish when keys are no longer used elsewhere.
 
 **Key points:**
 - Index = spread(hashCode) & (capacity − 1); collisions chained, treeified above 8 entries.
 - Default capacity 16, load factor 0.75; resize doubles the table.
-- hashCode finds the bucket, equals finds the key — keep keys immutable.
+- hashCode finds the bucket, equals finds the key - keep keys immutable.
 - HashMap (not thread-safe, null allowed) vs Hashtable (legacy, synchronized) vs ConcurrentHashMap (scalable).
 
 === Generics, Comparable and Comparator
@@ -1819,7 +1819,7 @@ difficulty: medium
 ---
 ### Generics
 **Generics** (Java 5) let classes, interfaces and methods be **parameterized by type**: `List<String>` instead of a raw `List` of `Object`.
-- **Compile-time type safety** — inserting the wrong type is a compile error, not a run-time `ClassCastException`.
+- **Compile-time type safety** - inserting the wrong type is a compile error, not a run-time `ClassCastException`.
 - **No casts** when reading elements.
 - **Reusable** algorithms that work for many types.
 
@@ -1860,15 +1860,15 @@ hello 42
 
 Key ideas:
 - **Type parameters**: `T`, `E` (element), `K`, `V` (key, value).
-- **Bounded types**: `<T extends Number>` — T must be Number or a subclass.
-- **Wildcards** — `List<?>` (any type), `List<? extends Number>` (read Numbers — a **producer**), `List<? super Integer>` (write Integers — a **consumer**). Mnemonic **PECS**: Producer Extends, Consumer Super.
+- **Bounded types**: `<T extends Number>` - T must be Number or a subclass.
+- **Wildcards** - `List<?>` (any type), `List<? extends Number>` (read Numbers - a **producer**), `List<? super Integer>` (write Integers - a **consumer**). Mnemonic **PECS**: Producer Extends, Consumer Super.
 - `List<Integer>` is **not** a subtype of `List<Number>` (generics are invariant), although `Integer[]` is a subtype of `Number[]`.
-- **Type erasure** — generic types exist only at compile time; at run time `List<String>` and `List<Integer>` are both just `List`. Consequences: no `new T()`, no `instanceof List<String>`, no primitive type arguments (`List<int>` is illegal — use `Integer`).
+- **Type erasure** - generic types exist only at compile time; at run time `List<String>` and `List<Integer>` are both just `List`. Consequences: no `new T()`, no `instanceof List<String>`, no primitive type arguments (`List<int>` is illegal - use `Integer`).
 
 ### Comparable vs Comparator
 Sorting needs an ordering:
-- **`Comparable<T>`** — the class defines its **natural ordering** by implementing `compareTo(T other)` (String, Integer, Date implement it). One ordering, inside the class.
-- **`Comparator<T>`** — a **separate** object with `compare(a, b)`; define **any number** of orderings without changing the class.
+- **`Comparable<T>`** - the class defines its **natural ordering** by implementing `compareTo(T other)` (String, Integer, Date implement it). One ordering, inside the class.
+- **`Comparator<T>`** - a **separate** object with `compare(a, b)`; define **any number** of orderings without changing the class.
 
 Both return a **negative** number (a before b), **zero** (equal), or a **positive** number (a after b).
 
@@ -1912,7 +1912,7 @@ asc:      [Meera:82, Ravi:82, Asha:91]
 | One natural ordering | Many orderings |
 | `Collections.sort(list)` | `list.sort(comparator)` |
 
-Tip: avoid `return a.marks - b.marks;` for large values — subtraction can overflow; use `Integer.compare`.
+Tip: avoid `return a.marks - b.marks;` for large values - subtraction can overflow; use `Integer.compare`.
 
 **Key points:**
 - Generics give compile-time type safety and remove casts; implemented by type erasure.
@@ -1941,7 +1941,7 @@ A **lambda** is an anonymous function: `(parameters) -> expression` or `(paramet
 **Method references** are shorthand lambdas: `String::length` (instance method), `Integer::parseInt` (static), `System.out::println` (method of a particular object), `ArrayList::new` (constructor).
 
 ### Stream API
-A **stream** is a sequence of elements supporting **declarative pipeline** operations on a collection — *what* to compute rather than *how*.
+A **stream** is a sequence of elements supporting **declarative pipeline** operations on a collection - *what* to compute rather than *how*.
 
 ```calc
 source  ->  intermediate operations (lazy)  ->  terminal operation (triggers work)
@@ -2010,7 +2010,7 @@ sum of squares 1..5 = 55
 `map` transforms each element one-to-one; `flatMap` maps each element to a stream and **flattens** the results into one stream.
 
 ### Optional
-`Optional<T>` is a container that **may or may not hold a value** — an explicit alternative to returning `null`, which reduces `NullPointerException`s.
+`Optional<T>` is a container that **may or may not hold a value** - an explicit alternative to returning `null`, which reduces `NullPointerException`s.
 
 ```java
 import java.util.*;
@@ -2039,7 +2039,7 @@ false
 
 ### Other Java 8 additions
 - **Default and static methods** in interfaces.
-- **New Date/Time API** (`java.time`: `LocalDate`, `LocalDateTime`, `Duration`) — immutable and thread-safe, replacing `Date`/`Calendar`.
+- **New Date/Time API** (`java.time`: `LocalDate`, `LocalDateTime`, `Duration`) - immutable and thread-safe, replacing `Date`/`Calendar`.
 - `forEach`, `removeIf`, `computeIfAbsent`, `merge` on collections; `CompletableFuture`; Metaspace replaces PermGen.
 
 Later versions worth naming: `var` (10), `List.of` (9), switch expressions and text blocks (14/15), **records** (16), sealed classes (17), pattern matching for `instanceof` (16), virtual threads (21).
@@ -2048,21 +2048,21 @@ Later versions worth naming: `var` (10), `List.of` (9), switch expressions and t
 - Lambda = implementation of a functional interface; method references shorten lambdas.
 - Streams: source → lazy intermediate ops → terminal op; don't modify the source; single use.
 - map vs flatMap; collect with `Collectors.toList`, `groupingBy`, `joining`.
-- Optional makes "no result" explicit — prefer `orElse`, `map`, `ifPresent` over `get()`.
+- Optional makes "no result" explicit - prefer `orElse`, `map`, `ifPresent` over `get()`.
 
 === Multithreading: Thread Lifecycle, Thread vs Runnable, start vs run
 difficulty: medium
 ---
-A **thread** is a lightweight unit of execution within a process; threads of one program **share the heap** but each has its **own stack**. **Multithreading** lets a program do several tasks concurrently — keep a GUI responsive, serve many clients, use multiple cores. The book's examples: a web browser downloading while scrolling, simultaneous operations on a bank account. The JVM itself runs several threads (the main thread, the **garbage collector — a low-priority daemon thread**, and others).
+A **thread** is a lightweight unit of execution within a process; threads of one program **share the heap** but each has its **own stack**. **Multithreading** lets a program do several tasks concurrently - keep a GUI responsive, serve many clients, use multiple cores. The book's examples: a web browser downloading while scrolling, simultaneous operations on a bank account. The JVM itself runs several threads (the main thread, the **garbage collector - a low-priority daemon thread**, and others).
 
 | Multitasking type | Unit | Address space | Switching cost |
 |---|---|---|---|
 | Process-based | Program | Separate | Heavy |
 | Thread-based (multithreading) | Thread | Shared | Light |
 
-### Creating threads — two ways
+### Creating threads - two ways
 1. **Extend `Thread`** and override `run()`.
-2. **Implement `Runnable`** (or pass a lambda) and give it to a `Thread` — **preferred**: the class can still extend another class, and the task is separated from the thread mechanism.
+2. **Implement `Runnable`** (or pass a lambda) and give it to a `Thread` - **preferred**: the class can still extend another class, and the task is separated from the thread mechanism.
 
 The book's three-thread example: three threads each print five lines; their output **interleaves differently on every run**.
 
@@ -2103,11 +2103,11 @@ Exit from B
 main done
 ```
 
-(One possible run — the A and B lines can appear in any interleaving, but "main done" is always last because of `join()`.)
+(One possible run - the A and B lines can appear in any interleaving, but "main done" is always last because of `join()`.)
 
 ### start() vs run()
 - **`start()`** creates a **new thread** and the JVM calls `run()` **in that thread**.
-- Calling **`run()` directly** just executes the method **in the current thread** — no concurrency.
+- Calling **`run()` directly** just executes the method **in the current thread** - no concurrency.
 - Calling `start()` twice on the same Thread throws **IllegalThreadStateException**.
 
 ```java
@@ -2143,7 +2143,7 @@ stateDiagram-v2
     TERMINATED --> [*]
 ```
 
-`Thread.State` has six values: **NEW, RUNNABLE** (ready or running — the OS decides), **BLOCKED, WAITING, TIMED_WAITING, TERMINATED**.
+`Thread.State` has six values: **NEW, RUNNABLE** (ready or running - the OS decides), **BLOCKED, WAITING, TIMED_WAITING, TERMINATED**.
 
 ### Useful Thread methods
 | Method | Purpose |
@@ -2152,12 +2152,12 @@ stateDiagram-v2
 | `sleep(ms)` (static) | Pause the current thread; **keeps locks** |
 | `join()` | Wait for another thread to die |
 | `yield()` (static) | Hint to let other threads run |
-| `setPriority(1..10)` | `MIN_PRIORITY` 1, `NORM_PRIORITY` 5, `MAX_PRIORITY` 10 — only a hint to the scheduler |
+| `setPriority(1..10)` | `MIN_PRIORITY` 1, `NORM_PRIORITY` 5, `MAX_PRIORITY` 10 - only a hint to the scheduler |
 | `setDaemon(true)` | Daemon threads don't keep the JVM alive (e.g. GC); set before `start()` |
 | `interrupt()` | Ask a thread to stop; a sleeping/waiting thread gets `InterruptedException` |
 | `getName()`, `currentThread()` | Identify threads |
 
-The old `stop()`, `suspend()` and `resume()` are **deprecated** (unsafe — they can leave objects inconsistent or locks held); use interrupts or flags instead.
+The old `stop()`, `suspend()` and `resume()` are **deprecated** (unsafe - they can leave objects inconsistent or locks held); use interrupts or flags instead.
 
 **Key points:**
 - Create threads by extending Thread or (preferred) implementing Runnable/lambda.
@@ -2168,7 +2168,7 @@ The old `stop()`, `suspend()` and `resume()` are **deprecated** (unsafe — they
 === Thread Synchronization: synchronized, wait/notify, volatile and Deadlock
 difficulty: hard
 ---
-When threads share mutable data, unsynchronized access causes **race conditions** — the book's example is simultaneous deposit, withdraw and enquiry on one bank account. `count++` is three steps (read, add, write), so two threads can lose updates.
+When threads share mutable data, unsynchronized access causes **race conditions** - the book's example is simultaneous deposit, withdraw and enquiry on one bank account. `count++` is three steps (read, add, write), so two threads can lose updates.
 
 ```java
 // nondeterministic: lost updates vary by run
@@ -2199,16 +2199,16 @@ unsynchronized count is 200000? false
 
 ### synchronized
 Every object has an intrinsic **monitor lock**.
-- **`synchronized` instance method** — locks `this`; only one thread at a time can run any synchronized instance method **on the same object**.
-- **`static synchronized` method** — locks the `Class` object.
-- **`synchronized (obj) { ... }` block** — locks a chosen object for just the critical section (finer-grained, better performance).
+- **`synchronized` instance method** - locks `this`; only one thread at a time can run any synchronized instance method **on the same object**.
+- **`static synchronized` method** - locks the `Class` object.
+- **`synchronized (obj) { ... }` block** - locks a chosen object for just the critical section (finer-grained, better performance).
 
 Synchronization guarantees **mutual exclusion** and **visibility** (changes made inside are seen by the next thread that takes the lock). Locks are **reentrant**: a thread holding a lock can enter other synchronized code on the same lock.
 
 ### Inter-thread communication: wait, notify, notifyAll
 Methods of `Object`, called **only while holding the object's lock** (otherwise `IllegalMonitorStateException`):
-- `wait()` — **releases the lock** and sleeps until notified;
-- `notify()` — wakes one waiting thread; `notifyAll()` — wakes all.
+- `wait()` - **releases the lock** and sleeps until notified;
+- `notify()` - wakes one waiting thread; `notifyAll()` - wakes all.
 Always call `wait()` in a **`while` loop** checking the condition (spurious wake-ups, other threads may have changed it).
 
 ```java
@@ -2271,7 +2271,7 @@ sum 10
 | Wakes after the time (or interrupt) | Wakes on notify/notifyAll (or timeout) |
 
 ### volatile
-A `volatile` field is always read from and written to **main memory**, so all threads see the latest value (**visibility**), and reordering around it is restricted. It does **not** make compound actions atomic — `volatile int count; count++` is still a race. Typical use: a `volatile boolean running` stop flag.
+A `volatile` field is always read from and written to **main memory**, so all threads see the latest value (**visibility**), and reordering around it is restricted. It does **not** make compound actions atomic - `volatile int count; count++` is still a race. Typical use: a `volatile boolean running` stop flag.
 
 ### Deadlock
 Two threads each hold one lock and wait for the other's:
@@ -2311,7 +2311,7 @@ Creating a thread per task is expensive. An **ExecutorService** manages a **pool
 | `Executors.newScheduledThreadPool(n)` | Delayed / periodic tasks |
 
 ### Callable and Future
-`Runnable.run()` returns nothing and can't throw checked exceptions; **`Callable<V>.call()`** **returns a value** and can throw. Submitting a Callable returns a **`Future<V>`** — `get()` waits for the result.
+`Runnable.run()` returns nothing and can't throw checked exceptions; **`Callable<V>.call()`** **returns a value** and can throw. Submitting a Callable returns a **`Future<V>`** - `get()` waits for the result.
 
 ```java
 import java.util.*;
@@ -2364,19 +2364,19 @@ DATA
 terminated: true
 ```
 
-Always **`shutdown()`** an executor — its threads are non-daemon and keep the JVM alive.
+Always **`shutdown()`** an executor - its threads are non-daemon and keep the JVM alive.
 
 ### Locks and other utilities
-- **`ReentrantLock`** — explicit `lock()`/`unlock()` (in `finally`); adds `tryLock(timeout)`, fairness and multiple `Condition`s. **`ReadWriteLock`** lets many readers or one writer.
-- **Atomic variables** (`AtomicInteger`, `AtomicLong`, `AtomicReference`) — lock-free thread-safe updates using CPU **compare-and-swap (CAS)**.
-- **Synchronizers** — `CountDownLatch` (wait until N events happen), `CyclicBarrier` (threads wait for each other), `Semaphore` (limit concurrent access to N permits).
-- **Concurrent collections** — `ConcurrentHashMap`, `CopyOnWriteArrayList`, `BlockingQueue` (`ArrayBlockingQueue`, `LinkedBlockingQueue` — `put` blocks when full, `take` when empty: producer–consumer without wait/notify).
-- **ForkJoinPool** — divide-and-conquer work stealing; powers parallel streams.
-- **Virtual threads** (Java 21) — very lightweight threads managed by the JVM, for millions of concurrent tasks.
+- **`ReentrantLock`** - explicit `lock()`/`unlock()` (in `finally`); adds `tryLock(timeout)`, fairness and multiple `Condition`s. **`ReadWriteLock`** lets many readers or one writer.
+- **Atomic variables** (`AtomicInteger`, `AtomicLong`, `AtomicReference`) - lock-free thread-safe updates using CPU **compare-and-swap (CAS)**.
+- **Synchronizers** - `CountDownLatch` (wait until N events happen), `CyclicBarrier` (threads wait for each other), `Semaphore` (limit concurrent access to N permits).
+- **Concurrent collections** - `ConcurrentHashMap`, `CopyOnWriteArrayList`, `BlockingQueue` (`ArrayBlockingQueue`, `LinkedBlockingQueue` - `put` blocks when full, `take` when empty: producer–consumer without wait/notify).
+- **ForkJoinPool** - divide-and-conquer work stealing; powers parallel streams.
+- **Virtual threads** (Java 21) - very lightweight threads managed by the JVM, for millions of concurrent tasks.
 
 | synchronized | ReentrantLock |
 |---|---|
-| Implicit lock, released automatically | Explicit `lock()`/`unlock()` — must unlock in finally |
+| Implicit lock, released automatically | Explicit `lock()`/`unlock()` - must unlock in finally |
 | No timeout, can't be interrupted while waiting | `tryLock(timeout)`, `lockInterruptibly()` |
 | One wait set (wait/notify) | Multiple `Condition` objects |
 | Simpler | More flexible; optional fairness |
@@ -2390,18 +2390,18 @@ Always **`shutdown()`** an executor — its threads are non-daemon and keep the 
 === Java I/O: Byte Streams, Character Streams, Files and Scanner
 difficulty: medium
 ---
-A **stream** is a sequence of data flowing from a **source** to a **destination** — keyboard, file, network, memory. Java's `java.io` package provides two families:
+A **stream** is a sequence of data flowing from a **source** to a **destination** - keyboard, file, network, memory. Java's `java.io` package provides two families:
 
 | | Byte streams | Character streams |
 |---|---|---|
 | Unit | 8-bit **bytes** | 16-bit Unicode **chars** |
 | Base classes | `InputStream`, `OutputStream` | `Reader`, `Writer` |
-| Use for | Binary data — images, audio, serialized objects | Text |
+| Use for | Binary data - images, audio, serialized objects | Text |
 | File classes | `FileInputStream`, `FileOutputStream` | `FileReader`, `FileWriter` |
 | Buffered | `BufferedInputStream`, `BufferedOutputStream` | `BufferedReader`, `BufferedWriter` |
 | Others | `DataInputStream/DataOutputStream`, `ObjectInputStream/ObjectOutputStream`, `ByteArrayInputStream`, `PipedInputStream`, `SequenceInputStream` | `PrintWriter`, `InputStreamReader` (bridge bytes→chars), `CharArrayReader`, `StringReader` |
 
-Streams are **chained** (the decorator pattern): a low-level stream connected to a source is wrapped by filter streams that add buffering, data types or line reading — e.g. `new BufferedReader(new InputStreamReader(System.in))`.
+Streams are **chained** (the decorator pattern): a low-level stream connected to a source is wrapped by filter streams that add buffering, data types or line reading - e.g. `new BufferedReader(new InputStreamReader(System.in))`.
 
 **Standard streams**: `System.in` (InputStream, keyboard), `System.out` and `System.err` (PrintStream).
 
@@ -2469,14 +2469,14 @@ try (InputStream in = new BufferedInputStream(new FileInputStream("photo.jpg"));
 ```
 
 ### Reading keyboard input
-- **`Scanner`** (`new Scanner(System.in)`) — easiest; parses tokens with `nextInt()`, `nextDouble()`, `nextLine()`. Pitfall: after `nextInt()`, the newline remains, so a following `nextLine()` returns an empty string.
-- **`BufferedReader(new InputStreamReader(System.in))`** — faster for large input; read lines and parse yourself.
+- **`Scanner`** (`new Scanner(System.in)`) - easiest; parses tokens with `nextInt()`, `nextDouble()`, `nextLine()`. Pitfall: after `nextInt()`, the newline remains, so a following `nextLine()` returns an empty string.
+- **`BufferedReader(new InputStreamReader(System.in))`** - faster for large input; read lines and parse yourself.
 
 ### Important points
-- **Buffering** reduces the number of slow system calls — always wrap file streams in buffered streams for performance.
+- **Buffering** reduces the number of slow system calls - always wrap file streams in buffered streams for performance.
 - `FileWriter(file)` truncates; `FileWriter(file, true)` appends. A `FileNotFoundException` occurs when reading a missing file or writing into a missing directory.
-- **Close** streams (try-with-resources) — otherwise buffered data may never be written and file handles leak. `flush()` forces buffered output out.
-- **NIO / NIO.2** (`java.nio.file.Files`, `Paths`, channels and buffers) — modern API: `Files.readAllLines`, `Files.write`, `Files.copy`, non-blocking I/O for servers.
+- **Close** streams (try-with-resources) - otherwise buffered data may never be written and file handles leak. `flush()` forces buffered output out.
+- **NIO / NIO.2** (`java.nio.file.Files`, `Paths`, channels and buffers) - modern API: `Files.readAllLines`, `Files.write`, `Files.copy`, non-blocking I/O for servers.
 - I/O exceptions: `IOException` and subclasses `FileNotFoundException`, `EOFException`, `InvalidObjectException`, `NotSerializableException`.
 
 **Key points:**
@@ -2491,7 +2491,7 @@ difficulty: medium
 **Serialization** converts an object's state into a **byte stream** so it can be saved to a file, sent over a network (as RMI does) or cached; **deserialization** rebuilds the object from the bytes. Java's serialization classes give a portable binary format for whole object graphs.
 
 - A class becomes serializable by implementing the **marker interface `java.io.Serializable`** (no methods).
-- `ObjectOutputStream.writeObject(obj)` serializes; `ObjectInputStream.readObject()` deserializes (returns `Object` — cast it).
+- `ObjectOutputStream.writeObject(obj)` serializes; `ObjectInputStream.readObject()` deserializes (returns `Object` - cast it).
 - The **whole object graph** is saved: all referenced objects must also be serializable, or `NotSerializableException` is thrown.
 - **`transient`** fields are **skipped**; after deserialization they get default values (0, null). Use for passwords, caches, non-serializable resources.
 - **`static`** fields are not serialized (they belong to the class, not the object).
@@ -2538,7 +2538,7 @@ A version number stored in the stream. On deserialization the JVM compares it wi
 
 ### Customizing serialization
 - Private `writeObject(ObjectOutputStream)` / `readObject(ObjectInputStream)` methods to add custom logic (e.g. encrypt a field).
-- **`Externalizable`** — implement `writeExternal`/`readExternal` for full control (requires a public no-arg constructor).
+- **`Externalizable`** - implement `writeExternal`/`readExternal` for full control (requires a public no-arg constructor).
 - If a superclass isn't serializable, its fields are initialized by its **no-arg constructor** during deserialization.
 
 Security note: deserializing untrusted data is dangerous (it can trigger code in classes on the classpath); modern systems prefer **JSON** (Jackson, Gson) or Protocol Buffers for data exchange.
@@ -2559,7 +2559,7 @@ When it **cannot be reached** from any **GC root** (local variables on thread st
 - the reference is set to `null`;
 - the reference is reassigned to another object;
 - the object was created inside a method that has returned;
-- **islands of isolation** — objects that reference each other but are unreachable from roots (Java's tracing GC collects them; simple reference counting couldn't).
+- **islands of isolation** - objects that reference each other but are unreachable from roots (Java's tracing GC collects them; simple reference counting couldn't).
 
 ```java
 // fragment
@@ -2591,9 +2591,9 @@ Major / Full GC: cleans the Old generation (slower, longer pauses)
 ```
 
 ### How collectors work
-- **Mark** — trace from GC roots and mark reachable objects.
-- **Sweep** — free unmarked objects; **compact** — move live objects together to avoid fragmentation. Young-generation collection **copies** live objects between survivor spaces.
-- **Stop-the-world pauses** — application threads pause during some phases.
+- **Mark** - trace from GC roots and mark reachable objects.
+- **Sweep** - free unmarked objects; **compact** - move live objects together to avoid fragmentation. Young-generation collection **copies** live objects between survivor spaces.
+- **Stop-the-world pauses** - application threads pause during some phases.
 
 | Collector | Notes |
 |---|---|
@@ -2603,10 +2603,10 @@ Major / Full GC: cleans the Old generation (slower, longer pauses)
 | ZGC / Shenandoah | Very low pause times on huge heaps |
 
 ### Reference types (`java.lang.ref`)
-- **Strong** — normal references; never collected while reachable.
-- **Soft** — collected only when memory is low (caches).
-- **Weak** — collected at the next GC (`WeakHashMap`, listeners).
-- **Phantom** — for post-mortem cleanup (with a reference queue).
+- **Strong** - normal references; never collected while reachable.
+- **Soft** - collected only when memory is low (caches).
+- **Weak** - collected at the next GC (`WeakHashMap`, listeners).
+- **Phantom** - for post-mortem cleanup (with a reference queue).
 
 ### Memory leaks in Java
 Objects that are still **referenced but no longer needed** can't be collected:
@@ -2693,7 +2693,7 @@ Run without a browser:  appletviewer page.html
 | **No `main()`**; life-cycle methods called by the browser | Starts at `main()` |
 | Extends `Applet` (or `JApplet`) | Any class |
 | Runs in a **sandbox**: can't read/write local files, connect to other hosts, or run programs (unless signed) | Full access permitted by the OS |
-| Downloaded from the server; executes on the client — less response time | Installed locally |
+| Downloaded from the server; executes on the client - less response time | Installed locally |
 
 Advantages listed in the book: runs on the client side (fast response), secure, cross-platform. Disadvantage: needs a plug-in in the browser.
 
@@ -2701,12 +2701,12 @@ Advantages listed in the book: runs on the client side (fast response), secure, 
 - Life cycle: init (once) → start → paint (repeatedly) → stop → destroy (once).
 - Applets have no main(); the browser drives them; they run in a security sandbox.
 - `paint(Graphics g)` comes from Component; `repaint()` requests a redraw.
-- Deprecated since Java 9 — know the concept, not for new code.
+- Deprecated since Java 9 - know the concept, not for new code.
 
 === AWT: Components, Containers and Layout Managers
 difficulty: medium
 ---
-The **Abstract Window Toolkit (AWT)**, package `java.awt`, is Java's original GUI library. AWT components are **heavyweight** — each is drawn by the native OS widget (a "peer"), so the look matches the platform.
+The **Abstract Window Toolkit (AWT)**, package `java.awt`, is Java's original GUI library. AWT components are **heavyweight** - each is drawn by the native OS widget (a "peer"), so the look matches the platform.
 
 ### Class hierarchy
 
@@ -2724,10 +2724,10 @@ flowchart TB
     O --> MC["MenuComponent: MenuBar, Menu, MenuItem"]
 ```
 
-- **Component** — anything shown on screen (has size, position, colours, fonts, and handles events).
-- **Container** — a component that **holds other components** (`add(...)`), arranged by a **layout manager**.
-  - **Panel** — a plain container with no border or title (Applet is a Panel).
-  - **Window** — top-level window without border or menu; **Frame** — window with title bar, border and optional menu bar; **Dialog** — a pop-up window (modal or not).
+- **Component** - anything shown on screen (has size, position, colours, fonts, and handles events).
+- **Container** - a component that **holds other components** (`add(...)`), arranged by a **layout manager**.
+  - **Panel** - a plain container with no border or title (Applet is a Panel).
+  - **Window** - top-level window without border or menu; **Frame** - window with title bar, border and optional menu bar; **Dialog** - a pop-up window (modal or not).
 
 ### Common components
 | Component | Purpose |
@@ -2748,10 +2748,10 @@ Position and size components automatically, so the GUI adapts to different scree
 |---|---|---|
 | **FlowLayout** | Left to right in rows, wrapping like text (centered by default) | `Panel`, `Applet` |
 | **BorderLayout** | Five regions: **NORTH, SOUTH, EAST, WEST, CENTER** (centre gets the leftover space) | `Frame`, `Window`, `Dialog` |
-| **GridLayout** | Grid of **equal-sized** cells, rows × columns | — |
-| **CardLayout** | Stack of "cards", one visible at a time (wizards, tabs) | — |
-| **GridBagLayout** | Flexible grid, components span cells with constraints | — |
-| `null` layout | Absolute positions with `setBounds` (not portable) | — |
+| **GridLayout** | Grid of **equal-sized** cells, rows × columns | - |
+| **CardLayout** | Stack of "cards", one visible at a time (wizards, tabs) | - |
+| **GridBagLayout** | Flexible grid, components span cells with constraints | - |
+| `null` layout | Absolute positions with `setBounds` (not portable) | - |
 
 ```java
 // compile-only: needs a display to show the window
@@ -2798,11 +2798,11 @@ Every component has a `Graphics` context passed to `paint(Graphics g)`: `drawStr
 
 | AWT | Swing (`javax.swing`) |
 |---|---|
-| Heavyweight — native peers | **Lightweight** — drawn in Java |
+| Heavyweight - native peers | **Lightweight** - drawn in Java |
 | Platform-dependent look | Pluggable look-and-feel |
 | Limited components | Richer: JTable, JTree, JTabbedPane... |
 | `Button`, `Frame` | `JButton`, `JFrame` (J prefix) |
-| Thread-safety handled by native toolkit | Single-threaded — update UI on the **Event Dispatch Thread** |
+| Thread-safety handled by native toolkit | Single-threaded - update UI on the **Event Dispatch Thread** |
 
 Swing is built on top of AWT (it reuses AWT's event model and layout managers); **JavaFX** is the modern successor.
 
@@ -2818,9 +2818,9 @@ difficulty: medium
 GUI programs are **event-driven**: instead of running top to bottom, they wait for **events** (clicks, key presses, window actions) and respond. Java (1.1+) uses the **delegation event model**.
 
 ### Three parts
-1. **Event** — an object describing a state change, e.g. `ActionEvent`, `MouseEvent`. All derive from `java.util.EventObject` (`getSource()` returns the component that generated it); AWT events derive from `java.awt.AWTEvent`.
-2. **Event source** — the component that generates the event (Button, TextField, Window). Sources keep a list of listeners and provide **`addTypeListener()` / `removeTypeListener()`** methods.
-3. **Event listener** — an object that implements a **listener interface** and is **registered** with the source; the source **delegates** the event to it by calling its method.
+1. **Event** - an object describing a state change, e.g. `ActionEvent`, `MouseEvent`. All derive from `java.util.EventObject` (`getSource()` returns the component that generated it); AWT events derive from `java.awt.AWTEvent`.
+2. **Event source** - the component that generates the event (Button, TextField, Window). Sources keep a list of listeners and provide **`addTypeListener()` / `removeTypeListener()`** methods.
+3. **Event listener** - an object that implements a **listener interface** and is **registered** with the source; the source **delegates** the event to it by calling its method.
 
 ```mermaid
 sequenceDiagram
@@ -2846,10 +2846,10 @@ Advantage over the old Java 1.0 model (where events propagated up the containmen
 | `MouseEvent` (motion) | Moved, dragged | `MouseMotionListener` | `mouseMoved`, `mouseDragged` |
 | `TextEvent` | Text in a TextField/TextArea changes | `TextListener` | `textValueChanged` |
 | `WindowEvent` | Window opened, closing, closed, activated, iconified... | `WindowListener` | 7 methods |
-| `FocusEvent`, `ComponentEvent`, `ContainerEvent`, `AdjustmentEvent` | Focus, resize/move, component added, scrollbar moved | corresponding listeners | — |
+| `FocusEvent`, `ComponentEvent`, `ContainerEvent`, `AdjustmentEvent` | Focus, resize/move, component added, scrollbar moved | corresponding listeners | - |
 
 ### Adapter classes
-Implementing `WindowListener` forces you to write **all 7 methods** even if you need one. An **adapter class** (`WindowAdapter`, `MouseAdapter`, `KeyAdapter`, `MouseMotionAdapter`...) implements the interface with **empty methods**, so you override only what you need — usually as an anonymous inner class. Interfaces with a single method (ActionListener) have no adapter — use a lambda.
+Implementing `WindowListener` forces you to write **all 7 methods** even if you need one. An **adapter class** (`WindowAdapter`, `MouseAdapter`, `KeyAdapter`, `MouseMotionAdapter`...) implements the interface with **empty methods**, so you override only what you need - usually as an anonymous inner class. Interfaces with a single method (ActionListener) have no adapter - use a lambda.
 
 ```java
 // compile-only: needs a display
@@ -2908,7 +2908,7 @@ difficulty: hard
 
 ### InetAddress and URL
 - **`InetAddress`** represents an IP address; static factory methods: `getLocalHost()`, `getByName(host)` (DNS lookup), `getAllByName(host)`; instance methods `getHostName()`, `getHostAddress()`.
-- **`URL`** represents a web address — `protocol://host:port/path?query#ref`; `openStream()` reads the resource; **`URLConnection` / `HttpURLConnection`** add headers, request methods and response codes.
+- **`URL`** represents a web address - `protocol://host:port/path?query#ref`; `openStream()` reads the resource; **`URLConnection` / `HttpURLConnection`** add headers, request methods and response codes.
 
 ```java
 import java.net.*;
@@ -2939,8 +2939,8 @@ loopback = 127.0.0.1, isLoopback true
 ```
 
 ### TCP sockets (connection-oriented)
-- **`ServerSocket(port)`** — the server listens on a port; **`accept()` blocks** until a client connects and returns a **`Socket`** for that client.
-- **`Socket(host, port)`** — the client connects to the server.
+- **`ServerSocket(port)`** - the server listens on a port; **`accept()` blocks** until a client connects and returns a **`Socket`** for that client.
+- **`Socket(host, port)`** - the client connects to the server.
 - Each side reads/writes through `getInputStream()` / `getOutputStream()`.
 - Steps: server creates ServerSocket → accept → client connects → exchange data over streams → **close** (either side or both). TCP is reliable and ordered.
 
@@ -2991,8 +2991,8 @@ client got -> goodbye
 A real server loops on `accept()` and hands each client to a **thread (pool)** so many clients are served concurrently.
 
 ### UDP datagrams (connectionless)
-- **`DatagramSocket`** sends and receives **`DatagramPacket`s** — each packet carries its own destination address and port.
-- No connection, no guarantee of delivery or order, but **low overhead** — used for DNS, streaming, games.
+- **`DatagramSocket`** sends and receives **`DatagramPacket`s** - each packet carries its own destination address and port.
+- No connection, no guarantee of delivery or order, but **low overhead** - used for DNS, streaming, games.
 
 ```java
 import java.net.*;
@@ -3043,7 +3043,7 @@ The book also covers **proxy servers**: intermediaries between clients and the I
 === JDBC: Drivers, Connection, Statement, PreparedStatement and Transactions
 difficulty: hard
 ---
-**JDBC (Java Database Connectivity)** is the standard Java API (`java.sql`) for working with **tabular data sources** — relational databases — independent of the database vendor. The same code works with MySQL, PostgreSQL, Oracle or SQL Server; only the **driver** and the **connection URL** change.
+**JDBC (Java Database Connectivity)** is the standard Java API (`java.sql`) for working with **tabular data sources** - relational databases - independent of the database vendor. The same code works with MySQL, PostgreSQL, Oracle or SQL Server; only the **driver** and the **connection URL** change.
 
 ### JDBC architecture
 ```mermaid
@@ -3061,7 +3061,7 @@ flowchart LR
 | 1 | JDBC–ODBC bridge | Translates JDBC to ODBC calls (removed in Java 8) |
 | 2 | Native-API driver | Uses the database's native client library |
 | 3 | Network-protocol (middleware) driver | Talks to a middleware server that talks to the DB |
-| 4 | **Thin (pure Java) driver** | Speaks the database's network protocol directly — **most common today** |
+| 4 | **Thin (pure Java) driver** | Speaks the database's network protocol directly - **most common today** |
 
 ### The steps
 
@@ -3139,7 +3139,7 @@ public class JdbcDemo {
 |---|---|
 | SQL built by string concatenation | SQL with `?` placeholders, values bound by `setXxx` |
 | Parsed and compiled on every execution | **Precompiled once**, reused efficiently |
-| **Vulnerable to SQL injection** | **Prevents SQL injection** — values are never parsed as SQL |
+| **Vulnerable to SQL injection** | **Prevents SQL injection** - values are never parsed as SQL |
 | Fine for fixed DDL | Use for anything with user input |
 
 ```calc
@@ -3150,12 +3150,12 @@ With PreparedStatement the whole input is just a value for ?.
 ```
 
 ### Transactions
-By default each statement is **auto-committed**. Call `setAutoCommit(false)` to group statements into a **transaction** (a group of SQL statements forming one logical unit — the book's definition), then `commit()` or `rollback()`; `setSavepoint()` allows partial rollback. `setTransactionIsolation(...)` chooses the isolation level.
+By default each statement is **auto-committed**. Call `setAutoCommit(false)` to group statements into a **transaction** (a group of SQL statements forming one logical unit - the book's definition), then `commit()` or `rollback()`; `setSavepoint()` allows partial rollback. `setTransactionIsolation(...)` chooses the isolation level.
 
 ### Other points
 - **ResultSet types**: forward-only (default) or scrollable (`TYPE_SCROLL_INSENSITIVE`), read-only or updatable.
 - **Batch updates**: `addBatch()` + `executeBatch()` send many statements in one round trip.
-- **Connection pooling** (`DataSource`, HikariCP) reuses connections — opening one is expensive.
+- **Connection pooling** (`DataSource`, HikariCP) reuses connections - opening one is expensive.
 - Always close `ResultSet`, `Statement` and `Connection` (try-with-resources).
 
 **Key points:**
@@ -3167,7 +3167,7 @@ By default each statement is **auto-committed**. Call `setAutoCommit(false)` to 
 === RMI: Remote Method Invocation
 difficulty: hard
 ---
-**RMI (Remote Method Invocation)** lets a Java program **call methods on an object living in another JVM** — on the same machine or across the network — with the **same syntax as a local call**. It is Java's object-oriented version of **Remote Procedure Calls (RPC)**: instead of passing data to procedures, whole objects can be passed and returned (they are serialized).
+**RMI (Remote Method Invocation)** lets a Java program **call methods on an object living in another JVM** - on the same machine or across the network - with the **same syntax as a local call**. It is Java's object-oriented version of **Remote Procedure Calls (RPC)**: instead of passing data to procedures, whole objects can be passed and returned (they are serialized).
 
 ### Architecture: stubs and skeletons
 
@@ -3189,9 +3189,9 @@ sequenceDiagram
     S-->>C: return value
 ```
 
-- **Stub** — a client-side proxy implementing the same remote interface; it **marshals** the method name and arguments (serializes them), sends them to the server, waits, and **unmarshals** the result.
-- **Skeleton** — the server-side counterpart that unmarshals the call and invokes the real object (since Java 1.2 handled generically by the RMI runtime via reflection; since Java 5 stubs are generated dynamically, so `rmic` isn't needed).
-- **RMI registry** — a simple **naming service** (default port **1099**): servers **bind** a name to a remote object; clients **look it up** to get a stub.
+- **Stub** - a client-side proxy implementing the same remote interface; it **marshals** the method name and arguments (serializes them), sends them to the server, waits, and **unmarshals** the result.
+- **Skeleton** - the server-side counterpart that unmarshals the call and invokes the real object (since Java 1.2 handled generically by the RMI runtime via reflection; since Java 5 stubs are generated dynamically, so `rmic` isn't needed).
+- **RMI registry** - a simple **naming service** (default port **1099**): servers **bind** a name to a remote object; clients **look it up** to get a stub.
 - Arguments and return values: primitives and **Serializable** objects are copied by value; **remote objects** are passed as stubs (by reference).
 
 ### Steps to build an RMI application
@@ -3276,7 +3276,7 @@ Modern alternatives: REST/HTTP APIs, gRPC, message queues. RMI remains a classic
 === Servlets: Life Cycle, GET vs POST and HttpServlet
 difficulty: hard
 ---
-A **servlet** is a Java class that runs inside a **web server / servlet container** (Apache **Tomcat**, Jetty) and **extends the server's functionality** — typically generating dynamic web pages in response to HTTP requests. The book calls servlets the server-side analogue of applets. Benefits: **thin clients** (only a browser needed), logic written **once on the server**, Java's portability and libraries.
+A **servlet** is a Java class that runs inside a **web server / servlet container** (Apache **Tomcat**, Jetty) and **extends the server's functionality** - typically generating dynamic web pages in response to HTTP requests. The book calls servlets the server-side analogue of applets. Benefits: **thin clients** (only a browser needed), logic written **once on the server**, Java's portability and libraries.
 
 ### How a request is handled
 
@@ -3295,12 +3295,12 @@ sequenceDiagram
 
 ### Servlet life cycle
 Managed by the container:
-1. **Loading and instantiation** — the class is loaded and **one instance** is created (at startup or on the first request).
-2. **`init(ServletConfig)`** — called **once**, for initialization (open resources, read init parameters).
-3. **`service(request, response)`** — called **for every request**, each on its **own thread**; `HttpServlet.service()` dispatches to `doGet`, `doPost`, `doPut`, `doDelete`...
-4. **`destroy()`** — called **once** before the servlet is removed (release resources).
+1. **Loading and instantiation** - the class is loaded and **one instance** is created (at startup or on the first request).
+2. **`init(ServletConfig)`** - called **once**, for initialization (open resources, read init parameters).
+3. **`service(request, response)`** - called **for every request**, each on its **own thread**; `HttpServlet.service()` dispatches to `doGet`, `doPost`, `doPut`, `doDelete`...
+4. **`destroy()`** - called **once** before the servlet is removed (release resources).
 
-Because **one instance serves many requests concurrently**, instance variables are shared between threads — keep servlets stateless or synchronize shared data.
+Because **one instance serves many requests concurrently**, instance variables are shared between threads - keep servlets stateless or synchronize shared data.
 
 ```java
 // not compiled: needs the servlet API (javax.servlet, provided by Tomcat)
@@ -3350,10 +3350,10 @@ public class HelloServlet extends HttpServlet {
 
 ### Key API
 - **`Servlet`** interface → **`GenericServlet`** (protocol-independent) → **`HttpServlet`** (HTTP; override `doGet`/`doPost`).
-- **`HttpServletRequest`** — `getParameter`, `getParameterValues`, `getHeader`, `getCookies`, `getSession`, `getMethod`, `getRequestURI`.
-- **`HttpServletResponse`** — `setContentType`, `getWriter`/`getOutputStream`, `setStatus`, `sendRedirect`, `addCookie`, `setHeader`.
+- **`HttpServletRequest`** - `getParameter`, `getParameterValues`, `getHeader`, `getCookies`, `getSession`, `getMethod`, `getRequestURI`.
+- **`HttpServletResponse`** - `setContentType`, `getWriter`/`getOutputStream`, `setStatus`, `sendRedirect`, `addCookie`, `setHeader`.
 - **`ServletConfig`** (per servlet init parameters) and **`ServletContext`** (shared application-wide data).
-- **`RequestDispatcher`** — `forward(req, res)` (server-side, same request, URL unchanged) vs `res.sendRedirect(url)` (client makes a **new** request, URL changes).
+- **`RequestDispatcher`** - `forward(req, res)` (server-side, same request, URL unchanged) vs `res.sendRedirect(url)` (client makes a **new** request, URL changes).
 - Deployment: `WEB-INF/web.xml` or annotations; packaged as a **WAR** file; Tomcat listens on port **8080** by default (web servers on 80).
 
 ### GET vs POST
@@ -3363,17 +3363,17 @@ public class HelloServlet extends HttpServlet {
 | Data in the **URL query string** (`?name=Asha`) | Data in the **request body** |
 | Visible, bookmarkable, cached, logged | Not shown in the URL |
 | Length limited by URLs | Large data, file uploads |
-| Should be **safe and idempotent** — retrieve data | For actions that **change** state (submit, pay) |
+| Should be **safe and idempotent** - retrieve data | For actions that **change** state (submit, pay) |
 | `doGet` | `doPost` |
 
 ### Servlets vs CGI
 | CGI | Servlets |
 |---|---|
-| A **new process** per request | One instance, a **thread** per request — much faster |
+| A **new process** per request | One instance, a **thread** per request - much faster |
 | Any language | Java |
 | Hard to share state between requests | Shared via ServletContext/sessions |
 
-**JSP (JavaServer Pages)** — HTML pages with embedded Java that the container compiles into servlets; used for the view, with servlets as controllers (MVC). Modern Java web apps use frameworks built on servlets, like **Spring MVC / Spring Boot**.
+**JSP (JavaServer Pages)** - HTML pages with embedded Java that the container compiles into servlets; used for the view, with servlets as controllers (MVC). Modern Java web apps use frameworks built on servlets, like **Spring MVC / Spring Boot**.
 
 **Key points:**
 - Servlet = Java class in a container (Tomcat) handling HTTP requests.
@@ -3384,7 +3384,7 @@ public class HelloServlet extends HttpServlet {
 === Session Tracking: Cookies, HttpSession, URL Rewriting and Hidden Fields
 difficulty: medium
 ---
-**HTTP is stateless** — each request is independent; the server doesn't remember previous requests from the same browser. But applications need state: **shopping carts**, logins, personalization (the book's motivating examples). **Session tracking** distinguishes clients across requests.
+**HTTP is stateless** - each request is independent; the server doesn't remember previous requests from the same browser. But applications need state: **shopping carts**, logins, personalization (the book's motivating examples). **Session tracking** distinguishes clients across requests.
 
 ### 1. Cookies
 A **cookie** is a small name–value pair the server sends in the **response header** (`Set-Cookie`); the browser stores it and **sends it back with every later request** to the same server (`Cookie` header).
@@ -3404,7 +3404,7 @@ if (cookies != null)
         if (k.getName().equals("language")) out.println("You like " + k.getValue());
 ```
 
-- Limits: small (~4 KB each), stored on the client (users can disable, view or tamper with them — never store sensitive data unprotected).
+- Limits: small (~4 KB each), stored on the client (users can disable, view or tamper with them - never store sensitive data unprotected).
 - Cookies **expire** after their max age and are deleted; session cookies (no max age) vanish when the browser closes.
 
 ### 2. HttpSession (server-side sessions)
@@ -3435,7 +3435,7 @@ Data **stays on the server** (secure, can hold any objects) and is available unt
 Append the session ID or data to every URL: `cart?item=5;jsessionid=AB12...` (`res.encodeURL(url)` does it automatically when cookies are disabled). Works without cookies, but every link must be rewritten and IDs appear in URLs, logs and bookmarks.
 
 ### 4. Hidden form fields
-`<input type="hidden" name="step" value="2">` — the value travels back with the next form submission. Works only for form-based navigation; visible in the page source.
+`<input type="hidden" name="step" value="2">` - the value travels back with the next form submission. Works only for form-based navigation; visible in the page source.
 
 ### Comparison
 
@@ -3457,22 +3457,22 @@ Security notes: regenerate the session ID after login (prevents **session fixati
 === JavaBeans: Properties, Conventions and Introspection
 difficulty: medium
 ---
-A **JavaBean** is a **reusable software component** written in Java that can be **manipulated visually in a builder tool** (the book demonstrates Sun's **BeanBox** test container). The idea: assemble applications from predefined components — e.g. drop "start" and "stop" buttons and an animation bean onto a form and "connect the dots" so that pressing a button calls a bean method — without knowing the components' implementation.
+A **JavaBean** is a **reusable software component** written in Java that can be **manipulated visually in a builder tool** (the book demonstrates Sun's **BeanBox** test container). The idea: assemble applications from predefined components - e.g. drop "start" and "stop" buttons and an animation bean onto a form and "connect the dots" so that pressing a button calls a bean method - without knowing the components' implementation.
 
 ### Bean conventions
 A class is a JavaBean if it follows these rules:
-1. **Public no-argument constructor** — so tools can instantiate it.
+1. **Public no-argument constructor** - so tools can instantiate it.
 2. **Private properties** exposed through **getters and setters** named by convention: `getName()` / `setName(...)`; boolean properties may use **`isActive()`**.
-3. **Serializable** — so a configured bean can be saved and restored.
+3. **Serializable** - so a configured bean can be saved and restored.
 4. Optionally fires **events** to notify listeners when properties change.
 
 Builder tools discover a bean's properties, methods and events by **introspection** (reflection on these naming patterns), so no extra metadata is required (a `BeanInfo` class can customize it).
 
 ### Kinds of properties
-- **Simple** — single value (`getColor`/`setColor`).
-- **Indexed** — an array, with `getItem(int i)` / `setItem(int i, value)`.
-- **Bound** — fires a **`PropertyChangeEvent`** to registered listeners after it changes.
-- **Constrained** — listeners may **veto** a change by throwing `PropertyVetoException`.
+- **Simple** - single value (`getColor`/`setColor`).
+- **Indexed** - an array, with `getItem(int i)` / `setItem(int i, value)`.
+- **Bound** - fires a **`PropertyChangeEvent`** to registered listeners after it changes.
+- **Constrained** - listeners may **veto** a change by throwing `PropertyVetoException`.
 
 ```java
 import java.beans.*;
@@ -3528,7 +3528,7 @@ Introspection found the three properties purely from the method names.
 ### Where beans are used
 - GUI builders (the original purpose: Swing components are beans).
 - **JSP** `<jsp:useBean>` / `<jsp:setProperty>` tags.
-- **POJOs / DTOs** in frameworks — Spring, Hibernate/JPA and JSON libraries all rely on getter/setter conventions.
+- **POJOs / DTOs** in frameworks - Spring, Hibernate/JPA and JSON libraries all rely on getter/setter conventions.
 - **Enterprise JavaBeans (EJB)** are a different, server-side component model despite the name.
 
 **Key points:**

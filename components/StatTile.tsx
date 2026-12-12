@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 // Same "icon in a tinted circle" pattern already used throughout this
 // codebase (e.g. Features.tsx's bg-accent/10 text-accent icon boxes),
 // keyed by token name rather than a raw class string so every tile is
-// guaranteed a real, already-defined color pair — no risk of a typo'd
+// guaranteed a real, already-defined color pair - no risk of a typo'd
 // or unsupported opacity-modified class slipping through.
 const TINTS = {
   success: "bg-success/10 text-success",

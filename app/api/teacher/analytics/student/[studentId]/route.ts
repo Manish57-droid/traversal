@@ -8,7 +8,7 @@ import type { StudentAnalyticsDetail, StudentAptitudeDetailRow, StudentDsaDetail
 // Full DSA + Aptitude breakdown for one student. `classId` is required
 // and used to verify the requesting teacher is authorized for this
 // class (owner, approved collaborator, or admin) AND that the student
-// is actually a member of that specific class — so neither a stray
+// is actually a member of that specific class - so neither a stray
 // classId nor a stray studentId alone is enough.
 export async function GET(req: Request, { params }: { params: { studentId: string } }) {
   const user = await requireRole(["teacher", "admin"]).catch(() => null);

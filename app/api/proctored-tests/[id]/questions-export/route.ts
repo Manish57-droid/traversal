@@ -5,7 +5,7 @@ import { requireReportAccess, newReportWorkbook, styleHeaderRow, safeFilenamePar
 
 // GET /api/proctored-tests/[id]/questions-export -> downloads an .xlsx
 // of exactly the questions this test currently draws on (via
-// getFlatQuestionsForTest — the same section-aware, always-current
+// getFlatQuestionsForTest - the same section-aware, always-current
 // resolution the take screen and scoring use), for a teacher's own
 // records of what was actually given. Same class-scoped authorization
 // as the results report next to it.

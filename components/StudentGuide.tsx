@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 
-// Hand-drawn mascot avatar — fixed colors regardless of light/dark
+// Hand-drawn mascot avatar - fixed colors regardless of light/dark
 // theme (an illustration, not a themed UI surface), sized to fill
 // whatever circular badge it's placed in.
 function MascotFace({ className }: { className?: string }) {
@@ -76,7 +76,7 @@ interface ChatMessage {
   error?: boolean;
 }
 
-// Turns Piku's markdown-ish replies into React nodes — headers, bold,
+// Turns Piku's markdown-ish replies into React nodes - headers, bold,
 // inline code, fenced code blocks, and bullet/numbered lists. Not a
 // full CommonMark implementation, just enough for the structured
 // explanations the system prompt asks Claude for (see
@@ -193,7 +193,7 @@ export default function StudentGuide() {
   }, [messages, sending]);
 
   // The take screen goes fullscreen on document.documentElement (see
-  // app/student/proctored-tests/[testId]/take/page.tsx) — since this
+  // app/student/proctored-tests/[testId]/take/page.tsx) - since this
   // widget lives in the layout wrapping every student page, it would
   // otherwise still float on top of a monitored, supposed-to-be-
   // distraction-free exam. Everywhere else it's fine.
@@ -262,7 +262,7 @@ export default function StudentGuide() {
                   <MascotFace className="h-full w-full" />
                 </div>
                 <div className="rounded-lg rounded-tl-none bg-surface-2 px-3 py-2 text-sm text-fg">
-                  Hi, I'm Piku! Ask me about DSA, aptitude, interview prep, or how to use Traversal — I'll explain in
+                  Hi, I'm Piku! Ask me about DSA, aptitude, interview prep, or how to use Traversal - I'll explain in
                   detail and draw a diagram when it helps.
                 </div>
               </div>
@@ -275,13 +275,12 @@ export default function StudentGuide() {
                   </div>
                 )}
                 <div
-                  className={`max-w-[85%] space-y-1.5 rounded-lg px-3 py-2 text-sm ${
-                    m.role === "user"
+                  className={`max-w-[85%] space-y-1.5 rounded-lg px-3 py-2 text-sm ${m.role === "user"
                       ? "rounded-tr-none bg-accent text-ink-fixed"
                       : m.error
                         ? "rounded-tl-none border border-warn/40 bg-warn/10 text-warn"
                         : "rounded-tl-none bg-surface-2 text-fg"
-                  }`}
+                    }`}
                 >
                   {m.role === "user" ? m.content : <div className="space-y-1.5">{renderMarkdown(m.content)}</div>}
                   {m.images?.map((img, idx) => (

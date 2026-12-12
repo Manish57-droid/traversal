@@ -12,7 +12,7 @@ function countWords(text: string) {
 
 // GET    /api/interview-prep/questions?categorySlug=cpp -> every question
 //         in that category, with the author's name resolved. Any
-//         signed-in role can read (students see the Q&A directly —
+//         signed-in role can read (students see the Q&A directly -
 //         there's no "hidden answer" concept here like aptitude MCQs).
 // POST   /api/interview-prep/questions { category_id, question, answer, difficulty? }
 //         -> teacher/admin only.

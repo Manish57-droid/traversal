@@ -106,7 +106,7 @@ export default function TopicPractice({ questions, topicSlug }: { questions: Pra
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-accent/40 bg-accent/10 px-4 py-3">
           <p className="text-sm text-fg">
             You scored <strong>{correct} / {questions.length}</strong>
-            {correct === questions.length ? " — perfect!" : correct >= questions.length * 0.7 ? " — nicely done." : ". Re-read the theory above and try again."}
+            {correct === questions.length ? " - perfect!" : correct >= questions.length * 0.7 ? " - nicely done." : ". Re-read the theory above and try again."}
           </p>
           <button
             type="button"

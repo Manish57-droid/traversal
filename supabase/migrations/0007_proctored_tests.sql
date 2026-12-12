@@ -1,9 +1,9 @@
 -- ============================================================
--- 0007_proctored_tests — 2026-09-11
+-- 0007_proctored_tests - 2026-09-11
 -- Foundation for "Proctored Tests": a new, separate exam type created
 -- by a teacher/admin under a specific class, with its own dedicated
 -- MCQ question bank (not shared with Aptitude or DSA). This migration
--- covers schema only — creation/authoring UI is wired up in the app,
+-- covers schema only - creation/authoring UI is wired up in the app,
 -- but the actual secure test-taking screen (camera/mic capture,
 -- fullscreen enforcement, live violation detection) is a separate
 -- follow-up task. See project.md §3 "Proctored tests / simulated
@@ -19,7 +19,7 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 
 -- One MCQ. Same shape as aptitude_questions (options jsonb array,
--- correct_option as a 0-based index) — MCQ only for v1, no coding
+-- correct_option as a 0-based index) - MCQ only for v1, no coding
 -- questions, since there's no in-house judge (an earlier decision
 -- carried over from the DSA module). Reuses question_difficulty from
 -- 0001_initial_schema.sql.
@@ -38,7 +38,7 @@ create table if not exists proctored_questions (
 );
 
 -- A proctored test belongs to exactly one class (unlike aptitude_tests,
--- which is assigned to classes separately via aptitude_assignments) —
+-- which is assigned to classes separately via aptitude_assignments) -
 -- there's no cross-class reuse for v1, so class_id is NOT NULL here
 -- and the class-scoped authorization (owner/collaborator/admin via
 -- getClassAuthorization) is the only gate on creating/editing one.
@@ -58,7 +58,7 @@ create table if not exists proctored_tests (
 
 create index if not exists idx_proctored_tests_class on proctored_tests(class_id);
 
--- Ordered questions within a test — same explicit-position junction
+-- Ordered questions within a test - same explicit-position junction
 -- pattern as aptitude_test_questions.
 create table if not exists proctored_test_questions (
   test_id uuid not null references proctored_tests(id) on delete cascade,
@@ -68,7 +68,7 @@ create table if not exists proctored_test_questions (
   unique (test_id, position)
 );
 
--- One row per (student, test) — a student attempts once, enforced by
+-- One row per (student, test) - a student attempts once, enforced by
 -- the unique constraint plus an app-level check on `status`.
 -- `violation_count` is the live tally the test-taking screen will
 -- increment; once it reaches max_violations_before_autosubmit the
@@ -91,7 +91,7 @@ create table if not exists proctored_test_attempts (
 create index if not exists idx_proctored_attempts_test on proctored_test_attempts(test_id);
 create index if not exists idx_proctored_attempts_student on proctored_test_attempts(student_id);
 
--- Full audit log per attempt — this is the record a teacher reviews,
+-- Full audit log per attempt - this is the record a teacher reviews,
 -- since no camera images/video are stored per the no-storage decision.
 create table if not exists proctored_violations (
   id uuid primary key default gen_random_uuid(),
@@ -104,7 +104,7 @@ create index if not exists idx_proctored_violations_attempt on proctored_violati
 
 -- ---------- ROW LEVEL SECURITY ----------
 -- Same posture as every other table: service-role bypass only, no
--- policies — see the RLS section at the end of schema.sql.
+-- policies - see the RLS section at the end of schema.sql.
 alter table proctored_questions enable row level security;
 alter table proctored_tests enable row level security;
 alter table proctored_test_questions enable row level security;

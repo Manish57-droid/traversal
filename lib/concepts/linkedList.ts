@@ -9,13 +9,13 @@ export interface LinkedListStepState {
 function generateSteps(input: Record<string, string>): Step<LinkedListStepState>[] {
   const values = parseNumberList(input.values);
   if (values.length === 0) {
-    return [{ title: "Empty list", description: "Enter at least one value to build a list.", state: { values, activeIndex: null, note: "Empty list — head points to null." } }];
+    return [{ title: "Empty list", description: "Enter at least one value to build a list.", state: { values, activeIndex: null, note: "Empty list - head points to null." } }];
   }
 
   const steps: Step<LinkedListStepState>[] = [
     {
       title: "The list",
-      description: "Each node holds a value and a pointer to the next node — there's no random access like an array.",
+      description: "Each node holds a value and a pointer to the next node - there's no random access like an array.",
       state: { values, activeIndex: null, note: "Head points to the first node." },
     },
   ];
@@ -28,8 +28,8 @@ function generateSteps(input: Record<string, string>): Step<LinkedListStepState>
           ? "Traversal always begins at the head pointer."
           : i === values.length - 1
             ? "The last node's `next` pointer is null, which is how we know traversal is done."
-            : "We follow the current node's `next` pointer to move forward — there's no way to jump ahead.",
-      state: { values, activeIndex: i, note: `Current node: ${values[i]}${i === values.length - 1 ? " — next is null." : ""}` },
+            : "We follow the current node's `next` pointer to move forward - there's no way to jump ahead.",
+      state: { values, activeIndex: i, note: `Current node: ${values[i]}${i === values.length - 1 ? " - next is null." : ""}` },
     });
   }
 
@@ -39,10 +39,10 @@ function generateSteps(input: Record<string, string>): Step<LinkedListStepState>
 export const linkedListTopic: ConceptTopic<LinkedListStepState> = withDefaultSteps({
   slug: "linked-lists",
   title: "Linked List",
-  summary: "Nodes scattered in memory, connected one-way by pointers — traversal is the core skill.",
+  summary: "Nodes scattered in memory, connected one-way by pointers - traversal is the core skill.",
   theory: {
     definition:
-      "A sequence of nodes, each holding a value and a pointer to the next node — there's no requirement that they sit next to each other in memory.",
+      "A sequence of nodes, each holding a value and a pointer to the next node - there's no requirement that they sit next to each other in memory.",
     operations: [
       { name: "Access by index", complexity: "O(n)" },
       { name: "Insert / delete at head", complexity: "O(1)" },
@@ -66,7 +66,7 @@ export const linkedListTopic: ConceptTopic<LinkedListStepState> = withDefaultSte
       question: "Why can't you jump straight to the 3rd node of a linked list the way you can with an array?",
       options: [
         "Linked lists don't store values",
-        "There's no random access — you have to follow pointers one at a time from the head",
+        "There's no random access - you have to follow pointers one at a time from the head",
         "Linked lists are always sorted",
         "Nodes are deleted after being read",
       ],

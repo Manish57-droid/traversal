@@ -8,11 +8,11 @@ C was created by **Dennis Ritchie at Bell Labs in 1972** to rewrite the UNIX ope
 - **Low-level features:** pointers, manual memory management, bit manipulation, the ability to place data at specific addresses.
 
 ### Key features interviewers ask about
-1. **Procedural** — a program is a set of functions; there are no classes.
-2. **Compiled** — source code becomes native machine code ahead of time, so C programs are fast.
-3. **Portable** — the same source compiles on many CPUs because the standard (C89/C90, C99, C11, C17) defines the language, not the hardware.
-4. **Small core, rich library** — only 32 keywords in C89 (`int`, `for`, `return`, `struct`, ...), with I/O, strings and math in the standard library.
-5. **No runtime safety nets** — no bounds checking, no garbage collector, no exceptions. Speed is bought with responsibility.
+1. **Procedural** - a program is a set of functions; there are no classes.
+2. **Compiled** - source code becomes native machine code ahead of time, so C programs are fast.
+3. **Portable** - the same source compiles on many CPUs because the standard (C89/C90, C99, C11, C17) defines the language, not the hardware.
+4. **Small core, rich library** - only 32 keywords in C89 (`int`, `for`, `return`, `struct`, ...), with I/O, strings and math in the standard library.
+5. **No runtime safety nets** - no bounds checking, no garbage collector, no exceptions. Speed is bought with responsibility.
 
 ### From source code to executable
 A C program goes through four stages. Interviewers love "what happens when you run `gcc hello.c`?"
@@ -46,14 +46,14 @@ A **compiler** translates the whole program once, before it runs, and reports al
 
 ### Syntax errors vs logic errors
 - **Compile-time (syntax/semantic) errors:** a missing semicolon, an undeclared variable. The compiler refuses to build.
-- **Link-time errors:** "undefined reference to `foo`" — you declared a function but never defined it, or forgot a library.
+- **Link-time errors:** "undefined reference to `foo`" - you declared a function but never defined it, or forgot a library.
 - **Run-time errors:** dividing by zero, dereferencing NULL (segmentation fault).
 - **Logic errors:** the program runs but prints the wrong answer. Only testing and debugging find these.
 
 **Key points:**
 - C = procedural, compiled, portable, close to the hardware.
 - Build pipeline: preprocess → compile → assemble → link.
-- `-E`, `-S`, `-c` stop gcc after each stage — a favourite viva question.
+- `-E`, `-S`, `-c` stop gcc after each stage - a favourite viva question.
 
 === Structure of a C Program, printf and Comments
 difficulty: easy
@@ -86,9 +86,9 @@ Hello, C!
 
 **Line by line:**
 - `#include <stdio.h>` asks the preprocessor to paste in the standard I/O header, which **declares** `printf`. The function's code itself lives in the C library and is joined in by the linker.
-- `int main(void)` — `main` returns an `int` to the operating system. `void` in the parentheses means "takes no arguments". `int main(int argc, char *argv[])` is the other standard form.
+- `int main(void)` - `main` returns an `int` to the operating system. `void` in the parentheses means "takes no arguments". `int main(int argc, char *argv[])` is the other standard form.
 - `printf` takes a **format string** plus values. `%d` is replaced by the next `int` argument; `\n` is the newline escape sequence.
-- `return 0;` signals success. In C99 and later, falling off the end of `main` also returns 0 — but only `main` gets this treatment.
+- `return 0;` signals success. In C99 and later, falling off the end of `main` also returns 0 - but only `main` gets this treatment.
 
 ### Displaying values with printf
 The most-used format specifiers:
@@ -132,15 +132,15 @@ Progress: 100%
 ```
 
 ### Comments
-- `/* ... */` — block comment, can span lines, **cannot be nested**.
-- `// ...` — line comment, added in C99.
+- `/* ... */` - block comment, can span lines, **cannot be nested**.
+- `// ...` - line comment, added in C99.
 
-A classic trick question: `/* outer /* inner */ still a comment? */` — no. The first `*/` ends the comment, so `still a comment? */` becomes code and fails to compile.
+A classic trick question: `/* outer /* inner */ still a comment? */` - no. The first `*/` ends the comment, so `still a comment? */` becomes code and fails to compile.
 
 **Key points:**
 - Execution always starts at `main`, whatever order functions appear in.
 - A header file gives **declarations**; the library gives **definitions**.
-- Mismatching a specifier and its argument (`printf("%d", 3.5)`) is undefined behaviour — the compiler may only warn.
+- Mismatching a specifier and its argument (`printf("%d", 3.5)`) is undefined behaviour - the compiler may only warn.
 
 === Data Types, Constants and the sizeof Operator
 difficulty: easy
@@ -159,11 +159,11 @@ C has a small set of **basic types**; everything else (arrays, structures, point
 | `long double` | 8, 12 or 16 bytes | platform dependent |
 | `_Bool` (`bool` via `<stdbool.h>`) | 1 byte | 0 or 1 |
 
-The C standard fixes only **minimum** sizes and the ordering `sizeof(char) == 1 <= short <= int <= long <= long long`. That is why "what is the size of `int`?" has the honest answer "it depends on the compiler and platform — usually 4 bytes today".
+The C standard fixes only **minimum** sizes and the ordering `sizeof(char) == 1 <= short <= int <= long <= long long`. That is why "what is the size of `int`?" has the honest answer "it depends on the compiler and platform - usually 4 bytes today".
 
 ### Type modifiers
-- `signed` / `unsigned` — whether negative values are allowed. `unsigned int` trades the sign for double the positive range.
-- `short` / `long` — shrink or grow the integer.
+- `signed` / `unsigned` - whether negative values are allowed. `unsigned int` trades the sign for double the positive range.
+- `short` / `long` - shrink or grow the integer.
 
 ### sizeof
 `sizeof` is a **compile-time operator**, not a function. It gives the size in bytes of a type or an expression, as a `size_t` (print it with `%zu`).
@@ -209,7 +209,7 @@ The last line is a favourite trick: `sizeof` only looks at the **type** of its o
 | Integer | `42`, `-7`, `0x2A` (hex), `052` (octal), `42U`, `42L`, `42LL` |
 | Floating | `3.14`, `2.5e-3`, `1.5f` (a `float`; without `f` it is a `double`) |
 | Character | `'A'`, `'\n'`, `'\0'`, `'\x41'` |
-| String | `"hello"` — a `char` array ending in `'\0'` |
+| String | `"hello"` - a `char` array ending in `'\0'` |
 
 Watch out for leading zeros: `int n = 010;` stores **8**, because `010` is octal.
 
@@ -237,11 +237,11 @@ INT_MAX      = 2147483647
 INT_MIN      = -2147483648
 ```
 
-**Unsigned** overflow is well defined: it wraps modulo 2^n. **Signed** overflow (`INT_MAX + 1`) is **undefined behaviour** — the compiler is allowed to assume it never happens.
+**Unsigned** overflow is well defined: it wraps modulo 2^n. **Signed** overflow (`INT_MAX + 1`) is **undefined behaviour** - the compiler is allowed to assume it never happens.
 
 **Key points:**
 - Only minimum sizes are guaranteed; use `sizeof` instead of assuming.
-- `sizeof(array) / sizeof(array[0])` gives the element count — but only where the array has not decayed to a pointer.
+- `sizeof(array) / sizeof(array[0])` gives the element count - but only where the array has not decayed to a pointer.
 - `1.5` is a `double`, `1.5f` is a `float`; `'A'` is a character, `"A"` is a 2-byte string.
 
 === Variables, Arithmetic Expressions and Type Conversion
@@ -250,7 +250,7 @@ difficulty: easy
 A **variable** is a named piece of storage with a type. In C you must declare it before you use it, and an uninitialized local variable contains garbage.
 
 ```c
-int count;          // declaration (and definition) — value is garbage if local
+int count;          // declaration (and definition) - value is garbage if local
 int total = 0;      // declaration with initialization
 const int MAX = 100; // read-only after initialization
 ```
@@ -334,7 +334,7 @@ Because `i` is converted to `unsigned int`, `-1` becomes 4,294,967,295. Many "wh
 **Key points:**
 - Integer `/` truncates; cast **before** dividing to get a fractional result.
 - Mixed-type expressions convert to the wider type; signed + unsigned converts to unsigned.
-- Local variables are not zero-initialized — always initialize them.
+- Local variables are not zero-initialized - always initialize them.
 
 === Operators: Increment, Logical, Precedence and Side Effects
 difficulty: medium
@@ -363,7 +363,7 @@ x=7 y=7
 ```
 
 ### Relational and logical operators
-- Relational: `< <= > >= == !=` — each yields `int` 1 (true) or 0 (false).
+- Relational: `< <= > >= == !=` - each yields `int` 1 (true) or 0 (false).
 - Logical: `&&` (AND), `||` (OR), `!` (NOT). Any non-zero value counts as true.
 
 **Short-circuit evaluation:** `&&` stops as soon as the left side is false; `||` stops as soon as the left side is true. The right side may never run:
@@ -413,7 +413,7 @@ no crash
 | 15 | `,` | left to right |
 
 Two famous gotchas follow from this table:
-- `if (x & 1 == 0)` parses as `x & (1 == 0)`, i.e. `x & 0` — always false. Write `if ((x & 1) == 0)`.
+- `if (x & 1 == 0)` parses as `x & (1 == 0)`, i.e. `x & 0` - always false. Write `if ((x & 1) == 0)`.
 - `*p++` parses as `*(p++)`: it moves the pointer, not the value.
 
 ### Undefined behaviour: modifying a variable twice
@@ -422,7 +422,7 @@ int i = 5;
 i = i++ + ++i;     // undefined behaviour
 printf("%d %d\n", i++, i++);   // undefined behaviour
 ```
-C does not say in which order the operands of `+` or the arguments of a function are evaluated, and modifying the same variable twice without a **sequence point** in between is undefined. Different compilers print different numbers. The right interview answer is "undefined behaviour — the program is wrong", not a number.
+C does not say in which order the operands of `+` or the arguments of a function are evaluated, and modifying the same variable twice without a **sequence point** in between is undefined. Different compilers print different numbers. The right interview answer is "undefined behaviour - the program is wrong", not a number.
 
 Sequence points include the end of a full expression (`;`), `&&`, `||`, `?:`, the comma operator, and the moment just before a function is called.
 
@@ -434,7 +434,7 @@ int max = (x > y) ? x : y;   // conditional (ternary) operator
 
 **Key points:**
 - Pre-increment changes then uses; post-increment uses then changes.
-- `&&` and `||` short-circuit — use it to guard pointer dereferences.
+- `&&` and `||` short-circuit - use it to guard pointer dereferences.
 - When precedence is not obvious, add parentheses.
 - `i = i++ + ++i` is undefined behaviour, not a puzzle with one answer.
 
@@ -513,7 +513,7 @@ weekend
 ```
 
 Interview facts about `switch`:
-- Case labels must be **compile-time integer constants** — no ranges, no strings, no `float`.
+- Case labels must be **compile-time integer constants** - no ranges, no strings, no `float`.
 - Without `break`, execution **falls through** into the next case.
 - `default` is optional and may appear anywhere.
 - Duplicate case values are a compile error.
@@ -527,7 +527,7 @@ bool isEven(int n) { return n % 2 == 0; }
 ```
 
 ### The conditional operator
-`condition ? expr1 : expr2` is an expression, so it can be used where `if` cannot — in an initializer, a `printf` argument or a macro:
+`condition ? expr1 : expr2` is an expression, so it can be used where `if` cannot - in an initializer, a `printf` argument or a macro:
 
 ```c
 printf("%d is %s\n", n, n % 2 == 0 ? "even" : "odd");
@@ -535,7 +535,7 @@ int abs_n = n < 0 ? -n : n;
 ```
 
 **Key points:**
-- `else` binds to the nearest `if` — brace your nested ifs.
+- `else` binds to the nearest `if` - brace your nested ifs.
 - `switch` works only on integer types with constant labels; remember `break`.
 - `?:` is the only ternary operator in C and it returns a value.
 
@@ -631,8 +631,8 @@ int main(void)
 ```
 
 ### Loop pitfalls
-- `for (i = 0; i < 10; i++);` — the stray semicolon makes an **empty** loop body; the block below runs once.
-- `while (x = 5)` — assignment, not comparison: an infinite loop.
+- `for (i = 0; i < 10; i++);` - the stray semicolon makes an **empty** loop body; the block below runs once.
+- `while (x = 5)` - assignment, not comparison: an infinite loop.
 - Infinite loops written on purpose: `for (;;)` or `while (1)`, exited with `break`.
 - Comparing floats for equality in a loop condition (`for (f = 0; f != 1.0; f += 0.1)`) may never terminate because 0.1 is not exact in binary.
 
@@ -660,7 +660,7 @@ int sparse[10] = {[2] = 5, [7] = 9};  // C99 designated initializers
 int a[5];
 a[5] = 10;      // writes past the end: undefined behaviour, no error at compile time
 ```
-This is called a **buffer overflow**. It may corrupt another variable, crash, or appear to work — and it is the root cause of many security exploits.
+This is called a **buffer overflow**. It may corrupt another variable, crash, or appear to work - and it is the root cause of many security exploits.
 
 ### Memory layout and address calculation
 For `int a[5]` starting at address 1000 with 4-byte ints, `a[i]` lives at `1000 + i * 4`. That is why indexing is O(1).
@@ -746,7 +746,7 @@ The size can be a run-time value: `int n = read(); int v[n];`. VLAs live on the 
 === Functions: Definitions, Prototypes and Return Values
 difficulty: easy
 ---
-A **function** is a named block of code that does one job. Functions make programs shorter (write once, call many times), easier to test, and easier to read — the "top-down" approach is to break a problem into functions before writing any of them.
+A **function** is a named block of code that does one job. Functions make programs shorter (write once, call many times), easier to test, and easier to read - the "top-down" approach is to break a problem into functions before writing any of them.
 
 ```c
 return_type name(parameter_list)    // function header
@@ -817,7 +817,7 @@ average     = 20.00
 ### Return values
 - A function returns **at most one value**. To "return" several, pass pointers (covered later) or return a structure.
 - Reaching the end of a non-`void` function without `return` and then using the result is undefined behaviour.
-- `void f(void)` takes nothing and returns nothing. In C, `int f()` (empty parentheses) means "unspecified arguments" — not the same as `int f(void)` before C23.
+- `void f(void)` takes nothing and returns nothing. In C, `int f()` (empty parentheses) means "unspecified arguments" - not the same as `int f(void)` before C23.
 
 ### Functions calling functions
 Every call pushes a **stack frame** holding the parameters, local variables and return address; `return` pops it.
@@ -831,7 +831,7 @@ flowchart TB
 **Key points:**
 - Declare before use: prototypes let the compiler type-check calls.
 - Parameters are local copies of the arguments.
-- One return value — use pointers or structs to send back more.
+- One return value - use pointers or structs to send back more.
 
 === Call by Value and Passing Arrays to Functions
 difficulty: medium
@@ -867,7 +867,7 @@ after trySwap: x=1 y=2
 after swap   : x=2 y=1
 ```
 
-Passing a pointer is often called "call by reference" in interviews. Strictly speaking, C still copies a value — the address — but through that address the function can reach and modify the caller's variable.
+Passing a pointer is often called "call by reference" in interviews. Strictly speaking, C still copies a value - the address - but through that address the function can reach and modify the caller's variable.
 
 ### Arrays are passed as pointers
 When you pass an array, C passes the **address of its first element**, not a copy of the elements. So the function can modify the caller's array, and it has no idea how long the array is.
@@ -897,7 +897,7 @@ inside: sizeof(a) = size of a pointer, not of the array
 2 4 6 8 
 ```
 
-This is called **array decay**. It is why every array-processing function takes the length as a separate parameter, and why `sizeof(a)` inside the function gives 4 or 8 (the pointer size) — a very common interview trap.
+This is called **array decay**. It is why every array-processing function takes the length as a separate parameter, and why `sizeof(a)` inside the function gives 4 or 8 (the pointer size) - a very common interview trap.
 
 Use `const` to promise the function will not modify the array: `int sum(const int a[], int n)`.
 
@@ -969,7 +969,7 @@ int maxUsers = 50;          // definition (allocates storage)
 extern int maxUsers;        // declaration only: "it exists somewhere else"
 ```
 
-Making a global `static` hides it from other files — the C way to make something "private" to a module.
+Making a global `static` hides it from other files - the C way to make something "private" to a module.
 
 ### Shadowing
 An inner variable with the same name hides the outer one:
@@ -1093,7 +1093,7 @@ flowchart TB
 | Speed | function-call overhead | faster |
 | Risk | stack overflow on deep input | infinite loop |
 
-Naive `fib` recomputes the same values again and again (O(2^n)). Storing results (memoization) or a simple loop makes it O(n). **Tail recursion** — where the recursive call is the very last action — can be turned into a loop by an optimizing compiler.
+Naive `fib` recomputes the same values again and again (O(2^n)). Storing results (memoization) or a simple loop makes it O(n). **Tail recursion** - where the recursive call is the very last action - can be turned into a loop by an optimizing compiler.
 
 ### Classic recursive interview problems
 Tower of Hanoi (2^n - 1 moves), sum of digits, palindrome check, binary search, permutations of a string, and tree traversals.
@@ -1128,13 +1128,13 @@ move disk 1 A -> C
 
 **Key points:**
 - Always define the base case first.
-- Each call costs a stack frame — deep recursion can overflow the stack.
+- Each call costs a stack frame - deep recursion can overflow the stack.
 - Recursion is ideal for trees, divide-and-conquer and backtracking.
 
 === Structures: Definition, Initialization, Arrays and Nesting
 difficulty: medium
 ---
-A **structure** groups variables of different types under one name — a record. It is C's way of modelling real-world entities.
+A **structure** groups variables of different types under one name - a record. It is C's way of modelling real-world entities.
 
 ```c
 #include <stdio.h>
@@ -1185,10 +1185,10 @@ int main(void)
 - `pointer->member` for a pointer to a structure; it is shorthand for `(*pointer).member`.
 
 ### What you can and cannot do with structures
-- ✅ Assign one to another (`c = a;`) — every member, including arrays inside, is copied.
-- ✅ Pass to and return from functions (by value — a full copy).
+- ✅ Assign one to another (`c = a;`) - every member, including arrays inside, is copied.
+- ✅ Pass to and return from functions (by value - a full copy).
 - ❌ Compare with `==`. Compare member by member instead (`memcmp` is unreliable because of padding bytes).
-- ❌ Use `cls[i].name = "Meena"` — an array member cannot be assigned; use `strcpy`.
+- ❌ Use `cls[i].name = "Meena"` - an array member cannot be assigned; use `strcpy`.
 
 ### Returning a structure from a function
 ```c
@@ -1199,7 +1199,7 @@ struct point { int x, y; };
 struct point midpoint(struct point a, struct point b)
 {
     struct point m = { (a.x + b.x) / 2, (a.y + b.y) / 2 };
-    return m;          // returns a copy — perfectly safe
+    return m;          // returns a copy - perfectly safe
 }
 
 int main(void)
@@ -1214,7 +1214,7 @@ int main(void)
 (5, 2)
 ```
 
-`(struct point){0, 0}` is a **compound literal** (C99) — an unnamed structure value created in place.
+`(struct point){0, 0}` is a **compound literal** (C99) - an unnamed structure value created in place.
 
 ### Self-referential structures
 A structure cannot contain itself, but it can contain a **pointer** to its own type. This is the building block of linked lists and trees:
@@ -1228,7 +1228,7 @@ struct node {
 
 **Key points:**
 - Use `.` with a variable and `->` with a pointer.
-- Structures are copied on assignment and when passed by value — pass pointers for big ones.
+- Structures are copied on assignment and when passed by value - pass pointers for big ones.
 - `==` does not work on structures.
 - A struct may hold a pointer to its own type (linked lists).
 
@@ -1277,7 +1277,7 @@ The same three kinds of data take 12 bytes in `struct A` but only 8 in `struct B
 3. `offsetof(struct A, i)` from `<stddef.h>` tells you a member's offset.
 
 ### Packing
-Compilers let you remove padding, e.g. `#pragma pack(1)` or GCC's `__attribute__((packed))`. Packed structures are used for file formats and network packets, but unaligned access is slower — and on some CPUs it crashes.
+Compilers let you remove padding, e.g. `#pragma pack(1)` or GCC's `__attribute__((packed))`. Packed structures are used for file formats and network packets, but unaligned access is slower - and on some CPUs it crashes.
 
 ### Bit fields
 A **bit field** lets a member occupy a specific number of bits, so several small flags share one integer:
@@ -1323,21 +1323,21 @@ difficulty: medium
 C has no string type. A **string** is a `char` array that ends with the **null character** `'\0'`. Every string function relies on that terminator to know where the string stops.
 
 ```c
-char a[] = "hi";          // array of 3: 'h', 'i', '\0' — modifiable
+char a[] = "hi";          // array of 3: 'h', 'i', '\0' - modifiable
 char b[10] = "hi";        // 10 bytes, rest zero-filled
-const char *p = "hi";     // pointer to a string literal — do NOT modify
+const char *p = "hi";     // pointer to a string literal - do NOT modify
 ```
 
 `sizeof(a)` is 3 (it counts `'\0'`) but `strlen(a)` is 2.
 
 ### Array vs pointer to a literal
-String literals usually live in **read-only memory**. `char *p = "hi"; p[0] = 'H';` compiles but is undefined behaviour and typically crashes. `char a[] = "hi"; a[0] = 'H';` is fine — the array is a writable copy.
+String literals usually live in **read-only memory**. `char *p = "hi"; p[0] = 'H';` compiles but is undefined behaviour and typically crashes. `char a[] = "hi"; a[0] = 'H';` is fine - the array is a writable copy.
 
 ### The common string.h functions
 | Function | Does | Watch out |
 |---|---|---|
-| `strlen(s)` | length, not counting `'\0'` | O(n) — don't call it in a loop condition |
-| `strcpy(d, s)` | copy s into d | d must be big enough — overflow risk |
+| `strlen(s)` | length, not counting `'\0'` | O(n) - don't call it in a loop condition |
+| `strcpy(d, s)` | copy s into d | d must be big enough - overflow risk |
 | `strncpy(d, s, n)` | copy at most n chars | may leave d **without** `'\0'` |
 | `strcat(d, s)` | append s to d | d must have room |
 | `strcmp(a, b)` | <0, 0, >0 like dictionary order | never compare strings with `==` |
@@ -1375,7 +1375,7 @@ strcmp(a, c) == 0 : 1
 a == c (addresses): 0
 ```
 
-`a == c` compares **addresses**, not contents — always use `strcmp`.
+`a == c` compares **addresses**, not contents - always use `strcmp`.
 
 ### Writing the classics yourself
 Interviewers often ask you to implement library functions without using them:
@@ -1434,7 +1434,7 @@ coding  palindrome? 0
 ```
 
 ### Reading strings safely
-- `gets()` was **removed in C11** because it cannot limit input length — never use it.
+- `gets()` was **removed in C11** because it cannot limit input length - never use it.
 - `scanf("%s", s)` stops at whitespace and has no length limit unless you write `%19s`.
 - `fgets(s, sizeof s, stdin)` is the safe choice; it keeps the trailing `'\n'`, which you can strip with `s[strcspn(s, "\n")] = '\0';`.
 
@@ -1488,7 +1488,7 @@ HELLO, WORLD 2026!
 ```
 
 ### <ctype.h> at a glance
-`isalpha`, `isdigit`, `isalnum`, `isspace`, `isupper`, `islower`, `ispunct`, `toupper`, `tolower`. Pass them an `unsigned char` value (or `EOF`) — passing a negative `char` is undefined.
+`isalpha`, `isdigit`, `isalnum`, `isspace`, `isupper`, `islower`, `ispunct`, `toupper`, `tolower`. Pass them an `unsigned char` value (or `EOF`) - passing a negative `char` is undefined.
 
 ### Escape sequences
 | Sequence | Meaning |
@@ -1547,11 +1547,11 @@ Prefer `strtol`/`strtod` over `atoi`/`atof` in real code: they report where pars
 === Pointers: Addresses, Indirection and NULL
 difficulty: medium
 ---
-A **pointer** is a variable that stores a **memory address**. Pointers give C its power — dynamic memory, efficient parameter passing, linked data structures, direct hardware access — and its most famous bugs.
+A **pointer** is a variable that stores a **memory address**. Pointers give C its power - dynamic memory, efficient parameter passing, linked data structures, direct hardware access - and its most famous bugs.
 
 ### The two pointer operators
-- `&x` — **address-of**: the address where `x` is stored.
-- `*p` — **indirection / dereference**: the value stored at the address held in `p`.
+- `&x` - **address-of**: the address where `x` is stored.
+- `*p` - **indirection / dereference**: the value stored at the address held in `p`.
 
 ```c
 #include <stdio.h>
@@ -1599,8 +1599,8 @@ The **base type** tells the compiler how many bytes `*p` reads and how far `p + 
 
 ### NULL, wild and dangling pointers
 - **NULL pointer:** `int *p = NULL;` points to nothing. Dereferencing it is undefined (usually a segmentation fault), but you can test it: `if (p != NULL)`.
-- **Wild pointer:** an uninitialized pointer holds a garbage address. `int *p; *p = 5;` writes to a random place. Always initialize pointers — to `NULL` if nothing else.
-- **Dangling pointer:** points to memory that is no longer valid — after `free(p)`, or the address of a local variable after its function returns.
+- **Wild pointer:** an uninitialized pointer holds a garbage address. `int *p; *p = 5;` writes to a random place. Always initialize pointers - to `NULL` if nothing else.
+- **Dangling pointer:** points to memory that is no longer valid - after `free(p)`, or the address of a local variable after its function returns.
 
 ```c
 int *bad(void)
@@ -1655,7 +1655,7 @@ Arrays and pointers are closely linked. In almost every expression, an array nam
 ```text
 a[i]  ==  *(a + i)  ==  *(i + a)  ==  i[a]
 ```
-Indexing is defined in terms of pointer arithmetic — which is also why the odd-looking `2[a]` is legal C.
+Indexing is defined in terms of pointer arithmetic - which is also why the odd-looking `2[a]` is legal C.
 
 ### Pointer arithmetic
 Adding an integer to a pointer moves it by that many **elements**, not bytes. If `p` is an `int *` holding address 1000 and `int` is 4 bytes, `p + 1` is 1004.
@@ -1715,11 +1715,11 @@ Despite the decay rule, an array and a pointer are different things:
 | | `int a[5]` | `int *p` |
 |---|---|---|
 | `sizeof` | 20 (the whole array) | 4 or 8 (the pointer) |
-| Can be reassigned? | no — `a = p;` is an error | yes |
+| Can be reassigned? | no - `a = p;` is an error | yes |
 | Storage | 5 ints | one address |
 | `&a` | pointer to the **whole array** (`int (*)[5]`) | address of the pointer variable |
 
-`a` and `&a` print the same address, but `a + 1` moves 4 bytes while `&a + 1` moves 20 bytes — a popular trick question.
+`a` and `&a` print the same address, but `a + 1` moves 4 bytes while `&a + 1` moves 20 bytes - a popular trick question.
 
 ### Pointers and 2-D arrays
 For `int m[3][4]`, `m[i]` is row *i* (an array of 4 ints) and `m[i][j]` is `*(*(m + i) + j)`. A pointer to a row has the type `int (*)[4]`.
@@ -1729,7 +1729,7 @@ For `int m[3][4]`, `m[i]` is row *i* (an array of 4 ints) and `m[i][j]` is `*(*(
 int *arr[5];      // array of 5 pointers to int
 int (*ptr)[5];    // ONE pointer to an array of 5 ints
 ```
-Read declarations from the name outward, respecting parentheses — the **clockwise/spiral rule**.
+Read declarations from the name outward, respecting parentheses - the **clockwise/spiral rule**.
 
 **Key points:**
 - `a[i]` is `*(a + i)`; pointer arithmetic is scaled by element size.
@@ -1820,7 +1820,7 @@ A function may return a pointer to:
 - ✅ memory from `malloc` (the caller must `free` it)
 - ✅ a `static` local or a global
 - ✅ something the caller passed in (e.g. `strcpy` returns its destination)
-- ❌ a non-static local variable — it is destroyed when the function returns (dangling pointer)
+- ❌ a non-static local variable - it is destroyed when the function returns (dangling pointer)
 
 ### Passing structures by pointer
 ```c
@@ -1877,14 +1877,14 @@ a=5 *p1=2 *p2=5 *p3=2
 ```
 
 ### Why it matters in function parameters
-`size_t strlen(const char *s);` — the `const` is a promise: "I will only read your string". It documents intent, lets the compiler catch accidental writes, and lets callers pass string literals and other `const` data.
+`size_t strlen(const char *s);` - the `const` is a promise: "I will only read your string". It documents intent, lets the compiler catch accidental writes, and lets callers pass string literals and other `const` data.
 
 ### const variables vs #define
 ```c
 #define MAX 100          // text substitution, no type, no address, not in the debugger
 const int max = 100;     // a typed, scoped, read-only object
 ```
-In C (unlike C++), a `const int` is **not** a constant expression, so `int arr[max];` at file scope is not allowed — that is one reason C code still uses `#define` and `enum` for array sizes.
+In C (unlike C++), a `const int` is **not** a constant expression, so `int arr[max];` at file scope is not allowed - that is one reason C code still uses `#define` and `enum` for array sizes.
 
 Casting away `const` and then writing (`*(int *)&max = 7;`) is undefined behaviour.
 
@@ -1934,7 +1934,7 @@ sub(8, 3) = 5
 mul(8, 3) = 24
 ```
 
-A table of function pointers replaces a long `switch` — the idea behind state machines, command interpreters and the virtual-function tables of C++.
+A table of function pointers replaces a long `switch` - the idea behind state machines, command interpreters and the virtual-function tables of C++.
 
 ### The classic callback: qsort
 The standard library's `qsort` sorts **any** type because you hand it a comparison function:
@@ -2117,7 +2117,7 @@ int main(void)
 === Bitwise Operators and Bit Manipulation
 difficulty: medium
 ---
-Bitwise operators work on the individual bits of integers. They are essential in embedded systems, flags, compression, cryptography — and in interview puzzles.
+Bitwise operators work on the individual bits of integers. They are essential in embedded systems, flags, compression, cryptography - and in interview puzzles.
 
 | Operator | Name | Example (a = 12 = 1100b, b = 10 = 1010b) | Result |
 |---|---|---|---|
@@ -2207,7 +2207,7 @@ lowest set bit of 12 = 4
 
 ### Shift pitfalls
 - Shifting by a negative amount or by ≥ the width of the type is undefined.
-- Left-shifting a 1 into the sign bit of a signed int is undefined — use `unsigned` for bit work.
+- Left-shifting a 1 into the sign bit of a signed int is undefined - use `unsigned` for bit work.
 - Right-shifting a **negative** signed number is implementation-defined (usually arithmetic, copying the sign bit).
 
 ### Bit masks for flags
@@ -2220,7 +2220,7 @@ perms &= ~WRITE;   // revoke write
 
 **Key points:**
 - `x & 1` tests odd/even; `x & (x - 1)` clears the lowest set bit.
-- XOR of a value with itself is 0 — the basis of "find the unique number".
+- XOR of a value with itself is 0 - the basis of "find the unique number".
 - Use unsigned types for shifting and masking.
 
 === The Preprocessor: #define, Macros, #include and Conditional Compilation
@@ -2304,8 +2304,8 @@ inside function: main
 Predefined macros: `__FILE__`, `__LINE__`, `__DATE__`, `__TIME__`, `__STDC_VERSION__`, and `__func__` (a C99 identifier, not a macro).
 
 ### #include
-- `#include <stdio.h>` — search the system include directories.
-- `#include "myheader.h"` — search the current directory first, then system directories.
+- `#include <stdio.h>` - search the system include directories.
+- `#include "myheader.h"` - search the current directory first, then system directories.
 
 ### Conditional compilation
 ```c
@@ -2389,7 +2389,7 @@ Rules: values start at 0 and each unspecified value is the previous one plus 1; 
 **enum vs #define:** enum constants have scope, appear in the debugger and are grouped as one type; `#define` is untyped text.
 
 ### typedef
-`typedef` creates an **alias** for an existing type — it does not create a new type.
+`typedef` creates an **alias** for an existing type - it does not create a new type.
 
 ```c
 typedef unsigned long long u64;
@@ -2450,8 +2450,8 @@ char + 1 as int = 66
 ### Implicit conversion summary
 1. **Integer promotion:** `char`, `short` and bit fields become `int` in expressions.
 2. **Usual arithmetic conversions:** the narrower operand converts to the wider type (`int` → `long` → `float` → `double`).
-3. **Assignment conversion:** the value converts to the type of the left side — possibly losing data (`double` → `int` drops the fraction; a big `int` → `char` keeps the low bits).
-4. **Signed meets unsigned of the same rank:** signed becomes unsigned — negative values turn into huge positives.
+3. **Assignment conversion:** the value converts to the type of the left side - possibly losing data (`double` → `int` drops the fraction; a big `int` → `char` keeps the low bits).
+4. **Signed meets unsigned of the same rank:** signed becomes unsigned - negative values turn into huge positives.
 
 **Key points:**
 - Enum constants are ints that start at 0 and count up.
@@ -2540,7 +2540,7 @@ $ ./app
 
 ### Communication between modules
 - **Functions** are `extern` by default: any file can call them once it sees a prototype.
-- **`static` functions and globals** are private to their file — use this for helpers.
+- **`static` functions and globals** are private to their file - use this for helpers.
 - **Shared global variables:** define once in one `.c` file (`int counter = 0;`), declare in the header with `extern int counter;`. Defining it in the header would create a duplicate definition in every file that includes it, and the linker would complain.
 
 ### What belongs in a header?
@@ -2577,10 +2577,10 @@ clean:
 === Input and Output: getchar, putchar, printf and scanf
 difficulty: easy
 ---
-C has no I/O statements — all input and output goes through library functions declared in `<stdio.h>`, working on **streams**. Three are open when a program starts: `stdin` (keyboard), `stdout` (screen) and `stderr` (screen, unbuffered, for errors).
+C has no I/O statements - all input and output goes through library functions declared in `<stdio.h>`, working on **streams**. Three are open when a program starts: `stdin` (keyboard), `stdout` (screen) and `stderr` (screen, unbuffered, for errors).
 
 ### Character I/O
-`getchar()` reads one character and returns it as an `int` — so it can also return **`EOF`** (end of file, usually -1), which is not a valid `char`. Always store the result in an `int`.
+`getchar()` reads one character and returns it as an `int` - so it can also return **`EOF`** (end of file, usually -1), which is not a valid `char`. Always store the result in an `int`.
 
 ```c
 #include <stdio.h>
@@ -2605,7 +2605,7 @@ lines: 2
 ```
 
 ### scanf
-`scanf` reads formatted input and stores it **through pointers** — hence the `&`:
+`scanf` reads formatted input and stores it **through pointers** - hence the `&`:
 
 ```c
 int age;
@@ -2619,7 +2619,7 @@ Things interviewers expect you to know:
 - `%lf` reads a `double` with `scanf`; for `printf`, `%f` works for both float and double.
 - `%s` stops at whitespace and needs a width (`%19s`) to avoid buffer overflow.
 - After `scanf("%d", ...)`, the newline stays in the buffer, so a following `%c` reads `'\n'`. Use `" %c"` (leading space skips whitespace).
-- `fflush(stdin)` is undefined in standard C — don't use it to "clear" input.
+- `fflush(stdin)` is undefined in standard C - don't use it to "clear" input.
 
 ### Parsing a line with sscanf
 Reading a whole line with `fgets` and parsing it with `sscanf` is the robust pattern:
@@ -2649,7 +2649,7 @@ day=15 month=8 year=1947
 ```
 
 ### printf return value and buffering
-`printf` returns the number of characters printed — `printf("%d", printf("hello"))` prints `hello5`. Output to `stdout` is usually **line-buffered** on a terminal, so text without `\n` may not appear before a crash; `stderr` is unbuffered.
+`printf` returns the number of characters printed - `printf("%d", printf("hello"))` prints `hello5`. Output to `stdout` is usually **line-buffered** on a terminal, so text without `\n` may not appear before a crash; `stderr` is unbuffered.
 
 **Key points:**
 - Store `getchar()` in an `int` so you can detect `EOF`.
@@ -2659,7 +2659,7 @@ day=15 month=8 year=1947
 === File Handling in C
 difficulty: medium
 ---
-Files are accessed through a `FILE *` returned by `fopen`. Always check for `NULL` — the file may not exist or you may lack permission.
+Files are accessed through a `FILE *` returned by `fopen`. Always check for `NULL` - the file may not exist or you may lack permission.
 
 | Mode | Meaning | If file exists | If missing |
 |---|---|---|---|
@@ -2762,9 +2762,9 @@ Each record is 16 bytes here (`int` + padding + `double`), so `fseek` to `2 * si
 ` bytes and corrupts both the data and the offsets.
 
 ### Random access functions
-- `fseek(fp, offset, whence)` — `whence` is `SEEK_SET` (start), `SEEK_CUR` (current position) or `SEEK_END`.
-- `ftell(fp)` — current position in bytes.
-- `rewind(fp)` — back to the start and clear errors.
+- `fseek(fp, offset, whence)` - `whence` is `SEEK_SET` (start), `SEEK_CUR` (current position) or `SEEK_END`.
+- `ftell(fp)` - current position in bytes.
+- `rewind(fp)` - back to the start and clear errors.
 
 ### Other useful functions
 `fgetc`/`fputc` (one character), `fputs`, `ferror`, `perror` (prints the system error message), `remove`, `rename`, `tmpfile`.
@@ -2855,20 +2855,20 @@ first byte = 04 -> little endian
 ```c
 for (int i = 0, j = n - 1; i < j; i++, j--) { /* two-pointer loop */ }
 ```
-Not every comma is the comma operator — commas separating function arguments or declarations are just separators.
+Not every comma is the comma operator - commas separating function arguments or declarations are just separators.
 
 ### Type qualifiers: const, volatile, restrict
-- **`const`** — the object must not be modified through this name.
-- **`volatile`** — the value may change outside the program's control (a hardware register, a variable changed by a signal handler or another thread). The compiler must re-read it every time instead of caching it in a register.
+- **`const`** - the object must not be modified through this name.
+- **`volatile`** - the value may change outside the program's control (a hardware register, a variable changed by a signal handler or another thread). The compiler must re-read it every time instead of caching it in a register.
   ```c
   volatile int *status_reg = (int *)0x40001000;
   while ((*status_reg & READY) == 0) { }   // without volatile, the loop could be optimized away
   ```
-  A variable can be both: `const volatile int *p` — read-only for us, but may change by itself.
-- **`restrict`** (C99) — a promise that, for its lifetime, this pointer is the only way the object is accessed, which allows better optimization. `memcpy` uses it; `memmove` does not, because its buffers may overlap.
+  A variable can be both: `const volatile int *p` - read-only for us, but may change by itself.
+- **`restrict`** (C99) - a promise that, for its lifetime, this pointer is the only way the object is accessed, which allows better optimization. `memcpy` uses it; `memmove` does not, because its buffers may overlap.
 
 ### goto
-`goto label;` jumps to a label in the same function. It makes control flow hard to follow and is generally avoided — but two uses are accepted in C code (including the Linux kernel): breaking out of deeply nested loops, and centralized cleanup on errors:
+`goto label;` jumps to a label in the same function. It makes control flow hard to follow and is generally avoided - but two uses are accepted in C code (including the Linux kernel): breaking out of deeply nested loops, and centralized cleanup on errors:
 
 ```c
 int process(void)
@@ -2889,7 +2889,7 @@ fail:
 ```
 
 ### The null statement
-A lone `;` is a statement that does nothing — useful for loops whose work is all in the header: `while ((*d++ = *s++)) ;`
+A lone `;` is a statement that does nothing - useful for loops whose work is all in the header: `while ((*d++ = *s++)) ;`
 
 **Key points:**
 - A union's members overlap; its size is that of the largest member.
@@ -2905,8 +2905,8 @@ difficulty: easy
 ```c
 int main(int argc, char *argv[])
 ```
-- `argc` (argument count) — the number of strings, **including the program name**.
-- `argv` (argument vector) — an array of strings; `argv[0]` is the program name and `argv[argc]` is `NULL`.
+- `argc` (argument count) - the number of strings, **including the program name**.
+- `argv` (argument vector) - an array of strings; `argv[0]` is the program name and `argv[argc]` is `NULL`.
 
 ```c
 #include <stdio.h>
@@ -2939,11 +2939,11 @@ flowchart LR
 ```
 
 ### Points interviewers check
-- Arguments are **always strings** — convert with `strtol`, `atoi`, `strtod`.
+- Arguments are **always strings** - convert with `strtol`, `atoi`, `strtod`.
 - Arguments are split on spaces; quote them to keep spaces: `./prog "hello world"`.
 - `char *argv[]` and `char **argv` mean the same thing in a parameter list.
 - The return value of `main` becomes the program's **exit status** (`echo $?` in a shell); 0 means success, `EXIT_SUCCESS`/`EXIT_FAILURE` come from `<stdlib.h>`.
-- Some systems also pass the environment as a third parameter (`char *envp[]`), but that is not standard C — use `getenv("PATH")` instead.
+- Some systems also pass the environment as a third parameter (`char *envp[]`), but that is not standard C - use `getenv("PATH")` instead.
 
 **Key points:**
 - `argc` counts the program name; `argv[argc]` is NULL.
@@ -2959,7 +2959,7 @@ Arrays declared in code have a fixed size known at compile time. **Dynamic alloc
 | `malloc(bytes)` | allocates a block | **garbage** |
 | `calloc(n, size)` | allocates `n * size` bytes | **all zero** |
 | `realloc(p, bytes)` | grows or shrinks a block, may move it | old data kept; new part garbage |
-| `free(p)` | returns the block to the heap | — |
+| `free(p)` | returns the block to the heap | - |
 
 All are in `<stdlib.h>` and return `NULL` when they fail.
 
@@ -2998,7 +2998,7 @@ calloc'd: 0 0 0
 10 20 30 40 50 60 70 80 90 100 
 ```
 
-**Why `tmp`?** If `realloc` fails it returns NULL but the old block is still allocated. Writing `a = realloc(a, ...)` would lose the only pointer to it — a leak.
+**Why `tmp`?** If `realloc` fails it returns NULL but the old block is still allocated. Writing `a = realloc(a, ...)` would lose the only pointer to it - a leak.
 
 ### A dynamic 2-D array
 ```c
@@ -3043,15 +3043,15 @@ int main(void)
 - **Double free:** `free(p); free(p);` corrupts the heap.
 - **Use after free:** reading `p->x` after `free(p)`.
 - **Freeing non-heap memory:** `int x; free(&x);` is undefined.
-- **Off-by-one:** `malloc(strlen(s))` forgets the byte for `'\0'` — use `strlen(s) + 1`.
+- **Off-by-one:** `malloc(strlen(s))` forgets the byte for `'\0'` - use `strlen(s) + 1`.
 
 Tools: **valgrind** (`valgrind --leak-check=full ./app`) and compiler sanitizers (`gcc -fsanitize=address`).
 
 ### Interview questions
-- *Does `free` need the size?* No — the allocator stores the block size itself.
+- *Does `free` need the size?* No - the allocator stores the block size itself.
 - *What does `free(NULL)` do?* Nothing; it is safe.
-- *Is casting the result of malloc needed in C?* No — `void *` converts implicitly. The cast is required only in C++.
-- *What does `malloc(0)` return?* Either NULL or a unique pointer that must not be dereferenced — implementation-defined.
+- *Is casting the result of malloc needed in C?* No - `void *` converts implicitly. The cast is required only in C++.
+- *What does `malloc(0)` return?* Either NULL or a unique pointer that must not be dereferenced - implementation-defined.
 
 **Key points:**
 - Check every allocation for NULL; free every block exactly once.
@@ -3119,14 +3119,14 @@ $ gdb ./prog
 (gdb) print sum           # show a variable (p sum)
 (gdb) display i           # show i after every step
 (gdb) watch total         # stop whenever total changes
-(gdb) backtrace           # the call stack (bt) — first thing to do after a crash
+(gdb) backtrace           # the call stack (bt) - first thing to do after a crash
 (gdb) frame 1             # switch to the caller's frame
 (gdb) continue            # run to the next breakpoint
 (gdb) quit
 ```
 
 ### Reading a segmentation fault
-A **segfault** means the program touched memory it doesn't own: NULL or wild pointer, out-of-bounds index, stack overflow from runaway recursion, or writing to a string literal. Run it under gdb, crash it, and type `bt` — the top frame shows the exact line.
+A **segfault** means the program touched memory it doesn't own: NULL or wild pointer, out-of-bounds index, stack overflow from runaway recursion, or writing to a string literal. Run it under gdb, crash it, and type `bt` - the top frame shows the exact line.
 
 ### A debugging checklist
 1. Compile with `-Wall -Wextra` and read every warning.
@@ -3138,7 +3138,7 @@ A **segfault** means the program touched memory it doesn't own: NULL or wild poi
 **Key points:**
 - `assert` documents and checks invariants; `-DNDEBUG` removes it.
 - `-g` + gdb: `break`, `run`, `next`, `step`, `print`, `bt`.
-- Most segfaults are pointer or bounds errors — `bt` finds the line.
+- Most segfaults are pointer or bounds errors - `bt` finds the line.
 
 === Object-Oriented Ideas in C and C vs C++
 difficulty: hard
@@ -3183,7 +3183,7 @@ int main(void)
 3/4
 ```
 
-To truly hide the fields, a header can declare only `typedef struct Fraction Fraction;` (an **opaque type**) and the `.c` file defines the struct; callers can then use `Fraction *` but never touch its members — that is C's version of `private`.
+To truly hide the fields, a header can declare only `typedef struct Fraction Fraction;` (an **opaque type**) and the `.c` file defines the struct; callers can then use `Fraction *` but never touch its members - that is C's version of `private`.
 
 ### Polymorphism with function pointers
 ```c
@@ -3239,12 +3239,12 @@ Almost all C is valid C++, but not all: `int *p = malloc(4);` (needs a cast in C
 **Key points:**
 - Struct + functions taking a pointer = an object; opaque types give encapsulation.
 - Function pointers in a struct give run-time polymorphism.
-- Know the C vs C++ table — it is asked in nearly every fresher interview.
+- Know the C vs C++ table - it is asked in nearly every fresher interview.
 
 === Undefined Behaviour and Classic C Interview Puzzles
 difficulty: hard
 ---
-**Undefined behaviour (UB)** means the C standard places no requirements on what happens. The program may crash, print garbage, or appear to work — and change behaviour with a different compiler or optimization level. Recognizing UB is a strong signal in interviews.
+**Undefined behaviour (UB)** means the C standard places no requirements on what happens. The program may crash, print garbage, or appear to work - and change behaviour with a different compiler or optimization level. Recognizing UB is a strong signal in interviews.
 
 ### Common sources of UB
 1. Signed integer overflow: `INT_MAX + 1`.
@@ -3259,8 +3259,8 @@ difficulty: hard
 10. Using memory after `free`, or freeing twice.
 
 Related but different:
-- **Unspecified behaviour:** one of several outcomes, not documented — e.g. the order in which function arguments are evaluated.
-- **Implementation-defined:** the compiler must document it — e.g. `sizeof(int)`, whether `char` is signed, right-shifting negative numbers.
+- **Unspecified behaviour:** one of several outcomes, not documented - e.g. the order in which function arguments are evaluated.
+- **Implementation-defined:** the compiler must document it - e.g. `sizeof(int)`, whether `char` is signed, right-shifting negative numbers.
 
 ### Output-prediction puzzles (with verified answers)
 ```c
@@ -3337,7 +3337,7 @@ different
 7. No `break`, so case 2 falls through into case 3.
 8. Division truncates toward zero (-3); the remainder takes the dividend's sign (-2), and (-3)·5 + (-2) = -17.
 9. `a + 1` moves one `int` (4 bytes); `&a + 1` moves one whole array (20 bytes).
-10. Two different arrays have different addresses — use `strcmp`.
+10. Two different arrays have different addresses - use `strcmp`.
 
 ### Quick-fire questions
 - **Can `main` be called recursively?** Yes, in C (not in C++).
@@ -3345,12 +3345,12 @@ different
 - **What is a segmentation fault?** Accessing memory the process is not allowed to access.
 - **`int const *p` vs `int *const p`?** Pointer to const data vs const pointer.
 - **Is `NULL` the same as `'\0'`?** No: `NULL` is a null pointer constant, `'\0'` is the zero character; both have value 0 but different meanings and types.
-- **Why is `gets` dangerous?** It cannot limit input length — buffer overflow; removed in C11.
+- **Why is `gets` dangerous?** It cannot limit input length - buffer overflow; removed in C11.
 - **What does `static` mean?** For a local: keep its value between calls. For a global or function: visible only in this file.
 - **How do you return multiple values?** Pointer parameters, or return a struct.
-- **Stack or heap for a 10 MB buffer?** Heap (`malloc`) — the stack is usually only a few MB.
+- **Stack or heap for a 10 MB buffer?** Heap (`malloc`) - the stack is usually only a few MB.
 
 **Key points:**
-- UB means "anything can happen" — say so instead of guessing a number.
+- UB means "anything can happen" - say so instead of guessing a number.
 - Know the difference between undefined, unspecified and implementation-defined.
 - Most output puzzles test sizeof, printf's return value, static, fall-through, integer division and pointer arithmetic.

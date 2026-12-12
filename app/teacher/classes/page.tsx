@@ -36,7 +36,7 @@ export default function BrowseClassesPage() {
   }, []);
 
   // Surfaces a failed response instead of silently falling back to an
-  // empty list — a `?? []` fallback here previously hid a real 500
+  // empty list - a `?? []` fallback here previously hid a real 500
   // (an ambiguous PostgREST embed) as "no classes exist yet," which is
   // exactly why the bug went unnoticed.
   const error: string | null = browse.error ? browse.error.message || "Failed to load classes." : null;
@@ -70,7 +70,7 @@ export default function BrowseClassesPage() {
       <div>
         <h1 className="font-display text-2xl text-fg sm:text-3xl">Browse classes</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          Every class in Traversal. Request access to co-teach one you don't already manage —
+          Every class in Traversal. Request access to co-teach one you don't already manage -
           the owner (or an admin) decides.
         </p>
       </div>
@@ -94,9 +94,8 @@ export default function BrowseClassesPage() {
               {classes.map((c) => (
                 <tr
                   key={c.id}
-                  className={`border-b border-line/40 last:border-0 ${
-                    hasAccess(c.relationship) ? "cursor-pointer hover:bg-surface-2" : ""
-                  }`}
+                  className={`border-b border-line/40 last:border-0 ${hasAccess(c.relationship) ? "cursor-pointer hover:bg-surface-2" : ""
+                    }`}
                   onClick={() => hasAccess(c.relationship) && router.push(`/teacher/dashboard?classId=${c.id}`)}
                 >
                   <td className="px-4 py-3 text-fg">{c.name}</td>

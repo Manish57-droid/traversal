@@ -21,7 +21,7 @@ const STATUS_LABEL: Record<QuestionStatus, string> = {
 // GET /api/assign/[id]/report -> downloads an .xlsx workbook for one
 // DSA assignment: Summary (completion-status pie across the whole
 // class + per-student table), Detailed Status (one row per student
-// per question). No pass/fail or scoring here — DSA has no
+// per question). No pass/fail or scoring here - DSA has no
 // correct/wrong, just a completion checkbox.
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const supabase = supabaseAdmin();
@@ -58,10 +58,10 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
 
   const { data: progressRows } = questionIds.length && studentIds.length
     ? await supabase
-        .from("progress")
-        .select("student_id, question_id, status")
-        .in("student_id", studentIds)
-        .in("question_id", questionIds)
+      .from("progress")
+      .select("student_id, question_id, status")
+      .in("student_id", studentIds)
+      .in("question_id", questionIds)
     : { data: [] };
 
   const statusByPair = new Map<string, QuestionStatus>();

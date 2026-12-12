@@ -25,7 +25,7 @@ Hello, World
 ### Key features
 | Feature | Meaning |
 |---|---|
-| **Interpreted** | Source is compiled to **bytecode** (`.pyc`) and run by the Python Virtual Machine — no separate compile step for you |
+| **Interpreted** | Source is compiled to **bytecode** (`.pyc`) and run by the Python Virtual Machine - no separate compile step for you |
 | **Dynamically typed** | Variables have no declared type; the **value** has a type, checked at run time |
 | **Strongly typed** | No silent mixing of types: `"3" + 3` is a `TypeError` |
 | **Multi-paradigm** | Procedural, object-oriented and functional styles |
@@ -47,8 +47,8 @@ flowchart LR
 **CPython** (written in C) is the reference implementation. Others: **PyPy** (JIT-compiled, faster), **Jython** (on the JVM), **IronPython** (.NET), **MicroPython** (microcontrollers).
 
 ### Interactive mode (REPL) vs script mode
-- **Interactive shell / REPL** — **R**ead–**E**valuate–**P**rint **L**oop: type a line at the `>>>` prompt and see the result immediately. IDLE (Python's **I**ntegrated **D**evelopment and **L**earning **E**nvironment) opens one; so does `python` in a terminal.
-- **Script mode** — save code in a `.py` file and run the whole program (`python hello.py`, or F5 in IDLE).
+- **Interactive shell / REPL** - **R**ead–**E**valuate–**P**rint **L**oop: type a line at the `>>>` prompt and see the result immediately. IDLE (Python's **I**ntegrated **D**evelopment and **L**earning **E**nvironment) opens one; so does `python` in a terminal.
+- **Script mode** - save code in a `.py` file and run the whole program (`python hello.py`, or F5 in IDLE).
 
 In the REPL, typing an expression shows its **representation** (`repr`), while `print()` shows the readable form:
 
@@ -80,7 +80,7 @@ difficulty: easy
 Mistakes in programs are **errors**. Python programs fail in two main ways.
 
 ### Syntax errors
-Code that **isn't valid Python**. The interpreter reports them **before the program starts running** — nothing executes.
+Code that **isn't valid Python**. The interpreter reports them **before the program starts running** - nothing executes.
 
 ```python
 # expect-error: missing closing quote
@@ -91,10 +91,10 @@ print("Hello, World)
 SyntaxError: EOL while scanning string literal
 ```
 
-(Python 3.9 says *EOL while scanning string literal* — "EOL" means **end of line**; Python 3.10+ words it *unterminated string literal*.) Other common syntax errors: missing colon after `if`/`def`/`for`, unbalanced brackets, `=` where `==` was meant inside a condition, and bad indentation (`IndentationError`, a subclass of `SyntaxError`).
+(Python 3.9 says *EOL while scanning string literal* - "EOL" means **end of line**; Python 3.10+ words it *unterminated string literal*.) Other common syntax errors: missing colon after `if`/`def`/`for`, unbalanced brackets, `=` where `==` was meant inside a condition, and bad indentation (`IndentationError`, a subclass of `SyntaxError`).
 
 ### Runtime errors (exceptions)
-The code is valid, but something goes wrong **while running** — Python stops and prints a **traceback**:
+The code is valid, but something goes wrong **while running** - Python stops and prints a **traceback**:
 
 ```python
 # expect-error: Hello is not a variable
@@ -111,7 +111,7 @@ NameError: name 'Hello' is not defined
 **Read a traceback from the bottom up**:
 1. The **last line** gives the exception type and message (`NameError: name 'Hello' is not defined`).
 2. Above it, the **line of code** that failed.
-3. Above that, the **file and line number** (and, for nested calls, the chain of function calls that led there — "most recent call last").
+3. Above that, the **file and line number** (and, for nested calls, the chain of function calls that led there - "most recent call last").
 
 Common runtime errors: `NameError` (undefined name), `TypeError` (wrong type for an operation), `ValueError` (right type, bad value, e.g. `int("abc")`), `IndexError`, `KeyError`, `ZeroDivisionError`, `AttributeError`, `FileNotFoundError`. Handling them is covered in "Exceptions".
 
@@ -143,7 +143,7 @@ Hello, World
 === Variables, Names, Dynamic Typing and Object References
 difficulty: medium
 ---
-A **variable** is a **name that refers to a value (an object)**. Variables keep values accessible and give them meaning — `seconds_per_hour = 3600` says far more than `s = 3600`.
+A **variable** is a **name that refers to a value (an object)**. Variables keep values accessible and give them meaning - `seconds_per_hour = 3600` says far more than `s = 3600`.
 
 ### Assignment
 `=` is the **assignment operator**: evaluate the right side, then bind the name on the left to the result. It is not mathematical equality.
@@ -176,14 +176,14 @@ print(x, y, count)
 - Unicode letters are allowed (`café = 1`), but avoid them in shared code.
 
 ### Naming conventions (PEP 8)
-- `lower_case_with_underscores` (snake_case) for variables and functions: `num_students`, `list_of_names` — not mixedCase `numStudents`.
+- `lower_case_with_underscores` (snake_case) for variables and functions: `num_students`, `list_of_names` - not mixedCase `numStudents`.
 - `CapWords` (PascalCase) for classes: `BankAccount`.
-- `UPPER_CASE` for constants: `MAX_SIZE = 100` (a convention only — Python has no real constants).
+- `UPPER_CASE` for constants: `MAX_SIZE = 100` (a convention only - Python has no real constants).
 - A leading underscore `_internal` means "private by convention"; avoid shadowing built-ins (`list = [...]` hides the `list()` function).
 - Prefer descriptive names of three or four words at most.
 
 ### Dynamic typing
-A name has no fixed type — the **object** has the type. The same name can refer to objects of different types over time:
+A name has no fixed type - the **object** has the type. The same name can refer to objects of different types over time:
 
 ```python
 value = 42
@@ -205,7 +205,7 @@ True
 Use `type()` to see a value's class and `isinstance(obj, cls)` to test it (it also accepts subclasses). **Type hints** (`count: int = 0`, `def f(x: str) -> int:`) document intended types and are checked by tools like mypy, but Python itself doesn't enforce them.
 
 ### Names are references to objects
-Every value is an **object** with an **identity** (`id()`), a **type** and a **value**. Assignment never copies an object — it makes the name **refer** to the same object.
+Every value is an **object** with an **identity** (`id()`), a **type** and a **value**. Assignment never copies an object - it makes the name **refer** to the same object.
 
 ```python
 a = [1, 2, 3]
@@ -242,7 +242,7 @@ True False
 === Strings: Literals, Escapes, Indexing, Slicing and Immutability
 difficulty: easy
 ---
-A **string** (`str`) is an immutable **sequence of Unicode characters** used to represent text. Strings have characters, a **length** and an **order** — each character has a numbered position.
+A **string** (`str`) is an immutable **sequence of Unicode characters** used to represent text. Strings have characters, a **length** and an **order** - each character has a numbered position.
 
 ### Creating strings
 ```python
@@ -266,7 +266,7 @@ line | raw: C:\new\table
 ```
 
 - **Escape sequences**: `\n` newline, `\t` tab, `\\` backslash, `\'` and `\"` quotes, `\u00e9` a Unicode code point.
-- **Raw strings** `r"..."` treat backslashes literally — handy for Windows paths and regular expressions.
+- **Raw strings** `r"..."` treat backslashes literally - handy for Windows paths and regular expressions.
 - The quotes are **delimiters**; a string literal must end on the same line unless it is triple-quoted.
 
 ### Multiline strings
@@ -335,7 +335,7 @@ zing
 fgpe | eip gif
 ```
 
-- Slices **never raise IndexError** — out-of-range bounds are clipped, and an empty range gives `""`.
+- Slices **never raise IndexError** - out-of-range bounds are clipped, and an empty range gives `""`.
 - `[-7:0]` is empty because both bounds are the left edge; to include the end, omit the stop (`[-7:]`).
 - `s[::-1]` is the idiomatic way to **reverse** a string (palindrome checks: `s == s[::-1]`).
 
@@ -364,7 +364,7 @@ Immutability makes strings safe to share, usable as dictionary keys, and hashabl
 === String Methods, Formatting with f-strings and User Input
 difficulty: easy
 ---
-Strings come with many **methods** — functions called on a string with dot notation (`name.upper()`). Because strings are immutable, methods **return new strings** and leave the original unchanged.
+Strings come with many **methods** - functions called on a string with dot notation (`name.upper()`). Because strings are immutable, methods **return new strings** and leave the original unchanged.
 
 ```python
 name = "  Jean-Luc Picard  "
@@ -396,8 +396,8 @@ True True True True
 | Method | Purpose |
 |---|---|
 | `.lower()`, `.upper()`, `.title()`, `.capitalize()`, `.swapcase()` | Change case |
-| `.strip()`, `.lstrip()`, `.rstrip()` | Remove whitespace (or given characters) from the ends — never from the middle |
-| `.startswith()`, `.endswith()` | Prefix/suffix tests — **case-sensitive** |
+| `.strip()`, `.lstrip()`, `.rstrip()` | Remove whitespace (or given characters) from the ends - never from the middle |
+| `.startswith()`, `.endswith()` | Prefix/suffix tests - **case-sensitive** |
 | `.find(sub)` / `.index(sub)` | Position of first occurrence; `find` returns **−1** if absent, `index` raises **ValueError** |
 | `.count(sub)`, `.replace(old, new)` | Count / replace all occurrences |
 | `.split(sep)`, `sep.join(iterable)` | String ↔ list of strings |
@@ -429,7 +429,7 @@ TypeError: can only concatenate str (not "int") to str
 - `str()` converts any object to its readable string form.
 
 ### f-strings and other formatting
-**f-strings** (Python 3.6+) put expressions directly inside `{}` — the clearest way to build output.
+**f-strings** (Python 3.6+) put expressions directly inside `{}` - the clearest way to build output.
 
 ```python
 name, heads, arms = "Zaphod", 2, 3
@@ -455,7 +455,7 @@ name='Zaphod', heads + arms=5
 Format spec mini-language after a colon: `.2f` (2 decimals), `,` (thousands separator), `%` (percentage), `05d` (zero-pad to width 5), `<`, `>`, `^` (align), `b`/`x` (binary/hex).
 
 ### Getting input from the user
-`input(prompt)` displays the prompt, waits for the user to press Enter, and **always returns a string** — convert it before doing arithmetic.
+`input(prompt)` displays the prompt, waits for the user to press Enter, and **always returns a string** - convert it before doing arithmetic.
 
 ```python
 # fragment
@@ -469,24 +469,24 @@ print(float(num) * 2)                            # 4.0 - convert first
 **Key points:**
 - String methods return new strings; assign the result (`name = name.upper()`).
 - `find` returns −1, `index` raises; `split`/`join` convert between strings and lists.
-- `+` on str and int is a TypeError — convert with `str()`, `int()`, `float()`.
+- `+` on str and int is a TypeError - convert with `str()`, `int()`, `float()`.
 - f-strings: `f"{value:,.2f}"`; `input()` always returns a string.
 
 === Numbers: int, float, complex, Operators and Precedence
 difficulty: medium
 ---
 Python has three built-in numeric types:
-- **`int`** — whole numbers of **unlimited size** (no overflow): `2 ** 100` just works. Underscores improve readability: `1_000_000`.
-- **`float`** — double-precision floating point (64-bit IEEE 754, ~15–17 significant digits): `3.14`, `1e-3`, `float("inf")`.
-- **`complex`** — `3 + 2j` with `.real`, `.imag`, `.conjugate()`.
+- **`int`** - whole numbers of **unlimited size** (no overflow): `2 ** 100` just works. Underscores improve readability: `1_000_000`.
+- **`float`** - double-precision floating point (64-bit IEEE 754, ~15–17 significant digits): `3.14`, `1e-3`, `float("inf")`.
+- **`complex`** - `3 + 2j` with `.real`, `.imag`, `.conjugate()`.
 `bool` is a subclass of `int` (`True == 1`, `False == 0`).
 
 ### Arithmetic operators
 | Operator | Meaning | Example | Result |
 |---|---|---|---|
 | `+ - *` | add, subtract, multiply | `2 * 3` | `6` |
-| `/` | **true division — always a float** | `9 / 3` | `3.0` |
-| `//` | **floor division** — rounds toward −∞ | `-7 // 2` | `-4` |
+| `/` | **true division - always a float** | `9 / 3` | `3.0` |
+| `//` | **floor division** - rounds toward −∞ | `-7 // 2` | `-4` |
 | `%` | remainder (sign of the **divisor**) | `-7 % 2` | `1` |
 | `**` | exponent | `2 ** -1` | `0.5` |
 
@@ -510,7 +510,7 @@ print(3 + 2j, (3 + 2j) * (1 - 1j), (3 + 4j).real, abs(3 + 4j))
 - `round()` uses **banker's rounding** (round half to even): `round(2.5) == 2`, `round(3.5) == 4`. `round(2.675, 2)` gives 2.67 because 2.675 can't be stored exactly.
 - `//` and `%` satisfy `a == (a // b) * b + a % b`.
 
-### "Make Python lie to you" — floating-point representation
+### "Make Python lie to you" - floating-point representation
 ```python
 print(0.1 + 0.2, 0.1 + 0.2 == 0.3)
 import math
@@ -528,7 +528,7 @@ True
 inf False
 ```
 
-Floats are stored in **binary**, so most decimal fractions (like 0.1) are approximations. Never compare floats with `==` — use `math.isclose()`; use **`decimal.Decimal`** for money and **`fractions.Fraction`** for exact rationals. Overflow gives `inf`; `nan` is not equal even to itself.
+Floats are stored in **binary**, so most decimal fractions (like 0.1) are approximations. Never compare floats with `==` - use `math.isclose()`; use **`decimal.Decimal`** for money and **`fractions.Fraction`** for exact rationals. Overflow gives `inf`; `nan` is not equal even to itself.
 
 ### The math module and number methods
 ```python
@@ -568,7 +568,7 @@ print(10 - 4 - 3, 100 / 10 / 5, 1 < 2 < 3, 3 > 2 == 2)
 3 2.0 True True
 ```
 
-`-3 ** 2` is `-(3 ** 2) = -9` — exponent binds tighter than unary minus. Comparisons **chain**: `1 < 2 < 3` means `1 < 2 and 2 < 3`.
+`-3 ** 2` is `-(3 ** 2) = -9` - exponent binds tighter than unary minus. Comparisons **chain**: `1 < 2 < 3` means `1 < 2 and 2 < 3`.
 
 **Key points:**
 - int has unlimited precision; float is 64-bit binary floating point; complex uses `j`.
@@ -603,8 +603,8 @@ Uppercase letters sort before lowercase (`"Z"` is code point 90, `"a"` is 97), w
 
 ### Logical operators: and, or, not
 - `and` is True only if both sides are True; `or` if at least one is; `not` inverts.
-- Precedence: **`not` > `and` > `or`** — use parentheses for clarity.
-- **Short-circuit evaluation**: `and` stops at the first falsy operand, `or` at the first truthy one — and they return that **operand itself**, not necessarily a bool.
+- Precedence: **`not` > `and` > `or`** - use parentheses for clarity.
+- **Short-circuit evaluation**: `and` stops at the first falsy operand, `or` at the first truthy one - and they return that **operand itself**, not necessarily a bool.
 
 ```python
 print(True and False, True or False, not True)
@@ -644,7 +644,7 @@ None False
 ' ' True
 ```
 
-Note `"0"` and `[0]` are truthy — they are non-empty. Write `if items:` instead of `if len(items) > 0:`.
+Note `"0"` and `[0]` are truthy - they are non-empty. Write `if items:` instead of `if len(items) > 0:`.
 
 ### if / elif / else
 ```python
@@ -675,7 +675,7 @@ adult
 - `pass` is a do-nothing placeholder for an empty block.
 
 ### match statement (Python 3.10+)
-Structural pattern matching — a more powerful `switch`:
+Structural pattern matching - a more powerful `switch`:
 
 ```python
 # fragment
@@ -722,7 +722,7 @@ print(years, round(balance, 2))
 ```
 
 ### for loops and range
-`for` iterates over **each item of an iterable** — a string, list, tuple, dict, set, file, range...
+`for` iterates over **each item of an iterable** - a string, list, tuple, dict, set, file, range...
 
 ```python
 for letter in "Python":
@@ -772,12 +772,12 @@ cherry: 3.0
 cherry banana apple
 ```
 
-Avoid `for i in range(len(items)):` when you only need the items — iterate directly, or use `enumerate`.
+Avoid `for i in range(len(items)):` when you only need the items - iterate directly, or use `enumerate`.
 
 ### break, continue and loop else
 - **`break`** exits the loop immediately.
 - **`continue`** skips the rest of this iteration.
-- A loop's **`else`** block runs only if the loop **finished without `break`** — ideal for "search, and report if not found".
+- A loop's **`else`** block runs only if the loop **finished without `break`** - ideal for "search, and report if not found".
 
 ```python
 for n in range(1, 10):
@@ -840,7 +840,7 @@ for i in range(1, 4):
 === Functions: def, return, Parameters, Default Values and Docstrings
 difficulty: easy
 ---
-A **function** is a named, reusable block of code that performs a task. Calling `print("hi")` runs the function `print` with the **argument** `"hi"`. Functions are themselves **objects** — they can be stored in variables, passed to other functions and returned.
+A **function** is a named, reusable block of code that performs a task. Calling `print("hi")` runs the function `print` with the **argument** `"hi"`. Functions are themselves **objects** - they can be stored in variables, passed to other functions and returned.
 
 ### Defining a function
 ```python
@@ -863,8 +863,8 @@ None
 
 Anatomy:
 - **`def`**, the function name, **parameters** in parentheses, a colon, then an indented **body**.
-- A **docstring** (first statement, triple-quoted) documents it — shown by `help(func)`.
-- **`return`** sends a value back and ends the function. A function without `return` (or with a bare `return`) returns **`None`** — that's what `print()` returns.
+- A **docstring** (first statement, triple-quoted) documents it - shown by `help(func)`.
+- **`return`** sends a value back and ends the function. A function without `return` (or with a bare `return`) returns **`None`** - that's what `print()` returns.
 - **Parameters** are the names in the definition; **arguments** are the values passed in a call.
 
 ### Kinds of arguments
@@ -903,7 +903,7 @@ name=Asha, age=21
 Parameter order in a definition: `def f(pos_only, /, normal, *args, kw_only, **kwargs)`. Parameters after `*args` (or a bare `*`) are **keyword-only**; before `/` they are positional-only (3.8+).
 
 ### The mutable default argument trap
-Default values are evaluated **once, when the function is defined** — not on each call. A mutable default (list, dict) is therefore **shared** between calls:
+Default values are evaluated **once, when the function is defined** - not on each call. A mutable default (list, dict) is therefore **shared** between calls:
 
 ```python
 def add_item_bad(item, basket=[]):
@@ -961,13 +961,13 @@ print(nums, count)
 **Key points:**
 - `def name(params):` + indented body; docstring first; `return` ends and returns (default `None`).
 - Positional, keyword, default, `*args`, `**kwargs`; `*`/`**` also unpack in calls.
-- Defaults are evaluated once — use `None` instead of a mutable default.
+- Defaults are evaluated once - use `None` instead of a mutable default.
 - Arguments are object references: mutations show outside, rebinding doesn't.
 
 === Scope, the LEGB Rule, global/nonlocal and Closures
 difficulty: medium
 ---
-**Scope** is the region of code where a name is visible. When Python looks up a name it searches four scopes in order — the **LEGB rule**:
+**Scope** is the region of code where a name is visible. When Python looks up a name it searches four scopes in order - the **LEGB rule**:
 
 ```calc
 L - Local      names assigned inside the current function
@@ -1001,7 +1001,7 @@ module sees: global
 ```
 
 ### Assignment creates a local name
-Assigning to a name **anywhere** in a function makes it local for the **whole** function — reading it before the assignment fails:
+Assigning to a name **anywhere** in a function makes it local for the **whole** function - reading it before the assignment fails:
 
 ```python
 # expect-error: total is local because it is assigned below
@@ -1049,7 +1049,7 @@ print(d())
 ```
 
 - `global` rebinds a module-level name; `nonlocal` rebinds a name in the nearest **enclosing function**.
-- Mutating a global object (`items.append(x)`) needs no declaration — only **rebinding** does.
+- Mutating a global object (`items.append(x)`) needs no declaration - only **rebinding** does.
 - Heavy use of `global` makes code hard to test; prefer parameters and return values.
 
 ### Closures
@@ -1076,7 +1076,7 @@ print([f() for f in funcs])
 [0, 1, 2]
 ```
 
-Closures look up the variable **when called**, not when created — every lambda in the first list sees the final `i` (2).
+Closures look up the variable **when called**, not when created - every lambda in the first list sees the final `i` (2).
 
 **Key points:**
 - Name lookup follows LEGB: Local → Enclosing → Global → Built-in.
@@ -1087,8 +1087,8 @@ Closures look up the variable **when called**, not when created — every lambda
 === Lists and Tuples: Sequences, Methods, Unpacking and Sorting
 difficulty: easy
 ---
-### Tuples — immutable sequences
-A **tuple** is an ordered, **immutable** sequence: `(1, 2, 3)`. The **comma** makes the tuple, not the parentheses — `(1,)` is a one-element tuple, `(1)` is just the int 1.
+### Tuples - immutable sequences
+A **tuple** is an ordered, **immutable** sequence: `(1, 2, 3)`. The **comma** makes the tuple, not the parentheses - `(1,)` is a one-element tuple, `(1)` is just the int 1.
 
 ```python
 point = (3, 4)
@@ -1112,7 +1112,7 @@ print(tuple("abc"), tuple(range(3)))
 
 Use tuples for fixed collections of related values (coordinates, database rows, multiple return values) and as **dictionary keys** (they're hashable if their items are).
 
-### Lists — mutable sequences
+### Lists - mutable sequences
 A **list** is an ordered, **mutable** sequence: items can be added, removed and changed in place.
 
 ```python
@@ -1151,7 +1151,7 @@ magenta red
 | `sort()`, `reverse()` | in place | None |
 | `copy()`, `clear()` | shallow copy / empty | list / None |
 
-Most list methods **modify in place and return None** — `nums = nums.sort()` sets `nums` to None!
+Most list methods **modify in place and return None** - `nums = nums.sort()` sets `nums` to None!
 
 ### Sorting
 ```python
@@ -1176,7 +1176,7 @@ print(sorted(students, key=lambda s: (-s[1], s[0])))   # marks desc, then name
 [('Asha', 91), ('Meera', 82), ('Ravi', 82)]
 ```
 
-Python's sort (**Timsort**) is **stable** — items with equal keys keep their original order — and runs in O(n log n).
+Python's sort (**Timsort**) is **stable** - items with equal keys keep their original order - and runs in O(n log n).
 
 ### List vs tuple
 
@@ -1185,7 +1185,7 @@ Python's sort (**Timsort**) is **stable** — items with equal keys keep their o
 | Mutable | Immutable |
 | `[1, 2]` | `(1, 2)` |
 | Many methods (append, remove...) | Only `count`, `index` |
-| Not hashable — can't be a dict key | Hashable (if items are) |
+| Not hashable - can't be a dict key | Hashable (if items are) |
 | Homogeneous collections that change | Fixed records, return values, keys |
 | Slightly more memory | Smaller, slightly faster |
 
@@ -1246,8 +1246,8 @@ deep:    [[1, 2], [3, 4]]
 ```
 
 - **Assignment** copies nothing.
-- **Shallow copy** (`list.copy()`, `lst[:]`, `list(lst)`, `copy.copy()`) creates a new outer container but its elements are the **same objects** — nested mutable objects are shared.
-- **Deep copy** (`copy.deepcopy()`) recursively copies everything — fully independent (slower, handles cycles).
+- **Shallow copy** (`list.copy()`, `lst[:]`, `list(lst)`, `copy.copy()`) creates a new outer container but its elements are the **same objects** - nested mutable objects are shared.
+- **Deep copy** (`copy.deepcopy()`) recursively copies everything - fully independent (slower, handles cycles).
 
 ### The [[0] * n] * m trap
 ```python
@@ -1292,7 +1292,7 @@ MIT           10566  40732
 **Key points:**
 - Immutable: numbers, str, tuple, frozenset; mutable: list, dict, set.
 - Assignment shares; shallow copy duplicates only the outer container; deepcopy duplicates everything.
-- `[[0]*n]*m` repeats one inner list — build rows with a comprehension.
+- `[[0]*n]*m` repeats one inner list - build rows with a comprehension.
 - Nested lists model tables; unpack rows in the for loop.
 
 === Dictionaries and Sets: Hashing, Methods and When to Use Each
@@ -1348,7 +1348,7 @@ KeyError: 'karan'
 | `d.keys()`, `d.values()`, `d.items()` | live **views** |
 | `key in d` | O(1) average |
 
-### Counting and grouping — common interview tasks
+### Counting and grouping - common interview tasks
 ```python
 from collections import Counter, defaultdict
 
@@ -1391,7 +1391,7 @@ TypeError: unhashable type: 'list'
 ```
 
 ### Sets
-A **set** is an **unordered collection of unique, hashable items** — fast membership tests and math set operations. `{}` is an empty **dict**; use `set()` for an empty set.
+A **set** is an **unordered collection of unique, hashable items** - fast membership tests and math set operations. `{}` is an empty **dict**; use `set()` for an empty set.
 
 ```python
 a = {1, 2, 3, 4}
@@ -1428,7 +1428,7 @@ frozenset({1, 2, 3})
 | `x in container` | O(n) | O(1) average |
 | index / key access | O(1) | O(1) average |
 | append / add | O(1) amortized | O(1) average |
-| insert/delete at front | O(n) | — |
+| insert/delete at front | O(n) | - |
 
 **Key points:**
 - dict: key→value, keys hashable, insertion-ordered (3.7+); `get` avoids KeyError.
@@ -1474,7 +1474,7 @@ print(lengths, sorted(initials), pairs, flat, transposed, sep="\n")
 [[1, 4], [2, 5], [3, 6]]
 ```
 
-Comprehensions are usually faster and clearer than building a list with a loop and `append`, but keep them simple — a nested comprehension with several conditions is better written as a loop.
+Comprehensions are usually faster and clearer than building a list with a loop and `append`, but keep them simple - a nested comprehension with several conditions is better written as a loop.
 
 ### Iterables and iterators
 - An **iterable** is anything you can loop over (has `__iter__`): list, str, dict, file, range.
@@ -1493,7 +1493,7 @@ StopIteration
 ```
 
 ### Generators
-A **generator function** uses **`yield`** instead of `return`. Calling it returns a generator (an iterator) that **produces values lazily**, pausing at each `yield` and resuming where it left off — memory-efficient for large or infinite sequences.
+A **generator function** uses **`yield`** instead of `return`. Calling it returns a generator (an iterator) that **produces values lazily**, pausing at each `yield` and resuming where it left off - memory-efficient for large or infinite sequences.
 
 ```python
 def countdown(n):
@@ -1563,7 +1563,7 @@ True True
 difficulty: hard
 ---
 ### Lambda functions
-A **lambda** is a small **anonymous function** limited to a **single expression**: `lambda args: expression`. Use it for short callbacks — sort keys, `map`, `filter`.
+A **lambda** is a small **anonymous function** limited to a **single expression**: `lambda args: expression`. Use it for short callbacks - sort keys, `map`, `filter`.
 
 ```python
 from functools import reduce
@@ -1676,7 +1676,7 @@ print(fib(80), calls)             # 81 calls instead of an exponential number
 Other built-in decorators: `@staticmethod`, `@classmethod`, `@property` (see "Classes"), `@dataclass`, `@contextlib.contextmanager`.
 
 **Key points:**
-- `lambda args: expr` — single expression, anonymous; best for short key/callback functions.
+- `lambda args: expr` - single expression, anonymous; best for short key/callback functions.
 - map/filter return lazy iterators; reduce folds; comprehensions are usually clearer.
 - Decorators wrap functions: `@d` means `f = d(f)`; use `functools.wraps`; factories take arguments.
 - `lru_cache` memoizes pure functions (fib(80) with 81 calls).
@@ -1684,7 +1684,7 @@ Other built-in decorators: `@staticmethod`, `@classmethod`, `@property` (see "Cl
 === Exceptions: try, except, else, finally, raise and Custom Exceptions
 difficulty: medium
 ---
-When an error occurs at run time Python **raises an exception**. Unless it is **caught**, the program stops with a traceback. Exception handling lets a program **recover** — re-prompt the user, retry, use a default — instead of crashing.
+When an error occurs at run time Python **raises an exception**. Unless it is **caught**, the program stops with a traceback. Exception handling lets a program **recover** - re-prompt the user, retry, use a default - instead of crashing.
 
 ### try / except / else / finally
 ```python
@@ -1720,10 +1720,10 @@ finally always runs
 None
 ```
 
-- **except** clauses are checked in order — put **specific** exceptions before general ones. `except (ValueError, TypeError):` catches several.
-- **else** runs only when no exception occurred — keeps the try block minimal.
-- **finally** always runs (even after `return` or an unhandled exception) — for releasing resources.
-- Avoid a bare `except:` or `except Exception:` that silently swallows errors — it hides bugs (and a bare `except` even catches Ctrl+C's `KeyboardInterrupt`).
+- **except** clauses are checked in order - put **specific** exceptions before general ones. `except (ValueError, TypeError):` catches several.
+- **else** runs only when no exception occurred - keeps the try block minimal.
+- **finally** always runs (even after `return` or an unhandled exception) - for releasing resources.
+- Avoid a bare `except:` or `except Exception:` that silently swallows errors - it hides bugs (and a bare `except` even catches Ctrl+C's `KeyboardInterrupt`).
 
 ### Validating user input
 The book's pattern for recovering from bad input:
@@ -1770,7 +1770,7 @@ BaseException
       +-- StopIteration
 ```
 
-Catching a parent catches all its children (`except LookupError` handles both IndexError and KeyError). Python has **no checked exceptions** (unlike Java) — nothing forces you to catch or declare them.
+Catching a parent catches all its children (`except LookupError` handles both IndexError and KeyError). Python has **no checked exceptions** (unlike Java) - nothing forces you to catch or declare them.
 
 ### raise and custom exceptions
 ```python
@@ -1813,11 +1813,11 @@ config is broken <- caused by ValueError("invalid literal for int() with base 10
 
 - `raise` with no argument inside an except block **re-raises** the current exception.
 - Custom exceptions subclass **`Exception`** and are named `...Error`.
-- `assert condition, "message"` raises AssertionError — for internal sanity checks only (disabled with `python -O`), never for validating user input.
+- `assert condition, "message"` raises AssertionError - for internal sanity checks only (disabled with `python -O`), never for validating user input.
 
 ### LBYL vs EAFP
-- **LBYL** — "Look Before You Leap": `if key in d: value = d[key]`.
-- **EAFP** — "Easier to Ask Forgiveness than Permission": `try: value = d[key] except KeyError: ...`. The Pythonic style, and race-free for things like files.
+- **LBYL** - "Look Before You Leap": `if key in d: value = d[key]`.
+- **EAFP** - "Easier to Ask Forgiveness than Permission": `try: value = d[key] except KeyError: ...`. The Pythonic style, and race-free for things like files.
 
 **Key points:**
 - try → except (specific first) → else (no error) → finally (always).
@@ -1828,7 +1828,7 @@ config is broken <- caused by ValueError("invalid literal for int() with base 10
 === Classes and Objects: __init__, self, Attributes and Methods
 difficulty: medium
 ---
-**Object-oriented programming (OOP)** bundles **data (attributes)** and **behaviour (methods)** into **objects**. A **class** is a blueprint; an **object (instance)** is one concrete thing built from it. Everything in Python is an object — `type(42)` is the class `int`.
+**Object-oriented programming (OOP)** bundles **data (attributes)** and **behaviour (methods)** into **objects**. A **class** is a blueprint; an **object (instance)** is one concrete thing built from it. Everything in Python is an object - `type(42)` is the class `int`.
 
 ```python
 class Dog:
@@ -1862,7 +1862,7 @@ False
 
 - **`__init__`** initializes a new object (the object is created just before by `__new__`). It is not technically the constructor, but is commonly called that.
 - **`self`** is the instance the method is called on; `buddy.description()` is really `Dog.description(buddy)`. The name `self` is a convention, but it must be the first parameter.
-- **Instance attributes** (`self.name`) belong to one object; **class attributes** (`species`) are shared — assigning `buddy.species = "x"` creates an instance attribute that **shadows** the class one for buddy only.
+- **Instance attributes** (`self.name`) belong to one object; **class attributes** (`species`) are shared - assigning `buddy.species = "x"` creates an instance attribute that **shadows** the class one for buddy only.
 
 ### Class methods, static methods and properties
 ```python
@@ -1919,8 +1919,8 @@ Rejected: below absolute zero
 
 ### Encapsulation in Python
 Python has **no `private` keyword**. Conventions instead:
-- `_name` — "internal, please don't touch" (a hint only).
-- `__name` — **name mangling**: becomes `_ClassName__name`, avoiding accidental clashes in subclasses (not real security).
+- `_name` - "internal, please don't touch" (a hint only).
+- `__name` - **name mangling**: becomes `_ClassName__name`, avoiding accidental clashes in subclasses (not real security).
 - `@property` lets you start with a plain attribute and later add validation **without changing callers**.
 
 **Key points:**
@@ -1932,7 +1932,7 @@ Python has **no `private` keyword**. Conventions instead:
 === Inheritance, super(), Polymorphism and the MRO
 difficulty: medium
 ---
-**Inheritance** lets a **child (sub)class** take on the attributes and methods of a **parent (super/base)class**, then **extend** or **override** them — an "is-a" relationship. The book models dog breeds: a `JackRussellTerrier` *is a* `Dog`.
+**Inheritance** lets a **child (sub)class** take on the attributes and methods of a **parent (super/base)class**, then **extend** or **override** them - an "is-a" relationship. The book models dog breeds: a `JackRussellTerrier` *is a* `Dog`.
 
 ```python
 class Dog:
@@ -1974,13 +1974,13 @@ True False True
 False (<class '__main__.JackRussellTerrier'>, <class '__main__.Dog'>, <class 'object'>)
 ```
 
-- **`super()`** returns a proxy to the next class in the MRO — use it to call parent methods (especially `__init__`).
+- **`super()`** returns a proxy to the next class in the MRO - use it to call parent methods (especially `__init__`).
 - If the child doesn't define `__init__`, the parent's is used.
 - `isinstance()` respects inheritance; `type(x) is C` does not.
 - Every class ultimately inherits from **`object`**.
 
 ### Polymorphism and duck typing
-**Polymorphism**: the same method call behaves differently depending on the object's class. Python uses **duck typing** — "if it walks like a duck and quacks like a duck, it's a duck": any object with the right methods works, no common base class required.
+**Polymorphism**: the same method call behaves differently depending on the object's class. Python uses **duck typing** - "if it walks like a duck and quacks like a duck, it's a duck": any object with the right methods works, no common base class required.
 
 ```python
 class Cat:
@@ -2008,10 +2008,10 @@ Duck -> Quack
 3 2 1
 ```
 
-Python has **no method overloading** by signature (a second `def` with the same name replaces the first) — use default arguments or `*args` instead.
+Python has **no method overloading** by signature (a second `def` with the same name replaces the first) - use default arguments or `*args` instead.
 
 ### Multiple inheritance and the MRO
-A class can inherit from several parents. Python resolves attribute lookup with the **Method Resolution Order (MRO)**, computed by the **C3 linearization** — the diamond problem is handled by visiting each class once, children before parents, left parents before right.
+A class can inherit from several parents. Python resolves attribute lookup with the **Method Resolution Order (MRO)**, computed by the **C3 linearization** - the diamond problem is handled by visiting each class once, children before parents, left parents before right.
 
 ```python
 class A:
@@ -2032,7 +2032,7 @@ D -> B -> C -> A
 ['D', 'B', 'C', 'A', 'object']
 ```
 
-`super()` follows the MRO, not just "the parent": in D's MRO, B's `super()` is **C**, not A — so every class's method runs exactly once (cooperative multiple inheritance). **Mixins** (small classes adding one capability, e.g. `JSONMixin`) are the common, safe use of multiple inheritance.
+`super()` follows the MRO, not just "the parent": in D's MRO, B's `super()` is **C**, not A - so every class's method runs exactly once (cooperative multiple inheritance). **Mixins** (small classes adding one capability, e.g. `JSONMixin`) are the common, safe use of multiple inheritance.
 
 ### Abstract base classes
 ```python
@@ -2060,7 +2060,7 @@ TypeError: Can't instantiate abstract class Circle with abstract method area
 ```
 
 ### Inheritance vs composition
-Inheritance = "is-a"; **composition** = "has-a" (a `Car` has an `Engine` attribute). Prefer composition unless there's a genuine is-a relationship — it keeps classes loosely coupled.
+Inheritance = "is-a"; **composition** = "has-a" (a `Car` has an `Engine` attribute). Prefer composition unless there's a genuine is-a relationship - it keeps classes loosely coupled.
 
 **Key points:**
 - `class Child(Parent)`; override methods; call the parent via `super()`.
@@ -2130,15 +2130,15 @@ False 2 3 [3, 4] 1 2
 | `__hash__` | `hash()`, set membership, dict keys |
 | `__add__`, `__sub__`, `__mul__`, `__truediv__`... | arithmetic operators (`__radd__` etc. for reversed operands) |
 | `__len__`, `__getitem__`, `__setitem__`, `__contains__`, `__iter__` | `len()`, `obj[k]`, `in`, `for` |
-| `__call__` | `obj()` — makes instances callable |
+| `__call__` | `obj()` - makes instances callable |
 | `__enter__`, `__exit__` | `with obj:` (context managers) |
 
 **`__str__` vs `__repr__`:** `__str__` is the readable form for end users; `__repr__` is the unambiguous developer form (ideally valid code to recreate the object). If only `__repr__` is defined, `str()` uses it too. Containers always show their items' `repr`.
 
-Defining `__eq__` without `__hash__` makes instances **unhashable** — define both, based on the same fields, and only for objects that won't change.
+Defining `__eq__` without `__hash__` makes instances **unhashable** - define both, based on the same fields, and only for objects that won't change.
 
 ### Dataclasses
-`@dataclass` (3.7+) generates `__init__`, `__repr__` and `__eq__` from type-annotated fields — the go-to for classes that mainly hold data:
+`@dataclass` (3.7+) generates `__init__`, `__repr__` and `__eq__` from type-annotated fields - the go-to for classes that mainly hold data:
 
 ```python
 from dataclasses import dataclass, field
@@ -2173,7 +2173,7 @@ FrozenInstanceError
 `order=True` adds comparison methods (field order matters); `frozen=True` makes instances immutable and hashable. `NamedTuple` is a lightweight immutable alternative.
 
 ### __slots__
-Declaring `__slots__ = ("x", "y")` stops Python creating a per-instance `__dict__` — less memory for millions of small objects, and no new attributes can be added.
+Declaring `__slots__ = ("x", "y")` stops Python creating a per-instance `__dict__` - less memory for millions of small objects, and no new attributes can be added.
 
 **Key points:**
 - Dunder methods connect classes to operators and built-ins (`+`, `len`, `print`, `in`, `with`).
@@ -2202,12 +2202,12 @@ print(math.__name__, __name__)       # a running script is named '__main__'
 math __main__
 ```
 
-- **`from module import *`** imports every public name — avoid it; it hides where names come from and can overwrite yours.
+- **`from module import *`** imports every public name - avoid it; it hides where names come from and can overwrite yours.
 - Python looks for modules in **`sys.path`**: the script's folder, `PYTHONPATH`, the standard library, then `site-packages` (installed packages).
-- A file named like a standard module (e.g. your own `random.py`) **shadows** it — a classic beginner bug.
+- A file named like a standard module (e.g. your own `random.py`) **shadows** it - a classic beginner bug.
 
 ### The `if __name__ == "__main__":` idiom
-Every module has a `__name__`. It equals `"__main__"` when the file is **run directly** and the **module name** when it is **imported**. Code under the guard runs only when executed as a script — so the file can be both an importable module and a runnable program.
+Every module has a `__name__`. It equals `"__main__"` when the file is **run directly** and the **module name** when it is **imported**. Code under the guard runs only when executed as a script - so the file can be both an importable module and a runnable program.
 
 ```python
 # fragment - adder.py
@@ -2278,11 +2278,11 @@ difficulty: medium
 
 | Mode | Meaning |
 |---|---|
-| `"r"` | read (default) — FileNotFoundError if missing |
-| `"w"` | write — **creates or truncates** |
+| `"r"` | read (default) - FileNotFoundError if missing |
+| `"w"` | write - **creates or truncates** |
 | `"a"` | append to the end |
 | `"x"` | create, error if it exists |
-| `"b"` / `"t"` | binary / text (default) — e.g. `"rb"`, `"wb"` |
+| `"b"` / `"t"` | binary / text (default) - e.g. `"rb"`, `"wb"` |
 | `"+"` | read and write |
 
 ```python
@@ -2317,8 +2317,8 @@ False
 ```
 
 - `read()` reads everything, `readline()` one line, `readlines()` a list of lines; iterating the file object is the memory-efficient way for large files.
-- Always pass **`encoding="utf-8"`** for text — the default depends on the operating system (Windows often uses cp1252).
-- Text mode translates line endings; binary mode (`"rb"`) returns `bytes` — use it for images, PDFs, etc.
+- Always pass **`encoding="utf-8"`** for text - the default depends on the operating system (Windows often uses cp1252).
+- Text mode translates line endings; binary mode (`"rb"`) returns `bytes` - use it for images, PDFs, etc.
 
 ### Working with paths: pathlib
 ```python
@@ -2375,10 +2375,10 @@ Path("scores.csv").unlink()
 name,score
 ```
 
-CSV values are read as **strings** — convert numbers yourself. Use the `csv` module rather than `line.split(",")`, which breaks on quoted fields containing commas.
+CSV values are read as **strings** - convert numbers yourself. Use the `csv` module rather than `line.split(",")`, which breaks on quoted fields containing commas.
 
 ### JSON
-`json.dump(obj, f)` / `json.load(f)` (and `dumps`/`loads` for strings) convert between Python dicts/lists and JSON text — the standard format for APIs and config files.
+`json.dump(obj, f)` / `json.load(f)` (and `dumps`/`loads` for strings) convert between Python dicts/lists and JSON text - the standard format for APIs and config files.
 
 ### Context managers
 Any object with `__enter__`/`__exit__` works with `with`; `contextlib.contextmanager` builds one from a generator:
@@ -2413,9 +2413,9 @@ difficulty: hard
 ---
 ### Memory management
 - Every object lives on a **private heap** managed by Python.
-- **Reference counting** — each object counts the references to it; when the count reaches 0 it is freed **immediately**.
+- **Reference counting** - each object counts the references to it; when the count reaches 0 it is freed **immediately**.
 - A **cyclic garbage collector** (`gc` module) finds groups of objects that reference each other but are unreachable (reference counting alone can't free them). It is **generational**: young objects are checked more often.
-- Small ints (−5 to 256) and some strings are **cached/interned** — why `a is b` can be True for small numbers. Never rely on it; compare values with `==`.
+- Small ints (−5 to 256) and some strings are **cached/interned** - why `a is b` can be True for small numbers. Never rely on it; compare values with `==`.
 
 ```python
 import sys, gc
@@ -2447,7 +2447,7 @@ True
 
 ### The Global Interpreter Lock (GIL)
 **CPython's GIL** is a mutex that lets **only one thread execute Python bytecode at a time** (it protects reference counts and interpreter state).
-- **I/O-bound** work (network, disk, `time.sleep`) still benefits from threads — the GIL is released while waiting.
+- **I/O-bound** work (network, disk, `time.sleep`) still benefits from threads - the GIL is released while waiting.
 - **CPU-bound** pure-Python work **does not** run faster with threads; use **multiprocessing** (separate processes, each with its own GIL), or C extensions like NumPy that release the GIL.
 - Python 3.13 added an experimental **free-threaded** build without the GIL.
 
@@ -2490,7 +2490,7 @@ print(counter)
 | `multiprocessing` / `ProcessPoolExecutor` | CPU-bound tasks | True parallelism; separate memory, data is pickled between processes |
 | `asyncio` (`async`/`await`) | Many concurrent I/O tasks (thousands of sockets) | Single thread, cooperative; needs async libraries |
 
-The GIL doesn't make your code thread-safe: `counter += 1` is several bytecodes, so threads can still interleave — use a `Lock`.
+The GIL doesn't make your code thread-safe: `counter += 1` is several bytecodes, so threads can still interleave - use a `Lock`.
 
 ### Other interview favourites
 - **`is` vs `==`**: identity vs equality (see "Variables").
@@ -2500,7 +2500,7 @@ The GIL doesn't make your code thread-safe: `counter += 1` is several bytecodes,
 - **Python is "pass by object reference"**.
 - **`__init__` vs `__new__`**: `__new__` creates the instance (used for immutables/singletons), `__init__` initializes it.
 - **Why are tuples faster than lists?** Fixed size, allocated once, can be cached; also hashable.
-- **PEP 8** — the style guide: 4-space indentation, snake_case names, lines ≤ 79 characters, two blank lines between top-level definitions.
+- **PEP 8** - the style guide: 4-space indentation, snake_case names, lines ≤ 79 characters, two blank lines between top-level definitions.
 
 **Key points:**
 - Reference counting frees objects immediately; the generational GC collects cycles.
@@ -2549,7 +2549,7 @@ A wins about 63% of simulations: True
 True 5
 ```
 
-(Exact probability that A wins at least two of the three regions: P(all three) + P(exactly two) = 0.0961 + 0.4694 + 0.0518 + 0.0144 ≈ 0.6316 — the simulation lands close to it.)
+(Exact probability that A wins at least two of the three regions: P(all three) + P(exactly two) = 0.0961 + 0.4694 + 0.0518 + 0.0144 ≈ 0.6316 - the simulation lands close to it.)
 
 ### Databases: sqlite3
 ```python
@@ -2587,13 +2587,13 @@ pin ####
 ```
 
 ### The wider ecosystem (from the book's later chapters)
-- **Web scraping and HTTP** — `urllib`, **`requests`**, **Beautiful Soup** (HTML parsing), **MechanicalSoup**/Selenium (forms, browsers).
-- **PDFs** — **PyPDF2 / pypdf** (extract, merge, rotate, encrypt), **ReportLab** (create).
-- **Scientific computing** — **NumPy** (fast n-dimensional arrays, vectorized math), **Matplotlib** (plots), **pandas** (tables/DataFrames), SciPy, scikit-learn.
-- **GUIs** — **EasyGUI** (simple dialogs) and **Tkinter** (widgets such as Label, Button, Entry, Text; geometry managers `.pack()`, `.grid()`, `.place()`; event binding with `command=` or `.bind()`).
-- **Web development** — Django, Flask, FastAPI.
+- **Web scraping and HTTP** - `urllib`, **`requests`**, **Beautiful Soup** (HTML parsing), **MechanicalSoup**/Selenium (forms, browsers).
+- **PDFs** - **PyPDF2 / pypdf** (extract, merge, rotate, encrypt), **ReportLab** (create).
+- **Scientific computing** - **NumPy** (fast n-dimensional arrays, vectorized math), **Matplotlib** (plots), **pandas** (tables/DataFrames), SciPy, scikit-learn.
+- **GUIs** - **EasyGUI** (simple dialogs) and **Tkinter** (widgets such as Label, Button, Entry, Text; geometry managers `.pack()`, `.grid()`, `.place()`; event binding with `command=` or `.bind()`).
+- **Web development** - Django, Flask, FastAPI.
 
-NumPy in one line — vectorized arithmetic on whole arrays without Python loops:
+NumPy in one line - vectorized arithmetic on whole arrays without Python loops:
 
 ```python
 # fragment - needs: python -m pip install numpy

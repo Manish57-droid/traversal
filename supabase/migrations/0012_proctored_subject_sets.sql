@@ -1,14 +1,14 @@
 -- ============================================================
--- 0012_proctored_subject_sets — 2026-09-19
+-- 0012_proctored_subject_sets - 2026-09-19
 -- Restructures the proctored question bank into Subject -> Set ->
--- Question (shared bank, any teacher/admin can create/edit — same
+-- Question (shared bank, any teacher/admin can create/edit - same
 -- spirit as the DSA/Aptitude banks, not class-scoped). Existing
 -- proctored_questions rows predate this structure, so set_id is
 -- nullable and a needs_categorization flag (same pattern as DSA's
 -- needs_link_curation in 0006) marks legacy rows for a teacher to
 -- assign a set later, rather than forcing a backfill or losing them.
 -- Test-creation flow changes (picking subjects/sets into sections) are
--- a separate follow-up — this migration is bank organization only.
+-- a separate follow-up - this migration is bank organization only.
 -- ============================================================
 
 create table if not exists proctored_subjects (
@@ -70,4 +70,4 @@ create trigger trg_proctored_sets_before_delete
 -- ---------- ROW LEVEL SECURITY (this migration's tables only) ----------
 alter table proctored_subjects enable row level security;
 alter table proctored_sets enable row level security;
--- No policies — service-role only, same posture as every other table.
+-- No policies - service-role only, same posture as every other table.

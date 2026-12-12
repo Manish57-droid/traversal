@@ -5,26 +5,26 @@ import { useState } from "react";
 const TEACHER_STEPS = [
   {
     title: "Build your classroom",
-    description: "Create a class, drop the join code — students enroll themselves. No roster spreadsheet required.",
+    description: "Create a class, drop the join code - students enroll themselves. No roster spreadsheet required.",
   },
   {
     title: "Assign across every module",
-    description: "Send a DSA set, an aptitude test, or a full simulated drive to the whole class — in one shot.",
+    description: "Send a DSA set, an aptitude test, or a full simulated drive to the whole class - in one shot.",
   },
   {
     title: "Track performance",
-    description: "One rollup, every student — who's on track, who's stuck, who's ready for the next round.",
+    description: "One rollup, every student - who's on track, who's stuck, who's ready for the next round.",
   },
 ];
 
 const STUDENT_STEPS = [
   {
     title: "Join your class",
-    description: "Drop in the code your teacher shares — everything they assign lands automatically.",
+    description: "Drop in the code your teacher shares - everything they assign lands automatically.",
   },
   {
     title: "Practice at your own pace",
-    description: "DSA, aptitude, technical — work through it your way, progress tracked as you go.",
+    description: "DSA, aptitude, technical - work through it your way, progress tracked as you go.",
   },
   {
     title: "Run the drive",
@@ -49,9 +49,8 @@ export default function HowItWorks() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`rounded-full px-4 py-1.5 text-sm capitalize transition-colors ${
-                tab === t ? "bg-accent text-ink-fixed" : "text-fg-muted hover:text-fg"
-              }`}
+              className={`rounded-full px-4 py-1.5 text-sm capitalize transition-colors ${tab === t ? "bg-accent text-ink-fixed" : "text-fg-muted hover:text-fg"
+                }`}
             >
               For {t}
             </button>

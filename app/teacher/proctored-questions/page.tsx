@@ -43,7 +43,7 @@ export default function ProctoredQuestionsPage() {
   const [savingNewSet, setSavingNewSet] = useState(false);
   const [newSetError, setNewSetError] = useState<string | null>(null);
 
-  // Filters for the list view — independent of each other now that a
+  // Filters for the list view - independent of each other now that a
   // Set isn't scoped to a Subject.
   const [filterSubjectId, setFilterSubjectId] = useState("");
   const [filterSetId, setFilterSetId] = useState("");
@@ -269,7 +269,7 @@ export default function ProctoredQuestionsPage() {
           <p className="mt-1 font-medium text-fg">{q.prompt}</p>
           {q.question_type === "theory" ? (
             <p className="mt-2 text-xs text-fg-subtle">
-              Expects a written answer of at least {q.min_word_count ?? 150} words — graded manually after submission.
+              Expects a written answer of at least {q.min_word_count ?? 150} words - graded manually after submission.
             </p>
           ) : (
             <ul className="mt-2 space-y-0.5 text-xs text-fg-muted">
@@ -303,8 +303,8 @@ export default function ProctoredQuestionsPage() {
         <div>
           <h1 className="font-display text-2xl text-fg sm:text-3xl">Proctored test question bank</h1>
           <p className="mt-1 text-sm text-fg-muted">
-            MCQs organized by Subject, kept separate from Aptitude and DSA. Sets are optional exam bundles — mix
-            questions from any Subjects into one, or keep it single-topic — build a proctored test from them on a
+            MCQs organized by Subject, kept separate from Aptitude and DSA. Sets are optional exam bundles - mix
+            questions from any Subjects into one, or keep it single-topic - build a proctored test from them on a
             class's page.
           </p>
         </div>
@@ -389,14 +389,13 @@ export default function ProctoredQuestionsPage() {
         </div>
 
         <div>
-          <label className="mb-1 block text-xs text-fg-muted">Sets (optional — this question can be in several, or none)</label>
+          <label className="mb-1 block text-xs text-fg-muted">Sets (optional - this question can be in several, or none)</label>
           <div className="flex flex-wrap items-center gap-2">
             {sets.map((s) => (
               <label
                 key={s.id}
-                className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${
-                  form.set_ids.includes(s.id) ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
-                }`}
+                className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors ${form.set_ids.includes(s.id) ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
+                  }`}
               >
                 <input type="checkbox" className="sr-only" checked={form.set_ids.includes(s.id)} onChange={() => toggleFormSet(s.id)} />
                 {s.name}
@@ -496,7 +495,7 @@ export default function ProctoredQuestionsPage() {
         {form.question_type === "mcq" ? (
           <div>
             <label className="mb-1 block text-xs text-fg-muted">
-              Options — pick the radio button next to the correct one
+              Options - pick the radio button next to the correct one
             </label>
             <div className="space-y-2">
               {form.options.map((opt, i) => (
@@ -554,7 +553,7 @@ export default function ProctoredQuestionsPage() {
               />
             </div>
             <p className="text-xs text-fg-subtle sm:col-span-2">
-              Theory answers aren't auto-graded — you'll award marks (up to this max) per answer after the test is
+              Theory answers aren't auto-graded - you'll award marks (up to this max) per answer after the test is
               submitted.
             </p>
           </div>
@@ -626,9 +625,8 @@ export default function ProctoredQuestionsPage() {
             setFilterSubjectId("");
             setFilterSetId("");
           }}
-          className={`flex items-center gap-1.5 rounded-lg border px-3 py-2.5 text-xs transition-colors ${
-            showUncategorizedOnly ? "border-warn/50 bg-warn/10 text-warn" : "border-line text-fg-muted hover:text-fg"
-          }`}
+          className={`flex items-center gap-1.5 rounded-lg border px-3 py-2.5 text-xs transition-colors ${showUncategorizedOnly ? "border-warn/50 bg-warn/10 text-warn" : "border-line text-fg-muted hover:text-fg"
+            }`}
         >
           <AlertTriangle className="h-3.5 w-3.5" />
           Needs categorization only

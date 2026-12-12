@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 import { passwordStrengthError } from "@/lib/passwordStrength";
 
 // POST /api/admin/users/[id]/reset-password { password } -> admin sets
-// a new password directly (Supabase Auth admin API — no email/OTP
+// a new password directly (Supabase Auth admin API - no email/OTP
 // round trip) and flags the account force_password_change, so the
 // user is required to replace it with their own on next sign-in (see
 // middleware.ts and /change-password).

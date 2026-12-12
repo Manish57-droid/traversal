@@ -1,5 +1,5 @@
 -- ============================================================
--- 0011_images_and_user_deletion — 2026-09-19
+-- 0011_images_and_user_deletion - 2026-09-19
 -- Two independent additions:
 --   1. Optional image_url on proctored_questions (Step 2).
 --   2. Admin user-deletion audit log + an atomic cascade-delete
@@ -11,12 +11,12 @@ alter table proctored_questions add column if not exists image_url text;
 
 -- Storage bucket ("proctored-question-images", public read, 5MB
 -- limit, image mime types only) was created via a one-off script
--- using the service-role client's `supabase.storage.createBucket()` —
+-- using the service-role client's `supabase.storage.createBucket()` -
 -- confirmed this is scriptable, no manual Dashboard step needed.
 -- No storage.objects RLS policy is added for writes: the upload goes
 -- through a server API route using the service-role client (same
 -- pattern as every other write in this app), which bypasses RLS by
--- design — see lib/supabase/server.ts. Storage's default-deny RLS
+-- design - see lib/supabase/server.ts. Storage's default-deny RLS
 -- (enabled automatically on storage.objects) already blocks any
 -- direct client-side upload attempt with the anon key, with zero
 -- policies needed; public READ still works via the bucket's own
@@ -24,7 +24,7 @@ alter table proctored_questions add column if not exists image_url text;
 
 -- ---------- Admin user deletion: audit log ----------
 -- Deliberately has NO foreign key to users(id) for the deleted
--- person's own identity — those columns are a denormalized snapshot
+-- person's own identity - those columns are a denormalized snapshot
 -- (name/email/role captured at delete time) precisely because the
 -- real users(id) row is about to be destroyed; an FK there would
 -- cascade this log row away too, defeating the point of an audit
@@ -56,7 +56,7 @@ alter table user_deletion_log enable row level security;
 -- Prep/Proctored question shouldn't silently orphan-but-keep it in
 -- every deletion path in the app). This feature specifically wants
 -- those questions actually gone when an admin deletes the account
--- through this flow — rather than loosening the FK constraints
+-- through this flow - rather than loosening the FK constraints
 -- themselves (which would change behavior for every future deletion
 -- path, not just this one), this function explicitly deletes each
 -- author's content first, then deletes the users row. Every other FK
@@ -64,7 +64,7 @@ alter table user_deletion_log enable row level security;
 -- class_members.student_id, progress.student_id, test attempts, etc.)
 -- so deleting the users row here is what actually removes everything
 -- scoped to their owned classes and their own enrollment/attempt
--- history — no other constraint changes needed.
+-- history - no other constraint changes needed.
 -- Runs as one Postgres transaction (a plpgsql function body is
 -- atomic): if any step fails, everything rolls back and the
 -- already-committed user_deletion_log row (inserted separately, by

@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import type { ProctoredQuestion } from "@/types";
 
 // Inline panel for picking which existing bank questions belong to
-// one Set — the counterpart to the per-question Set checkboxes on the
+// one Set - the counterpart to the per-question Set checkboxes on the
 // question form, but from the Set's side, so a teacher can populate a
 // freshly created Set from questions that already exist rather than
 // editing them one at a time.
@@ -87,7 +87,7 @@ export default function SetQuestionsManager({
     <div className="space-y-2 rounded-lg border border-line/70 bg-surface-2/40 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-medium text-fg">
-          Pick which questions belong to this set — {selected.size} selected
+          Pick which questions belong to this set - {selected.size} selected
         </p>
         <div className="flex gap-2 text-xs">
           <button type="button" onClick={handleSave} disabled={saving} className="btn-primary py-1 text-xs">

@@ -26,7 +26,7 @@ const ATTEMPT_STATUS_LABEL: Record<string, string> = {
 };
 
 // Same "border-x/40 bg-x/10 text-x" filled-pill convention used for
-// difficulty badges elsewhere — a status is scannable at a glance
+// difficulty badges elsewhere - a status is scannable at a glance
 // instead of reading as plain muted text in a table cell.
 const ATTEMPT_STATUS_STYLE: Record<string, string> = {
   not_started: "border-line/70 bg-surface-2 text-fg-muted",
@@ -61,7 +61,7 @@ function CompletionDonut({ completed, notCompleted, pct }: { completed: number; 
 }
 
 // A stable pick for the whole day (not re-randomized on every reload)
-// without needing any backend state — hash today's date into an index
+// without needing any backend state - hash today's date into an index
 // over whichever easy questions are loaded. Changes once at midnight,
 // same for every visit that day.
 function pickQuestionOfTheDay(candidates: ProgressJoinRow[]): ProgressJoinRow | null {
@@ -167,9 +167,8 @@ export default function StudentDashboardPage() {
             </div>
             <button
               onClick={() => handleStatusChange(questionOfTheDay.question_id, questionOfTheDay.status === "completed" ? "not_started" : "completed")}
-              className={`flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors ${
-                questionOfTheDay.status === "completed" ? "border-success/40 bg-success/10 text-success" : "border-line/70 hover:border-line"
-              }`}
+              className={`flex shrink-0 items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors ${questionOfTheDay.status === "completed" ? "border-success/40 bg-success/10 text-success" : "border-line/70 hover:border-line"
+                }`}
             >
               <span className={`h-3 w-3 rounded-full ${questionOfTheDay.status === "completed" ? "bg-success" : "border border-line"}`} />
               {questionOfTheDay.status === "completed" ? "Completed" : "Not completed"}
@@ -208,7 +207,7 @@ export default function StudentDashboardPage() {
                     <span className="rounded-full bg-surface-2 px-2.5 py-1 text-xs text-fg">
                       {t.score !== null && (t.max_score ?? t.total_questions) !== null
                         ? `${t.score}/${t.max_score ?? t.total_questions}`
-                        : "—"}
+                        : "-"}
                       {t.rank !== null && ` · #${t.rank}`}
                     </span>
                   ) : (

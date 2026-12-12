@@ -5,7 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 // GET /api/aptitude/tests/[id]/review -> full per-question right/wrong
 // + explanation for the signed-in student's own attempt. Gated on the
 // attempt being finished and the teacher having released results for
-// this test — same mechanism as Proctored Tests' review endpoint.
+// this test - same mechanism as Proctored Tests' review endpoint.
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const user = await getCurrentAppUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

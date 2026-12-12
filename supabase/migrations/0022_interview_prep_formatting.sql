@@ -1,13 +1,13 @@
 -- ============================================================
--- 0022_interview_prep_formatting — 2026-09-22
+-- 0022_interview_prep_formatting - 2026-09-22
 -- Reformats the 20 topics seeded by 0021_interview_prep_seed with
 -- Markdown (bold key terms, paragraph breaks, a "Key points" recap
--- list) and, for every topic, a ```mermaid fenced diagram — the
+-- list) and, for every topic, a ```mermaid fenced diagram - the
 -- student reading view (app/student/interview-prep/[category]/page.tsx)
 -- and the teacher's write/preview form now render `answer` through
 -- components/interview-prep/AnswerContent.tsx, which turns a fenced
 -- mermaid block into an actual rendered diagram instead of a text
--- block. Plain UPDATEs keyed by (category slug, exact topic name) —
+-- block. Plain UPDATEs keyed by (category slug, exact topic name) -
 -- naturally idempotent (safe to re-run; each row just gets the same
 -- text written again), and deliberately not a rewrite of 0021 itself
 -- since that migration may already have been run against a live
@@ -28,10 +28,10 @@ classDiagram
     }
 ```
 
-For example, a `BankAccount` class keeps its `balance` field **private** and only allows it to change through a `withdraw()` method that checks for sufficient funds — no external code can set balance directly to an invalid negative number. The core benefit is that the internal implementation can change freely (switching from an array to a linked list, say) without breaking any code that depends on the class's public interface, as long as that interface's behavior stays the same. This is often called "information hiding," and it's what makes large codebases maintainable: a bug in how a class stores its data is contained to that class, not scattered across every place that touches it. Encapsulation also improves security, since sensitive fields can be made entirely inaccessible from outside, and it reduces coupling between classes, since consumers only need to know a class's public contract, not its internals.
+For example, a `BankAccount` class keeps its `balance` field **private** and only allows it to change through a `withdraw()` method that checks for sufficient funds - no external code can set balance directly to an invalid negative number. The core benefit is that the internal implementation can change freely (switching from an array to a linked list, say) without breaking any code that depends on the class's public interface, as long as that interface's behavior stays the same. This is often called "information hiding," and it's what makes large codebases maintainable: a bug in how a class stores its data is contained to that class, not scattered across every place that touches it. Encapsulation also improves security, since sensitive fields can be made entirely inaccessible from outside, and it reduces coupling between classes, since consumers only need to know a class's public contract, not its internals.
 
 **Key points:**
-- Private fields + public methods — callers can't bypass validation by writing to a field directly.
+- Private fields + public methods - callers can't bypass validation by writing to a field directly.
 - The implementation can change freely as long as the public interface's behavior stays the same.
 - Most languages support this with access modifiers (`private`, `protected`, `public` in Java/C++, or a leading underscore convention in Python).
 - Getters/setters can add validation, logging, or lazy computation transparently, invisible to the caller.$$
@@ -55,11 +55,11 @@ classDiagram
     }
 ```
 
-The main value is **code reuse**: common behavior is written once in the base class and shared by every subclass, instead of being copy-pasted everywhere. It also enables polymorphism — code written against the base type (a function that takes a `Vehicle`) can transparently work with any subclass (`Car`, `Truck`, `Motorcycle`) without knowing which one it actually received at runtime. Most object-oriented languages support single inheritance (one direct parent) for classes, though some allow multiple inheritance of behavior through interfaces or traits, which avoids the "diamond problem" ambiguity that comes from inheriting the same method from two different parents.
+The main value is **code reuse**: common behavior is written once in the base class and shared by every subclass, instead of being copy-pasted everywhere. It also enables polymorphism - code written against the base type (a function that takes a `Vehicle`) can transparently work with any subclass (`Car`, `Truck`, `Motorcycle`) without knowing which one it actually received at runtime. Most object-oriented languages support single inheritance (one direct parent) for classes, though some allow multiple inheritance of behavior through interfaces or traits, which avoids the "diamond problem" ambiguity that comes from inheriting the same method from two different parents.
 
 **Key points:**
 - A common interview pitfall is overusing inheritance where composition would be more appropriate.
-- Inheritance creates a **tight, permanent coupling** between classes — a subclass breaks if its parent's implementation changes.
+- Inheritance creates a **tight, permanent coupling** between classes - a subclass breaks if its parent's implementation changes.
 - The standard guidance, "favor composition over inheritance," suggests reaching for inheritance only for genuine is-a relationships.
 - Building more flexible behavior usually means having a class hold a reference to another (a has-a relationship) instead.$$
 where question = 'Inheritance' and category_id = (select id from interview_categories where slug = 'oop');
@@ -81,16 +81,16 @@ classDiagram
     }
 ```
 
-Overloading means defining multiple methods with the same name but different parameter lists, so the compiler picks the right one based on the arguments at compile time. Overriding means a subclass provides its own implementation of a method already defined in its superclass, and which version actually runs is decided at runtime based on the object's real type, not the type of the reference pointing to it. This is what makes a line like `Animal a = new Dog(); a.makeSound();` call `Dog`'s `makeSound()` even though `a` is declared as an `Animal` — the runtime looks up the method on the object's actual class via **dynamic dispatch**.
+Overloading means defining multiple methods with the same name but different parameter lists, so the compiler picks the right one based on the arguments at compile time. Overriding means a subclass provides its own implementation of a method already defined in its superclass, and which version actually runs is decided at runtime based on the object's real type, not the type of the reference pointing to it. This is what makes a line like `Animal a = new Dog(); a.makeSound();` call `Dog`'s `makeSound()` even though `a` is declared as an `Animal` - the runtime looks up the method on the object's actual class via **dynamic dispatch**.
 
 **Key points:**
 - A function processing a list of `Shape` objects and calling `shape.area()` doesn't need to know whether each shape is a `Circle`, `Square`, or `Triangle`.
-- Each object's own implementation runs correctly — that's the whole point.
+- Each object's own implementation runs correctly - that's the whole point.
 - This is the foundation of many design patterns (Strategy, Template Method, Visitor).
 - It's why interfaces and abstract classes are so useful: they let you program against a contract, not a concrete implementation.$$
 where question = 'Polymorphism' and category_id = (select id from interview_categories where slug = 'oop');
 
-update interview_questions set answer = $$**Abstraction** means exposing only the essential features of an object or system while hiding the complex implementation details behind a simpler interface. When you press a car's accelerator pedal, you don't need to know how fuel injection, combustion timing, or the transmission actually work — you just need the car to speed up.
+update interview_questions set answer = $$**Abstraction** means exposing only the essential features of an object or system while hiding the complex implementation details behind a simpler interface. When you press a car's accelerator pedal, you don't need to know how fuel injection, combustion timing, or the transmission actually work - you just need the car to speed up.
 
 ```mermaid
 classDiagram
@@ -108,18 +108,18 @@ classDiagram
     }
 ```
 
-In object-oriented programming, abstraction is typically implemented through **abstract classes** and **interfaces**: an abstract class can declare method signatures without providing a body, forcing every concrete subclass to supply its own implementation, while an interface goes further and defines a pure contract with no implementation at all. This lets you design systems around "what something does" rather than "how it does it," which is exactly what makes large systems manageable — a caller depends only on a stable, simple interface, while the implementation behind it is free to change.
+In object-oriented programming, abstraction is typically implemented through **abstract classes** and **interfaces**: an abstract class can declare method signatures without providing a body, forcing every concrete subclass to supply its own implementation, while an interface goes further and defines a pure contract with no implementation at all. This lets you design systems around "what something does" rather than "how it does it," which is exactly what makes large systems manageable - a caller depends only on a stable, simple interface, while the implementation behind it is free to change.
 
 **Key points:**
-- Abstraction is often confused with encapsulation, since both involve "hiding" something — but they solve different problems.
+- Abstraction is often confused with encapsulation, since both involve "hiding" something - but they solve different problems.
 - Encapsulation hides an object's internal **state** to protect its integrity.
 - Abstraction hides implementation **complexity** to reduce what a caller needs to think about.
-- A `List` interface hides whether the underlying implementation is array-backed or node-backed — code written against `List` works with either.$$
+- A `List` interface hides whether the underlying implementation is array-backed or node-backed - code written against `List` works with either.$$
 where question = 'Abstraction' and category_id = (select id from interview_categories where slug = 'oop');
 
 -- ---------- DBMS ----------
 
-update interview_questions set answer = $$**Normalization** is the process of organizing a relational database's tables and columns to reduce data redundancy and avoid update anomalies — situations where the same fact is stored in multiple places and can go out of sync. It's done by progressively applying a series of rules called "normal forms."
+update interview_questions set answer = $$**Normalization** is the process of organizing a relational database's tables and columns to reduce data redundancy and avoid update anomalies - situations where the same fact is stored in multiple places and can go out of sync. It's done by progressively applying a series of rules called "normal forms."
 
 ```mermaid
 flowchart LR
@@ -128,7 +128,7 @@ flowchart LR
     C --> D["3NF: no transitive dependency"]
 ```
 
-**First Normal Form (1NF)** requires every column to hold atomic (indivisible) values and every row to be unique — no repeating groups or comma-separated lists crammed into one field. **Second Normal Form (2NF)** builds on 1NF by requiring every non-key column to depend on the entire primary key, not just part of it — relevant when a table has a composite key. **Third Normal Form (3NF)** goes further, requiring that non-key columns depend only on the primary key and not on each other — for example, storing both a customer's city and their zip code in an orders table is a 3NF violation, since zip code determines city, not the order.
+**First Normal Form (1NF)** requires every column to hold atomic (indivisible) values and every row to be unique - no repeating groups or comma-separated lists crammed into one field. **Second Normal Form (2NF)** builds on 1NF by requiring every non-key column to depend on the entire primary key, not just part of it - relevant when a table has a composite key. **Third Normal Form (3NF)** goes further, requiring that non-key columns depend only on the primary key and not on each other - for example, storing both a customer's city and their zip code in an orders table is a 3NF violation, since zip code determines city, not the order.
 
 **Key points:**
 - Most production schemas aim for 3NF or the stricter Boyce-Codd Normal Form (BCNF) as a practical target.
@@ -147,7 +147,7 @@ flowchart TD
     T --> D["Durability: committed changes survive a crash"]
 ```
 
-**Atomicity** means a transaction is all-or-nothing — if a transfer debits one account and credits another, either both operations succeed or neither does; a failure partway through rolls back everything. **Consistency** means a transaction takes the database from one valid state to another, never violating defined rules like constraints, foreign keys, or triggers. **Isolation** means concurrent transactions don't interfere with each other's intermediate states — different isolation levels (read uncommitted, read committed, repeatable read, serializable) trade off strictness against performance. **Durability** means once a transaction commits, its changes survive even a crash immediately afterward, typically guaranteed by writing to a persistent transaction log before acknowledging the commit.
+**Atomicity** means a transaction is all-or-nothing - if a transfer debits one account and credits another, either both operations succeed or neither does; a failure partway through rolls back everything. **Consistency** means a transaction takes the database from one valid state to another, never violating defined rules like constraints, foreign keys, or triggers. **Isolation** means concurrent transactions don't interfere with each other's intermediate states - different isolation levels (read uncommitted, read committed, repeatable read, serializable) trade off strictness against performance. **Durability** means once a transaction commits, its changes survive even a crash immediately afterward, typically guaranteed by writing to a persistent transaction log before acknowledging the commit.
 
 **Key points:**
 - Together, ACID is what lets you reason about a database transactionally instead of worrying about partial failures or race conditions.
@@ -156,7 +156,7 @@ flowchart TD
 - Isolation level choice is a real production tradeoff, not just a theoretical detail.$$
 where question = 'ACID Properties' and category_id = (select id from interview_categories where slug = 'dbms');
 
-update interview_questions set answer = $$A database **index** is a separate data structure — usually a B-tree or a hash table — that stores a sorted or otherwise fast-to-search copy of one or more columns' values, each paired with a pointer back to the full row.
+update interview_questions set answer = $$A database **index** is a separate data structure - usually a B-tree or a hash table - that stores a sorted or otherwise fast-to-search copy of one or more columns' values, each paired with a pointer back to the full row.
 
 ```mermaid
 flowchart TD
@@ -170,10 +170,10 @@ flowchart TD
     end
 ```
 
-Without an index, looking up a row by a column's value requires a **full table scan**: checking every single row, an O(n) operation that gets slower as the table grows. With an index on that column, the database can instead do something closer to a **binary search**, typically O(log n), jumping straight to the matching rows — the same benefit binary search has over linear search, just applied to database rows instead of an in-memory array. The tradeoff is that an index isn't free: it takes extra disk space, and every `INSERT`, `UPDATE`, or `DELETE` on the indexed column has to also update the index, which slows down writes.
+Without an index, looking up a row by a column's value requires a **full table scan**: checking every single row, an O(n) operation that gets slower as the table grows. With an index on that column, the database can instead do something closer to a **binary search**, typically O(log n), jumping straight to the matching rows - the same benefit binary search has over linear search, just applied to database rows instead of an in-memory array. The tradeoff is that an index isn't free: it takes extra disk space, and every `INSERT`, `UPDATE`, or `DELETE` on the indexed column has to also update the index, which slows down writes.
 
 **Key points:**
-- Add indexes deliberately — typically on columns used often in `WHERE`, `JOIN`, or `ORDER BY` — not on every column.
+- Add indexes deliberately - typically on columns used often in `WHERE`, `JOIN`, or `ORDER BY` - not on every column.
 - A primary key is automatically indexed; other (secondary) indexes are added explicitly.
 - Composite indexes speed up queries filtering on several columns together, but column order matters.
 - A composite index on `(a, b)` helps queries filtering on `a` alone or `a AND b`, but not `b` alone.$$
@@ -190,7 +190,7 @@ flowchart TD
     J --> CJ["CROSS JOIN: every row paired with every row"]
 ```
 
-An **INNER JOIN** returns only the rows that have a matching value in both tables — if an order references a `customer_id` that doesn't exist in the customers table, that order simply doesn't appear in the result. A **LEFT (OUTER) JOIN** returns every row from the left table regardless of whether a match exists on the right, filling in `NULL`s for the right table's columns when there's no match. A **RIGHT (OUTER) JOIN** is the mirror image. A **FULL (OUTER) JOIN** keeps every row from both tables, matching where possible. A **CROSS JOIN** produces the Cartesian product of both tables, with no matching condition at all.
+An **INNER JOIN** returns only the rows that have a matching value in both tables - if an order references a `customer_id` that doesn't exist in the customers table, that order simply doesn't appear in the result. A **LEFT (OUTER) JOIN** returns every row from the left table regardless of whether a match exists on the right, filling in `NULL`s for the right table's columns when there's no match. A **RIGHT (OUTER) JOIN** is the mirror image. A **FULL (OUTER) JOIN** keeps every row from both tables, matching where possible. A **CROSS JOIN** produces the Cartesian product of both tables, with no matching condition at all.
 
 **Key points:**
 - Interviewers often ask you to reason about which rows survive a given join type on a small example table.
@@ -201,7 +201,7 @@ where question = 'Types of SQL Joins' and category_id = (select id from intervie
 
 -- ---------- Operating Systems ----------
 
-update interview_questions set answer = $$A **process** is an independent, running instance of a program, with its own private memory space (code, data, heap, stack) that the operating system isolates from every other process. A **thread** is a unit of execution within a process — all threads in the same process share that process's memory space, though each thread still gets its own stack and program counter.
+update interview_questions set answer = $$A **process** is an independent, running instance of a program, with its own private memory space (code, data, heap, stack) that the operating system isolates from every other process. A **thread** is a unit of execution within a process - all threads in the same process share that process's memory space, though each thread still gets its own stack and program counter.
 
 ```mermaid
 flowchart TD
@@ -216,7 +216,7 @@ flowchart TD
     end
 ```
 
-This shared-memory model is exactly why threads are lighter-weight than processes — creating a thread doesn't require setting up a whole new address space, just a new stack and scheduling entry, so context-switching between threads is faster than switching between processes. It's also exactly why threading is riskier: since threads share memory, one thread writing to shared data while another reads it, without proper synchronization via locks, mutexes, or semaphores, causes **race conditions**. Inter-process communication (IPC), by contrast, has to go through explicit OS-provided channels — pipes, sockets, shared memory segments, message queues — precisely because processes don't share memory by default.
+This shared-memory model is exactly why threads are lighter-weight than processes - creating a thread doesn't require setting up a whole new address space, just a new stack and scheduling entry, so context-switching between threads is faster than switching between processes. It's also exactly why threading is riskier: since threads share memory, one thread writing to shared data while another reads it, without proper synchronization via locks, mutexes, or semaphores, causes **race conditions**. Inter-process communication (IPC), by contrast, has to go through explicit OS-provided channels - pipes, sockets, shared memory segments, message queues - precisely because processes don't share memory by default.
 
 **Key points:**
 - Use multiple **processes** when you want strong isolation and fault tolerance.
@@ -235,10 +235,10 @@ flowchart LR
     R2 -. waited by .-> P1
 ```
 
-The classic illustration: process A holds lock 1 and waits for lock 2, while process B holds lock 2 and waits for lock 1 — neither will ever release what it's holding, so both wait forever. Four conditions must all hold simultaneously for a deadlock to be possible, known as the **Coffman conditions**: mutual exclusion (a resource can only be held by one process at a time), hold and wait (a process holding one resource can request another), no preemption (a resource can't be forcibly taken away), and circular wait (a cycle of processes each waiting on the next).
+The classic illustration: process A holds lock 1 and waits for lock 2, while process B holds lock 2 and waits for lock 1 - neither will ever release what it's holding, so both wait forever. Four conditions must all hold simultaneously for a deadlock to be possible, known as the **Coffman conditions**: mutual exclusion (a resource can only be held by one process at a time), hold and wait (a process holding one resource can request another), no preemption (a resource can't be forcibly taken away), and circular wait (a cycle of processes each waiting on the next).
 
 **Key points:**
-- Breaking any one Coffman condition prevents deadlock — that's how most practical solutions work.
+- Breaking any one Coffman condition prevents deadlock - that's how most practical solutions work.
 - Enforcing a strict, global lock-acquisition order eliminates circular wait.
 - Timeouts let a waiting process give up and release what it holds.
 - Databases typically favor **detection-and-rollback** over prevention, since transactions are expected to be retryable.$$
@@ -253,11 +253,11 @@ flowchart LR
     B -->|page not in RAM| D["Page fault"] --> E["Load from disk"] --> C
 ```
 
-The operating system, with hardware support from the **Memory Management Unit (MMU)**, maps each process's virtual addresses to real physical addresses (or to disk) through page tables — memory is divided into fixed-size chunks called pages (commonly 4KB), and each page can be mapped independently. This indirection enables real isolation (two processes can both believe they own address `0x1000`, but the MMU maps each to a completely different physical location), lets total memory used exceed physical RAM (pages can be "swapped out" to disk and paged back in on demand), and enables memory-mapped files and lazy loading.
+The operating system, with hardware support from the **Memory Management Unit (MMU)**, maps each process's virtual addresses to real physical addresses (or to disk) through page tables - memory is divided into fixed-size chunks called pages (commonly 4KB), and each page can be mapped independently. This indirection enables real isolation (two processes can both believe they own address `0x1000`, but the MMU maps each to a completely different physical location), lets total memory used exceed physical RAM (pages can be "swapped out" to disk and paged back in on demand), and enables memory-mapped files and lazy loading.
 
 **Key points:**
 - A **page fault** is what happens when a process touches a page that isn't currently in RAM.
-- If a system doesn't have enough RAM and is constantly swapping, performance collapses — this is called **thrashing**.
+- If a system doesn't have enough RAM and is constantly swapping, performance collapses - this is called **thrashing**.
 - Disk access is orders of magnitude slower than RAM, which is why thrashing is so damaging.
 - Virtual memory underlies everything from process isolation to how executables are loaded.$$
 where question = 'Virtual Memory' and category_id = (select id from interview_categories where slug = 'operating-systems');
@@ -276,7 +276,7 @@ gantt
     P2 :p2b, 8, 10
 ```
 
-The scheduler's goal is usually to balance throughput, turnaround time, waiting time, and — for interactive systems — response time. **First-Come-First-Served (FCFS)** is the simplest, but a single long task can make everything behind it wait (the "convoy effect"). **Shortest Job First (SJF)** minimizes average waiting time but requires knowing task lengths in advance and can starve long tasks. **Round Robin** (shown above) gives each process a small fixed time slice before moving to the next, cycling through repeatedly — fair and responsive, but a badly-tuned quantum wastes time on context-switching or degrades toward FCFS.
+The scheduler's goal is usually to balance throughput, turnaround time, waiting time, and - for interactive systems - response time. **First-Come-First-Served (FCFS)** is the simplest, but a single long task can make everything behind it wait (the "convoy effect"). **Shortest Job First (SJF)** minimizes average waiting time but requires knowing task lengths in advance and can starve long tasks. **Round Robin** (shown above) gives each process a small fixed time slice before moving to the next, cycling through repeatedly - fair and responsive, but a badly-tuned quantum wastes time on context-switching or degrades toward FCFS.
 
 **Key points:**
 - **Priority scheduling** runs the highest-priority task first, but risks starving low-priority ones unless combined with "aging."
@@ -300,7 +300,7 @@ From bottom to top: the **Physical** layer deals with raw bits over a medium; th
 - Real-world networking mostly follows the simpler four-layer **TCP/IP model**, which collapses several OSI layers together.
 - The OSI model remains the standard teaching and reference framework because it cleanly separates concerns.
 - It makes it easy to reason about where a given protocol or piece of hardware fits.
-- "The network" isn't one monolithic thing — it's a stack of independent, cooperating layers.$$
+- "The network" isn't one monolithic thing - it's a stack of independent, cooperating layers.$$
 where question = 'OSI Model' and category_id = (select id from interview_categories where slug = 'networking');
 
 update interview_questions set answer = $$**TCP** and **UDP** are both transport-layer protocols, but they make very different tradeoffs between reliability and speed.
@@ -318,7 +318,7 @@ sequenceDiagram
     C->>S: Datagram (fire and forget)
 ```
 
-**TCP** is connection-oriented: before any data is sent, both ends perform a **three-way handshake** (SYN, SYN-ACK, ACK). Once established, TCP guarantees reliable, ordered delivery — every packet is acknowledged, lost packets are automatically retransmitted, and it does flow and congestion control. All of this reliability comes at the cost of overhead and latency. **UDP**, by contrast, is connectionless: there's no handshake, no acknowledgment, no guaranteed delivery or ordering — a packet is just fired off, and it's up to the application to handle loss if it cares.
+**TCP** is connection-oriented: before any data is sent, both ends perform a **three-way handshake** (SYN, SYN-ACK, ACK). Once established, TCP guarantees reliable, ordered delivery - every packet is acknowledged, lost packets are automatically retransmitted, and it does flow and congestion control. All of this reliability comes at the cost of overhead and latency. **UDP**, by contrast, is connectionless: there's no handshake, no acknowledgment, no guaranteed delivery or ordering - a packet is just fired off, and it's up to the application to handle loss if it cares.
 
 **Key points:**
 - UDP is significantly faster and lower-overhead, which is why it's used for video calls, streaming, and gaming.
@@ -327,7 +327,7 @@ sequenceDiagram
 - Use UDP when speed and low latency matter more than perfect delivery.$$
 where question = 'TCP vs UDP' and category_id = (select id from interview_categories where slug = 'networking');
 
-update interview_questions set answer = $$**DNS (Domain Name System)** is the internet's distributed system for translating human-readable domain names, like `example.com`, into the numeric IP addresses computers actually use — often described as "the phone book of the internet."
+update interview_questions set answer = $$**DNS (Domain Name System)** is the internet's distributed system for translating human-readable domain names, like `example.com`, into the numeric IP addresses computers actually use - often described as "the phone book of the internet."
 
 ```mermaid
 sequenceDiagram
@@ -346,7 +346,7 @@ sequenceDiagram
     R-->>B: IP address
 ```
 
-When a browser needs to resolve a domain, it typically first checks its local cache, then asks a **DNS resolver**, which itself may have the answer cached. If not, the resolver queries a hierarchy of servers as shown above, eventually reaching the **authoritative name server** for that domain. This chain usually completes in milliseconds and is heavily cached at every level — each DNS record has a **TTL** (time-to-live) controlling how long it can be cached, which is why DNS changes can take time to "propagate" globally.
+When a browser needs to resolve a domain, it typically first checks its local cache, then asks a **DNS resolver**, which itself may have the answer cached. If not, the resolver queries a hierarchy of servers as shown above, eventually reaching the **authoritative name server** for that domain. This chain usually completes in milliseconds and is heavily cached at every level - each DNS record has a **TTL** (time-to-live) controlling how long it can be cached, which is why DNS changes can take time to "propagate" globally.
 
 **Key points:**
 - DNS supports several record types beyond the basic **A** record (IPv4 address).
@@ -355,7 +355,7 @@ When a browser needs to resolve a domain, it typically first checks its local ca
 - Caching at every layer is what keeps DNS fast despite the multi-hop lookup chain.$$
 where question = 'DNS (Domain Name System)' and category_id = (select id from interview_categories where slug = 'networking');
 
-update interview_questions set answer = $$**HTTP** is the application-layer protocol browsers and servers use to request and send resources, and it's fundamentally a plain-text, request-response protocol — which means anyone intercepting the traffic can read or modify it.
+update interview_questions set answer = $$**HTTP** is the application-layer protocol browsers and servers use to request and send resources, and it's fundamentally a plain-text, request-response protocol - which means anyone intercepting the traffic can read or modify it.
 
 ```mermaid
 sequenceDiagram
@@ -377,7 +377,7 @@ sequenceDiagram
 - Confidentiality means data can't be read in transit.
 - Integrity means data can't be silently modified.
 - Authentication means you can verify you're actually talking to the real server, not an impostor.
-- Modern browsers now flag plain HTTP sites as "not secure" — HTTPS is the default expectation today.$$
+- Modern browsers now flag plain HTTP sites as "not secure" - HTTPS is the default expectation today.$$
 where question = 'HTTP vs HTTPS' and category_id = (select id from interview_categories where slug = 'networking');
 
 -- ---------- System Design ----------
@@ -392,7 +392,7 @@ flowchart LR
     LB --> S3["Server 3"]
 ```
 
-Beyond spreading load, a load balancer also improves availability: it can continuously health-check backend servers and automatically stop routing traffic to any that are down, so a single server failure doesn't take down the whole system. Common strategies include **round robin**, **least connections**, and **IP hash**. Load balancers can operate at different layers: **Layer 4** routes based on IP and port without inspecting content, which is fast but limited; **Layer 7** works at the application layer and can route based on the actual HTTP request — the URL path, headers, or cookies.
+Beyond spreading load, a load balancer also improves availability: it can continuously health-check backend servers and automatically stop routing traffic to any that are down, so a single server failure doesn't take down the whole system. Common strategies include **round robin**, **least connections**, and **IP hash**. Load balancers can operate at different layers: **Layer 4** routes based on IP and port without inspecting content, which is fast but limited; **Layer 7** works at the application layer and can route based on the actual HTTP request - the URL path, headers, or cookies.
 
 **Key points:**
 - Health checks are what let a load balancer route around a dead server automatically.
@@ -410,7 +410,7 @@ flowchart LR
     Cache -- Miss --> DB[("Database")] --> Store["Store in cache"] --> R2["Return value"]
 ```
 
-The core insight is **locality of reference** — in most real systems, a small subset of data is accessed far more often than the rest, so caching just that subset captures most of the benefit. Caches can live at many layers: the browser, a CDN, in-memory within an application, or a dedicated layer like Redis or Memcached in front of a database. The two hardest problems in caching are **eviction** (what to remove when the cache is full — LRU, LFU) and **invalidation** (making sure the cache doesn't serve stale data once the source changes).
+The core insight is **locality of reference** - in most real systems, a small subset of data is accessed far more often than the rest, so caching just that subset captures most of the benefit. Caches can live at many layers: the browser, a CDN, in-memory within an application, or a dedicated layer like Redis or Memcached in front of a database. The two hardest problems in caching are **eviction** (what to remove when the cache is full - LRU, LFU) and **invalidation** (making sure the cache doesn't serve stale data once the source changes).
 
 **Key points:**
 - A **TTL** lets cache entries expire automatically without explicit invalidation logic.
@@ -433,7 +433,7 @@ flowchart TD
     end
 ```
 
-**Vertical scaling** ("scaling up") means making a single machine more powerful — simple, since the application needs no architectural changes, but it has a hard ceiling on how much CPU and RAM one machine can have, and it's a single point of failure. **Horizontal scaling** ("scaling out") means adding more machines and distributing load across them, typically behind a load balancer — this avoids the hard ceiling and improves fault tolerance, since one server failing out of many doesn't take down the whole system.
+**Vertical scaling** ("scaling up") means making a single machine more powerful - simple, since the application needs no architectural changes, but it has a hard ceiling on how much CPU and RAM one machine can have, and it's a single point of failure. **Horizontal scaling** ("scaling out") means adding more machines and distributing load across them, typically behind a load balancer - this avoids the hard ceiling and improves fault tolerance, since one server failing out of many doesn't take down the whole system.
 
 **Key points:**
 - Horizontal scaling raises real challenges around state, data consistency, and coordination across machines.
@@ -451,11 +451,11 @@ flowchart LR
     R -->|key range N-Z| S2[("Shard 2")]
 ```
 
-This is different from **replication**, which keeps identical full copies of the data on multiple servers — sharding instead partitions the data itself. The central design decision is choosing a **shard key**. Hashing a key like `user_id` tends to distribute data evenly; **range-based** sharding (e.g., users A-M on shard 1, N-Z on shard 2) is simpler to reason about but can lead to uneven load if the ranges aren't balanced.
+This is different from **replication**, which keeps identical full copies of the data on multiple servers - sharding instead partitions the data itself. The central design decision is choosing a **shard key**. Hashing a key like `user_id` tends to distribute data evenly; **range-based** sharding (e.g., users A-M on shard 1, N-Z on shard 2) is simpler to reason about but can lead to uneven load if the ranges aren't balanced.
 
 **Key points:**
 - Queries that need to join or aggregate data across shards become much harder and slower.
 - A bad shard key choice can create "hot shards" that get disproportionate traffic.
-- **Resharding** — redistributing data when you add more shards later — is a genuinely difficult operational problem.
+- **Resharding** - redistributing data when you add more shards later - is a genuinely difficult operational problem.
 - Sharding is usually a scaling technique of last resort, reached for after caching, indexing, and read replicas.$$
 where question = 'Database Sharding' and category_id = (select id from interview_categories where slug = 'system-design');

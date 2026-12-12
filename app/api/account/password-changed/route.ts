@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 
 // POST /api/account/password-changed -> clears the signed-in user's
 // own force_password_change flag. Called by /change-password right
-// after supabase.auth.updateUser({password}) succeeds — that call
+// after supabase.auth.updateUser({password}) succeeds - that call
 // changes the password itself; this just lets middleware stop
 // redirecting them here on every request.
 export async function POST() {

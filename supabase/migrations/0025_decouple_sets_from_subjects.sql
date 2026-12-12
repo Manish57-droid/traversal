@@ -1,17 +1,17 @@
 -- ============================================================
--- 0025_decouple_sets_from_subjects — 2026-09-26
+-- 0025_decouple_sets_from_subjects - 2026-09-26
 -- Un-nests Sets from Subjects. Previously a Set belonged to exactly
 -- one Subject (proctored_sets.subject_id NOT NULL), and a Question's
--- subject was only known indirectly through its Set — which forced
+-- subject was only known indirectly through its Set - which forced
 -- every Set to be single-subject even when a teacher wanted to build
 -- a mixed-topic exam bundle. Subject is a content-category tag that
 -- now lives directly on the Question; a Set is just a named,
 -- optional, many-to-many bundle of questions, free to mix subjects
 -- or not, entirely at the teacher's discretion. A test Section drops
--- the Subject concept entirely — it only ever picked Sets anyway.
+-- the Subject concept entirely - it only ever picked Sets anyway.
 --
 -- needs_categorization changes meaning: it used to mean "has no Set";
--- it now means "has no Subject" — Subject is the thing every question
+-- it now means "has no Subject" - Subject is the thing every question
 -- must have, Set membership is optional and flexible.
 -- ============================================================
 
@@ -52,7 +52,7 @@ alter table proctored_questions add constraint proctored_questions_subject_requi
 
 create index if not exists idx_proctored_questions_subject on proctored_questions(subject_id);
 
--- Losing a Subject (delete) now flags its questions uncategorized —
+-- Losing a Subject (delete) now flags its questions uncategorized -
 -- same posture as the old Set-delete trigger, just re-targeted.
 create or replace function proctored_flag_uncategorized_before_subject_delete()
 returns trigger as $$

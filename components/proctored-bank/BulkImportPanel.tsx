@@ -6,7 +6,7 @@ import type { ProctoredSetWithCount, ProctoredSubjectWithCount } from "@/types";
 import { parseBulkQuestions, type ParsedQuestion } from "@/lib/proctoredBulkParse";
 
 interface ReviewRow extends ParsedQuestion {
-  /** Per-question Subject/Sets override — off by default, so the bulk
+  /** Per-question Subject/Sets override - off by default, so the bulk
    * target picker above applies to every row until a teacher opts one out. */
   overrideTarget: boolean;
   rowSubjectId: string;
@@ -88,15 +88,15 @@ export default function BulkImportPanel({
     setRows((prev) =>
       prev
         ? prev.map((r) =>
-            r.clientId === clientId
-              ? {
-                  ...r,
-                  options: r.options.filter((_, i) => i !== index),
-                  correctOption:
-                    r.correctOption === null ? null : r.correctOption >= index && r.correctOption > 0 ? r.correctOption - 1 : r.correctOption,
-                }
-              : r
-          )
+          r.clientId === clientId
+            ? {
+              ...r,
+              options: r.options.filter((_, i) => i !== index),
+              correctOption:
+                r.correctOption === null ? null : r.correctOption >= index && r.correctOption > 0 ? r.correctOption - 1 : r.correctOption,
+            }
+            : r
+        )
         : prev
     );
   }
@@ -122,7 +122,7 @@ export default function BulkImportPanel({
     );
     if (invalidIdx >= 0) {
       setError(
-        `Question ${invalidIdx + 1} isn't ready yet — every question needs a prompt, at least 2 options, a correct option selected, and a Subject.`
+        `Question ${invalidIdx + 1} isn't ready yet - every question needs a prompt, at least 2 options, a correct option selected, and a Subject.`
       );
       return;
     }
@@ -158,7 +158,7 @@ export default function BulkImportPanel({
         <div>
           <h2 className="text-sm font-medium text-fg">Bulk Add from Paste</h2>
           <p className="mt-0.5 text-xs text-fg-muted">
-            Paste a block of questions — numbered ("Q1.", "1)", "1.") with options ("A)", "a.", "1)"-"4)") and an
+            Paste a block of questions - numbered ("Q1.", "1)", "1.") with options ("A)", "a.", "1)"-"4)") and an
             optional "Answer:" line. Nothing saves until you confirm below.
           </p>
         </div>
@@ -185,7 +185,7 @@ export default function BulkImportPanel({
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line/70 bg-surface-2 p-3">
             <p className="text-sm text-fg">
-              <span className="font-medium">{rows.length}</span> question{rows.length === 1 ? "" : "s"} detected —{" "}
+              <span className="font-medium">{rows.length}</span> question{rows.length === 1 ? "" : "s"} detected -{" "}
               <span className={readyCount === rows.length ? "text-success" : "text-warn"}>{readyCount} ready to import</span>
             </p>
             <button
@@ -202,7 +202,7 @@ export default function BulkImportPanel({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs text-fg-muted">Apply to all — Subject</label>
+              <label className="mb-1 block text-xs text-fg-muted">Apply to all - Subject</label>
               <select className="input" value={bulkSubjectId} onChange={(e) => setBulkSubjectId(e.target.value)}>
                 <option value="">Select subject…</option>
                 {subjects.map((s) => (
@@ -211,14 +211,13 @@ export default function BulkImportPanel({
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs text-fg-muted">Apply to all — Sets (optional)</label>
+              <label className="mb-1 block text-xs text-fg-muted">Apply to all - Sets (optional)</label>
               <div className="flex flex-wrap gap-1.5">
                 {sets.map((s) => (
                   <label
                     key={s.id}
-                    className={`flex items-center gap-1 rounded-full border px-2 py-1 text-xs transition-colors ${
-                      bulkSetIds.includes(s.id) ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
-                    }`}
+                    className={`flex items-center gap-1 rounded-full border px-2 py-1 text-xs transition-colors ${bulkSetIds.includes(s.id) ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
+                      }`}
                   >
                     <input type="checkbox" className="sr-only" checked={bulkSetIds.includes(s.id)} onChange={() => toggleBulkSet(s.id)} />
                     {s.name}
@@ -299,7 +298,7 @@ function ReviewCard({
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <div>
             <p>Couldn't confidently parse this: {row.parseError}</p>
-            <p className="mt-1 text-fg-subtle">Original text — fix the fields below or remove this card.</p>
+            <p className="mt-1 text-fg-subtle">Original text - fix the fields below or remove this card.</p>
             <pre className="mt-1 whitespace-pre-wrap font-mono text-[11px] text-fg-muted">{row.rawText}</pre>
           </div>
         </div>
@@ -315,7 +314,7 @@ function ReviewCard({
       </div>
 
       <div className="mt-2">
-        <label className="mb-1 block text-xs text-fg-muted">Options — pick the correct one</label>
+        <label className="mb-1 block text-xs text-fg-muted">Options - pick the correct one</label>
         <div className="space-y-1.5">
           {row.options.map((opt, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -366,9 +365,8 @@ function ReviewCard({
               {sets.map((s) => (
                 <label
                   key={s.id}
-                  className={`flex items-center gap-1 rounded-full border px-2 py-1 text-xs transition-colors ${
-                    row.rowSetIds.includes(s.id) ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
-                  }`}
+                  className={`flex items-center gap-1 rounded-full border px-2 py-1 text-xs transition-colors ${row.rowSetIds.includes(s.id) ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-fg-muted"
+                    }`}
                 >
                   <input type="checkbox" className="sr-only" checked={row.rowSetIds.includes(s.id)} onChange={() => toggleRowSet(s.id)} />
                   {s.name}

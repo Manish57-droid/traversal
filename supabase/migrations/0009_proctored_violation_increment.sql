@@ -1,9 +1,9 @@
 -- ============================================================
--- 0009_proctored_violation_increment — 2026-09-11
+-- 0009_proctored_violation_increment - 2026-09-11
 -- Found during live verification of the test-taking screen: two
 -- violations logged within the same second (e.g. a fullscreen exit
 -- immediately followed by a tab switch) raced on a read-then-write
--- increment in application code — both requests read the same
+-- increment in application code - both requests read the same
 -- starting violation_count, both computed +1, and the second write
 -- clobbered the first. Two violation rows ended up in
 -- proctored_violations, but violation_count only advanced by one, so

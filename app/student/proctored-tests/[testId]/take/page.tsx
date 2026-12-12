@@ -57,7 +57,7 @@ export default function ProctoredTestTakePage() {
   const [currentSectionId, setCurrentSectionId] = useState<string | null>(null);
   const [currentQuestionId, setCurrentQuestionId] = useState<string | null>(null);
   /** The selected MCQ option index, or the in-progress theory answer
-   * text — provisional until Save & Next / Mark for Review persists it,
+   * text - provisional until Save & Next / Mark for Review persists it,
    * same NEET-style "not saved until you act" flow either way. */
   const [draftAnswer, setDraftAnswer] = useState<number | string | null>(null);
   const [remaining, setRemaining] = useState(0);
@@ -92,7 +92,7 @@ export default function ProctoredTestTakePage() {
   const goToResult = useCallback(
     (status: string, score: number | null, total: number | null, gradingStatus?: string) => {
       finishedRef.current = true;
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => { });
       const q = new URLSearchParams({
         status,
         score: score === null ? "" : String(score),
@@ -184,7 +184,7 @@ export default function ProctoredTestTakePage() {
     if (notFound) router.replace(`/student/proctored-tests/${params.testId}/start`);
   }, [notFound, params.testId, router]);
 
-  // Enter the resumed/initial section server-side (idempotent — sets
+  // Enter the resumed/initial section server-side (idempotent - sets
   // started_at only the first time) once we know which one it is.
   useEffect(() => {
     if (!attemptId || !currentSectionId) return;
@@ -207,13 +207,13 @@ export default function ProctoredTestTakePage() {
           setRemaining(computeRemaining(d.section_attempt.started_at, limit));
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attemptId, currentSectionId]);
 
   // Reset the draft option + mark visited whenever the displayed
   // question changes. Selecting an option is LOCAL/provisional until
-  // one of the three buttons persists it — matches the reference
+  // one of the three buttons persists it - matches the reference
   // NEET-style flow, where a selection isn't "saved" until Save & Next
   // (or Mark for Review & Next) is pressed.
   useEffect(() => {
@@ -226,7 +226,7 @@ export default function ProctoredTestTakePage() {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question_id: currentQuestionId, visited: true }),
-      }).catch(() => {});
+      }).catch(() => { });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentQuestionId]);
@@ -248,7 +248,7 @@ export default function ProctoredTestTakePage() {
   }, [params.testId, goToResult]);
 
   // Moves to the next section that isn't complete, or finishes the
-  // whole attempt if none remain — shared by "Submit Section &
+  // whole attempt if none remain - shared by "Submit Section &
   // Continue" and a section timer expiring.
   const advanceToNextSection = useCallback(
     async (fromSectionId: string) => {
@@ -307,7 +307,7 @@ export default function ProctoredTestTakePage() {
     await advanceToNextSection(currentSectionId);
   }
 
-  // Client-visible countdown — purely cosmetic, ticks down from the
+  // Client-visible countdown - purely cosmetic, ticks down from the
   // server-given remaining_seconds (combined mode: whole attempt;
   // per-section mode: the current section only). The server always
   // re-derives the real deadline from started_at on every write, so
@@ -335,7 +335,7 @@ export default function ProctoredTestTakePage() {
   }, [test, submitNow, submitSection, advanceToNextSection, currentSectionId]);
 
   // Periodic resync with the server clock, in case of drift or a
-  // suspended tab — replaces the local countdown's baseline outright.
+  // suspended tab - replaces the local countdown's baseline outright.
   useEffect(() => {
     if (!test) return;
     const resync = setInterval(() => {
@@ -354,7 +354,7 @@ export default function ProctoredTestTakePage() {
             const section = sectionsRef.current.find((s) => s.id === currentSectionIdRef.current);
             const sa = (d.section_attempts ?? []).find((x: ProctoredSectionAttempt) => x.section_id === currentSectionIdRef.current);
             if (sa?.status === "completed") {
-              // Completed elsewhere (e.g. another tab) — move on.
+              // Completed elsewhere (e.g. another tab) - move on.
               advanceToNextSection(currentSectionIdRef.current);
               return;
             }
@@ -364,7 +364,7 @@ export default function ProctoredTestTakePage() {
             setRemaining(d.remaining_seconds);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }, RESYNC_INTERVAL_MS);
     return () => clearInterval(resync);
   }, [test, params.testId, goToResult, advanceToNextSection]);
@@ -372,7 +372,7 @@ export default function ProctoredTestTakePage() {
   const logViolation = useCallback(
     (type: ProctoredViolationType) => {
       if (finishedRef.current || !attemptIdRef.current) return;
-      // Shown instantly, optimistically — waiting on the server round
+      // Shown instantly, optimistically - waiting on the server round
       // trip before the student sees anything made every violation
       // (even an instant DOM event like a tab switch) feel delayed.
       // Reconciled with the server's authoritative count below; only
@@ -401,7 +401,7 @@ export default function ProctoredTestTakePage() {
             goToResult(result.status, result.score, result.max_score ?? result.total_questions, result.grading_status);
           }
         } catch {
-          // Best-effort — the optimistic count/toast already shown; the
+          // Best-effort - the optimistic count/toast already shown; the
           // server still enforces everything on the next successful request.
         }
       })();
@@ -476,7 +476,7 @@ export default function ProctoredTestTakePage() {
 
   // Camera-off detection (only when this test requires a camera). Also
   // attaches the video track to a hidden <video> element so the
-  // camera-vision proctoring hook below has frames to analyze — this
+  // camera-vision proctoring hook below has frames to analyze - this
   // stream was previously grabbed only to watch for it stopping/muting,
   // never actually read.
   useEffect(() => {
@@ -497,7 +497,7 @@ export default function ProctoredTestTakePage() {
         });
         if (cameraVideoRef.current && test?.require_camera) {
           cameraVideoRef.current.srcObject = s;
-          cameraVideoRef.current.play().catch(() => {});
+          cameraVideoRef.current.play().catch(() => { });
         }
       })
       .catch(() => logViolation("camera_off"));
@@ -509,7 +509,7 @@ export default function ProctoredTestTakePage() {
 
   // Camera-vision checks (phone visible, a second face, sustained
   // mouth movement read as talking, head turned away, camera
-  // covered/no face at all) — see
+  // covered/no face at all) - see
   // components/proctored-take/useCameraProctoring.ts for the
   // heuristics and their honestly-disclosed limits. All five count as
   // real, server-recorded violations.
@@ -539,7 +539,7 @@ export default function ProctoredTestTakePage() {
         goToResult(data.status, data.score, data.max_score ?? data.total_questions, data.grading_status);
       }
     } catch {
-      // Best-effort — the next successful action (or the final submit)
+      // Best-effort - the next successful action (or the final submit)
       // still carries the latest client-known state.
     }
   }
@@ -551,7 +551,7 @@ export default function ProctoredTestTakePage() {
     if (idx >= 0 && idx < sectionQs.length - 1) setCurrentQuestionId(sectionQs[idx + 1].id);
   }
 
-  // A theory draft is a string — only worth saving once it has actual
+  // A theory draft is a string - only worth saving once it has actual
   // content; an MCQ draft is an option index, valid at 0. Blank/whitespace-
   // only text is treated the same as "nothing selected".
   function hasDraftContent(draft: number | string | null) {
@@ -589,7 +589,7 @@ export default function ProctoredTestTakePage() {
     goToNextQuestionInSection();
   }
 
-  // Shared eligibility check — a section can be switched into only if
+  // Shared eligibility check - a section can be switched into only if
   // it isn't already completed (never revisitable, regardless of nav
   // mode) and, under locked navigation, only if it's already current.
   // Returns whether the switch actually happened, so callers that also
@@ -602,7 +602,7 @@ export default function ProctoredTestTakePage() {
       return false;
     }
     if (!test?.allow_free_section_navigation) {
-      showToast("Free navigation is off for this test — use \"Submit Section & Continue\" to move on.");
+      showToast("Free navigation is off for this test - use \"Submit Section & Continue\" to move on.");
       return false;
     }
     setCurrentSectionId(sectionId);
@@ -628,7 +628,7 @@ export default function ProctoredTestTakePage() {
     try {
       await document.documentElement.requestFullscreen();
     } catch {
-      // If the browser refuses, the overlay just stays up — the
+      // If the browser refuses, the overlay just stays up - the
       // student can retry; nothing server-side depends on this call
       // succeeding, only on the violation already logged.
     }
@@ -648,7 +648,7 @@ export default function ProctoredTestTakePage() {
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-bg">
       {/* Visible in a corner so the student can see what the proctoring
-          check sees — muted/playsInline so autoplay isn't blocked. */}
+          check sees - muted/playsInline so autoplay isn't blocked. */}
       {test.require_camera && (
         <div className="pointer-events-none fixed bottom-4 left-4 z-[60] overflow-hidden rounded-lg border border-line/70 bg-bg shadow-xl">
           <video ref={cameraVideoRef} muted playsInline className="h-24 w-32 object-cover sm:h-28 sm:w-36" />
@@ -674,7 +674,7 @@ export default function ProctoredTestTakePage() {
         </div>
       </div>
 
-      {/* Section tabs — NEET-style row above the question area. */}
+      {/* Section tabs - NEET-style row above the question area. */}
       <div className="flex gap-1.5 overflow-x-auto border-b border-line/70 bg-surface-2/60 px-4 py-2 sm:px-6">
         {sortedSections.map((s) => {
           const sa = sectionAttemptFor(s.id);
@@ -688,13 +688,12 @@ export default function ProctoredTestTakePage() {
               type="button"
               onClick={() => handleSectionTabClick(s.id)}
               disabled={completed}
-              className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-                isCurrent
+              className={`flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${isCurrent
                   ? "border-accent bg-accent/15 text-accent"
                   : completed
                     ? "border-line/50 bg-surface text-fg-subtle opacity-60"
                     : "border-line text-fg-muted hover:text-fg"
-              }`}
+                }`}
               title={locked ? "Submit the current section first" : undefined}
             >
               {locked && <Lock className="h-3 w-3" />}
@@ -716,7 +715,7 @@ export default function ProctoredTestTakePage() {
             <div className="card space-y-4 p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs text-fg-subtle">
-                  {currentSection?.name} — Question {currentQIndex + 1} of {currentSectionQs.length}
+                  {currentSection?.name} - Question {currentQIndex + 1} of {currentSectionQs.length}
                 </p>
                 {currentSection?.calculator_enabled && <BasicCalculator />}
               </div>
@@ -743,7 +742,7 @@ export default function ProctoredTestTakePage() {
                     const met = wordCount >= min;
                     return (
                       <p className={`text-xs ${met ? "text-success" : "text-fg-subtle"}`}>
-                        {wordCount} word{wordCount === 1 ? "" : "s"} — aim for at least {min}
+                        {wordCount} word{wordCount === 1 ? "" : "s"} - aim for at least {min}
                         {current.max_marks !== null && ` · worth ${current.max_marks} mark${current.max_marks === 1 ? "" : "s"}, graded manually`}
                       </p>
                     );
@@ -758,14 +757,12 @@ export default function ProctoredTestTakePage() {
                         key={i}
                         type="button"
                         onClick={() => setDraftAnswer(i)}
-                        className={`flex w-full items-center gap-3 rounded-lg border px-4 py-2.5 text-left text-sm transition-colors ${
-                          selected ? "border-success/60 bg-success/10 text-success" : "border-line/70 hover:border-line text-fg"
-                        }`}
+                        className={`flex w-full items-center gap-3 rounded-lg border px-4 py-2.5 text-left text-sm transition-colors ${selected ? "border-success/60 bg-success/10 text-success" : "border-line/70 hover:border-line text-fg"
+                          }`}
                       >
                         <span
-                          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-                            selected ? "border-success bg-success" : "border-line"
-                          }`}
+                          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${selected ? "border-success bg-success" : "border-line"
+                            }`}
                         >
                           {selected && <span className="h-1.5 w-1.5 rounded-full bg-ink-fixed" />}
                         </span>

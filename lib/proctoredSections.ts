@@ -1,13 +1,13 @@
 import { supabaseAdmin } from "@/lib/supabase/server";
 import type { QuestionDifficulty, ProctoredQuestionType } from "@/types";
 
-// The one place a test's sections and their questions get resolved —
+// The one place a test's sections and their questions get resolved -
 // shared by attempt-start, scoring (lib/proctoredScoring.ts), and the
 // review screen, so none of them need to know whether a given section
 // is "legacy" (its questions live directly in proctored_test_questions,
 // wrapped there by migration 0013) or "new" (its questions are
 // resolved dynamically from whichever Sets are enabled for it via
-// proctored_test_section_sets — always current, never snapshotted).
+// proctored_test_section_sets - always current, never snapshotted).
 
 export interface ResolvedSection {
   id: string;
@@ -125,7 +125,7 @@ export async function getSectionsWithQuestions(testId: string): Promise<SectionW
       return { ...section, questions: legacyBySection.get(section.id) ?? [] };
     }
     // A question can belong to more than one enabled Set on the same
-    // section — dedupe so it only appears once.
+    // section - dedupe so it only appears once.
     const seen = new Set<string>();
     const questions: (ResolvedQuestion & { created_at: string })[] = [];
     for (const setId of enabledSetIds) {
@@ -141,7 +141,7 @@ export async function getSectionsWithQuestions(testId: string): Promise<SectionW
 }
 
 /** Flat, ordered (section position, then within-section order) list
- * across every section — used wherever the current single-list take
+ * across every section - used wherever the current single-list take
  * screen / review screen still expects one array (each entry tags its
  * own section_id/section_name so a future section-aware UI can group
  * them without another round trip). */
@@ -153,7 +153,7 @@ export async function getFlatQuestionsForTest(
 }
 
 /** Makes sure every section of a test has a proctored_section_attempts
- * row for this attempt (status 'not_started' by default) — called when
+ * row for this attempt (status 'not_started' by default) - called when
  * an attempt starts, so section-locking/per-section timers always have
  * something to read regardless of navigation mode, rather than lazily
  * creating rows as a student happens to open each section. */

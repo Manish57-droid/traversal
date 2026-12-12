@@ -22,7 +22,7 @@ function formatTime(seconds: number | null) {
 // GET /api/aptitude/tests/[id]/report?classId=xxx -> downloads an
 // .xlsx workbook scoped to one class: Summary (pass/fail pie +
 // per-student table), Detailed Answers (one row per student per
-// question). No Violations sheet — Aptitude Test Mode isn't proctored.
+// question). No Violations sheet - Aptitude Test Mode isn't proctored.
 // `classId` disambiguates which assignment this report is for, since
 // (unlike Proctored Tests) one aptitude test can in principle be
 // assigned to more than one class.

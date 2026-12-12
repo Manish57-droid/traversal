@@ -1,21 +1,21 @@
 -- ============================================================
--- 0013_proctored_test_sections — 2026-09-19
+-- 0013_proctored_test_sections - 2026-09-19
 -- Restructures Proctored Tests to support multiple sections per test
 -- (e.g. "TCS Preparation" with a Quantitative section and a Technical
 -- section, each on its own Subject), so a test isn't just one flat
 -- question list anymore. A section's questions come from whichever
--- Sets are toggled on for it (proctored_test_section_sets) — resolved
+-- Sets are toggled on for it (proctored_test_section_sets) - resolved
 -- DYNAMICALLY at read time from each question's set_id, not snapshotted
 -- into proctored_test_questions, so a Set's current contents are what
 -- a student sees on their next attempt (app-level: lib/proctoredSections.ts
 -- is the one place that resolves this, shared by attempt-start, scoring,
 -- and review).
 --
--- proctored_test_questions is kept for BACKWARD COMPATIBILITY ONLY —
+-- proctored_test_questions is kept for BACKWARD COMPATIBILITY ONLY -
 -- every existing test's real question rows stay right where they are;
 -- this migration just wraps them in one auto-created default section
 -- per test (position 0, subject_id left NULL since legacy questions
--- predate Subject/Set and may span several subjects or none at all —
+-- predate Subject/Set and may span several subjects or none at all -
 -- see 0012's needs_categorization). New tests created through the
 -- section-aware flow never write proctored_test_questions rows; the
 -- resolver merges both paths into one ordered list so existing code
@@ -24,7 +24,7 @@
 --
 -- Section-locking/per-section timers need a place to record "has this
 -- student started/finished this section yet" independent of the whole
--- attempt — that's proctored_section_attempts. The actual test-taking
+-- attempt - that's proctored_section_attempts. The actual test-taking
 -- UI changes that consume it (timer display, lock enforcement) are a
 -- separate follow-up task; this migration and its API layer just make
 -- the data model correct to build that against.
@@ -92,7 +92,7 @@ where s.test_id = tq.test_id and s.position = 0 and tq.section_id is null;
 alter table proctored_test_questions alter column section_id set not null;
 
 -- Position now orders questions within a section, not globally across
--- the whole test — every legacy test still has exactly one section at
+-- the whole test - every legacy test still has exactly one section at
 -- this point, so this is a no-op for existing data, just a schema
 -- correction for tests that will have more than one section from here on.
 alter table proctored_test_questions drop constraint if exists proctored_test_questions_test_id_position_key;
@@ -115,4 +115,4 @@ create index if not exists idx_proctored_section_attempts_attempt on proctored_s
 alter table proctored_test_sections enable row level security;
 alter table proctored_test_section_sets enable row level security;
 alter table proctored_section_attempts enable row level security;
--- No policies — service-role only, same posture as every other table.
+-- No policies - service-role only, same posture as every other table.

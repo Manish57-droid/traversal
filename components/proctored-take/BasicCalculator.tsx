@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Calculator as CalculatorIcon, X } from "lucide-react";
 
 // A deliberately basic on-screen calculator (+ − × ÷, decimal, clear)
-// for sections with calculator_enabled — no eval()/Function() (avoids
+// for sections with calculator_enabled - no eval()/Function() (avoids
 // executing arbitrary input as JS), just a small running-total state
 // machine like a physical four-function calculator.
 type Op = "+" | "-" | "×" | "÷";
@@ -80,7 +80,7 @@ export default function BasicCalculator() {
   }
 
   return (
-    // Fixed to a screen corner rather than inline — this used to sit
+    // Fixed to a screen corner rather than inline - this used to sit
     // directly in the question header's flex row and shove the whole
     // card open when clicked; floating it keeps the question layout
     // stable regardless of whether the calculator is open.

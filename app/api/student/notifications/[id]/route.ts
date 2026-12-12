@@ -4,7 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase/server";
 
 // PATCH /api/student/notifications/[id] { read: true } -> marks one of
 // the signed-in student's own notifications read (or unread). Scoped
-// to student_id = caller — the id path param alone isn't enough to
+// to student_id = caller - the id path param alone isn't enough to
 // touch someone else's row.
 export async function PATCH(req: Request, { params }: { params: { id: string } }) {
   const user = await requireRole(["student"]).catch(() => null);

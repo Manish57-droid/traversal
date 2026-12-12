@@ -14,7 +14,7 @@
 
 > **Always divide by the original value.** "Increased from 80 to 100" is a 25% increase (20/80), but "decreased from 100 to 80" is only a 20% decrease (20/100).
 
-### Shortcut 1 — Learn the fraction table
+### Shortcut 1 - Learn the fraction table
 
 Knowing these by heart saves the most time in exams:
 
@@ -33,11 +33,11 @@ Find 37.5% of 640.
 3/8 × 640 = 3 × 80 = 240
 ```
 
-### Shortcut 2 — x% of y = y% of x
+### Shortcut 2 - x% of y = y% of x
 
 4% of 75 looks awkward, but it is the same as 75% of 4 = **3**.
 
-### Shortcut 3 — Successive change (the a + b + ab/100 rule)
+### Shortcut 3 - Successive change (the a + b + ab/100 rule)
 
 If a value changes by **a%** and then by **b%**, the net change is:
 
@@ -57,7 +57,7 @@ Check with multipliers: 1.25 × 0.8 = 1.00
 
 > An equal rise and fall (x% up, then x% down) **always** gives a net loss of x²/100 %. For example, 10% up then 10% down = 1% loss.
 
-### Shortcut 4 — Price change and consumption
+### Shortcut 4 - Price change and consumption
 
 If the price of an item **rises by r%**, the cut in consumption needed to keep spending the same is:
 
@@ -72,7 +72,7 @@ Sugar price falls 20%. Increase consumption by how much to spend the same?
 20 / (100 − 20) × 100 = 20/80 × 100 = 25%
 ```
 
-### Shortcut 5 — "A is more than B" vs "B is less than A"
+### Shortcut 5 - "A is more than B" vs "B is less than A"
 
 If A is **r% more** than B, then B is **r / (100 + r) × 100 %** less than A.
 
@@ -81,7 +81,7 @@ A's salary is 20% more than B's. B is less than A by?
 20 / 120 × 100 = 16.67%
 ```
 
-### Shortcut 6 — Assume 100
+### Shortcut 6 - Assume 100
 
 When no actual number is given, assume the starting value is **100**. Every percentage then becomes a plain number.
 
@@ -112,8 +112,8 @@ P × 1.1 × 1.1 = 24200 → P × 1.21 = 24200 → P = 20000
 ---
 Every profit and loss question is built on two prices:
 
-- **Cost Price (CP)** — what the seller paid.
-- **Selling Price (SP)** — what the seller received.
+- **Cost Price (CP)** - what the seller paid.
+- **Selling Price (SP)** - what the seller received.
 
 If SP > CP, there is a **profit**. If SP < CP, there is a **loss**.
 
@@ -133,7 +133,7 @@ If SP > CP, there is a **profit**. If SP < CP, there is a **loss**.
 
 ### Marked price and discount
 
-- **Marked Price (MP)** — the price printed on the tag.
+- **Marked Price (MP)** - the price printed on the tag.
 - **Discount** is always given on the **MP**: SP = MP − Discount.
 - Discount % = (Discount / MP) × 100
 
@@ -148,11 +148,11 @@ SP = 140 × 0.9 = 126
 Profit = 26%
 ```
 
-### Shortcut 1 — Assume CP = 100
+### Shortcut 1 - Assume CP = 100
 
 Turn every percentage into a plain number by taking CP = 100. This works for almost every question that gives no actual prices.
 
-### Shortcut 2 — Successive discounts
+### Shortcut 2 - Successive discounts
 
 Two discounts of a% and b% are **not** a + b. Use the same rule as successive percentage change:
 
@@ -163,18 +163,18 @@ Discounts of 20% and 10% in succession equal a single discount of:
 20 + 10 − (20 × 10)/100 = 30 − 2 = 28%
 ```
 
-### Shortcut 3 — Same SP, one profit and one loss of x%
+### Shortcut 3 - Same SP, one profit and one loss of x%
 
 If two items are sold at the **same selling price**, one at x% profit and the other at x% loss, there is **always a loss** of:
 
 **Loss % = x² / 100**
 
 ```calc
-Two phones are sold at ₹9,900 each — one at 10% profit, one at 10% loss.
+Two phones are sold at ₹9,900 each - one at 10% profit, one at 10% loss.
 Overall result = loss of 10²/100 = 1%
 ```
 
-### Shortcut 4 — Dishonest dealer (false weights)
+### Shortcut 4 - Dishonest dealer (false weights)
 
 A dealer who claims to sell at cost price but uses a false weight makes a profit of:
 
@@ -187,7 +187,7 @@ A dealer uses a 900 g weight in place of 1 kg.
 Profit % = 100 / 900 × 100 = 11.11%
 ```
 
-### Shortcut 5 — CP of x items = SP of y items
+### Shortcut 5 - CP of x items = SP of y items
 
 If the cost price of **x** items equals the selling price of **y** items:
 
@@ -198,7 +198,7 @@ CP of 12 pens = SP of 10 pens.
 Profit % = (12 − 10)/10 × 100 = 20%
 ```
 
-### Shortcut 6 — Find CP from two outcomes
+### Shortcut 6 - Find CP from two outcomes
 
 If selling at SP₁ gives a profit p% and selling at SP₂ gives a loss l%, the difference in selling prices equals the difference in percentages, taken on CP:
 
@@ -264,7 +264,7 @@ Two numbers are in the ratio 3 : 4. When 5 is added to each, the ratio becomes 4
 Numbers are 15 and 20
 ```
 
-### Shortcut — Check the answer options
+### Shortcut - Check the answer options
 
 Many ratio questions can be solved by testing the options. The correct pair must be in the given ratio **and** satisfy the other condition. This often takes seconds.
 
@@ -330,7 +330,7 @@ A = 10000 × 1.1 × 1.1 = 12,100
 CI = ₹2,100
 ```
 
-### Shortcut 1 — CI as successive percentages
+### Shortcut 1 - CI as successive percentages
 
 CI for 2 years at R% is just "R% then R%":
 
@@ -338,12 +338,12 @@ CI for 2 years at R% is just "R% then R%":
 
 ```calc
 CI for 2 years at 10% = 20 + 1 = 21% of P
-On ₹10,000 that is ₹2,100 — no powers needed
+On ₹10,000 that is ₹2,100 - no powers needed
 ```
 
 For 3 years: **3R + 3R²/100 + R³/10000**. At 10%, that is 30 + 3 + 0.1 = **33.1%**.
 
-### Shortcut 2 — Difference between CI and SI
+### Shortcut 2 - Difference between CI and SI
 
 For the same P and R:
 
@@ -355,11 +355,11 @@ The difference between CI and SI on a sum for 2 years at 5% is ₹25. Find the s
 25 = P × (5/100)² = P/400 → P = ₹10,000
 ```
 
-### Shortcut 3 — Doubling with CI (Rule of 72)
+### Shortcut 3 - Doubling with CI (Rule of 72)
 
 At R% compound interest, money roughly doubles in **72 / R years**. At 8% it takes about 9 years. This is handy for checking options quickly.
 
-### Shortcut 4 — CI over consecutive years
+### Shortcut 4 - CI over consecutive years
 
 At CI, each year's amount is **(1 + R/100)** times the previous year's. So if the amount is A₁ after year n and A₂ after year n + 1:
 
@@ -392,7 +392,7 @@ A finishes a job in 10 days, B in 15 days. Together?
 Together = 10 × 15 / (10 + 15) = 150/25 = 6 days
 ```
 
-### Shortcut 1 — The LCM method (fastest in exams)
+### Shortcut 1 - The LCM method (fastest in exams)
 
 Assume the **total work = LCM** of the given days. Then every rate becomes a whole number.
 
@@ -410,7 +410,7 @@ A + B = 5 units/day, A = 3 units/day → B = 2 units/day
 B alone = 60/2 = 30 days
 ```
 
-### Shortcut 2 — Someone leaves or joins partway
+### Shortcut 2 - Someone leaves or joins partway
 
 Work out the units done in each phase and subtract from the total.
 
@@ -421,7 +421,7 @@ Total = 60 units; A = 3/day, B = 2/day
 B alone: 30/2 = 15 more days
 ```
 
-### Shortcut 3 — Efficiency
+### Shortcut 3 - Efficiency
 
 If A is **twice as efficient** as B, A takes **half the time**. Efficiency and time are inversely proportional.
 
@@ -431,7 +431,7 @@ Efficiency ratio A : B = 3 : 2 → time ratio = 2 : 3
 A = 30 × 2/3 = 20 days
 ```
 
-### Shortcut 4 — Man-days formula (M₁D₁H₁/W₁ = M₂D₂H₂/W₂)
+### Shortcut 4 - Man-days formula (M₁D₁H₁/W₁ = M₂D₂H₂/W₂)
 
 When the number of workers, days, hours per day or amount of work changes:
 
@@ -479,7 +479,7 @@ Everything in this topic comes from one formula:
 15 m/s in km/h = 15 × 18/5 = 54 km/h
 ```
 
-### Shortcut 1 — Average speed is NOT the average of the speeds
+### Shortcut 1 - Average speed is NOT the average of the speeds
 
 If equal **distances** are covered at speeds x and y:
 
@@ -494,7 +494,7 @@ If equal **times** are spent at speeds x and y, the average speed is simply (x +
 
 In general: **Average speed = Total distance / Total time.**
 
-### Shortcut 2 — Relative speed
+### Shortcut 2 - Relative speed
 
 - Objects moving in **opposite directions**: relative speed = **a + b**.
 - Objects moving in the **same direction**: relative speed = **a − b**.
@@ -530,7 +530,7 @@ A boat goes 12 km/h downstream and 8 km/h upstream.
 Boat speed = (12 + 8)/2 = 10 km/h, stream speed = (12 − 8)/2 = 2 km/h
 ```
 
-### Shortcut 3 — Ratio thinking
+### Shortcut 3 - Ratio thinking
 
 - For the **same distance**, speed and time are **inversely proportional**. If the speed ratio is 3 : 4, the time ratio is 4 : 3.
 - For the **same time**, distance is proportional to speed.
@@ -541,7 +541,7 @@ Speed ratio 3 : 4 → time ratio 4 : 3
 Extra 1 part = 20 min → usual time = 3 parts = 60 min
 ```
 
-### Shortcut 4 — Late and early problems
+### Shortcut 4 - Late and early problems
 
 If a person is **t₁ late** at speed S₁ and **t₂ early** at speed S₂, then:
 

@@ -30,8 +30,8 @@ function generateSteps(input: Record<string, string>): Step<ArrayStepState>[] {
       description:
         i === 0
           ? `Say we're searching for the value ${target}. We start at index 0.`
-          : "Each step costs one comparison — that's what makes this O(n).",
-      state: { values, activeIndices: [i], note: `Is ${values[i]} equal to ${target}? ${isMatch ? `Yes — found at index ${i}.` : "No."}` },
+          : "Each step costs one comparison - that's what makes this O(n).",
+      state: { values, activeIndices: [i], note: `Is ${values[i]} equal to ${target}? ${isMatch ? `Yes - found at index ${i}.` : "No."}` },
     });
     if (isMatch) {
       foundAt = i;
@@ -42,7 +42,7 @@ function generateSteps(input: Record<string, string>): Step<ArrayStepState>[] {
   if (foundAt === -1) {
     steps.push({
       title: "Not found",
-      description: `We checked every element without a match — that's the worst case, all n comparisons.`,
+      description: `We checked every element without a match - that's the worst case, all n comparisons.`,
       state: { values, activeIndices: [], note: `${target} isn't in this array.` },
     });
   }
@@ -53,7 +53,7 @@ function generateSteps(input: Record<string, string>): Step<ArrayStepState>[] {
 export const arrayTopic: ConceptTopic<ArrayStepState> = withDefaultSteps({
   slug: "arrays",
   title: "Array",
-  summary: "Linear search over a fixed-size, contiguous block of memory — one comparison at a time.",
+  summary: "Linear search over a fixed-size, contiguous block of memory - one comparison at a time.",
   theory: {
     definition:
       "A contiguous block of memory holding elements of the same type, each one reachable directly by its index.",

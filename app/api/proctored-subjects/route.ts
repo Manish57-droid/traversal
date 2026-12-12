@@ -7,8 +7,8 @@ import type { ProctoredSubjectWithCount } from "@/types";
 
 // GET    /api/proctored-subjects -> every subject with its own direct
 //         question count. Any signed-in role can read; only
-//         teacher/admin can write. Shared bank, not class-scoped —
-//         same spirit as DSA/Aptitude. Subjects no longer nest Sets —
+//         teacher/admin can write. Shared bank, not class-scoped -
+//         same spirit as DSA/Aptitude. Subjects no longer nest Sets -
 //         a Set is an independent, optional bundle (see
 //         /api/proctored-sets) that can freely mix subjects.
 // POST   /api/proctored-subjects { name } -> teacher/admin only.

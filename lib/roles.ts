@@ -11,17 +11,17 @@ const TRUSTED_PROFILE_HEADER = "x-verified-user-profile";
  * approval status live in the `users` table, populated automatically
  * at sign-up by the `handle_new_user` trigger (see schema.sql). This
  * looks up both in one round trip using the service-role client,
- * which bypasses RLS — the caller's identity was already verified via
+ * which bypasses RLS - the caller's identity was already verified via
  * the Auth session above.
  *
  * Performance note: `middleware.ts` already runs `supabase.auth.
  * getUser()` for every matched request (every page and every
  * `/api/**` route) and, on success, sets `x-verified-user-id` on the
- * request — a header only middleware can set (any client-supplied
+ * request - a header only middleware can set (any client-supplied
  * value is stripped before middleware does its own check, so this
  * can't be spoofed; see middleware.ts). When that header is present
  * we trust it and skip re-verifying the same JWT via a second
- * `auth.getUser()` network round-trip here — that redundant
+ * `auth.getUser()` network round-trip here - that redundant
  * re-check, once per layout AND once per API route on top of
  * middleware's own check, was the main reason the app felt slow
  * everywhere (see changelog.md for the measured numbers). Middleware
@@ -29,7 +29,7 @@ const TRUSTED_PROFILE_HEADER = "x-verified-user-profile";
  * request (`x-verified-user-profile`, equally unforgeable), so we
  * reuse that instead of querying it again. It's read fresh once per
  * request, so role/status changes still apply on the very next
- * request — nothing is cached across requests.
+ * request - nothing is cached across requests.
  * Falls back to a real `auth.getUser()` check when the header isn't
  * present (e.g. a public path middleware doesn't check auth for).
  */
@@ -43,7 +43,7 @@ export async function getCurrentAppUser(): Promise<AppUser | null> {
       const profile = JSON.parse(decodeURIComponent(profileHeader)) as AppUser;
       if (profile.id === authUserId) return profile;
     } catch {
-      // Malformed — fall through to the DB lookup below.
+      // Malformed - fall through to the DB lookup below.
     }
   }
 

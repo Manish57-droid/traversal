@@ -15,10 +15,10 @@ import { notifyClassMembers } from "@/lib/notifications";
 //       sections: [{ name, set_ids, time_limit_minutes?, negative_marking_fraction?, calculator_enabled? }] }
 //       -> creates the test plus its sections and each section's
 //       enabled-Set rows. At least one section, each with at least one
-//       enabled Set, is required — a test with zero sections/questions
+//       enabled Set, is required - a test with zero sections/questions
 //       can't be created (same spirit as the old "at least one
 //       question" requirement, just moved up a level). A Set's
-//       questions can span any Subjects — Sections no longer gate on
+//       questions can span any Subjects - Sections no longer gate on
 //       Subject at all. Same class-scoped authorization check as
 //       POST /api/assign.
 export async function GET(req: Request) {
@@ -126,7 +126,7 @@ export async function POST(req: Request) {
   const supabase = supabaseAdmin();
 
   // Sanity check: every enabled Set must actually contain at least one
-  // question, or a section would silently be empty — this is exactly
+  // question, or a section would silently be empty - this is exactly
   // the "live question count per section" the creation UI shows, just
   // re-verified server-side rather than trusted from the client.
   const allSetIds = Array.from(new Set(sectionInputs.flatMap((s) => s.set_ids as string[])));
@@ -193,13 +193,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: setLinkError.message }, { status: 500 });
   }
 
-  // Best-effort — a notification failing shouldn't fail test creation
+  // Best-effort - a notification failing shouldn't fail test creation
   // that already succeeded.
   await notifyClassMembers(class_id, {
     type: "proctored_test",
     title: `New test: ${test.name}`,
     href: `/student/proctored-tests/${test.id}/start`,
-  }).catch(() => {});
+  }).catch(() => { });
 
   return NextResponse.json({ test }, { status: 201 });
 }

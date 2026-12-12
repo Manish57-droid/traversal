@@ -27,7 +27,7 @@ export default function TeacherQuestionSetsPage() {
   const [difficultyFilter, setDifficultyFilter] = useState<"" | QuestionDifficulty>("");
 
   // Both pickers on this page (the "create set" checkbox list and the
-  // "add existing question" dropdown) share this one filtered list —
+  // "add existing question" dropdown) share this one filtered list -
   // filtering happens server-side via query params, not by trimming
   // whatever's already loaded, so it scales as the bank grows.
   async function loadQuestions() {

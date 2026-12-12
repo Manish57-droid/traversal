@@ -5,7 +5,7 @@ import { getClassAuthorization } from "@/lib/classAccess";
 
 // DELETE /api/classes/:id
 // Permanently deletes a class and everything scoped to it (members,
-// assignments, attempts, progress — all cascade via FK on classes.id,
+// assignments, attempts, progress - all cascade via FK on classes.id,
 // see lib/supabase/schema.sql). Owner or admin only; a collaborator
 // can leave a class (see collaborators/:teacherId) but can't delete it.
 export async function DELETE(req: Request, { params }: { params: { id: string } }) {

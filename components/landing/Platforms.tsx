@@ -17,7 +17,7 @@ export default function Platforms() {
             Works with the platforms you're already grinding on
           </h2>
           <p className="mt-4 text-base text-fg-muted">
-            Drop in a link, we detect the platform and track it — no new editor to learn, no
+            Drop in a link, we detect the platform and track it - no new editor to learn, no
             extra tab to juggle.
           </p>
         </div>
@@ -35,7 +35,7 @@ export default function Platforms() {
         </div>
 
         <p className="mt-8 text-center text-sm text-fg-subtle">
-          LeetCode, CodeChef, GfG, HackerRank — assigned by your teacher, or hunted
+          LeetCode, CodeChef, GfG, HackerRank - assigned by your teacher, or hunted
           down on your own.
         </p>
       </div>
